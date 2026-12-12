@@ -10,7 +10,7 @@ This repository contains the controlled product and technical documentation for 
 |---|---|
 | `docs/PRD/` | Product Requirements Documents, Sections 01–12 |
 | `docs/CONSISTENCY_REVIEW/` | Product consistency review and technical cross-review records |
-| `docs/TECHNICAL_READINESS/` | Repository migration, documentation integrity, and readiness procedures |
+| `docs/TECHNICAL_READINESS/` | Repository migration, documentation integrity, readiness procedures, and Claude audit handoff |
 
 ## Product Requirements
 
@@ -42,12 +42,15 @@ Technical cross-reviews CR-040–052 are planned/drafted separately and must not
 - [TR-003 — Documentation Migration and GitHub Organization Plan](docs/TECHNICAL_READINESS/TR-003_DOCUMENTATION_MIGRATION_GITHUB_ORGANIZATION_PLAN.md)
 - [TR-004 — Documentation Integrity and Cross-Reference Audit](docs/TECHNICAL_READINESS/TR-004_DOCUMENTATION_INTEGRITY_AND_CROSS_REFERENCE_AUDIT.md)
 - [TR-005 — Documentation Integrity Audit Execution Checklist](docs/TECHNICAL_READINESS/TR-005_DOCUMENTATION_INTEGRITY_AUDIT_EXECUTION_CHECKLIST.md)
+- [Claude M0 — Read-Only Audit Handoff Prompt](docs/TECHNICAL_READINESS/CLAUDE_M0_READ_ONLY_AUDIT_HANDOFF.md)
+
+The Claude prompt authorizes repository inspection and reporting only. It does not authorize code changes, implementation, deployment, or production actions.
 
 These documents define procedures and checklists. They do not claim that the full migration or repository-wide audit has been completed.
 
 ## Current Repository Scope
 
-The currently verified repository contains the twelve PRD files, CR-037, this README, and the three TR-003–TR-005 documents.
+The currently verified repository contains the twelve PRD files, CR-037, this README, and the four TR/Claude handoff documents listed above.
 
 Other technical specifications, technical cross-reviews, implementation plans, and gap-management documents must be added from their complete source text. Do not create placeholder files or treat summaries as full specifications.
 
@@ -56,6 +59,7 @@ Other technical specifications, technical cross-reviews, implementation plans, a
 - Drafting is not approval.
 - A proposed architecture is not an implemented architecture.
 - An unresolved cross-review is not a closed issue.
+- A read-only audit is not authorization to implement.
 - A development handoff must be based on verified repository contents and explicit Owner authorization.
 - Production readiness must be supported by implementation and test evidence.
 
