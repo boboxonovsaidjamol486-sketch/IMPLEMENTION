@@ -78,7 +78,7 @@ The following retains the 14 subject slots from TR-003 as the provisional canoni
 | TDOC-09 | Notifications & Background Jobs | Canonical Draft created at `09_NOTIFICATIONS_BACKGROUND_JOBS_SPECIFICATION.md` from current notification source plus CR-030/CR-035 contracts | Retain canonical Draft; notification delivery and shared background-job requirements consolidated; source preserved. |
 | TDOC-10 | Storage & Media Security | Canonical Draft created at `10_STORAGE_MEDIA_SECURITY_SPECIFICATION.md`; current privacy and security drafts used as scoped inputs | Retain storage/media-specific Draft; broader privacy/security requirements are explicitly routed to other canonical TDOCs. Both source drafts remain preserved pending full traceability. |
 | TDOC-11 | Admin & Team Dashboard | Canonical Draft created at `11_ADMIN_TEAM_DASHBOARD_SPECIFICATION.md` from PRD Section 10 OWN-001–OWN-018 | Retain canonical Draft; all 18 Owner Control Center requirements have destinations; domain logic remains owned by canonical module TDOCs. |
-| TDOC-12 | API & Integration | No dedicated TDOC-12 found | Create only after the canonical inventory and module contracts are stable. |
+| TDOC-12 | API & Integration | Canonical Draft created at `12_API_INTEGRATION_SPECIFICATION.md` from PRD Section 12 TECH-004/006/007 and cross-domain contracts | Retain API conventions and integration Draft; exact endpoint inventory, error catalog, idempotency/rate-limit settings and provider-specific contracts remain open. |
 | TDOC-13 | Testing & Acceptance | No dedicated TDOC-13 found | Create verification strategy, test traceability and acceptance evidence requirements. |
 | TDOC-14 | Deployment, Backup & Recovery | No dedicated TDOC-14 found | Create environment, deployment, backup, restore and recovery requirements. |
 
@@ -635,3 +635,55 @@ The canonical TDOC-06 has been created on `docs/ar-01-schema-union` and re-fetch
 11. TDOC-12, TDOC-13, TDOC-14 and the two supplementary documents remain to be authored/reconciled.
 
 Ten canonical TDOC drafts are now present (01, 03, 04, 05, 06, 07, 08, 09, 10 and 11); all remain unapproved. Next recommended subjects: TDOC-12 API & Integration, TDOC-13 Testing & Acceptance, TDOC-14 Deployment/Backup/Recovery, then the two supplementary documents. Privacy/security source redistribution, canonical cross-reference normalization, full semantic traceability and package-level verification remain open.
+
+
+## 23. Canonical TDOC-12 API & Integration draft created
+
+The canonical TDOC-12 has been created on `docs/ar-01-schema-union` and re-fetched successfully.
+
+- **Path:** `docs/TECHNICAL_DOCUMENTATION/12_API_INTEGRATION_SPECIFICATION.md`
+- **Status:** Working Draft 0.1 — DRAFT, NOT APPROVED FOR IMPLEMENTATION.
+- **Verified blob SHA:** `3a2a54844e911343f3112017ad061d4ca23f1f30`
+- **Creation commit:** `ec49b56490a7e2851d888a5af4c1473657b8a262`
+- **Size:** 23,847 characters; 517 lines.
+- **Source input:** PRD Section 12 TECH-004/006/007/010/011/015/018, PRD Sections 09/11, CR-015/019/030/035/037 and canonical domain TDOCs.
+
+### Coverage
+
+- Next.js Route Handlers and REST-style JSON API under /api/v1/.
+- Request processing pipeline, runtime validation and trusted actor derivation.
+- Supabase Auth, account status, RBAC, resource scope and RLS integration.
+- Standard success/error envelopes and HTTP status mapping.
+- Pagination, filtering, sorting and bounded result sets.
+- Idempotency, concurrency, UTC timestamps and event ordering.
+- Rate limiting, request-size controls and abuse protections.
+- Signed webhook verification, replay protection, deduplication and reconciliation.
+- Provider-neutral payment/email adapter contracts.
+- Secure storage/export API boundaries.
+- API security, observability, compatibility and failure handling.
+- 14 explicit open decisions; full endpoint inventory is deferred to stable domain contracts.
+
+### Verification and preservation
+
+- Canonical TDOC-12 was fetched after creation; returned blob SHA and size match.
+- PRD Section 12, PRD Section 11, PRD Section 09, CR-037 and canonical domain contracts were used as source inputs.
+- Illustrative PRD endpoints remain examples; no unapproved endpoint inventory was invented.
+- No API route, webhook, rate limit, secret, deployment configuration or production integration was created.
+- `main` remains untouched; no pull request or merge was opened.
+
+### Updated canonical drafting status
+
+1. **TDOC-01 Technical Architecture:** Draft 0.1 created.
+2. **TDOC-03 Authentication & Authorization:** Draft 0.2 created.
+3. **TDOC-04 Content Management:** Draft 0.1 created.
+4. **TDOC-05 Knowledge Graph & What If:** Draft 0.1 created.
+5. **TDOC-06 Billing & Entitlements:** Draft 0.1 created.
+6. **TDOC-07 Community Moderation:** Draft 0.1 created.
+7. **TDOC-08 Search & Recommendations:** Draft 0.1 created.
+8. **TDOC-09 Notifications & Background Jobs:** Draft 0.1 created.
+9. **TDOC-10 Storage & Media Security:** Draft 0.1 created.
+10. **TDOC-11 Admin & Team Dashboard:** Draft 0.1 created.
+11. **TDOC-12 API & Integration:** Draft 0.1 created.
+12. TDOC-13, TDOC-14 and the two supplementary documents remain to be authored/reconciled.
+
+Eleven canonical TDOC drafts are now present (01, 03–12); all remain unapproved. Next recommended subjects: TDOC-13 Testing & Acceptance and TDOC-14 Deployment/Backup/Recovery. Privacy/security source redistribution, canonical cross-reference normalization, full semantic traceability and package-level verification remain open.
