@@ -10,7 +10,8 @@ This repository contains the controlled product and technical documentation for 
 |---|---|
 | `docs/PRD/` | Product Requirements Documents, Sections 01–12 |
 | `docs/CONSISTENCY_REVIEW/` | Product consistency review and technical cross-review records |
-| `docs/TECHNICAL_READINESS/` | Repository migration, documentation integrity, readiness procedures, and Claude audit handoff |
+| `docs/TECHNICAL_READINESS/` | Repository migration, documentation integrity, M1 decisions, TDOC inventory reconciliation, readiness procedures, and Claude audit handoff |
+| `docs/TECHNICAL_DOCUMENTATION/` | Working technical specification drafts; presence does not imply approval |
 
 ## Product Requirements
 
@@ -43,6 +44,8 @@ Technical cross-reviews CR-040–052 are planned/drafted separately and must not
 - [TR-004 — Documentation Integrity and Cross-Reference Audit](docs/TECHNICAL_READINESS/TR-004_DOCUMENTATION_INTEGRITY_AND_CROSS_REFERENCE_AUDIT.md)
 - [TR-005 — Documentation Integrity Audit Execution Checklist](docs/TECHNICAL_READINESS/TR-005_DOCUMENTATION_INTEGRITY_AUDIT_EXECUTION_CHECKLIST.md)
 - [Claude M0 — Read-Only Audit Handoff Prompt](docs/TECHNICAL_READINESS/CLAUDE_M0_READ_ONLY_AUDIT_HANDOFF.md)
+- [M1 Preparation — Owner Decision Register](docs/TECHNICAL_READINESS/M1_PREPARATION_DECISION_REGISTER.md)
+- [M1 TDOC Inventory and Numbering Reconciliation](docs/TECHNICAL_READINESS/M1_TDOC_INVENTORY_RECONCILIATION.md)
 
 The Claude prompt authorizes repository inspection and reporting only. It does not authorize code changes, implementation, deployment, or production actions.
 
@@ -50,9 +53,9 @@ These documents define procedures and checklists. They do not claim that the ful
 
 ## Current Repository Scope
 
-The currently verified repository contains the twelve PRD files, CR-037, this README, and the four TR/Claude handoff documents listed above.
+The currently verified working branch contains the twelve PRD files, CR-037, the TR/Claude readiness records, the M1 Owner Decision Register, the TDOC inventory reconciliation, and ten technical-documentation working drafts numbered 02–11.
 
-Other technical specifications, technical cross-reviews, implementation plans, and gap-management documents must be added from their complete source text. Do not create placeholder files or treat summaries as full specifications.
+The technical-documentation files are drafts and do not establish implementation approval. The canonical TDOC-01–TDOC-14 inventory is still under reconciliation. The supplementary DESIGN_SYSTEM and CLAUDE_PROJECT_RULES documents are not yet present as separate files in this branch. Do not create placeholder files or treat summaries as full specifications.
 
 ## Governance and Approval
 
