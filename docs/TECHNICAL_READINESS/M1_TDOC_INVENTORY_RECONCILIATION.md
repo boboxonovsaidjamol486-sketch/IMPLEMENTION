@@ -166,3 +166,23 @@ A read-only scan was performed against the ten current technical-documentation f
 5. Run a link/reference check and a requirement traceability check after normalization.
 
 **Audit limitation:** This was a structural/reference scan, not a full semantic review of every requirement. It does not certify that all requirements are complete, consistent, legally valid, secure or implementation-ready.
+
+
+## 11. Requirement-level merge map progress
+
+The first requirement-level merge map has been created and verified:
+
+- [M1 TDOC-03 Authentication & Account Lifecycle Merge Map](M1_TDOC03_AUTH_ACCOUNT_LIFECYCLE_MERGE_MAP.md)
+- Covers current TDOC-03 and current TDOC-04, PRD AUTH-001–AUTH-010, ROLE-001–ROLE-012, relevant PRD Section 11 requirements, TDOC-02 contracts, ownership boundaries, open issues and merge execution sequence.
+- Both source drafts remain unchanged and are still DRAFT.
+- The merge map is itself DRAFT and does not authorize implementation or canonical file renaming.
+
+### Updated remediation status
+
+1. **03/04 Authentication + Account Lifecycle:** requirement-level mapping completed; canonical consolidation still pending.
+2. **05/06 Content Model + Editorial Workflow:** merge map not yet started.
+3. **07/08 Community Moderation + Community Interaction:** merge map not yet started.
+4. Missing canonical TDOCs and supplementary documents remain to be authored from approved source requirements.
+5. Canonical ID/path normalization, full traceability, link checks and TR-005 audit remain pending.
+
+The inventory reconciliation remains OPEN. No source draft has been renamed or deleted; `main` remains untouched.
