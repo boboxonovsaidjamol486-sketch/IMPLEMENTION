@@ -828,3 +828,96 @@ Both supplementary documents required by OD-04 now exist on `docs/ar-01-schema-u
 - The inventory remains OPEN: full semantic traceability, privacy/security source redistribution, canonical link normalization, document approval and package-level validation remain outstanding.
 
 **Controlled document set:** 14 canonical TDOC Drafts + 2 supplementary Drafts = 16 documents. None of these Drafts grants implementation authorization.
+
+
+## 27. Privacy and security source redistribution map — first-pass requirement routing
+
+The two preserved source drafts are cross-cutting specifications. They must not be treated as wholly replaced by TDOC-10. The table below records the intended canonical ownership for every major source section. It is a requirement-routing map, **not yet proof of complete semantic incorporation**. Each destination must be checked against the source clauses before the source is retired or marked superseded.
+
+### 27.1 Former privacy/data-management source
+
+Source: `docs/TECHNICAL_DOCUMENTATION/10_PRIVACY_DATA_RETENTION_AND_USER_DATA_MANAGEMENT_SPECIFICATION.md` (preserved at audited blob SHA `d5d14011271df2a3b02c43a4a260959d70421ad6`).
+
+| Source section | Requirement area | Canonical destination(s) | Verification status / gap |
+|---|---|---|---|
+| §1–2 | Scope, approved baseline and ownership boundaries | TDOC-01/02/03/04/05/06/07/08/09/10/11/12/13/14 | Routing baseline recorded; detailed clause-level verification pending. |
+| §3 | Privacy by Design, prohibited practices, governance roles | TDOC-01/03/10/11/13 | Ensure least-privilege role duties and no sale/secondary use are explicitly represented in canonical policy/acceptance clauses. |
+| §4 | PUBLIC/INTERNAL/CONFIDENTIAL/RESTRICTED classification | TDOC-01/02/10/11 | TDOC-10 defines storage classification; verify database field-level classification and export inheritance in TDOC-02/10. |
+| §5 | Processing registry and data-flow mapping | TDOC-01/10/11/14 | A maintained processing inventory/register is still required; no claim that a complete processing registry currently exists. |
+| §6 | User privacy settings, public contributions and transparency | TDOC-03/04/05/07/11/12 | Exact field-by-field privacy defaults and public contribution treatment remain unresolved. |
+| §7 | Minors, age assurance, jurisdiction and launch gate | TDOC-01/03/11/13 | External qualified legal review remains a launch blocker; no minimum age or parental-consent rule may be invented. |
+| §8 | Consent categories, consent records, withdrawal and policy acceptance | TDOC-03/11/12/13 | **Semantic coverage gap:** detailed consent state, policy-version acceptance, withdrawal propagation and cookie/analytics controls require explicit clauses/ownership confirmation. |
+| §9 | User data export | TDOC-03/10/11/12/13/14 | Authorization, private artifact storage and export API are routed; exact export categories, expiry and retention remain open. |
+| §10 | Supported user-data import | TDOC-03/04/05/10/12/13 | Import scope, ownership, duplicate handling and excluded privileged/security data need final API/domain acceptance mapping. |
+| §11 | Account deletion and exact 30-day cancellation period | TDOC-02/03/10/14 | Canonical owner is TDOC-03 for account status/deletion authorization; TDOC-10 for storage/privacy execution; TDOC-14 for backup restore reconciliation. Former source's TDOC-04 reference is historical numbering and must not be copied literally. |
+| §12 | Retention schedule and lifecycle controls | TDOC-02/03/04/05/06/07/08/09/10/11/14 | **Major semantic coverage gap:** one approved data-category retention matrix with purpose, trigger, duration, exception, deletion/anonymization method and owner has not yet been established. |
+| §13 | Anonymization, pseudonymization and shared-data integrity | TDOC-03/04/05/07/10/14 | Exact treatment by shared-content category and re-identification review remain open; avoid one generic anonymization rule. |
+| §14 | Backups, caches, search indexes, storage and deletion reconciliation | TDOC-08/10/14 | TDOC-14 covers restore; TDOC-10 storage objects; TDOC-08 search projections. Verify deletion tombstones and cache/search rebuild behavior end-to-end. |
+| §15 | Third-party processor registry, DPAs and international transfers | TDOC-01/06/09/10/11/14 | **Semantic coverage gap:** provider register, region/subprocessor, DPA, transfer mechanism and provider-exit evidence require an explicit operational owner and record. Legal review remains external. |
+| §16 | Security controls for personal data and administrative exports | TDOC-01/02/03/10/11/13/14 | Security controls are distributed; verify field-level classification, least privilege and export audit across all domains. |
+| §17 | Privacy incidents and data breaches | TDOC-01/11/13/14 | Verify incident workflow includes privacy breach assessment, evidence handling, processor coordination and legal-notification review. |
+| §18 | Logical data responsibilities and audit stream | TDOC-02/03/10/11 | TDOC-02 owns physical schema and one global audit stream; avoid duplicate audit authorities. |
+| §19 | API and workflow requirements | TDOC-03/10/12 | Export/import/deletion/privacy-setting API ownership is routed; exact endpoint contracts remain pending. |
+| §20 | Failure handling and edge cases | TDOC-03/06/09/10/12/14 | Verify retry, race, provider failure and deletion/restore edge cases in domain acceptance criteria. |
+| §21 | Privacy/retention observability | TDOC-01/11/13/14 | Define measurable retention/deletion backlog, failed erasure and provider confirmation metrics without exposing unnecessary personal data. |
+| §22 | Privacy testing and acceptance | TDOC-13 plus relevant domain TDOCs | Clause-level test traceability pending. |
+| §23–25 | PRIV-01–PRIV-20 open issues, reconciliation checklist and sources | Assigned to the relevant destinations above | Every PRIV issue must retain an owner/status and must not disappear during consolidation. |
+
+### 27.2 Former security/threat-model source
+
+Source: `docs/TECHNICAL_DOCUMENTATION/11_SECURITY_ARCHITECTURE_THREAT_MODEL_AND_SECURITY_CONTROLS_SPECIFICATION.md` (preserved at audited blob SHA `41d76ad0f71b699dc4d418dd2600dc25807a04ce`).
+
+| Source section | Requirement area | Canonical destination(s) | Verification status / gap |
+|---|---|---|---|
+| §1–2 | Scope, security principles, threat coverage and severity | TDOC-01/13/14 | Threat taxonomy and severity model need explicit clause-level alignment with release blockers. |
+| §3 | Security layers, trust boundaries and data flows | TDOC-01/10/12/14 | TDOC-01 provides architecture baseline; verify Cloudflare/origin and provider boundaries against actual deployment. |
+| §4–5 | Protected assets, security objectives and threat-model methodology | TDOC-01/10/13/14 | **Semantic coverage gap:** maintain a concrete threat/risk register with asset, threat, likelihood/impact, controls, residual risk and owner. |
+| §6 | Identity/authentication, MFA, recovery, OAuth and sensitive actions | TDOC-03 | TDOC-03 is canonical owner; preserve provider capability and numeric defaults as open until tested. |
+| §7 | Session/device security and revocation | TDOC-03 | Provider-supported session enumeration/revocation remains open. |
+| §8 | RBAC, authorization decision sequence and object-level access | TDOC-03 | Canonical owner; ensure no competing role/permission model in other TDOCs. |
+| §9 | PostgreSQL RLS policy principles and tests | TDOC-02/03/13 | SQL/policy matrix remains a G2 implementation dependency. |
+| §10 | API/app security, input validation, rate limits, SSRF and file/import security | TDOC-01/10/12/13 | Verify SSRF controls and outbound URL-fetch policy are explicitly represented in API/security tests. |
+| §11 | Browser security, safe rendering, CSP, headers and client secret boundary | TDOC-01/12/13/14 | **Semantic coverage gap:** exact CSP/security-header directives and browser-session configuration remain implementation decisions requiring tested configuration. |
+| §12 | Cloudflare edge, origin protection, environment and deployment security | TDOC-01/14 | Exact product/plan capability, origin restriction and trusted proxy configuration remain open. |
+| §13 | Secret inventory, storage, rotation and encryption | TDOC-01/10/14 | **Semantic coverage gap:** approved secret inventory/owner/rotation procedure and key-management design are not yet operational. |
+| §14 | Payment/email webhook verification and provider failure | TDOC-06/09/12/13 | Verify provider-specific signature/replay tests after provider selection; no provider is production-selected. |
+| §15 | Outbox, workers, leases, retries, DLQ and recovery security | TDOC-02/09/12/13/14 | Shared queue architecture is documented; exact worker trust/payload validation and replay tests need final traceability. |
+| §16 | Security events, logs, audit, monitoring and Owner incidents | TDOC-02/03/11/13/14 | One global append-only audit stream remains authoritative; domain views are projections, not duplicate logs. |
+| §17 | Incident response, evidence, communications and post-incident review | TDOC-01/11/13/14 | **Semantic coverage gap:** incident severity/response ownership, evidence chain and legal-notification assessment require operational runbook approval. |
+| §18 | Software supply-chain, repository and CI/CD security | TDOC-13/14 and CLAUDE_PROJECT_RULES | Verify dependency/secret scanning, workflow least privilege and protected-branch controls in actual repository settings. |
+| §19 | Security testing, severity, vulnerability disclosure | TDOC-13 | Test strategy drafted; scanner selection, security contact and independent assessment scope remain open. |
+| §20–21 | Security configuration, operations, metrics and Owner oversight | TDOC-01/11/14 | Verify metrics, access permissions, alert routing and configuration-change audit in the Owner dashboard spec. |
+| §22–25 | SEC-01–SEC-18 open decisions, reconciliation and acceptance | Assigned to the relevant destinations above | Every SEC issue must retain an owner/status and be traced to a test or operational control. |
+
+### 27.3 Canonical ownership corrections
+
+The source drafts use their historical identifiers in places where those numbers no longer match the canonical subject inventory. Apply these corrections when performing clause-level reconciliation:
+
+- Former privacy source TDOC-10 is not canonical TDOC-10; canonical TDOC-10 is Storage & Media Security.
+- Former security source TDOC-11 is not canonical TDOC-11; canonical TDOC-11 is Admin & Team Dashboard.
+- The account deletion state machine belongs to canonical TDOC-03, not canonical TDOC-04.
+- General privacy governance is distributed by data domain; no single canonical TDOC currently claims ownership of every privacy clause.
+- Security threat model and cross-cutting security controls are distributed among TDOC-01/02/03/10/12/13/14; no single storage or dashboard document replaces that source.
+
+### 27.4 Required follow-up before source retirement
+
+1. Create a clause-level source-to-destination matrix that references exact source headings/paragraphs and exact canonical sections.
+2. Verify each source clause is fully represented, partially represented or intentionally excluded with an approved reason.
+3. Add missing canonical clauses for the semantic gaps identified above, without changing PRD/CR-037.
+4. Link every PRIV-01–PRIV-20 and SEC-01–SEC-18 item to its canonical owner, status and required evidence.
+5. Re-run semantic review and acceptance mapping.
+6. Only after Owner review may either source draft be marked superseded or archived. Do not delete or rename them as part of this workstream.
+
+## 28. Canonical inventory structural verification
+
+A read-only GitHub tree and file scan was performed on `docs/ar-01-schema-union`.
+
+- All 14 canonical paths TDOC-01 through TDOC-14 were present.
+- Both supplementary paths `docs/DESIGN_SYSTEM.md` and `docs/CLAUDE_PROJECT_RULES.md` were present.
+- Each canonical TDOC heading matched its canonical ID and subject.
+- The scanned canonical documents were marked Draft / not approved for implementation.
+- TDOC-01 through TDOC-14 references were syntactically recognized across the canonical set; no reference to an out-of-range TDOC ID was found in the scan.
+- The canonical TDOC documents contained no Markdown hyperlink targets in the scanned files, so this scan does not establish that inline path references are valid.
+- This was a structural inventory/reference scan only. It is not a semantic requirement audit, executable link check, security review, test run or approval.
+
+**Current status:** 14/14 canonical TDOC Drafts and 2/2 supplementary Drafts exist. Full semantic verification and source retirement remain OPEN.
