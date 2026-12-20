@@ -105,10 +105,10 @@ The current privacy and security drafts contain cross-cutting requirements. They
 
 The Owner's OD-04 scope identifies exactly two supplementary documents:
 
-1. `DESIGN_SYSTEM` — visual tokens, typography, components, interaction and accessibility standards.
-2. `CLAUDE_PROJECT_RULES` — project-specific operating constraints and engineering workflow rules for Claude.
+1. `DESIGN_SYSTEM` — created as `docs/DESIGN_SYSTEM.md`, Working Draft 0.1; visual tokens, typography, components, interaction and accessibility standards.
+2. `CLAUDE_PROJECT_RULES` — created as `docs/CLAUDE_PROJECT_RULES.md`, Working Draft 0.1; project-specific operating constraints and engineering workflow rules for Claude.
 
-These are supplementary and must not consume TDOC-01–TDOC-14 identifiers. Neither file was present in the inspected branch tree at the baseline commit. Their source material and final paths must be located or authored as separate controlled documents; they must not be represented as already migrated.
+These are supplementary and do not consume TDOC-01–TDOC-14 identifiers. Both files were absent at the baseline snapshot and have now been authored as separate controlled Drafts on the working branch. Neither is approved for implementation as of this update.
 
 ## 7. Required consistency actions
 
@@ -794,3 +794,37 @@ All 14 canonical technical specification documents now exist as Drafts on the wo
 **All 14 remain Drafts and none is approved for implementation by this inventory update.** The two supplementary documents — DESIGN_SYSTEM and CLAUDE_PROJECT_RULES — remain to be created/reconciled.
 
 Next work should focus on requirement-level redistribution of the preserved privacy/security source drafts, cross-reference normalization, full semantic requirement traceability, supplementary document creation and package-wide validation. No PRD/CR-037 source baseline has been rewritten.
+
+
+## 26. Supplementary documents created
+
+Both supplementary documents required by OD-04 now exist on `docs/ar-01-schema-union` and were re-fetched successfully.
+
+### DESIGN_SYSTEM
+
+- **Path:** `docs/DESIGN_SYSTEM.md`
+- **Status:** Working Draft 0.1 — NOT APPROVED FOR IMPLEMENTATION.
+- **Verified blob SHA:** `e418e58f31db4c110951aef8ae1d4fd486614f9c`
+- **Size:** 17,869 characters; 398 lines.
+- **Coverage:** warm ochre/mustard and white/cream brand direction; OD-05 typography (Playfair Display, Roboto, Roboto Slab); semantic color roles; typography/spacing/layout tokens; components; content/illustration rules; accessibility WCAG 2.2 AA target; responsive, interaction, light/dark theme and design governance.
+- Exact color values, type scale, spacing/radius/breakpoint tokens and final component inventory remain open; no unsupported values were invented.
+
+### CLAUDE_PROJECT_RULES
+
+- **Path:** `docs/CLAUDE_PROJECT_RULES.md`
+- **Status:** Working Draft 0.1 — NOT APPROVED FOR IMPLEMENTATION.
+- **Verified blob SHA:** `c170d3e6aef520d2a1609eeb74c69e09af62e1c5`
+- **Size:** 16,961 characters; 347 lines.
+- **Coverage:** Owner authority and source precedence; approved architecture/product invariants; M1/G1/G2/G3 implementation gates; Git/branch/file safety; database/auth/API/security/billing rules; design/testing rules; AI-assisted workflow; evidence/reporting; prohibited production/destructive actions.
+- The rules distinguish created vs approved, drafted vs implemented, merged vs deployed, and planned vs executed tests/recovery.
+
+### Verification and repository status
+
+- Both supplementary files were fetched after creation; SHA and size were verified.
+- All 14 canonical TDOC paths now exist as Drafts, plus both supplementary documents.
+- All writes remain on `docs/ar-01-schema-union`.
+- `main` remains untouched; no pull request, merge, code implementation or deployment was performed.
+- The README still needs its supplementary-document status note updated to reflect these new files.
+- The inventory remains OPEN: full semantic traceability, privacy/security source redistribution, canonical link normalization, document approval and package-level validation remain outstanding.
+
+**Controlled document set:** 14 canonical TDOC Drafts + 2 supplementary Drafts = 16 documents. None of these Drafts grants implementation authorization.
