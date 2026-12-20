@@ -38,13 +38,26 @@ The following facts were verified against the working branch tree at baseline co
 - **CR-037** records the approved PRD baseline and states that technical documentation is the next phase, before coding. It is not a replacement for the detailed TDOC inventory.
 - The Owner accepted OD-04 as 14 canonical TDOCs plus two supplementary documents. That scope decision does not, by itself, resolve the mismatch between the older TR-003 numbering and the files subsequently drafted on this branch.
 
+
+### 2.3 PRD Section 12 package-list discrepancy
+
+PRD Section 12 contains a separate “Final Documentation Package” list of ten named files: PRD, SYSTEM_ARCHITECTURE, DATABASE_SCHEMA, API_SPECIFICATION, DESIGN_SYSTEM, SECURITY_AND_PRIVACY, BILLING_AND_REFUNDS, TESTING_STRATEGY, IMPLEMENTATION_ROADMAP and CLAUDE_PROJECT_RULES. This is not the same inventory as CR-037's 14 technical specifications. Several items overlap or aggregate multiple canonical TDOC subjects (for example, SECURITY_AND_PRIVACY and SYSTEM_ARCHITECTURE), while some canonical TDOC subjects are not individually named in the ten-item list.
+
+The current working interpretation is:
+
+- CR-037's explicit 14-item technical-specification list is the canonical subject inventory for TDOC-01–TDOC-14.
+- OD-04 fixes the controlled count at 14 canonical TDOCs plus DESIGN_SYSTEM and CLAUDE_PROJECT_RULES as supplementary documents.
+- PRD Section 12's ten-item list remains a high-level package checklist. It must be reconciled by cross-reference, not treated as an alternative numbering system. In particular, SECURITY_AND_PRIVACY requirements must be traced across the relevant canonical TDOCs; IMPLEMENTATION_ROADMAP must be represented in the readiness/implementation planning records rather than silently substituted for a missing TDOC.
+
+This is a documentation consistency finding. The underlying PRD text has not been edited in this reconciliation.
+
 ## 3. Finding
 
 **Finding ID:** M1-TDOC-001  
 **Severity:** HIGH — blocks reliable document numbering and complete-package verification  
 **Status:** OPEN — reconciliation proposal prepared
 
-The working branch currently uses TDOC numbers 04–11 for subject areas that differ from the corresponding TDOC-04–TDOC-11 subjects in TR-003. Continuing to create TDOC-12 onward without reconciling the inventory would institutionalize two competing numbering systems.
+The working branch currently uses TDOC numbers 04–11 for subject areas that differ from the corresponding TDOC-04–TDOC-11 subjects in TR-003. PRD Section 12 also contains a separate ten-item package checklist that must be cross-referenced to, but not confused with, the 14-item canonical TDOC inventory. Continuing to create TDOC-12 onward without reconciling these inventories would institutionalize competing document systems.
 
 No existing file should be renamed, deleted, or silently reclassified until its content has been mapped and preserved.
 
