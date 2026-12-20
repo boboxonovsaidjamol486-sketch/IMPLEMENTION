@@ -73,7 +73,7 @@ The following retains the 14 subject slots from TR-003 as the provisional canoni
 | TDOC-04 | Content Management | Canonical Draft created at `04_CONTENT_MANAGEMENT_SPECIFICATION.md` from current TDOC-06 plus workflow portions of current TDOC-05 | Retain canonical Draft; semantic verification and cross-reference normalization pending. Preserve both source drafts. |
 | TDOC-05 | Knowledge Graph & What If | Canonical Draft created at `05_KNOWLEDGE_GRAPH_WHAT_IF_SPECIFICATION.md` from current TDOC-05 | Retain canonical Draft; semantic verification and cross-reference normalization pending. Preserve current source draft. |
 | TDOC-06 | Billing & Entitlements | No dedicated TDOC-06 found | Create from approved PRD billing requirements; do not infer provider eligibility or deployment status. |
-| TDOC-07 | Community Moderation | Current TDOC-07 Moderation plus current TDOC-08 Community Interaction | Consolidate community interaction and moderation into the canonical community specification, with clearly separated interaction and enforcement lifecycles. |
+| TDOC-07 | Community Moderation | Canonical Draft created at `07_COMMUNITY_MODERATION_SPECIFICATION.md` from current TDOC-07 and current TDOC-08 | Retain canonical Draft with distinct interaction, reporting, case/action/restriction and appeal domains; semantic verification and link normalization pending. Preserve both sources. |
 | TDOC-08 | Search & Recommendations | No dedicated TDOC-08 found | Create from PRD search/recommendation scope. |
 | TDOC-09 | Notifications & Background Jobs | Current TDOC-09 | Retain as TDOC-09; reconcile job-queue interfaces with TDOC-02 and API. |
 | TDOC-10 | Storage & Media Security | No dedicated canonical document found; current TDOC-10 Privacy/Data Management and current TDOC-11 Security are related inputs | Create a focused storage/media specification. Distribute privacy and security requirements into the modules they govern; retain the current drafts as source material until every requirement is traced. |
@@ -297,3 +297,52 @@ Following the second requirement-level merge map, both canonical documents have 
 6. TDOC-01, TDOC-06, TDOC-10 through TDOC-14 and the two supplementary documents remain to be authored/reconciled from their approved sources.
 
 The three canonical documents remain DRAFT. The inventory reconciliation remains OPEN until all 14 canonical subjects, supplementary documents, requirement traceability and internal links have been verified.
+
+
+## 16. Canonical TDOC-07 Community Moderation draft created
+
+The canonical TDOC-07 has been created on `docs/ar-01-schema-union` and re-fetched successfully.
+
+- **Path:** `docs/TECHNICAL_DOCUMENTATION/07_COMMUNITY_MODERATION_SPECIFICATION.md`
+- **Status:** Working Draft 0.1 — DRAFT, NOT APPROVED FOR IMPLEMENTATION.
+- **Verified blob SHA:** `7389ad7b812a3edfc229d8b84dc5330de5a38250`
+- **Size:** 44,978 characters; 803 lines.
+- **Source inputs:** current moderation/appeals draft, current interaction/discussion draft, the TDOC-07 merge map, PRD Section 06, canonical TDOC-03 and relevant cross-document authorities.
+
+### Coverage
+
+The canonical draft preserves and integrates:
+- content-centered discussions, comments/replies and the three-level MVP thread-depth interpretation;
+- safe comment body rendering, preview, edit/delete/tombstone, sorting and pagination requirements;
+- exactly three reactions and one-active-reaction-per-user/target integrity;
+- mentions, blocking/unblocking and proposed block effects with unresolved UX decisions retained;
+- visibility and write-eligibility evaluation;
+- report targets/categories, five report statuses, confidentiality and duplicate-report handling;
+- case creation/triage/evidence/decision records, with proposed case statuses still explicitly unapproved;
+- warning/restriction progression guidance, capability restrictions, OD-03 SUSPENDED/BANNED account transitions, hide/remove/restore;
+- six appeal statuses, independent review, permanent-ban Owner review and no automatic stay;
+- Moderation Center views/metrics, Owner/Moderator boundaries, abuse/automation controls;
+- privacy/minor/legal review dependencies, audit, notification/outbox contracts, logical data/API/concurrency requirements;
+- COMM-001–COMM-015 routing, acceptance criteria and 26 open issues.
+
+COMM-009 reputation/recognition and COMM-011 events/challenges are explicitly routed to their correct future feature owners; they have not been silently dropped or folded into moderation.
+
+### Preservation and verification
+
+- Canonical TDOC-07 was fetched after creation; the returned blob SHA and size match the created content.
+- Current source `07_COMMUNITY_MODERATION_AND_APPEALS_SPECIFICATION.md` remains at audited SHA `3948264f0701f52ea216f843a37e09b63c2fe82c`.
+- Current source `08_COMMUNITY_INTERACTION_AND_DISCUSSION_SPECIFICATION.md` remains at audited SHA `7e8ecc6e44fabd3e881924a23b614d98599bfa4d`.
+- Neither source was renamed or deleted.
+- No global ID rewrite, schema migration, application code, production configuration or deployment was performed.
+- `main` remains untouched; no PR or merge was opened.
+
+### Current canonical drafting status
+
+1. **TDOC-03 Authentication & Authorization:** Draft 0.2 created; source preservation verified.
+2. **TDOC-04 Content Management:** Draft 0.1 created; source preservation verified.
+3. **TDOC-05 Knowledge Graph & What If:** Draft 0.1 created; source preservation verified.
+4. **TDOC-07 Community Moderation:** Draft 0.1 created; both source drafts preserved.
+5. **TDOC-08 Search & Recommendations:** separate canonical document still required; current interaction source was incorporated into TDOC-07 and is not a substitute.
+6. TDOC-01, TDOC-06, TDOC-10 through TDOC-14 and the two supplementary documents remain to be authored/reconciled from approved sources.
+
+The inventory reconciliation remains OPEN. All four canonical drafts remain unapproved. The next canonical subject to author is TDOC-08 Search & Recommendations, based on its own PRD/source requirements.
