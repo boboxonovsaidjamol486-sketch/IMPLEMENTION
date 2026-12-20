@@ -1,0 +1,369 @@
+# TDOC-02 — DATABASE SCHEMA SPECIFICATION
+
+**Project:** WHAT IF LAB  
+**Document ID:** TDOC-02  
+**Version:** 0.1 — Working Draft  
+**Status:** DRAFT — NOT APPROVED  
+**Work item:** AR-01 — Schema Union  
+**Target branch:** `docs/ar-01-schema-union`  
+**Baseline:** `main` @ `1d077ad67cc2c45bfa30992b4e45218e8767e665`  
+**Owner:** Saidjamol
+
+> This document consolidates the database entities explicitly named or required by the approved PRD baseline and CR-037. It is an architecture proposal, not an approved implementation schema. No SQL migrations, database changes, or application code are included.
+
+---
+
+## 1. Purpose and scope
+
+This document is the single working location for the WHAT IF LAB database schema design. It resolves AR-01 / INC-04 by reconciling:
+
+- PRD Section 12, TECH-005 — illustrative core domain table inventory.
+- PRD Section 09, BILL-015 — billing-specific entities.
+- CR-037 — approved cross-module architecture, including content versioning, entitlements, outbox, job queue, audit, storage metadata, and recovery.
+- Owner decisions OD-01, OD-02, OD-03 and OD-08.
+
+The design must be extensible. Later-phase specifications may add module-specific fields and tables without changing the foundational identity, content identity, audit, or event contracts unnecessarily.
+
+### 1.1 M1 boundary
+
+OD-08 defines M1 as Foundation only:
+
+1. Architecture.
+2. Database.
+3. Authentication.
+4. Security.
+5. Design System.
+
+This is not authorization to implement all product modules. The table inventory below distinguishes the proposed Phase-1 foundation from later module scope.
+
+### 1.2 Status language
+
+- **Source-backed:** directly named or required by PRD / CR-037.
+- **Proposed union:** normalized name or relationship proposed to reconcile multiple source lists.
+- **Later:** required by the approved product baseline but not part of the Phase-1 schema implementation.
+- **Open:** needs a later module specification or decision before implementation.
+
+---
+
+## 2. Governing architecture rules
+
+1. Supabase PostgreSQL is the primary relational database.
+2. Supabase Auth owns authentication identities and provider-managed sessions. The application must not create a second password or token store.
+3. Platform profile data is separate from the Supabase Auth identity.
+4. UUID primary keys, foreign keys, UTC timestamps, appropriate indexes, and reviewed version-controlled migrations are required.
+5. Many-to-many relationships use junction tables.
+6. Protected tables use PostgreSQL Row Level Security (RLS) where applicable, in addition to server-side authorization.
+7. Critical multi-record operations use database transactions.
+8. Published content versions are immutable; edits create a new draft/version.
+9. Payment, refund, and entitlement are separate state machines.
+10. Background processing uses transactional outbox, idempotency, leases, retries, backoff, and a Dead Letter Queue (DLQ).
+11. Audit records are append-only and tamper-evident. Ordinary application roles must not update or delete them.
+12. Secrets, passwords, authentication tokens, and unnecessary personal data must never be written into audit records or logs.
+
+Sources: PRD S02, S03, S09, S11, S12; CR-021–CR-036.
+
+---
+
+## 3. Phase-1 foundation schema — proposed
+
+The following is the recommended Phase-1 subset for G2 design approval. It is intentionally limited to the M1 Foundation boundary.
+
+| Proposed table | Purpose | Source / rationale |
+|---|---|---|
+| `profiles` | Platform profile linked one-to-one to `auth.users`; holds platform account status and permitted profile metadata. | S12 TECH-005; S02 AUTH-008; S07 PROF-001; CR-022 |
+| `roles` | Canonical platform role definitions. | S03 ROLE-001…012; CR-023 |
+| `permissions` | Canonical permission identifiers and descriptions. | S03 ROLE-009; CR-023 |
+| `role_permissions` | Many-to-many role-to-permission grants. | S03 ROLE-009, ROLE-011 |
+| `user_roles` | User role assignments, including grantor, start and optional expiry. | S12 TECH-005; S03 ROLE-007, ROLE-012 |
+| `user_permission_overrides` | Explicit user-level allow/deny overrides, with deny-overrides semantics. | S03 ROLE-011; CR-023 |
+| `audit_logs` | Append-only, tamper-evident record of security-sensitive and Owner/team actions. | S12 TECH-005; S10 OWN-016; CR-031 |
+| `platform_settings` | Controlled platform configuration with actor, version and audit linkage. | S12 TECH-005; S10; CR-031 |
+| `outbox_events` | Transactionally recorded events awaiting reliable dispatch. | CR-030 |
+| `background_jobs` | Durable jobs with status, scheduling, lease and retry metadata. | CR-030, CR-035 |
+| `job_attempts` | Execution-attempt history for diagnosis and retry accountability. | Proposed support entity for CR-035 |
+| `dead_letter_jobs` | Jobs that exhausted retry policy and require controlled inspection/replay. | CR-035 |
+
+### 3.1 Identity boundary
+
+- `auth.users` remains managed by Supabase Auth and is not recreated in the public application schema.
+- `profiles.id` references the Auth user ID.
+- Email credentials, password hashes, OAuth secrets and session tokens remain under Supabase Auth control.
+- Supabase-managed session data must be accessed through supported Auth interfaces. Do not couple application migrations directly to undocumented Auth internal tables.
+- If the product requires a device/session management view beyond supported Auth APIs, define a separate metadata-only session projection in TDOC-03. Never persist bearer tokens or refresh tokens in it.
+
+### 3.2 Account status
+
+The `profiles` record is the platform account-status authority. Apply the Owner-selected OD-03 enum:
+
+- `ACTIVE`
+- `PENDING_VERIFICATION`
+- `RESTRICTED`
+- `SUSPENDED`
+- `BANNED`
+- `DELETION_REQUESTED`
+- `DELETION_SCHEDULED`
+- `DELETED_ANONYMIZED`
+
+`RESTORED` is an audited transition, not a stored status. Do not introduce a second competing account-status field in role, subscription, or profile tables.
+
+### 3.3 RBAC structure
+
+- A user may hold multiple roles simultaneously.
+- Permissions are derived from role grants plus explicit user overrides.
+- Explicit deny overrides grant.
+- Temporary role assignments require an expiry timestamp and automated revocation.
+- Owner-only role assignment and sensitive actions require server-side verification and audit events.
+- Role membership does not imply subscription tier; Pro does not grant staff privileges.
+
+The exact permission catalog is delivered by AR-02 / TDOC-03. This document defines the relational entities only.
+
+### 3.4 Audit integrity
+
+The proposed `audit_logs` entity must support at least:
+
+- Unique event ID.
+- Actor and actor type.
+- Action and target type/ID.
+- Timestamp in UTC.
+- Previous/new values where safe and relevant.
+- Reason and outcome.
+- Correlation/request ID.
+- Previous-record hash and current-record hash, or an equivalently reviewed tamper-evidence mechanism.
+
+Hash construction, key management, retention, partitioning, and verification procedure require detailed TDOC-03 / security design. Audit data must exclude secrets and unnecessary personal data.
+
+### 3.5 Outbox and job processing
+
+M1 should establish the reliable-processing foundation because CR-030 and CR-035 are approved architecture decisions. This does not mean notification or billing business workflows are implemented in M1.
+
+- `outbox_events` is written in the same transaction as the business change that emits the event.
+- A dispatcher claims and publishes eligible outbox records idempotently.
+- `background_jobs` supports scheduled execution, leases, retry count, next-run time, and terminal status.
+- `job_attempts` records attempt outcome and safe diagnostic metadata.
+- `dead_letter_jobs` holds exhausted jobs for authorized inspection and controlled replay.
+- Workers must tolerate duplicate delivery, process restarts, and expired leases.
+
+Exact status enums, lease duration, retry/backoff values, queue concurrency and operational dashboards remain for TDOC-09 / TDOC-14. Do not invent numeric production settings here.
+
+---
+
+## 4. Full product-domain entity union — later phases
+
+These entities are part of the reconciled product schema inventory but are not all Phase-1 implementation scope.
+
+### 4.1 Content, versions and provenance
+
+| Canonical entity | Source names / requirements | Phase |
+|---|---|---|
+| `contents` | Unified content identity required by CR-024 and OD-02. | Later module; foundational contract specified now |
+| `content_versions` | Immutable version history required by CR-024 and CR-017. | Later |
+| `content_sources` | S12 TECH-005; provenance/source records. | Later |
+| `topics` | S12 TECH-005; Topic-specific extension data. | Later |
+| `connections` | S12 TECH-005; Connection-specific extension data. | Later |
+| `connection_nodes` | S12 TECH-005; links Connections to knowledge nodes. | Later |
+| `what_if_scenarios` | S12 TECH-005; What If-specific extension data. | Later |
+| `scenario_outcomes` | S12 TECH-005; scenario outcome records. | Later |
+
+The common content identity must implement the Owner-selected dimensions:
+
+- `content_type`: `TOPIC`, `CONNECTION`, `WHAT_IF`.
+- `content_origin`: `LAB_ORIGINAL`, `COMMUNITY`.
+- `quality_label`: preserve the independent classification described in CR-037.
+
+“Unexpected Connections” is a Discover/feed grouping, not a stored content type. It is represented as a qualifying/flagged `CONNECTION`. “Lab Originals” and “Community Creations” are derived from `content_origin`, not separate content types.
+
+**Normalization decision:** S12's illustrative `lab_originals` table is not carried forward as a separate canonical content type/table. Its meaning is represented by `contents.content_origin = LAB_ORIGINAL`, unless a later specification demonstrates a distinct relational need.
+
+Content workflow states, publication transitions, moderation states, and version-state transitions remain subject to DD-02 and the relevant later TDOCs. Do not invent them in Phase 1.
+
+### 4.2 Knowledge Graph
+
+| Canonical entity | Source | Phase |
+|---|---|---|
+| `knowledge_nodes` | S12 TECH-005 graph strategy. | Later |
+| `knowledge_edges` | S12 TECH-005 graph strategy. | Later |
+| `node_categories` | S12 TECH-005. | Later |
+| `edge_sources` | S12 TECH-005. | Later |
+| `node_relationships` | S12 TECH-005. | Later |
+
+PostgreSQL is the initial graph store; Neo4j is not required for MVP (CR-025).
+
+### 4.3 Community and moderation
+
+- `comments`
+- `reactions`
+- `reports`
+- `moderation_cases`
+- `moderation_actions`
+- `appeals)
+
+Source: S12 TECH-005; S06; CR-029. Detailed report, moderation, appeal and incident state machines are later work.
+
+### 4.4 Profiles, interests and Collections
+
+- `user_preferences`
+- `user_interests`
+- `collections`
+- `collection_items)
+
+Source: S12 TECH-005; S07; CR-027. Collection items must reference the common content identity so one Collection can contain Topics, Connections and What If scenarios. Visibility and ownership must be enforced through RLS and server-side checks.
+
+### 4.5 Search, recommendations and notifications
+
+- `search_history`
+- `search_events)
+- `notifications`
+- `notification_preferences)
+
+Source: S12 TECH-005; S08; CR-019 and CR-034. Search indexes must respect current visibility and authorization. Notification delivery state and retry semantics belong to TDOC-09.
+
+### 4.6 Billing, payments and entitlements
+
+Canonical billing entity inventory from S09 BILL-015:
+
+- `subscription_plans`
+- `subscriptions`
+- `entitlements`
+- `payments`
+- `refunds`
+- `payment_events`
+- `discount_campaigns`
+- `discount_redemptions`
+- `pro_gifts`
+- `invoices`
+- `billing_audit_logs`
+
+S12's illustrative `plans` name maps to `subscription_plans`; do not create both tables for the same concept. CR-028 requires a centralized entitlement engine. Payment, refund and entitlement remain separate state machines (CR-014, CR-028).
+
+Detailed billing schema is later-phase work and depends on DD-01. Provider-specific fields must remain provider-neutral until EXT-01 and provider eligibility review are closed.
+
+### 4.7 Analytics and Owner operations
+
+- `analytics_events`
+- `daily_metrics`
+- `team_tasks)
+
+Source: S12 TECH-005; S10. Financial accounting entities and ledger requirements require the later billing/finance specification; do not treat aggregate analytics as an accounting ledger.
+
+---
+
+## 5. Naming and reconciliation decisions
+
+| Conflict / overlap | Proposed canonical treatment |
+|---|---|
+| S12 `plans` vs S09 `subscription_plans` | Use `subscription_plans`; `plans` is a source alias, not a second table. |
+| S12 `lab_originals` vs OD-02 origin dimension | Use `contents.content_origin`; do not create a duplicate content type. |
+| S12 `sessions` vs Supabase Auth | Supabase Auth remains session authority; app-level metadata only if supported API gaps require it. |
+| S12 `audit_logs` vs S09 `billing_audit_logs` | Keep one global append-only audit stream for platform/security actions; retain a billing-specific audit entity only if finance access, retention or reconciliation requirements justify a separate restricted projection. Avoid duplicate canonical events. |
+| `search_history` vs `search_events` | Treat as distinct only if one stores user-visible history and the other immutable analytical/event telemetry; exact boundary is TDOC-08. |
+| `contents` vs type-specific content tables | Use one common content identity with type-specific extension tables; all Collections and graph references point to common content IDs. |
+
+These are proposed normalization rules, not approved physical table definitions.
+
+---
+
+## 6. Cross-cutting column and relationship standards
+
+The detailed physical schema must define, where applicable:
+
+- Primary key: UUID.
+- Foreign keys with explicit delete/update behavior.
+- `created_at` and `updated_at` in UTC.
+- `created_by` / `updated_by` for attributable records where relevant.
+- Explicit status fields only where the relevant state machine is defined.
+- Unique constraints for identity and natural-key requirements.
+- Check constraints for bounded values.
+- Indexes based on query and RLS access patterns.
+- Soft-delete / anonymization behavior only where required by retention rules.
+- Transaction boundaries for multi-table critical operations.
+
+Do not add generic columns mechanically to append-only, event, junction, or provider-managed tables when they conflict with the entity's semantics.
+
+---
+
+## 7. Security and RLS design requirements
+
+1. Enable RLS on all applicable user-owned, private, billing, moderation, support, and security-sensitive tables.
+2. Deny access by default; add narrowly scoped policies.
+3. RLS policies must use the canonical account status and authorization model.
+4. Never rely on frontend route visibility as a security boundary.
+5. Service-role credentials remain server-side and are never exposed to the client.
+6. Role and permission revocation must take effect immediately for subsequent authorized operations.
+7. Private Collections, private profile fields, moderation records, billing data and audit data require separate access paths.
+8. Audit records are not editable/deletable by ordinary application roles.
+9. Background workers use narrowly scoped service identities and log safe correlation metadata.
+10. Data export, deletion, anonymization and retention must preserve legal obligations and referential integrity.
+
+Detailed policy SQL and threat-model verification belong in TDOC-03 and the security review, not in this architecture inventory.
+
+---
+
+## 8. Explicitly out of Phase 1
+
+Unless a later approved decision changes scope, the following are not Phase-1 schema implementation:
+
+- Content authoring and publishing workflows.
+- Knowledge Graph feature tables.
+- Community comments, reactions and moderation workflows.
+- Collections.
+- Search and recommendation data.
+- Notification delivery.
+- Subscription, payment, refund, discount, gift and invoice workflows.
+- Product analytics and finance reporting.
+- Provider-specific payment schema.
+- Storage/media domain tables beyond the foundational security and metadata contract.
+
+Their entities remain inventoried in Section 4 so later TDOCs can extend the model without duplicating concepts.
+
+---
+
+## 9. Open items and dependencies
+
+| ID | Item | Owner / output needed |
+|---|---|---|
+| O-01 | Confirm exact Phase-1 table subset and whether outbox/jobs/DLQ are implemented in the first foundation migration. | Architect recommendation; Owner approves TDOC-02 at G2. |
+| O-02 | Finalize role and permission seed catalog, including aliases and deny semantics. | AR-02 / TDOC-03. |
+| O-03 | Define exact audit hash mechanism, key management, retention and verification. | TDOC-03 security design. |
+| O-04 | Define content subtype constraints and version foreign-key strategy. | TDOC-04 / TDOC-05. |
+| O-05 | Define lifecycle/status enums for content, moderation, notifications, payment and refund. | DD-01, DD-02 and later TDOCs. |
+| O-06 | Resolve provider-neutral payment fields after provider eligibility and DD-01. | EXT-01 / TDOC-06. |
+| O-07 | Define exact RLS policy matrix and automated policy tests. | TDOC-03 / TDOC-13. |
+| O-08 | Define retention, deletion and anonymization behavior per entity. | TDOC-03 / TDOC-10 with legal review. |
+| O-09 | Define job lease, retry/backoff and DLQ operational values from load and failure testing. | TDOC-09 / TDOC-14. |
+
+No numeric queue, performance, retention, or retry values are approved by this draft unless explicitly specified in a governing source.
+
+---
+
+## 10. Acceptance criteria for this design artifact
+
+- [x] PRD S12 TECH-005 table inventory reconciled.
+- [x] PRD S09 BILL-015 billing entities reconciled.
+- [x] CR-024/028/030/031/035 architecture implications represented.
+- [x] OD-02 content type/origin/grouping decision represented.
+- [x] OD-03 account-status decision represented.
+- [x] OD-08 M1 Foundation boundary represented.
+- [x] Phase-1 subset separated from later product-domain tables.
+- [ ] Exact Phase-1 subset approved by Owner.
+- [ ] Field-level schema, constraints, indexes and FK delete rules completed.
+- [ ] RLS policy matrix and security review completed.
+- [ ] Cross-reference validation against all relevant TDOCs completed.
+- [ ] TDOC-02 approved for G2.
+
+---
+
+## 11. Source references
+
+- `docs/PRD/SECTION 12 — TECHNICAL ARCHITECTURE & ACCEPTANCE CRITERIA.md` — TECH-005, database architecture and Knowledge Graph strategy.
+- `docs/PRD/SECTION 09 — SUBSCRIPTION, BILLING & REFUNDS.md` — BILL-015 and centralized entitlement rules.
+- `docs/PRD/Section 02 — Authentication & User Accounts.md` — Supabase Auth and account lifecycle.
+- `docs/PRD/SECTION 03 — USER ROLES & PERMISSIONS.md` — RBAC, multiple roles, temporary roles and deny-overrides.
+- `docs/PRD/Section: 07 — User Profiles & Collections.md` — profile and Collection entities.
+- `docs/PRD/SECTION 10 — OWNER CONTROL CENTER & ANALYTICS.md` — administrative audit requirements.
+- `docs/PRD/SECTION 11 — SECURITY, PRIVACY & LEGAL REQUIREMENTS.md` — RLS, data minimization, audit and security requirements.
+- `docs/CONSISTENCY_REVIEW/CR-037_FINAL_CROSS_CHECK_REPORT.md` — CR-021–CR-036 and consolidated architecture.
+- Owner decisions OD-01 = A, OD-02 = C, OD-03 = A, OD-08 = A; OD-07 = B for phase-gated documentation.
+
+---
+
+**END — TDOC-02 WORKING DRAFT**
