@@ -70,8 +70,8 @@ The following retains the 14 subject slots from TR-003 as the provisional canoni
 | TDOC-01 | Technical Architecture | No dedicated TDOC-01 found | Create after architecture scope and stack decisions are reconciled. |
 | TDOC-02 | Database Schema | Current TDOC-02 | Retain as TDOC-02; reconcile naming and schema decisions before approval. |
 | TDOC-03 | Authentication & Authorization | Current TDOC-03 plus current TDOC-04 Account Lifecycle | Consolidate account lifecycle flows into the canonical authentication specification; preserve source history. |
-| TDOC-04 | Content Management | Current TDOC-06 Editorial Workflow plus relevant portions of current TDOC-05 | Make this the canonical editorial/content lifecycle specification. Keep content identity/versioning details in TDOC-05 and cross-reference them. |
-| TDOC-05 | Knowledge Graph & What If | Current TDOC-05 Content Model & Versioning | Retain its content identity, typed content, versioning, provenance and relationship model here; reconcile graph/What If coverage against PRD. |
+| TDOC-04 | Content Management | Canonical Draft created at `04_CONTENT_MANAGEMENT_SPECIFICATION.md` from current TDOC-06 plus workflow portions of current TDOC-05 | Retain canonical Draft; semantic verification and cross-reference normalization pending. Preserve both source drafts. |
+| TDOC-05 | Knowledge Graph & What If | Canonical Draft created at `05_KNOWLEDGE_GRAPH_WHAT_IF_SPECIFICATION.md` from current TDOC-05 | Retain canonical Draft; semantic verification and cross-reference normalization pending. Preserve current source draft. |
 | TDOC-06 | Billing & Entitlements | No dedicated TDOC-06 found | Create from approved PRD billing requirements; do not infer provider eligibility or deployment status. |
 | TDOC-07 | Community Moderation | Current TDOC-07 Moderation plus current TDOC-08 Community Interaction | Consolidate community interaction and moderation into the canonical community specification, with clearly separated interaction and enforcement lifecycles. |
 | TDOC-08 | Search & Recommendations | No dedicated TDOC-08 found | Create from PRD search/recommendation scope. |
@@ -257,3 +257,43 @@ Open provider/security/legal details remain explicitly unresolved, including ver
 6. Canonical ID/path normalization, full package-level requirement traceability, internal-link checks and TR-005 audit remain pending.
 
 The reconciliation register remains OPEN. The working branch remains separate from `main`; no pull request, merge, schema migration, application implementation or production deployment has been performed.
+
+
+## 15. Canonical TDOC-04 and TDOC-05 drafts created
+
+Following the second requirement-level merge map, both canonical documents have been created on `docs/ar-01-schema-union` and re-fetched successfully.
+
+### Canonical TDOC-04 — Content Management
+- **Path:** `docs/TECHNICAL_DOCUMENTATION/04_CONTENT_MANAGEMENT_SPECIFICATION.md`
+- **Status:** Working Draft 0.1 — DRAFT, NOT APPROVED FOR IMPLEMENTATION.
+- **Verified blob SHA:** `11d5f50d8a0c1e0b48611ffe96e44de52eb10317`
+- **Size:** 26,393 characters; 439 lines.
+- **Source inputs:** current content lifecycle/editorial workflow draft, workflow-related sections of current content model/versioning draft, PRD Sections 04/05/06/10/11, merge map, TDOC-03 and TDOC-05 ownership contracts.
+- **Coverage:** editorial state machine, LAB Original and Community workflows, review/assignment/separation of duties, approval/publication/scheduling, unpublish/archive/correction/rollback, community improvement merge, quality labels, Unexpected Connections curation, moderation boundary, audit/outbox/projections, acceptance criteria and 13 open issues.
+
+### Canonical TDOC-05 — Knowledge Graph & What If
+- **Path:** `docs/TECHNICAL_DOCUMENTATION/05_KNOWLEDGE_GRAPH_WHAT_IF_SPECIFICATION.md`
+- **Status:** Working Draft 0.1 — DRAFT, NOT APPROVED FOR IMPLEMENTATION.
+- **Verified blob SHA:** `616f3cba67024cd422793381de70bdfdea28c793`
+- **Size:** 27,341 characters; 531 lines.
+- **Source inputs:** current content model/versioning draft, PRD Sections 04/05/08/12, merge map, TDOC-02/03/04 ownership contracts and OD-02/06/07/08.
+- **Coverage:** three canonical content types and independent origin, stable identity, immutable versioning, Topic/Connection/What If structures, provenance, scenario outcomes/branching, PostgreSQL-first graph, typed relationships, Unexpected Connections grouping, taxonomy/classification boundaries, security/integrity, acceptance criteria and 12 open issues.
+
+### Preservation and verification
+
+- Both canonical files were fetched again after creation; their returned blob SHAs and sizes match the created content.
+- Former source files `05_CONTENT_MODEL_AND_VERSIONING_SPECIFICATION.md` and `06_CONTENT_LIFECYCLE_AND_EDITORIAL_WORKFLOW_SPECIFICATION.md` were re-fetched and retain their previously audited blob SHAs; neither was modified or deleted.
+- No global TDOC renumbering or blind find/replace was performed.
+- No schema migration, application code, production configuration or deployment was performed.
+- `main` remains untouched; no pull request or merge was opened.
+
+### Current canonical drafting status
+
+1. **TDOC-03 Authentication & Authorization:** Draft 0.2 created; source preservation verified.
+2. **TDOC-04 Content Management:** Draft 0.1 created; source preservation verified.
+3. **TDOC-05 Knowledge Graph & What If:** Draft 0.1 created; source preservation verified.
+4. **TDOC-07 Community Moderation:** merge map complete; canonical drafting remains next.
+5. **TDOC-08 Search & Recommendations:** separate canonical document still required.
+6. TDOC-01, TDOC-06, TDOC-10 through TDOC-14 and the two supplementary documents remain to be authored/reconciled from their approved sources.
+
+The three canonical documents remain DRAFT. The inventory reconciliation remains OPEN until all 14 canonical subjects, supplementary documents, requirement traceability and internal links have been verified.
