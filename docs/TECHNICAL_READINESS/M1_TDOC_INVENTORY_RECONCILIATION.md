@@ -824,7 +824,7 @@ Both supplementary documents required by OD-04 now exist on `docs/ar-01-schema-u
 - All 14 canonical TDOC paths now exist as Drafts, plus both supplementary documents.
 - All writes remain on `docs/ar-01-schema-union`.
 - `main` remains untouched; no pull request, merge, code implementation or deployment was performed.
-- The README still needs its supplementary-document status note updated to reflect these new files.
+- README status note: **verified current**. `README.md` already links both supplementary documents and states that all 16 controlled documents remain Drafts; no README edit is required for this item.
 - The inventory remains OPEN: full semantic traceability, privacy/security source redistribution, canonical link normalization, document approval and package-level validation remain outstanding.
 
 **Controlled document set:** 14 canonical TDOC Drafts + 2 supplementary Drafts = 16 documents. None of these Drafts grants implementation authorization.
