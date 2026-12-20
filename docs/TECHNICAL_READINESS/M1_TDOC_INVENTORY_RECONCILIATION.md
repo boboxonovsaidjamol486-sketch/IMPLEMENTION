@@ -72,7 +72,7 @@ The following retains the 14 subject slots from TR-003 as the provisional canoni
 | TDOC-03 | Authentication & Authorization | Current TDOC-03 plus current TDOC-04 Account Lifecycle | Consolidate account lifecycle flows into the canonical authentication specification; preserve source history. |
 | TDOC-04 | Content Management | Canonical Draft created at `04_CONTENT_MANAGEMENT_SPECIFICATION.md` from current TDOC-06 plus workflow portions of current TDOC-05 | Retain canonical Draft; semantic verification and cross-reference normalization pending. Preserve both source drafts. |
 | TDOC-05 | Knowledge Graph & What If | Canonical Draft created at `05_KNOWLEDGE_GRAPH_WHAT_IF_SPECIFICATION.md` from current TDOC-05 | Retain canonical Draft; semantic verification and cross-reference normalization pending. Preserve current source draft. |
-| TDOC-06 | Billing & Entitlements | No dedicated TDOC-06 found | Create from approved PRD billing requirements; do not infer provider eligibility or deployment status. |
+| TDOC-06 | Billing & Entitlements | Canonical Draft created at `06_BILLING_ENTITLEMENT_SPECIFICATION.md` from PRD Section 09 BILL-001–BILL-015 and CR-003/007/009/014/015/028/033 | Retain billing/entitlement Draft; manual renewal, separate payment/refund/entitlement states and exact-time refund calculation are specified. Provider/legal/accounting decisions remain open. |
 | TDOC-07 | Community Moderation | Canonical Draft created at `07_COMMUNITY_MODERATION_SPECIFICATION.md` from current TDOC-07 and current TDOC-08 | Retain canonical Draft with distinct interaction, reporting, case/action/restriction and appeal domains; semantic verification and link normalization pending. Preserve both sources. |
 | TDOC-08 | Search & Recommendations | Canonical Draft created at `08_SEARCH_RECOMMENDATIONS_SPECIFICATION.md` from PRD Section 08 and cross-document contracts | Retain canonical Draft; search/recommendation coverage authored; notification requirements routed to TDOC-09; semantic verification pending. |
 | TDOC-09 | Notifications & Background Jobs | Canonical Draft created at `09_NOTIFICATIONS_BACKGROUND_JOBS_SPECIFICATION.md` from current notification source plus CR-030/CR-035 contracts | Retain canonical Draft; notification delivery and shared background-job requirements consolidated; source preserved. |
@@ -584,3 +584,54 @@ The canonical TDOC-01 has been created on `docs/ar-01-schema-union` and re-fetch
 10. TDOC-06, TDOC-12, TDOC-13, TDOC-14 and the two supplementary documents remain to be authored/reconciled.
 
 Nine canonical TDOC drafts are now present (01, 03, 04, 05, 07, 08, 09, 10 and 11); all remain unapproved. Next recommended subject: TDOC-06 Billing & Entitlements. Privacy/security source redistribution, canonical cross-reference normalization, full semantic traceability and package-level verification remain open.
+
+
+## 22. Canonical TDOC-06 Billing & Entitlements draft created
+
+The canonical TDOC-06 has been created on `docs/ar-01-schema-union` and re-fetched successfully.
+
+- **Path:** `docs/TECHNICAL_DOCUMENTATION/06_BILLING_ENTITLEMENT_SPECIFICATION.md`
+- **Status:** Working Draft 0.1 — DRAFT, NOT APPROVED FOR IMPLEMENTATION.
+- **Verified blob SHA:** `45ebd7edbecf7f01b59878d3bd07033120b2ff3f`
+- **Creation commit:** `df3f35a8bdb42309829526cfeb7cfc8398c6da6c`
+- **Size:** 31,293 characters; 633 lines.
+- **Source input:** PRD Section 09 BILL-001–BILL-015, PRD Sections 10/11/12, CR-003/007/009/014/015/028/033 and CR-037.
+
+### Coverage
+
+- Basic and Pro plans; $4.99/month proposed Pro price and calendar-month duration.
+- Explicit manual purchases only; no automatic renewal, recurring charges or automatic payment retries.
+- Central entitlement engine with distinct Paid Pro, Gift Pro and Award Pro sources.
+- Separate Payment, Refund and Entitlement state machines.
+- Provider-independent payment adapter and candidate-only provider shortlist.
+- Server-side payment verification, signed webhook validation, idempotency and reconciliation.
+- Exact-time proportional refund formula using UTC timestamps and elapsed/remaining seconds.
+- User-facing refund calculation breakdown and decimal-safe money arithmetic.
+- Discounts, no-stacking default, Owner gifts, acceptance and entitlement scheduling.
+- Expiration reminders, exact expiry enforcement and Basic downgrade behavior.
+- Payment history, receipts/invoices, security, audit, analytics and Owner reporting.
+- 15 explicit provider/legal/accounting/product open decisions and traceability for BILL-001–BILL-015.
+
+### Verification and preservation
+
+- Canonical TDOC-06 was fetched after creation; returned blob SHA and size match.
+- PRD Section 09, CR-037 and the architecture/database/auth contracts were used as sources.
+- Paddle, Dodo Payments and FastSpring remain candidates only; no provider selection or onboarding is implied.
+- No payment provider, checkout, webhook, entitlement migration, refund operation or production credential was configured.
+- `main` remains untouched; no pull request or merge was opened.
+
+### Updated canonical drafting status
+
+1. **TDOC-01 Technical Architecture:** Draft 0.1 created.
+2. **TDOC-03 Authentication & Authorization:** Draft 0.2 created.
+3. **TDOC-04 Content Management:** Draft 0.1 created.
+4. **TDOC-05 Knowledge Graph & What If:** Draft 0.1 created.
+5. **TDOC-06 Billing & Entitlements:** Draft 0.1 created.
+6. **TDOC-07 Community Moderation:** Draft 0.1 created.
+7. **TDOC-08 Search & Recommendations:** Draft 0.1 created.
+8. **TDOC-09 Notifications & Background Jobs:** Draft 0.1 created.
+9. **TDOC-10 Storage & Media Security:** Draft 0.1 created.
+10. **TDOC-11 Admin & Team Dashboard:** Draft 0.1 created.
+11. TDOC-12, TDOC-13, TDOC-14 and the two supplementary documents remain to be authored/reconciled.
+
+Ten canonical TDOC drafts are now present (01, 03, 04, 05, 06, 07, 08, 09, 10 and 11); all remain unapproved. Next recommended subjects: TDOC-12 API & Integration, TDOC-13 Testing & Acceptance, TDOC-14 Deployment/Backup/Recovery, then the two supplementary documents. Privacy/security source redistribution, canonical cross-reference normalization, full semantic traceability and package-level verification remain open.
