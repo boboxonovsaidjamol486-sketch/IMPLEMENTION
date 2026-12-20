@@ -76,7 +76,7 @@ The following retains the 14 subject slots from TR-003 as the provisional canoni
 | TDOC-07 | Community Moderation | Canonical Draft created at `07_COMMUNITY_MODERATION_SPECIFICATION.md` from current TDOC-07 and current TDOC-08 | Retain canonical Draft with distinct interaction, reporting, case/action/restriction and appeal domains; semantic verification and link normalization pending. Preserve both sources. |
 | TDOC-08 | Search & Recommendations | Canonical Draft created at `08_SEARCH_RECOMMENDATIONS_SPECIFICATION.md` from PRD Section 08 and cross-document contracts | Retain canonical Draft; search/recommendation coverage authored; notification requirements routed to TDOC-09; semantic verification pending. |
 | TDOC-09 | Notifications & Background Jobs | Canonical Draft created at `09_NOTIFICATIONS_BACKGROUND_JOBS_SPECIFICATION.md` from current notification source plus CR-030/CR-035 contracts | Retain canonical Draft; notification delivery and shared background-job requirements consolidated; source preserved. |
-| TDOC-10 | Storage & Media Security | No dedicated canonical document found; current TDOC-10 Privacy/Data Management and current TDOC-11 Security are related inputs | Create a focused storage/media specification. Distribute privacy and security requirements into the modules they govern; retain the current drafts as source material until every requirement is traced. |
+| TDOC-10 | Storage & Media Security | Canonical Draft created at `10_STORAGE_MEDIA_SECURITY_SPECIFICATION.md`; current privacy and security drafts used as scoped inputs | Retain storage/media-specific Draft; broader privacy/security requirements are explicitly routed to other canonical TDOCs. Both source drafts remain preserved pending full traceability. |
 | TDOC-11 | Admin & Team Dashboard | No dedicated TDOC-11 found | Create from Owner Control Center and team-management requirements in the PRD. |
 | TDOC-12 | API & Integration | No dedicated TDOC-12 found | Create only after the canonical inventory and module contracts are stable. |
 | TDOC-13 | Testing & Acceptance | No dedicated TDOC-13 found | Create verification strategy, test traceability and acceptance evidence requirements. |
@@ -433,3 +433,49 @@ The canonical TDOC-09 has been created on `docs/ar-01-schema-union` and re-fetch
 7. TDOC-01, TDOC-06, TDOC-10 through TDOC-14 and the two supplementary documents remain to be authored/reconciled from their approved sources.
 
 Six canonical TDOC drafts are now present (03, 04, 05, 07, 08 and 09); all remain unapproved. Next recommended subject: TDOC-10 Storage & Media Security, using the preserved privacy and security source drafts as traceable inputs.
+
+
+## 19. Canonical TDOC-10 Storage & Media Security draft created
+
+The canonical TDOC-10 has been created on `docs/ar-01-schema-union` and re-fetched successfully.
+
+- **Path:** `docs/TECHNICAL_DOCUMENTATION/10_STORAGE_MEDIA_SECURITY_SPECIFICATION.md`
+- **Status:** Working Draft 0.1 — DRAFT, NOT APPROVED FOR IMPLEMENTATION.
+- **Verified blob SHA:** `51c7d84c070eb927ab212c8c90bf702c4a1a8abf`
+- **Size:** 34,117 characters; 570 lines.
+- **Source inputs:** PRD Sections 04/05/11/12, CR-032/036, the preserved privacy/data-management draft, the preserved security/threat-model draft and canonical cross-document contracts.
+
+### Coverage
+
+- Supabase Storage/object storage with database metadata as the ownership/classification authority.
+- PUBLIC, INTERNAL, CONFIDENTIAL and RESTRICTED object classifications.
+- Logical storage areas, public/private access rules, signed URLs and CDN/cache behavior.
+- MVP restriction against user-uploaded images/media; admin-managed hand-drawn science avatar library.
+- Authorized content-media ingestion, server-side type/size/structure validation, scanning, safe transformations and metadata stripping.
+- Object keys/versioning, integrity metadata and immutable content-version references.
+- Private export/import artifacts and restricted moderation evidence.
+- Storage deletion propagation, legal holds, retention ownership and backup reconciliation.
+- Encryption/secrets/provider requirements, monitoring, incident handling, logical schema/API contracts and acceptance criteria.
+- Explicit routing of broader privacy/security requirements to their canonical owners rather than claiming they are all absorbed into TDOC-10.
+
+### Preservation and verification
+
+- Canonical TDOC-10 was fetched after creation; returned blob SHA and size match.
+- Former privacy source `10_PRIVACY_DATA_RETENTION_AND_USER_DATA_MANAGEMENT_SPECIFICATION.md` remains at audited SHA `d5d14011271df2a3b02c43a4a260959d70421ad6`.
+- Former security source `11_SECURITY_ARCHITECTURE_THREAT_MODEL_AND_SECURITY_CONTROLS_SPECIFICATION.md` remains at audited SHA `41d76ad0f71b699dc4d418dd2600dc25807a04ce`.
+- Neither source was renamed or deleted. Their full requirement-level redistribution audit remains open; the new document's routing matrix is a first-pass ownership map, not a claim that all source requirements have been semantically verified.
+- No storage bucket, policy, migration, scanner, production secret, provider contract or infrastructure was configured.
+- `main` remains untouched; no pull request or merge was opened.
+
+### Current canonical drafting status
+
+1. **TDOC-03 Authentication & Authorization:** Draft 0.2 created.
+2. **TDOC-04 Content Management:** Draft 0.1 created.
+3. **TDOC-05 Knowledge Graph & What If:** Draft 0.1 created.
+4. **TDOC-07 Community Moderation:** Draft 0.1 created.
+5. **TDOC-08 Search & Recommendations:** Draft 0.1 created.
+6. **TDOC-09 Notifications & Background Jobs:** Draft 0.1 created.
+7. **TDOC-10 Storage & Media Security:** Draft 0.1 created; privacy/security source redistribution remains pending.
+8. **TDOC-01, TDOC-06, TDOC-11 through TDOC-14 and the two supplementary documents remain to be authored/reconciled.**
+
+Seven canonical TDOC drafts are now present (03, 04, 05, 07, 08, 09 and 10); all remain unapproved. Next recommended subjects: TDOC-11 Admin & Team Dashboard and TDOC-01 Technical Architecture. The full privacy/security source redistribution audit must continue alongside those documents.
