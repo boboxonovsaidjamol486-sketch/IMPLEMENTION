@@ -207,3 +207,25 @@ The second requirement-level merge map has been created and verified:
 5. Canonical ID/path normalization, full requirement traceability, internal-link checks and TR-005 audit remain pending.
 
 The inventory reconciliation remains OPEN. Source drafts remain preserved. `main` remains untouched.
+
+
+## 13. Third requirement-level merge map progress
+
+The third requirement-level merge map has been created and verified:
+
+- [M1 TDOC-07 Community Interaction, Moderation & Appeals Merge Map](M1_TDOC07_COMMUNITY_INTERACTION_MODERATION_MERGE_MAP.md)
+- Maps current TDOC-07 (Community Moderation & Appeals) and current TDOC-08 (Community Interaction & Discussion) into canonical TDOC-07 — Community Moderation, with separate interaction, moderation, appeals and shared safety domains.
+- Explicitly confirms current TDOC-08 is not canonical TDOC-08. The canonical TDOC-08 remains Search & Recommendations and must be created separately.
+- Includes section-by-section source dispositions, PRD COMM-001–COMM-015 traceability, 26 mandatory invariants and 24 open issues.
+- Both source drafts remain unchanged; the map does not authorize implementation.
+
+### Updated remediation status
+
+1. **Current TDOC-03 + current TDOC-04 → canonical TDOC-03 Authentication & Authorization:** requirement-level mapping completed; canonical consolidation pending.
+2. **Current TDOC-05 + current TDOC-06 → canonical TDOC-04 Content Management and canonical TDOC-05 Knowledge Graph & What If:** requirement-level mapping completed; canonical drafting pending.
+3. **Current TDOC-07 + current TDOC-08 → canonical TDOC-07 Community Moderation:** requirement-level mapping completed; canonical drafting pending.
+4. **Canonical TDOC-08 Search & Recommendations:** separate source analysis and drafting still required; current interaction draft is not a substitute.
+5. Missing canonical TDOCs and supplementary documents remain to be authored from approved source requirements.
+6. Canonical ID/path normalization, full requirement traceability, internal-link checks and TR-005 audit remain pending.
+
+The inventory reconciliation remains OPEN. All current source drafts remain preserved. `main` remains untouched.
