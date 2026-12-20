@@ -186,3 +186,24 @@ The first requirement-level merge map has been created and verified:
 5. Canonical ID/path normalization, full traceability, link checks and TR-005 audit remain pending.
 
 The inventory reconciliation remains OPEN. No source draft has been renamed or deleted; `main` remains untouched.
+
+
+## 12. Second requirement-level merge map progress
+
+The second requirement-level merge map has been created and verified:
+
+- [M1 TDOC-04 / TDOC-05 Content Model, Knowledge Graph & Editorial Workflow Merge Map](M1_TDOC04_TDOC05_CONTENT_GRAPH_EDITORIAL_MERGE_MAP.md)
+- Maps current TDOC-05 (Content Model & Versioning) and current TDOC-06 (Content Lifecycle & Editorial Workflow) into the two canonical subjects: TDOC-04 Content Management and TDOC-05 Knowledge Graph & What If.
+- Includes section-by-section dispositions for both source drafts, PRD Section 04 CONTENT-001–012 traceability, PRD Section 05 CONNECTION requirement-group routing, cross-document ownership, mandatory invariants and 23 open issues.
+- Both source drafts remain unchanged; no canonical file was renamed or created by this mapping step.
+- The merge map is a draft planning artifact and does not authorize implementation.
+
+### Updated remediation status
+
+1. **Current TDOC-03 + current TDOC-04 → canonical TDOC-03 Authentication & Authorization:** requirement-level mapping completed; canonical consolidation pending.
+2. **Current TDOC-05 + current TDOC-06 → canonical TDOC-04 Content Management and canonical TDOC-05 Knowledge Graph & What If:** requirement-level mapping completed; canonical drafting pending.
+3. **Current TDOC-07 + current TDOC-08 → canonical TDOC-07 Community Moderation:** merge map not yet started.
+4. Missing canonical TDOCs and supplementary documents remain to be authored from approved source requirements.
+5. Canonical ID/path normalization, full requirement traceability, internal-link checks and TR-005 audit remain pending.
+
+The inventory reconciliation remains OPEN. Source drafts remain preserved. `main` remains untouched.
