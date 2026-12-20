@@ -80,7 +80,7 @@ The following retains the 14 subject slots from TR-003 as the provisional canoni
 | TDOC-11 | Admin & Team Dashboard | Canonical Draft created at `11_ADMIN_TEAM_DASHBOARD_SPECIFICATION.md` from PRD Section 10 OWN-001–OWN-018 | Retain canonical Draft; all 18 Owner Control Center requirements have destinations; domain logic remains owned by canonical module TDOCs. |
 | TDOC-12 | API & Integration | Canonical Draft created at `12_API_INTEGRATION_SPECIFICATION.md` from PRD Section 12 TECH-004/006/007 and cross-domain contracts | Retain API conventions and integration Draft; exact endpoint inventory, error catalog, idempotency/rate-limit settings and provider-specific contracts remain open. |
 | TDOC-13 | Testing & Acceptance | Canonical Draft created at `13_TESTING_ACCEPTANCE_SPECIFICATION.md` from PRD Section 12 TECH-016/017/020 and PRD Section 11 security requirements | Retain testing/acceptance Draft; test levels, security/RLS, performance, accessibility, CI, evidence and G1/G2/G3 gates documented. Tooling thresholds and execution evidence remain open. |
-| TDOC-14 | Deployment, Backup & Recovery | No dedicated TDOC-14 found | Create environment, deployment, backup, restore and recovery requirements. |
+| TDOC-14 | Deployment, Backup & Recovery | Canonical Draft created at `14_DEPLOYMENT_BACKUP_RECOVERY_SPECIFICATION.md` from PRD Section 12 TECH-018/019/020, PRD Section 11 and CR-036 | Retain deployment/recovery Draft; environment separation, CI/CD, migrations, backups, restore, RPO/RTO targets and recovery reconciliation documented. Provider capabilities and operational execution remain open. |
 
 ### Important preservation rule
 
@@ -738,3 +738,59 @@ The canonical TDOC-13 has been created on `docs/ar-01-schema-union` and re-fetch
 13. TDOC-14 and the two supplementary documents remain to be authored/reconciled.
 
 Twelve canonical TDOC drafts are now present (01, 03–13); all remain unapproved. Next subject: TDOC-14 Deployment, Backup & Recovery. Privacy/security source redistribution, canonical cross-reference normalization, full semantic traceability and package-level verification remain open.
+
+
+## 25. Canonical TDOC-14 Deployment, Backup & Recovery draft created
+
+The canonical TDOC-14 has been created on `docs/ar-01-schema-union` and re-fetched successfully.
+
+- **Path:** `docs/TECHNICAL_DOCUMENTATION/14_DEPLOYMENT_BACKUP_RECOVERY_SPECIFICATION.md`
+- **Status:** Working Draft 0.1 — DRAFT, NOT APPROVED FOR IMPLEMENTATION.
+- **Verified blob SHA:** `d42dcdff05d0b8ebe0ac13444ebe0403aded7477`
+- **Creation commit:** `5c479444c3a5b4197fedb3d545a733dca3ebe1bd`
+- **Size:** 27,485 characters; 612 lines.
+- **Source input:** PRD Section 12 TECH-018/019/020, PRD Section 11 SECURITY-008/010/011/018, CR-013/021/030/031/035/036 and CR-037.
+
+### Coverage
+
+- Development, Staging and Production separation.
+- GitHub branch/PR workflow and GitHub Actions CI/CD.
+- Vercel, Supabase and Cloudflare deployment responsibilities.
+- Reviewed migrations, pre/post-deployment checks and release records.
+- Secret/configuration handling and emergency change controls.
+- Daily database backup target, PITR only if supported, storage/configuration backups.
+- Backup monitoring and quarterly restore-test target.
+- Initial RPO 24 hours or better and RTO 8 hours or less, explicitly marked as targets requiring provider validation and restore evidence.
+- Disaster recovery lifecycle and database/storage/provider/Outbox/job/deletion-state reconciliation.
+- Incident, maintenance and recovery security controls.
+- 16 explicit provider, operational and governance decisions.
+
+### Verification and preservation
+
+- Canonical TDOC-14 was fetched after creation; returned blob SHA and size match.
+- PRD Section 12, PRD Section 11, CR-037 and the relevant architecture/security contracts were used as source inputs.
+- No backup job, restore procedure, deployment pipeline, production environment, secret rotation or infrastructure setting was configured or executed.
+- `main` remains untouched; no pull request or merge was opened.
+
+### Canonical TDOC drafting inventory
+
+All 14 canonical technical specification documents now exist as Drafts on the working branch:
+
+01. Technical Architecture
+02. Database Schema
+03. Authentication & Authorization
+04. Content Management
+05. Knowledge Graph & What If
+06. Billing & Entitlements
+07. Community Moderation
+08. Search & Recommendations
+09. Notifications & Background Jobs
+10. Storage & Media Security
+11. Admin & Team Dashboard
+12. API & Integration
+13. Testing & Acceptance
+14. Deployment, Backup & Recovery
+
+**All 14 remain Drafts and none is approved for implementation by this inventory update.** The two supplementary documents — DESIGN_SYSTEM and CLAUDE_PROJECT_RULES — remain to be created/reconciled.
+
+Next work should focus on requirement-level redistribution of the preserved privacy/security source drafts, cross-reference normalization, full semantic requirement traceability, supplementary document creation and package-wide validation. No PRD/CR-037 source baseline has been rewritten.
