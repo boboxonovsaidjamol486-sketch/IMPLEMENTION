@@ -94,3 +94,57 @@ Priority is a planning assessment for documentation sequencing, not a claim of m
 - No production code, database migration, provider integration, infrastructure configuration or deployment was changed.
 
 **Audit conclusion:** the prior register’s semantic-gap warnings are substantiated for consent data modeling, category-level retention, international-transfer evidence, concrete risk-register operation, browser-header configuration, secret inventory ownership and incident evidence handling. Several surrounding principles exist in canonical drafts, but they do not yet amount to end-to-end operational specifications.
+
+## 8. PRIV / SEC open-issue routing register (initial)
+
+The historical source tables contain 20 privacy issues and 18 security issues. The following is an initial routing pass so none are lost during consolidation. **ROUTED — NOT VERIFIED** means a likely canonical owner has been identified, but the issue's complete requirement, evidence and closure criteria have not yet been audited. This is not a claim of resolution.
+
+### 8.1 Privacy issues
+
+| Source ID | Issue | Initial canonical owner(s) | Status |
+|---|---|---|---|
+| PRIV-01 | Minimum age and age assurance by jurisdiction | TDOC-03 / TDOC-10 / qualified legal review | ROUTED — NOT VERIFIED |
+| PRIV-02 | Parental/guardian consent requirements and evidence | TDOC-02 / TDOC-03 / qualified legal review | ROUTED — NOT VERIFIED |
+| PRIV-03 | Legal basis for each processing activity | TDOC-01 / TDOC-10 / qualified legal review | ROUTED — NOT VERIFIED |
+| PRIV-04 | Account/profile retention duration | TDOC-02 / TDOC-03 / TDOC-14 | ROUTED — NOT VERIFIED |
+| PRIV-05 | Security-log retention and access schedule | TDOC-02 / TDOC-03 / TDOC-14 | ROUTED — NOT VERIFIED |
+| PRIV-06 | Billing and financial-record retention | TDOC-06 / TDOC-14 / qualified legal-accounting review | ROUTED — NOT VERIFIED |
+| PRIV-07 | Support and moderation evidence retention | TDOC-07 / TDOC-11 / TDOC-14 | ROUTED — NOT VERIFIED |
+| PRIV-08 | Analytics raw-event retention and anonymization | TDOC-01 / TDOC-11 / TDOC-14 | ROUTED — NOT VERIFIED |
+| PRIV-09 | Public contribution treatment after account deletion | TDOC-03 / TDOC-04 / TDOC-05 / TDOC-07 / qualified legal review | ROUTED — NOT VERIFIED |
+| PRIV-10 | Profile, Interest Node, Collection and activity defaults | TDOC-03 / TDOC-04 / TDOC-05 / TDOC-08 | ROUTED — NOT VERIFIED |
+| PRIV-11 | Export format, categories and expiry | TDOC-03 / TDOC-10 / TDOC-12 | ROUTED — NOT VERIFIED |
+| PRIV-12 | Import categories, formats and validation | TDOC-10 / TDOC-12 / TDOC-13 | ROUTED — NOT VERIFIED |
+| PRIV-13 | Backup retention, RPO/RTO and deletion reconciliation | TDOC-10 / TDOC-14 | ROUTED — NOT VERIFIED |
+| PRIV-14 | Providers, regions, DPAs, subprocessors and transfers | TDOC-01 / TDOC-06 / TDOC-09 / TDOC-10 / TDOC-14 | ROUTED — NOT VERIFIED |
+| PRIV-15 | Legal-hold authority, review and release | TDOC-03 / TDOC-07 / TDOC-10 / TDOC-14 / qualified legal review | ROUTED — NOT VERIFIED |
+| PRIV-16 | Consent categories and cookie/analytics behavior | TDOC-01 / TDOC-03 / TDOC-09 / TDOC-12 / qualified legal review | ROUTED — NOT VERIFIED |
+| PRIV-17 | Data-rights request channel and operational ownership | TDOC-11 / TDOC-12 / TDOC-13 | ROUTED — NOT VERIFIED |
+| PRIV-18 | Anonymization method by retained shared-data category | TDOC-02 / TDOC-03 / TDOC-04 / TDOC-05 / TDOC-07 / TDOC-10 | ROUTED — NOT VERIFIED |
+| PRIV-19 | Export/deletion race behavior and prioritization | TDOC-03 / TDOC-10 / TDOC-12 / TDOC-13 | ROUTED — NOT VERIFIED |
+| PRIV-20 | Retention policy versioning and approval roles | TDOC-03 / TDOC-10 / TDOC-11 | ROUTED — NOT VERIFIED |
+
+### 8.2 Security issues
+
+| Source ID | Issue | Initial canonical owner(s) | Status |
+|---|---|---|---|
+| SEC-01 | Cloudflare edge features and plan availability | TDOC-01 / TDOC-14 | ROUTED — NOT VERIFIED |
+| SEC-02 | Endpoint rate limits, bursts and lockout policy | TDOC-03 / TDOC-12 / TDOC-13 | ROUTED — NOT VERIFIED |
+| SEC-03 | MFA freshness and re-authentication windows | TDOC-03 / TDOC-13 | ROUTED — NOT VERIFIED |
+| SEC-04 | Final RLS policy matrix and SQL | TDOC-02 / TDOC-03 / TDOC-13 | ROUTED — NOT VERIFIED |
+| SEC-05 | Central authorization pattern and trusted DB context | TDOC-01 / TDOC-02 / TDOC-03 | ROUTED — NOT VERIFIED |
+| SEC-06 | CSP and browser security headers | TDOC-01 / TDOC-12 / TDOC-14 | ROUTED — NOT VERIFIED |
+| SEC-07 | Secret manager, key ownership and rotation | TDOC-01 / TDOC-10 / TDOC-14 | ROUTED — NOT VERIFIED |
+| SEC-08 | Audit hash algorithm, serialization and verification | TDOC-02 / TDOC-03 / TDOC-13 | ROUTED — NOT VERIFIED |
+| SEC-09 | Security monitoring provider and retention | TDOC-01 / TDOC-11 / TDOC-14 | ROUTED — NOT VERIFIED |
+| SEC-10 | Incident severity targets and on-call coverage | TDOC-01 / TDOC-11 / TDOC-14 | ROUTED — NOT VERIFIED |
+| SEC-11 | SAST/DAST/scanner tools and CI enforcement | TDOC-13 / TDOC-14 | ROUTED — NOT VERIFIED |
+| SEC-12 | Dependency update cadence and exceptions | TDOC-13 / TDOC-14 / CLAUDE_PROJECT_RULES | ROUTED — NOT VERIFIED |
+| SEC-13 | Production origin restriction and edge topology | TDOC-01 / TDOC-14 | ROUTED — NOT VERIFIED |
+| SEC-14 | Provider webhook verification and replay windows | TDOC-06 / TDOC-09 / TDOC-12 / TDOC-13 | ROUTED — NOT VERIFIED |
+| SEC-15 | Storage malware/content scanning capability | TDOC-10 / TDOC-13 | ROUTED — NOT VERIFIED |
+| SEC-16 | Security contact and vulnerability disclosure workflow | TDOC-11 / TDOC-13 | ROUTED — NOT VERIFIED |
+| SEC-17 | Security review cadence and independent assessment | TDOC-13 / TDOC-14 | ROUTED — NOT VERIFIED |
+| SEC-18 | Security dashboard permissions and incident workflow schema | TDOC-03 / TDOC-11 | ROUTED — NOT VERIFIED |
+
+**Important:** This routing table is not the final issue-by-issue traceability proof. Each ID still needs exact destination-section mapping, acceptance evidence, accountable owner and closure state. Legal-review dependencies remain external. No issue is marked CLOSED.
