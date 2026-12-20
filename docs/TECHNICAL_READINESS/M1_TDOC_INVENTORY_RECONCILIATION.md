@@ -74,7 +74,7 @@ The following retains the 14 subject slots from TR-003 as the provisional canoni
 | TDOC-05 | Knowledge Graph & What If | Canonical Draft created at `05_KNOWLEDGE_GRAPH_WHAT_IF_SPECIFICATION.md` from current TDOC-05 | Retain canonical Draft; semantic verification and cross-reference normalization pending. Preserve current source draft. |
 | TDOC-06 | Billing & Entitlements | No dedicated TDOC-06 found | Create from approved PRD billing requirements; do not infer provider eligibility or deployment status. |
 | TDOC-07 | Community Moderation | Canonical Draft created at `07_COMMUNITY_MODERATION_SPECIFICATION.md` from current TDOC-07 and current TDOC-08 | Retain canonical Draft with distinct interaction, reporting, case/action/restriction and appeal domains; semantic verification and link normalization pending. Preserve both sources. |
-| TDOC-08 | Search & Recommendations | No dedicated TDOC-08 found | Create from PRD search/recommendation scope. |
+| TDOC-08 | Search & Recommendations | Canonical Draft created at `08_SEARCH_RECOMMENDATIONS_SPECIFICATION.md` from PRD Section 08 and cross-document contracts | Retain canonical Draft; search/recommendation coverage authored; notification requirements routed to TDOC-09; semantic verification pending. |
 | TDOC-09 | Notifications & Background Jobs | Current TDOC-09 | Retain as TDOC-09; reconcile job-queue interfaces with TDOC-02 and API. |
 | TDOC-10 | Storage & Media Security | No dedicated canonical document found; current TDOC-10 Privacy/Data Management and current TDOC-11 Security are related inputs | Create a focused storage/media specification. Distribute privacy and security requirements into the modules they govern; retain the current drafts as source material until every requirement is traced. |
 | TDOC-11 | Admin & Team Dashboard | No dedicated TDOC-11 found | Create from Owner Control Center and team-management requirements in the PRD. |
@@ -346,3 +346,47 @@ COMM-009 reputation/recognition and COMM-011 events/challenges are explicitly ro
 6. TDOC-01, TDOC-06, TDOC-10 through TDOC-14 and the two supplementary documents remain to be authored/reconciled from approved sources.
 
 The inventory reconciliation remains OPEN. All four canonical drafts remain unapproved. The next canonical subject to author is TDOC-08 Search & Recommendations, based on its own PRD/source requirements.
+
+
+## 17. Canonical TDOC-08 Search & Recommendations draft created
+
+The canonical TDOC-08 has been created on `docs/ar-01-schema-union` and re-fetched successfully.
+
+- **Path:** `docs/TECHNICAL_DOCUMENTATION/08_SEARCH_RECOMMENDATIONS_SPECIFICATION.md`
+- **Status:** Working Draft 0.1 — DRAFT, NOT APPROVED FOR IMPLEMENTATION.
+- **Verified blob SHA:** `7327744f4ab89b3dce4df36d0933aafbc991e7d1`
+- **Size:** 29,261 characters; 568 lines.
+- **Source inputs:** PRD Section 08 (08.001–08.015), CR-037, TDOC-02/03/04/05/06/07 and OD-02/06/07/08.
+
+### Coverage
+
+- Global search across Topics, Connections, What If, public Collections, public creator profiles and taxonomy.
+- PostgreSQL Full-Text Search MVP; no dedicated search cluster or semantic/AI search assumed.
+- Advanced filters, sorting, suggestions, typo tolerance, history and privacy.
+- Search relevance, quality/freshness/credibility signals, fair exposure and no Pro ranking advantage.
+- Explainable non-AI recommendations and configurable 60/25/15 starting diversity allocation.
+- Recommendation feedback, personalization settings, reset and Continue Exploring.
+- Private Discovery History, Basic 30-day / Pro full-history entitlement behavior.
+- Personal Interest Nodes and private-by-default Personal Interest Graph.
+- Weekly Discovery editorial-selection boundary.
+- Search projection, visibility, security, performance, acceptance criteria and 16 open issues.
+
+PRD-08 Notification Center, email notifications, preferences, templates, weekly delivery and queue mechanics are explicitly routed to canonical TDOC-09, preserving one notification owner instead of duplicating its system in TDOC-08.
+
+### Preservation and verification
+
+- Canonical TDOC-08 was fetched after creation; the returned blob SHA and size match the created content.
+- Current interaction source `08_COMMUNITY_INTERACTION_AND_DISCUSSION_SPECIFICATION.md` remains at audited SHA `7e8ecc6e44fabd3e881924a23b614d98599bfa4d`; it remains a preserved source for canonical TDOC-07 and was not renamed/deleted.
+- No global ID rewrite, schema migration, application code, production configuration or deployment was performed.
+- `main` remains untouched; no pull request or merge was opened.
+
+### Current canonical drafting status
+
+1. **TDOC-03 Authentication & Authorization:** Draft 0.2 created.
+2. **TDOC-04 Content Management:** Draft 0.1 created.
+3. **TDOC-05 Knowledge Graph & What If:** Draft 0.1 created.
+4. **TDOC-07 Community Moderation:** Draft 0.1 created; current interaction source merged by subject.
+5. **TDOC-08 Search & Recommendations:** Draft 0.1 created from PRD Section 08.
+6. **TDOC-01, TDOC-06, TDOC-09, TDOC-10 through TDOC-14 and the two supplementary documents remain to be authored/reconciled from their approved sources.**
+
+The inventory reconciliation remains OPEN. Five canonical TDOC drafts are now present (03, 04, 05, 07 and 08); all remain unapproved. Next recommended subject: TDOC-09 Notifications & Background Jobs, using the existing notification source draft and CR-030/CR-035 architecture contracts.
