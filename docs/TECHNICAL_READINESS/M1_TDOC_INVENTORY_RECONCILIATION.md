@@ -67,7 +67,7 @@ The following retains the 14 subject slots from TR-003 as the provisional canoni
 
 | Canonical ID | Canonical subject | Current branch evidence | Recommended disposition |
 |---|---|---|---|
-| TDOC-01 | Technical Architecture | No dedicated TDOC-01 found | Create after architecture scope and stack decisions are reconciled. |
+| TDOC-01 | Technical Architecture | Canonical Draft created at `01_TECHNICAL_ARCHITECTURE_SPECIFICATION.md` from PRD Section 12 TECH-001–TECH-020 and CR-021–CR-036 | Retain canonical architecture Draft; stack/domain boundaries, modular-monolith rules, integration/security principles and M1 gates documented. Provider topology and implementation details remain open. |
 | TDOC-02 | Database Schema | Current TDOC-02 | Retain as TDOC-02; reconcile naming and schema decisions before approval. |
 | TDOC-03 | Authentication & Authorization | Current TDOC-03 plus current TDOC-04 Account Lifecycle | Consolidate account lifecycle flows into the canonical authentication specification; preserve source history. |
 | TDOC-04 | Content Management | Canonical Draft created at `04_CONTENT_MANAGEMENT_SPECIFICATION.md` from current TDOC-06 plus workflow portions of current TDOC-05 | Retain canonical Draft; semantic verification and cross-reference normalization pending. Preserve both source drafts. |
@@ -533,3 +533,54 @@ The document defines administrative interfaces and domain integrations; it does 
 9. **TDOC-01, TDOC-06, TDOC-12, TDOC-13, TDOC-14 and the two supplementary documents remain to be authored/reconciled.**
 
 Eight canonical TDOC drafts are now present (03, 04, 05, 07, 08, 09, 10 and 11); all remain unapproved. Next recommended subject: TDOC-01 Technical Architecture, then TDOC-06 Billing & Entitlements, TDOC-12 API & Integration, TDOC-13 Testing & Acceptance and TDOC-14 Deployment/Backup/Recovery. Privacy/security source redistribution remains an active traceability workstream.
+
+
+## 21. Canonical TDOC-01 Technical Architecture draft created
+
+The canonical TDOC-01 has been created on `docs/ar-01-schema-union` and re-fetched successfully.
+
+- **Path:** `docs/TECHNICAL_DOCUMENTATION/01_TECHNICAL_ARCHITECTURE_SPECIFICATION.md`
+- **Status:** Working Draft 0.1 — DRAFT, NOT APPROVED FOR IMPLEMENTATION.
+- **Verified blob SHA:** `66752c3f480e17d6b822d9609661564cf37cf29e`
+- **Creation commit:** `2df6dacc519950fe7f129541ac35234fa2916a65`
+- **Size:** 37,680 characters; 663 lines.
+- **Source input:** PRD Section 12 TECH-001–TECH-020, PRD Section 11, CR-021–CR-036, CR-037, TDOC-02/03 and OD-07/OD-08.
+
+### Coverage
+
+- Modular Monolith architecture; no initial microservices, Kubernetes, Kafka, Elasticsearch or Neo4j.
+- Approved Next.js/React/TypeScript/Tailwind, Supabase PostgreSQL/Auth/Storage, Vercel, Cloudflare, GitHub/GitHub Actions, Vitest, Playwright and Zod baseline.
+- System topology, trust boundaries, application layers and domain module ownership.
+- Single-source-of-truth rules and identity/profile separation.
+- Server-side authorization, RLS defense-in-depth and client trust boundaries.
+- REST API architecture and integration principles.
+- Transactional Outbox, PostgreSQL job queue, leases, retries/backoff and DLQ.
+- Payment/email provider adapter boundaries and external verification requirements.
+- Cache/privacy boundaries, security, observability, audit and incident principles.
+- Environment separation, CI/CD, performance and capacity validation.
+- M1 Foundation scope, G1/G2/G3 gate evidence and explicit non-authorization for implementation.
+- 16 architecture/provider/operational open decisions and traceability for all 20 TECH requirements.
+
+### Verification and preservation
+
+- Canonical TDOC-01 was fetched after creation; returned blob SHA and size match.
+- PRD Section 12, PRD Section 11, CR-037, TDOC-02/03 and the Owner Decision Register were read as source inputs.
+- The PRD's Vercel hosting + Cloudflare DNS/CDN baseline is retained; exact origin topology and provider capabilities remain open for verification.
+- Payment provider remains a candidate decision, not silently finalized by this architecture Draft.
+- No code, schema migration, infrastructure configuration, provider activation, production secret or deployment was created.
+- `main` remains untouched; no pull request or merge was opened.
+
+### Updated canonical drafting status
+
+1. **TDOC-01 Technical Architecture:** Draft 0.1 created.
+2. **TDOC-03 Authentication & Authorization:** Draft 0.2 created.
+3. **TDOC-04 Content Management:** Draft 0.1 created.
+4. **TDOC-05 Knowledge Graph & What If:** Draft 0.1 created.
+5. **TDOC-07 Community Moderation:** Draft 0.1 created.
+6. **TDOC-08 Search & Recommendations:** Draft 0.1 created.
+7. **TDOC-09 Notifications & Background Jobs:** Draft 0.1 created.
+8. **TDOC-10 Storage & Media Security:** Draft 0.1 created.
+9. **TDOC-11 Admin & Team Dashboard:** Draft 0.1 created.
+10. TDOC-06, TDOC-12, TDOC-13, TDOC-14 and the two supplementary documents remain to be authored/reconciled.
+
+Nine canonical TDOC drafts are now present (01, 03, 04, 05, 07, 08, 09, 10 and 11); all remain unapproved. Next recommended subject: TDOC-06 Billing & Entitlements. Privacy/security source redistribution, canonical cross-reference normalization, full semantic traceability and package-level verification remain open.
