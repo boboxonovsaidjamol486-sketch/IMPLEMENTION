@@ -79,7 +79,7 @@ The following retains the 14 subject slots from TR-003 as the provisional canoni
 | TDOC-10 | Storage & Media Security | Canonical Draft created at `10_STORAGE_MEDIA_SECURITY_SPECIFICATION.md`; current privacy and security drafts used as scoped inputs | Retain storage/media-specific Draft; broader privacy/security requirements are explicitly routed to other canonical TDOCs. Both source drafts remain preserved pending full traceability. |
 | TDOC-11 | Admin & Team Dashboard | Canonical Draft created at `11_ADMIN_TEAM_DASHBOARD_SPECIFICATION.md` from PRD Section 10 OWN-001–OWN-018 | Retain canonical Draft; all 18 Owner Control Center requirements have destinations; domain logic remains owned by canonical module TDOCs. |
 | TDOC-12 | API & Integration | Canonical Draft created at `12_API_INTEGRATION_SPECIFICATION.md` from PRD Section 12 TECH-004/006/007 and cross-domain contracts | Retain API conventions and integration Draft; exact endpoint inventory, error catalog, idempotency/rate-limit settings and provider-specific contracts remain open. |
-| TDOC-13 | Testing & Acceptance | No dedicated TDOC-13 found | Create verification strategy, test traceability and acceptance evidence requirements. |
+| TDOC-13 | Testing & Acceptance | Canonical Draft created at `13_TESTING_ACCEPTANCE_SPECIFICATION.md` from PRD Section 12 TECH-016/017/020 and PRD Section 11 security requirements | Retain testing/acceptance Draft; test levels, security/RLS, performance, accessibility, CI, evidence and G1/G2/G3 gates documented. Tooling thresholds and execution evidence remain open. |
 | TDOC-14 | Deployment, Backup & Recovery | No dedicated TDOC-14 found | Create environment, deployment, backup, restore and recovery requirements. |
 
 ### Important preservation rule
@@ -687,3 +687,54 @@ The canonical TDOC-12 has been created on `docs/ar-01-schema-union` and re-fetch
 12. TDOC-13, TDOC-14 and the two supplementary documents remain to be authored/reconciled.
 
 Eleven canonical TDOC drafts are now present (01, 03–12); all remain unapproved. Next recommended subjects: TDOC-13 Testing & Acceptance and TDOC-14 Deployment/Backup/Recovery. Privacy/security source redistribution, canonical cross-reference normalization, full semantic traceability and package-level verification remain open.
+
+
+## 24. Canonical TDOC-13 Testing & Acceptance draft created
+
+The canonical TDOC-13 has been created on `docs/ar-01-schema-union` and re-fetched successfully.
+
+- **Path:** `docs/TECHNICAL_DOCUMENTATION/13_TESTING_ACCEPTANCE_SPECIFICATION.md`
+- **Status:** Working Draft 0.1 — DRAFT, NOT APPROVED FOR IMPLEMENTATION.
+- **Verified blob SHA:** `ec1ea297f9e33aeacb4e446486cef1c668f28aa3`
+- **Creation commit:** `e39fe7fc0477cc348dae3d9539f862f9699e1257`
+- **Size:** 27,635 characters; 659 lines.
+- **Source input:** PRD Section 12 TECH-016/017/020, PRD Section 11 security requirements, CR-037, OD-06/07/08 and canonical TDOC contracts.
+
+### Coverage
+
+- Unit, integration, E2E and acceptance testing.
+- Vitest, Playwright, TypeScript, ESLint, Prettier and GitHub Actions CI baseline.
+- Synthetic test data, environment separation and test evidence.
+- Authentication, all six roles, authorization, RLS and cross-user isolation.
+- Domain logic for content, moderation, search, notifications, storage and billing/refunds.
+- API, webhook, idempotency, concurrency and provider integration tests.
+- SAST, DAST, dependency/security testing, severity and release blockers.
+- Performance, load, resilience and failure-injection testing.
+- WCAG 2.2 AA, responsive, internationalization and SEO checks.
+- G1/G2/G3 and production release acceptance evidence.
+- 13 explicit test-tooling, measurement and governance decisions.
+
+### Verification and preservation
+
+- Canonical TDOC-13 was fetched after creation; returned blob SHA and size match.
+- PRD Section 12, PRD Section 11, CR-037 and the Owner Decision Register were used as sources.
+- No test suite, CI workflow, security scan, load test, acceptance run or production release was executed.
+- `main` remains untouched; no pull request or merge was opened.
+
+### Updated canonical drafting status
+
+1. **TDOC-01 Technical Architecture:** Draft 0.1 created.
+2. **TDOC-03 Authentication & Authorization:** Draft 0.2 created.
+3. **TDOC-04 Content Management:** Draft 0.1 created.
+4. **TDOC-05 Knowledge Graph & What If:** Draft 0.1 created.
+5. **TDOC-06 Billing & Entitlements:** Draft 0.1 created.
+6. **TDOC-07 Community Moderation:** Draft 0.1 created.
+7. **TDOC-08 Search & Recommendations:** Draft 0.1 created.
+8. **TDOC-09 Notifications & Background Jobs:** Draft 0.1 created.
+9. **TDOC-10 Storage & Media Security:** Draft 0.1 created.
+10. **TDOC-11 Admin & Team Dashboard:** Draft 0.1 created.
+11. **TDOC-12 API & Integration:** Draft 0.1 created.
+12. **TDOC-13 Testing & Acceptance:** Draft 0.1 created.
+13. TDOC-14 and the two supplementary documents remain to be authored/reconciled.
+
+Twelve canonical TDOC drafts are now present (01, 03–13); all remain unapproved. Next subject: TDOC-14 Deployment, Backup & Recovery. Privacy/security source redistribution, canonical cross-reference normalization, full semantic traceability and package-level verification remain open.
