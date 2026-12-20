@@ -200,7 +200,7 @@ The second requirement-level merge map has been created and verified:
 
 ### Updated remediation status
 
-1. **Current TDOC-03 + current TDOC-04 → canonical TDOC-03 Authentication & Authorization:** requirement-level mapping completed; canonical consolidation pending.
+1. **Current TDOC-03 + current TDOC-04 → canonical TDOC-03 Authentication & Authorization:** canonical Draft 0.2 created at `docs/TECHNICAL_DOCUMENTATION/03_AUTHENTICATION_AUTHORIZATION_SPECIFICATION.md`; both source drafts remain preserved; semantic verification and package-level cross-reference normalization remain pending.
 2. **Current TDOC-05 + current TDOC-06 → canonical TDOC-04 Content Management and canonical TDOC-05 Knowledge Graph & What If:** requirement-level mapping completed; canonical drafting pending.
 3. **Current TDOC-07 + current TDOC-08 → canonical TDOC-07 Community Moderation:** merge map not yet started.
 4. Missing canonical TDOCs and supplementary documents remain to be authored from approved source requirements.
@@ -229,3 +229,31 @@ The third requirement-level merge map has been created and verified:
 6. Canonical ID/path normalization, full requirement traceability, internal-link checks and TR-005 audit remain pending.
 
 The inventory reconciliation remains OPEN. All current source drafts remain preserved. `main` remains untouched.
+
+
+## 14. Canonical TDOC-03 draft created
+
+The canonical TDOC-03 Authentication & Authorization document has now been created on the working branch:
+
+- **Canonical path:** `docs/TECHNICAL_DOCUMENTATION/03_AUTHENTICATION_AUTHORIZATION_SPECIFICATION.md`
+- **Version/status:** Working Draft 0.2 — DRAFT, NOT APPROVED FOR IMPLEMENTATION.
+- **Verified blob SHA:** `617bab7af9c12ea141624d0057e78930f70fdae0`
+- **Creation commit:** `27697185da24ea5aed63a2bc3b3265163eb43ebd`
+- **Verified size:** 55,802 characters; 946 lines.
+- **Source inputs:** current authentication/authorization draft, account lifecycle/authentication flows draft, TDOC-03 merge map, OD decision register and CR-037.
+- **Source preservation:** both source drafts remain unchanged; no source file was renamed or deleted.
+
+The canonical Draft consolidates the six-role catalog, permission identifiers and role defaults, authorization evaluation and deny-overrides, Owner protection, temporary grants, server-side/RLS principles, audit controls, all eight OD-03 account statuses and source transitions, registration/verification, Google OAuth, password recovery, MFA, sessions, security events/notifications, deletion confirmation and exact 30-day cancellation deadline, failure handling, acceptance criteria and traceability.
+
+Open provider/security/legal details remain explicitly unresolved, including verification challenge numeric limits, Supabase session capabilities, MFA freshness/recovery, restricted/deletion-state action matrix, OAuth edge cases, final permission seeding, RLS helper context and retention/legal-hold policy. This draft does not authorize implementation.
+
+### Updated remediation status
+
+1. **Canonical TDOC-03 Authentication & Authorization:** Draft 0.2 created and re-fetched successfully; source preservation verified; semantic and cross-document verification pending.
+2. **Canonical TDOC-04 Content Management and TDOC-05 Knowledge Graph & What If:** merge map completed; canonical drafting pending.
+3. **Canonical TDOC-07 Community Moderation:** merge map completed; canonical drafting pending.
+4. **Canonical TDOC-08 Search & Recommendations:** separate source analysis and drafting still required.
+5. Remaining canonical TDOCs and supplementary documents remain to be authored from approved source requirements.
+6. Canonical ID/path normalization, full package-level requirement traceability, internal-link checks and TR-005 audit remain pending.
+
+The reconciliation register remains OPEN. The working branch remains separate from `main`; no pull request, merge, schema migration, application implementation or production deployment has been performed.
