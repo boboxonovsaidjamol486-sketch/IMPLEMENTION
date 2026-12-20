@@ -1,0 +1,96 @@
+# M1 Privacy & Security Clause-Level Traceability Audit
+
+**Project:** WHAT IF LAB  
+**Branch:** `docs/ar-01-schema-union`  
+**Status:** Working audit — OPEN; not an approval or implementation authorization  
+**Audit date:** 2026-12-20  
+**Scope:** Targeted clause-level verification of the four high-risk privacy/security areas previously identified in the M1 reconciliation register. This is a focused first pass, not a complete audit of every source paragraph or every PRIV/SEC issue.
+
+## 1. Audit method and status definitions
+
+The preserved historical source drafts were fetched from the working branch and compared against the current canonical TDOC drafts. A destination is not considered complete merely because it cites the source or repeats a broad principle.
+
+- **FULL:** the required behavior/control is materially specified in the canonical destination, with no material gap identified in this focused pass.
+- **PARTIAL:** a related principle or fragment exists, but one or more required operational details, ownership fields, lifecycle steps or evidence requirements are missing.
+- **GAP:** no sufficiently specific canonical requirement or artifact was located in the inspected destination.
+- **NOT APPLICABLE:** only where a documented reason establishes that a source clause does not apply. No clause in this audit was assigned this status.
+
+The source drafts remain preserved and authoritative as reconciliation inputs. All canonical destinations remain Drafts and are not approved for implementation. Legal interpretations, provider selections, numeric retention periods, security configuration values and operational owners are not invented by this audit.
+
+## 2. Source and destination revisions inspected
+
+| Document | Path | Blob SHA inspected |
+|---|---|---|
+| Historical privacy source | `docs/TECHNICAL_DOCUMENTATION/10_PRIVACY_DATA_RETENTION_AND_USER_DATA_MANAGEMENT_SPECIFICATION.md` | `d5d14011271df2a3b02c43a4a260959d70421ad6` |
+| Historical security source | `docs/TECHNICAL_DOCUMENTATION/11_SECURITY_ARCHITECTURE_THREAT_MODEL_AND_SECURITY_CONTROLS_SPECIFICATION.md` | `41d76ad0f71b699dc4d418dd2600dc25807a04ce` |
+| TDOC-01 | `docs/TECHNICAL_DOCUMENTATION/01_TECHNICAL_ARCHITECTURE_SPECIFICATION.md` | `66752c3f480e17d6b822d9609661564cf37cf29e` |
+| TDOC-02 | `docs/TECHNICAL_DOCUMENTATION/02_DATABASE_SCHEMA_SPECIFICATION.md` | `edfa4cab2de30398d7791d12cab0e30df6d71a2d` |
+| TDOC-03 | `docs/TECHNICAL_DOCUMENTATION/03_AUTHENTICATION_AUTHORIZATION_SPECIFICATION.md` | `617bab7af9c12ea141624d0057e78930f70fdae0` |
+| Canonical TDOC-10 | `docs/TECHNICAL_DOCUMENTATION/10_STORAGE_MEDIA_SECURITY_SPECIFICATION.md` | `51c7d84c070eb927ab212c8c90bf702c4a1a8abf` |
+| TDOC-12 | `docs/TECHNICAL_DOCUMENTATION/12_API_INTEGRATION_SPECIFICATION.md` | `3a2a54844e911343f3112017ad061d4ca23f1f30` |
+| TDOC-13 | `docs/TECHNICAL_DOCUMENTATION/13_TESTING_ACCEPTANCE_SPECIFICATION.md` | `ec1ea297f9e33aeacb4e446486cef1c668f28aa3` |
+| TDOC-14 | `docs/TECHNICAL_DOCUMENTATION/14_DEPLOYMENT_BACKUP_RECOVERY_SPECIFICATION.md` | `d42dcdff05d0b8ebe0ac13444ebe0403aded7477` |
+
+## 3. Privacy traceability
+
+| Source clause | Required source substance | Canonical destination(s) inspected | Status | Evidence and precise gap / follow-up |
+|---|---|---|---|---|
+| Privacy source §8.1–8.2 | Separate consent purposes; consent UI/manager; optional consent not pre-enabled where explicit consent is required; rejecting optional consent must not disable essential service functions. | TDOC-01 §12.3; TDOC-03 §§19.2, 20; TDOC-09 (notification preferences); TDOC-12 §14 | PARTIAL | Privacy principles and notification/authorization boundaries are distributed, but the inspected canonical set does not define a single consent-purpose catalogue or complete consent-manager behavior and ownership. Add a cross-domain consent contract; do not conflate notification preferences with legal consent. |
+| Privacy source §8.3 | Consent evidence fields: subject/account, purpose/category, policy/notice version, state/action, timestamp and sufficient provenance; minimize evidence. | TDOC-02 §§3, 12; TDOC-03 §§16, 19 | GAP | TDOC-02 Phase-1 dictionary and TDOC-03 audit/security events were inspected; no canonical consent-record schema or field-level contract was identified. Define logical consent records, immutable history/version references, withdrawal linkage and access classification before implementation. |
+| Privacy source §8.4–8.5 | Withdrawal propagation to future processing and processors where required; prevent admin re-enablement; policy versioning and renewed acceptance rules. | TDOC-03 §§19–20; TDOC-09; TDOC-12 §14 | PARTIAL | General privacy safeguards and API security are present, but no end-to-end withdrawal state machine, downstream processor task, failure/retry behavior or policy-version re-acceptance contract was confirmed. Add workflow ownership, idempotency, audit and test cases. Legal exceptions remain counsel-reviewed. |
+| Privacy source §12.1–12.2 | A retention matrix for each data category: purpose, trigger, approved period, exception/legal hold, disposition method and accountable owner. | TDOC-02 §§3, 6–9, 12; TDOC-10 §10; TDOC-14 §§9, 11 | GAP | TDOC-10 §10.4 explicitly says numeric periods are not approved; TDOC-14 §9.7 defers retention to privacy/legal review. No complete category-by-category canonical retention matrix was identified. Create the matrix as a controlled artifact; leave durations OPEN until legal/product/provider review. |
+| Privacy source §12.3–12.4 | Preserve the 30-day Basic Discovery History rule and Pro history subject to approved retention; define automated retention execution, observability and failure handling. | TDOC-08 (Search & Recommendations); TDOC-02 §§3, 4; TDOC-09; TDOC-14 | PARTIAL | The source rule is recorded in the historical privacy draft and cross-document routing, but this focused inspection did not establish complete canonical ownership for history expiration, scheduled deletion, retry, deletion proof and monitoring. Verify TDOC-08/09 clauses and add missing acceptance tests. |
+| Privacy source §15.1–15.3 | Processor registry with data categories/purposes, region, subprocessors, security posture, DPA status, responsible owner and review evidence. | TDOC-01 §§4, 10; TDOC-10 §11; TDOC-14 §§3, 8 | PARTIAL | Canonical docs require provider/subprocessor/region/terms review in relevant contexts, but no single maintained processor register, mandatory field set, change-review lifecycle or accountable registry owner was identified. Define one register and link each integration to it. |
+| Privacy source §15.4 | International-transfer inventory and lawful transfer mechanism/safeguards, tied to processor, data categories and destination jurisdiction. | TDOC-01 §10; TDOC-10 §11; TDOC-14 §§3, 9 | GAP | Provider region and transfer review are mentioned, but no canonical transfer register or per-flow assessment record was located. Require jurisdiction-specific legal review before launch; do not select a transfer mechanism in this audit. |
+| Privacy source §15.5 | Provider exit plan: data export, deletion confirmation, credential revocation, transition/continuity and evidence. | TDOC-01 §10; TDOC-10 §§11, 15; TDOC-14 §§9, 11 | PARTIAL | Provider independence, deletion and recovery are addressed at principle level, but a provider-by-provider exit checklist and deletion confirmation evidence are not established. Add exit criteria to the processor register and integration acceptance. |
+
+## 4. Security traceability
+
+| Source clause | Required source substance | Canonical destination(s) inspected | Status | Evidence and precise gap / follow-up |
+|---|---|---|---|---|
+| Security source §5.3 | Per-feature risk register with unique ID, component, threat, asset/data class, pre-control severity, control, residual severity, verification evidence, owner, status and explicit time-bounded acceptance. | TDOC-01 §§3, 12, 18; TDOC-13 §§9, 14–17; TDOC-14 §§13–16 | GAP | TDOC-01 has architecture risks/open decisions and TDOC-13 has threat coverage/testing policy, but the inspected canonical artifacts do not establish a populated, controlled risk register with the source-required fields and acceptance workflow. Create a register template and seed it from actual feature threat assessments; do not fabricate likelihood or severity scores. |
+| Security source §11.2 | Required browser headers: CSP, HSTS, frame-ancestors/clickjacking protection, X-Content-Type-Options, Referrer-Policy, Permissions-Policy and secure cookie attributes; test exact values against integrations. | TDOC-01 §12; TDOC-12 §§6, 14; TDOC-14 §§3, 14 | PARTIAL | TDOC-01 contains general defense-in-depth/security controls and TDOC-12 covers API/browser-adjacent security, while TDOC-14 requires TLS/trusted origins. The exact header inventory and validated deployment configuration were not confirmed in canonical destinations. Add a browser security-header baseline with values left OPEN until frontend/OAuth/payment/email integration testing. |
+| Security source §13.1–13.2 | Secret inventory covering all credential classes; each entry has owner, purpose, storage location, access scope, rotation/revocation and exposure-response plan; server-side protected storage. | TDOC-01 §§10, 12; TDOC-10 §11; TDOC-14 §8 | PARTIAL | TDOC-14 lists secret classes and handling principles; TDOC-10 covers storage-provider credentials. No maintained inventory with one record per secret, named accountable owner, access scope and review status was identified. Create the inventory structure; never put secret values in it. |
+| Security source §13.3–13.4 | Rotation/revocation after exposure; encryption/key lifecycle and key separation, recovery and operational verification. | TDOC-01 §12.4; TDOC-10 §11; TDOC-14 §§8, 14–16 | PARTIAL | Rotation and revocation are required at principle level; exact secret manager, rotation intervals, key ownership and break-glass procedure remain explicitly open in TDOC-14. Keep these as decisions requiring provider/security review; add testable evidence and a per-secret procedure. |
+| Security source §17.1–17.2 | Incident lifecycle, severity classification, response authority, containment and escalation. | TDOC-01 §13.4; TDOC-10 §12; TDOC-14 §13.4 | PARTIAL | Canonical architecture and operations docs state incident lifecycle and monitoring, and storage incidents are scoped. A single cross-platform severity-to-response matrix, named on-call/response roles and measurable escalation windows were not confirmed in these destinations. Align to the security source severity model and assign operational owners before production. |
+| Security source §17.3 | Evidence preservation: provenance, access control, chain of custody, integrity, timestamps and controlled handling. | TDOC-01 §13.3–13.4; TDOC-10 §12; TDOC-14 §§13–14 | GAP | Auditability and sanitized logs are specified, but an incident evidence-handling procedure and evidence-chain record were not located. Add a runbook requirement covering evidence acquisition, integrity verification, access log, retention and handoff. |
+| Security source §17.4–17.5 | Communications and legal-notification assessment; processor coordination; post-incident review, remediation and closure evidence. | TDOC-01 §13.4; TDOC-10 §12; TDOC-14 §13.4 | PARTIAL | Privacy/legal notification review and post-incident review are mentioned, but the notification decision record, jurisdiction/counsel owner, processor coordination and closure criteria are not fully operationalized. Define the workflow without hard-coding legal deadlines; counsel determines applicable deadlines. |
+
+## 5. Consolidated gap register
+
+| Gap ID | Priority | Required artifact/change | Proposed canonical owner(s) | Blocking condition |
+|---|---|---|---|---|
+| PRIV-G01 | High | Consent purpose catalogue and consent-manager behavior contract | TDOC-03 / TDOC-09 / TDOC-12 | Before consent-dependent processing is implemented |
+| PRIV-G02 | High | Consent record logical schema, versioning and withdrawal history | TDOC-02 / TDOC-03 | Before consent data model or API implementation |
+| PRIV-G03 | High | Category-level retention matrix with owner, trigger, disposition and legal review status | Privacy governance; TDOC-02/03/07/08/09/10/14 domain links | Before retention/deletion automation and before production collection without a defined lifecycle |
+| PRIV-G04 | High | Processor register and per-flow international transfer assessment | TDOC-01 / TDOC-10 / TDOC-14 | Before selecting/connecting production processors or enabling affected jurisdictions |
+| PRIV-G05 | Medium | Provider exit checklist and deletion confirmation evidence | TDOC-01 / TDOC-10 / TDOC-12 / TDOC-14 | Before production provider dependency |
+| SEC-G01 | High | Controlled threat/risk register and explicit risk acceptance workflow | TDOC-01 / TDOC-13 | Before G2 approval for features with unresolved threat assessments |
+| SEC-G02 | High | Browser security-header baseline and tested deployment configuration | TDOC-01 / TDOC-12 / TDOC-14 | Before production browser deployment |
+| SEC-G03 | High | Secret inventory structure with accountable owners and rotation/revocation evidence | TDOC-01 / TDOC-10 / TDOC-14 | Before production secrets are provisioned |
+| SEC-G04 | High | Cross-platform incident severity, response ownership and escalation matrix | TDOC-01 / TDOC-11 / TDOC-14 | Before production operations |
+| SEC-G05 | High | Incident evidence handling and chain-of-custody procedure | TDOC-01 / TDOC-11 / TDOC-13 / TDOC-14 | Before production operations |
+| SEC-G06 | High | Legal/processor incident-notification assessment and post-incident closure workflow | TDOC-10 / TDOC-11 / TDOC-14 | Before production operations; counsel review required |
+
+Priority is a planning assessment for documentation sequencing, not a claim of measured exploitability or legal risk.
+
+## 6. Immediate document follow-up
+
+1. Add a canonical, linked retention-matrix artifact; do not assign numeric durations without approved evidence.
+2. Add the consent record and withdrawal contract to TDOC-02/03 and link notification preferences separately in TDOC-09.
+3. Add the processor/transfer register requirements to the architecture/integration governance and storage/deployment acceptance paths.
+4. Add the risk-register template, browser-header baseline and secret-inventory schema to the canonical security documentation.
+5. Add incident evidence and notification decision workflows to the security/operations documentation.
+6. Map every source PRIV-01–PRIV-20 and SEC-01–SEC-18 to a canonical owner and evidence record; this audit has not yet completed that issue-by-issue mapping.
+7. Re-fetch and re-audit all edited destinations; keep all documents Draft until the Owner review and relevant stage gate.
+
+## 7. Explicit limitations
+
+- This pass is limited to the named high-risk clauses and the destination sections listed in each row.
+- It does not certify legal compliance, security, privacy, provider capability or production readiness.
+- It does not verify provider contracts, actual infrastructure settings, repository protections, live database policies or runtime behavior.
+- It does not assign retention periods, legal bases, age thresholds, incident notification deadlines, threat likelihoods or named operational personnel.
+- Historical source documents must not be retired on the basis of this focused pass.
+- No production code, database migration, provider integration, infrastructure configuration or deployment was changed.
+
+**Audit conclusion:** the prior register’s semantic-gap warnings are substantiated for consent data modeling, category-level retention, international-transfer evidence, concrete risk-register operation, browser-header configuration, secret inventory ownership and incident evidence handling. Several surrounding principles exist in canonical drafts, but they do not yet amount to end-to-end operational specifications.
