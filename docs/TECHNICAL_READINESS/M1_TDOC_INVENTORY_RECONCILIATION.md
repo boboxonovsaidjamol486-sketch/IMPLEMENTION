@@ -77,7 +77,7 @@ The following retains the 14 subject slots from TR-003 as the provisional canoni
 | TDOC-08 | Search & Recommendations | Canonical Draft created at `08_SEARCH_RECOMMENDATIONS_SPECIFICATION.md` from PRD Section 08 and cross-document contracts | Retain canonical Draft; search/recommendation coverage authored; notification requirements routed to TDOC-09; semantic verification pending. |
 | TDOC-09 | Notifications & Background Jobs | Canonical Draft created at `09_NOTIFICATIONS_BACKGROUND_JOBS_SPECIFICATION.md` from current notification source plus CR-030/CR-035 contracts | Retain canonical Draft; notification delivery and shared background-job requirements consolidated; source preserved. |
 | TDOC-10 | Storage & Media Security | Canonical Draft created at `10_STORAGE_MEDIA_SECURITY_SPECIFICATION.md`; current privacy and security drafts used as scoped inputs | Retain storage/media-specific Draft; broader privacy/security requirements are explicitly routed to other canonical TDOCs. Both source drafts remain preserved pending full traceability. |
-| TDOC-11 | Admin & Team Dashboard | No dedicated TDOC-11 found | Create from Owner Control Center and team-management requirements in the PRD. |
+| TDOC-11 | Admin & Team Dashboard | Canonical Draft created at `11_ADMIN_TEAM_DASHBOARD_SPECIFICATION.md` from PRD Section 10 OWN-001–OWN-018 | Retain canonical Draft; all 18 Owner Control Center requirements have destinations; domain logic remains owned by canonical module TDOCs. |
 | TDOC-12 | API & Integration | No dedicated TDOC-12 found | Create only after the canonical inventory and module contracts are stable. |
 | TDOC-13 | Testing & Acceptance | No dedicated TDOC-13 found | Create verification strategy, test traceability and acceptance evidence requirements. |
 | TDOC-14 | Deployment, Backup & Recovery | No dedicated TDOC-14 found | Create environment, deployment, backup, restore and recovery requirements. |
@@ -479,3 +479,57 @@ The canonical TDOC-10 has been created on `docs/ar-01-schema-union` and re-fetch
 8. **TDOC-01, TDOC-06, TDOC-11 through TDOC-14 and the two supplementary documents remain to be authored/reconciled.**
 
 Seven canonical TDOC drafts are now present (03, 04, 05, 07, 08, 09 and 10); all remain unapproved. Next recommended subjects: TDOC-11 Admin & Team Dashboard and TDOC-01 Technical Architecture. The full privacy/security source redistribution audit must continue alongside those documents.
+
+
+## 20. Canonical TDOC-11 Admin & Team Dashboard draft created
+
+The canonical TDOC-11 has been created on `docs/ar-01-schema-union` and re-fetched successfully.
+
+- **Path:** `docs/TECHNICAL_DOCUMENTATION/11_ADMIN_TEAM_DASHBOARD_SPECIFICATION.md`
+- **Status:** Working Draft 0.1 — DRAFT, NOT APPROVED FOR IMPLEMENTATION.
+- **Verified blob SHA:** `6bcbe680b43d35fa99357725517c3a5540a43d77`
+- **Size:** 37,554 characters; 809 lines.
+- **Source input:** PRD Section 10 (OWN-001–OWN-018), PRD Section 03 role boundaries, CR-037, TDOC-02/03/04/05/06/07/08/09/10 and OD-07/08.
+
+### Coverage
+
+- Modular Owner Control Center shell and permission-aware navigation/global search.
+- Owner business overview, platform/content/Community metrics and activity timeline.
+- User directory and administrative account operations via canonical TDOC-03.
+- Content Studio and editorial workflow integration via TDOC-04/05.
+- Community & Moderation Center integration via TDOC-07.
+- Role-specific Owner, Moderator and Content Editor dashboards.
+- Finance/Billing oversight, offers, gifts, rewards and campaigns via TDOC-06.
+- Connections/What If/Discover curation.
+- Feedback/support tickets and team assignment.
+- Platform settings, feature flags and configuration safety.
+- Analytics/report builder/export center.
+- Notification/email management via TDOC-09.
+- Team directory, tasks, workloads and exact UTC task timestamps.
+- System health, incident and backup/recovery views.
+- Global audit/compliance center and personal workspace customization.
+- All 18 OWN requirements traced to sections, with 18 open UI/governance decisions retained.
+
+The document defines administrative interfaces and domain integrations; it does not duplicate billing, moderation, notification, account or content state machines.
+
+### Verification and preservation
+
+- Canonical TDOC-11 was fetched after creation; returned blob SHA and size match.
+- PRD Section 10 and canonical role/permission contracts were used as sources.
+- No PRD source or existing technical source was modified.
+- No dashboard code, schema migration, API, permissions, analytics pipeline or production deployment was created.
+- `main` remains untouched; no pull request or merge was opened.
+
+### Current canonical drafting status
+
+1. **TDOC-03 Authentication & Authorization:** Draft 0.2 created.
+2. **TDOC-04 Content Management:** Draft 0.1 created.
+3. **TDOC-05 Knowledge Graph & What If:** Draft 0.1 created.
+4. **TDOC-07 Community Moderation:** Draft 0.1 created.
+5. **TDOC-08 Search & Recommendations:** Draft 0.1 created.
+6. **TDOC-09 Notifications & Background Jobs:** Draft 0.1 created.
+7. **TDOC-10 Storage & Media Security:** Draft 0.1 created; broader privacy/security source redistribution remains open.
+8. **TDOC-11 Admin & Team Dashboard:** Draft 0.1 created.
+9. **TDOC-01, TDOC-06, TDOC-12, TDOC-13, TDOC-14 and the two supplementary documents remain to be authored/reconciled.**
+
+Eight canonical TDOC drafts are now present (03, 04, 05, 07, 08, 09, 10 and 11); all remain unapproved. Next recommended subject: TDOC-01 Technical Architecture, then TDOC-06 Billing & Entitlements, TDOC-12 API & Integration, TDOC-13 Testing & Acceptance and TDOC-14 Deployment/Backup/Recovery. Privacy/security source redistribution remains an active traceability workstream.
