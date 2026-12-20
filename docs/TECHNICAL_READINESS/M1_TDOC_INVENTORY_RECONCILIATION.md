@@ -75,7 +75,7 @@ The following retains the 14 subject slots from TR-003 as the provisional canoni
 | TDOC-06 | Billing & Entitlements | No dedicated TDOC-06 found | Create from approved PRD billing requirements; do not infer provider eligibility or deployment status. |
 | TDOC-07 | Community Moderation | Canonical Draft created at `07_COMMUNITY_MODERATION_SPECIFICATION.md` from current TDOC-07 and current TDOC-08 | Retain canonical Draft with distinct interaction, reporting, case/action/restriction and appeal domains; semantic verification and link normalization pending. Preserve both sources. |
 | TDOC-08 | Search & Recommendations | Canonical Draft created at `08_SEARCH_RECOMMENDATIONS_SPECIFICATION.md` from PRD Section 08 and cross-document contracts | Retain canonical Draft; search/recommendation coverage authored; notification requirements routed to TDOC-09; semantic verification pending. |
-| TDOC-09 | Notifications & Background Jobs | Current TDOC-09 | Retain as TDOC-09; reconcile job-queue interfaces with TDOC-02 and API. |
+| TDOC-09 | Notifications & Background Jobs | Canonical Draft created at `09_NOTIFICATIONS_BACKGROUND_JOBS_SPECIFICATION.md` from current notification source plus CR-030/CR-035 contracts | Retain canonical Draft; notification delivery and shared background-job requirements consolidated; source preserved. |
 | TDOC-10 | Storage & Media Security | No dedicated canonical document found; current TDOC-10 Privacy/Data Management and current TDOC-11 Security are related inputs | Create a focused storage/media specification. Distribute privacy and security requirements into the modules they govern; retain the current drafts as source material until every requirement is traced. |
 | TDOC-11 | Admin & Team Dashboard | No dedicated TDOC-11 found | Create from Owner Control Center and team-management requirements in the PRD. |
 | TDOC-12 | API & Integration | No dedicated TDOC-12 found | Create only after the canonical inventory and module contracts are stable. |
@@ -390,3 +390,46 @@ PRD-08 Notification Center, email notifications, preferences, templates, weekly 
 6. **TDOC-01, TDOC-06, TDOC-09, TDOC-10 through TDOC-14 and the two supplementary documents remain to be authored/reconciled from their approved sources.**
 
 The inventory reconciliation remains OPEN. Five canonical TDOC drafts are now present (03, 04, 05, 07 and 08); all remain unapproved. Next recommended subject: TDOC-09 Notifications & Background Jobs, using the existing notification source draft and CR-030/CR-035 architecture contracts.
+
+
+## 18. Canonical TDOC-09 Notifications & Background Jobs draft created
+
+The canonical TDOC-09 has been created on `docs/ar-01-schema-union` and re-fetched successfully.
+
+- **Path:** `docs/TECHNICAL_DOCUMENTATION/09_NOTIFICATIONS_BACKGROUND_JOBS_SPECIFICATION.md`
+- **Status:** Working Draft 0.1 — DRAFT, NOT APPROVED FOR IMPLEMENTATION.
+- **Verified blob SHA:** `1d9b333173656c01e8845e3970aae83dccfd5b7e`
+- **Size:** 43,032 characters; 833 lines.
+- **Source input:** current `09_NOTIFICATION_SYSTEM_SPECIFICATION.md`, PRD Section 08 requirements 08.008–08.013, CR-019/030/031/033/035 and cross-document contracts.
+
+### Coverage
+
+- Notification Center, six categories, priority classes and unread/read/delete/clear behavior.
+- Email event families, verified-recipient rules and delivery statuses.
+- Independent In-App/Email preferences, frequency options and Quiet Hours.
+- Daily/weekly digests and Weekly Discovery delivery boundaries.
+- Template catalog, allowlisted variables, safe rendering, versioning and Owner controls.
+- Shared Transactional Outbox and PostgreSQL background jobs.
+- Worker leases, job attempts, idempotency, bounded exponential retry and DLQ.
+- Provider-neutral email adapter, webhook verification, bounce/suppression handling.
+- Privacy, RLS/server authorization, audit, Owner analytics, failure/recovery, capacity and acceptance criteria.
+- 18 open implementation decisions remain explicit; no numeric retry/throughput/retention settings were invented.
+
+### Preservation and verification
+
+- Canonical TDOC-09 was fetched after creation; the returned blob SHA and size match the created content.
+- Former source `09_NOTIFICATION_SYSTEM_SPECIFICATION.md` remains at audited SHA `f3f8c8d1c9088f4a4ff0ad695a9f4bf952edbb6a`; it was not renamed or deleted.
+- No schema migration, provider setup, worker deployment, application code, production configuration or global ID rewrite was performed.
+- `main` remains untouched; no pull request or merge was opened.
+
+### Current canonical drafting status
+
+1. **TDOC-03 Authentication & Authorization:** Draft 0.2 created.
+2. **TDOC-04 Content Management:** Draft 0.1 created.
+3. **TDOC-05 Knowledge Graph & What If:** Draft 0.1 created.
+4. **TDOC-07 Community Moderation:** Draft 0.1 created.
+5. **TDOC-08 Search & Recommendations:** Draft 0.1 created.
+6. **TDOC-09 Notifications & Background Jobs:** Draft 0.1 created.
+7. TDOC-01, TDOC-06, TDOC-10 through TDOC-14 and the two supplementary documents remain to be authored/reconciled from their approved sources.
+
+Six canonical TDOC drafts are now present (03, 04, 05, 07, 08 and 09); all remain unapproved. Next recommended subject: TDOC-10 Storage & Media Security, using the preserved privacy and security source drafts as traceable inputs.
