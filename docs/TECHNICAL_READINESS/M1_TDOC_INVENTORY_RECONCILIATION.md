@@ -144,3 +144,25 @@ This reconciliation can be closed when:
 - All internal references resolve on the working branch.
 
 **Current result:** Inventory conflict identified and mapped provisionally. Reconciliation remains OPEN; no existing TDOC file has been renamed or deleted.
+
+## 10. Cross-reference audit of current TDOC drafts
+
+A read-only scan was performed against the ten current technical-documentation files on this branch. The following results are confirmed:
+
+1. The current draft headings identify themselves as TDOC-02 through TDOC-11. Those IDs are not safe canonical identifiers for every file because the subject assignments for current TDOC-04, TDOC-06, TDOC-08, TDOC-10 and TDOC-11 conflict with the provisional canonical inventory in Section 4.
+2. Current TDOC-02 contains references to TDOC-12, TDOC-13 and TDOC-14, but those canonical files do not yet exist in the branch.
+3. Current TDOC-03 and TDOC-04 cross-reference each other as authentication/account-lifecycle specifications. Under the provisional canonical mapping, both belong within TDOC-03 and should be consolidated.
+4. Current TDOC-05 and TDOC-06 cross-reference each other for content model, versioning and editorial workflow. Under the provisional mapping, these concerns split between TDOC-05 (knowledge graph/What If/content identity) and TDOC-04 (content management/editorial lifecycle).
+5. Current TDOC-07 and TDOC-08 cross-reference each other for moderation and community interaction. Under the provisional mapping, both belong within TDOC-07, with distinct interaction and enforcement subsections.
+6. Current TDOC-10 and TDOC-11 cross-reference each other for privacy and security. Neither current number matches the canonical TDOC-10 Storage & Media Security or TDOC-11 Admin & Team Dashboard subjects. Their requirements must be redistributed and traced before these source drafts can be retired.
+7. The cross-reference scan found many numeric TDOC references, but the current IDs cannot be globally rewritten safely until consolidation is complete. A blind find/replace would misdirect references and could hide requirements.
+
+### Required remediation order
+
+1. Complete requirement-level merge maps for current 03/04, 05/06, and 07/08.
+2. Create canonical TDOC-01, TDOC-04, TDOC-06, TDOC-08, TDOC-10, TDOC-11, TDOC-12, TDOC-13 and TDOC-14 from approved source requirements, not placeholders.
+3. Preserve current TDOC-10 Privacy and TDOC-11 Security content in controlled source/annex form until each requirement is traced to a canonical destination.
+4. Normalize all document IDs, filenames, titles and internal references in one coordinated pass.
+5. Run a link/reference check and a requirement traceability check after normalization.
+
+**Audit limitation:** This was a structural/reference scan, not a full semantic review of every requirement. It does not certify that all requirements are complete, consistent, legally valid, secure or implementation-ready.
