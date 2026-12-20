@@ -1,0 +1,133 @@
+# M1 TDOC Inventory and Numbering Reconciliation
+
+**Project:** WHAT IF LAB  
+**Document:** Working reconciliation register (no TDOC number assigned)  
+**Version:** 0.1  
+**Status:** DRAFT — evidence-based working proposal; not an implementation approval  
+**Branch:** `docs/ar-01-schema-union`  
+**Baseline commit reviewed:** `01960077690e4381bc46fcd1fca742a8cd71ac6d`  
+**Prepared:** 2026-12-20
+
+---
+
+## 1. Purpose
+
+This register reconciles the older TDOC numbering plan in TR-003 with the technical documents currently present on the M1 working branch and the Owner's accepted OD-04 scope (14 canonical TDOCs plus `DESIGN_SYSTEM` and `CLAUDE_PROJECT_RULES` as supplementary documents).
+
+It is intended to prevent duplicate document IDs, incorrect filenames, accidental loss of requirements, and premature creation of additional TDOCs.
+
+This register does **not** approve any technical specification for implementation and does not authorize changes to `main`.
+
+## 2. Evidence and authority
+
+### 2.1 Repository evidence
+
+The following facts were verified against the working branch tree at baseline commit `01960077690e4381bc46fcd1fca742a8cd71ac6d`:
+
+- `docs/TECHNICAL_DOCUMENTATION/` contains TDOC-style files numbered 02 through 11.
+- The existing files 02 and 03 align broadly with TR-003's intended database and authentication subjects.
+- Existing files 04 through 11 do not consistently match the subjects assigned to those numbers in TR-003.
+- No files named `DESIGN_SYSTEM` or `CLAUDE_PROJECT_RULES` were found in the inspected repository tree.
+- No M1 Preparation Decision Register file was found in the inspected repository tree. The Owner's OD-01–OD-08 decisions are therefore known from the decision discussion but are not yet represented by a checked-in decision register.
+
+### 2.2 Source-document status
+
+- **TR-003** is marked `OPEN — OWNER REVIEW REQUIRED`. Its inventory was based on the earlier `main` snapshot and described a migration plan, not a completed migration. Its numbering is useful evidence but must not be treated as an automatically approved current inventory.
+- **TR-004** defines the documentation-integrity audit method; it does not approve a TDOC inventory.
+- **TR-005** defines the audit execution checklist; its audit workstreams are not evidence that the audit has been completed.
+- **CR-037** records the approved PRD baseline and states that technical documentation is the next phase, before coding. It is not a replacement for the detailed TDOC inventory.
+- The Owner accepted OD-04 as 14 canonical TDOCs plus two supplementary documents. That scope decision does not, by itself, resolve the mismatch between the older TR-003 numbering and the files subsequently drafted on this branch.
+
+## 3. Finding
+
+**Finding ID:** M1-TDOC-001  
+**Severity:** HIGH — blocks reliable document numbering and complete-package verification  
+**Status:** OPEN — reconciliation proposal prepared
+
+The working branch currently uses TDOC numbers 04–11 for subject areas that differ from the corresponding TDOC-04–TDOC-11 subjects in TR-003. Continuing to create TDOC-12 onward without reconciling the inventory would institutionalize two competing numbering systems.
+
+No existing file should be renamed, deleted, or silently reclassified until its content has been mapped and preserved.
+
+## 4. Recommended 14-document canonical inventory
+
+The following retains the 14 subject slots from TR-003 as the provisional canonical structure, while mapping the current working drafts into those slots by subject rather than by their present filename number.
+
+| Canonical ID | Canonical subject | Current branch evidence | Recommended disposition |
+|---|---|---|---|
+| TDOC-01 | Technical Architecture | No dedicated TDOC-01 found | Create after architecture scope and stack decisions are reconciled. |
+| TDOC-02 | Database Schema | Current TDOC-02 | Retain as TDOC-02; reconcile naming and schema decisions before approval. |
+| TDOC-03 | Authentication & Authorization | Current TDOC-03 plus current TDOC-04 Account Lifecycle | Consolidate account lifecycle flows into the canonical authentication specification; preserve source history. |
+| TDOC-04 | Content Management | Current TDOC-06 Editorial Workflow plus relevant portions of current TDOC-05 | Make this the canonical editorial/content lifecycle specification. Keep content identity/versioning details in TDOC-05 and cross-reference them. |
+| TDOC-05 | Knowledge Graph & What If | Current TDOC-05 Content Model & Versioning | Retain its content identity, typed content, versioning, provenance and relationship model here; reconcile graph/What If coverage against PRD. |
+| TDOC-06 | Billing & Entitlements | No dedicated TDOC-06 found | Create from approved PRD billing requirements; do not infer provider eligibility or deployment status. |
+| TDOC-07 | Community Moderation | Current TDOC-07 Moderation plus current TDOC-08 Community Interaction | Consolidate community interaction and moderation into the canonical community specification, with clearly separated interaction and enforcement lifecycles. |
+| TDOC-08 | Search & Recommendations | No dedicated TDOC-08 found | Create from PRD search/recommendation scope. |
+| TDOC-09 | Notifications & Background Jobs | Current TDOC-09 | Retain as TDOC-09; reconcile job-queue interfaces with TDOC-02 and API. |
+| TDOC-10 | Storage & Media Security | No dedicated canonical document found; current TDOC-10 Privacy/Data Management and current TDOC-11 Security are related inputs | Create a focused storage/media specification. Distribute privacy and security requirements into the modules they govern; retain the current drafts as source material until every requirement is traced. |
+| TDOC-11 | Admin & Team Dashboard | No dedicated TDOC-11 found | Create from Owner Control Center and team-management requirements in the PRD. |
+| TDOC-12 | API & Integration | No dedicated TDOC-12 found | Create only after the canonical inventory and module contracts are stable. |
+| TDOC-13 | Testing & Acceptance | No dedicated TDOC-13 found | Create verification strategy, test traceability and acceptance evidence requirements. |
+| TDOC-14 | Deployment, Backup & Recovery | No dedicated TDOC-14 found | Create environment, deployment, backup, restore and recovery requirements. |
+
+### Important preservation rule
+
+The current privacy and security drafts contain cross-cutting requirements. They must **not** be discarded merely because the provisional canonical list has no separately named Privacy TDOC or Security TDOC. Their requirements must be traced into the appropriate canonical specifications, and any requirement that cannot be placed without loss must remain an explicit open finding until resolved.
+
+## 5. Current-to-canonical crosswalk
+
+| Current filename / working number | Subject | Proposed canonical destination | Action |
+|---|---|---|---|
+| `02_DATABASE_SCHEMA_SPECIFICATION.md` | Database | TDOC-02 | Retain; later normalize title and cross-references. |
+| `03_AUTHENTICATION_AND_AUTHORIZATION_SPECIFICATION.md` | Authentication/authorization | TDOC-03 | Retain as core; merge relevant account lifecycle material. |
+| `04_ACCOUNT_LIFECYCLE_AND_AUTHENTICATION_FLOWS.md` | Account lifecycle | TDOC-03 | Merge by content; do not retain a competing canonical TDOC-04 number. |
+| `05_CONTENT_MODEL_AND_VERSIONING_SPECIFICATION.md` | Content identity/versioning/relationships | TDOC-05 | Retain as core; move editorial lifecycle details to TDOC-04 where appropriate. |
+| `06_CONTENT_LIFECYCLE_AND_EDITORIAL_WORKFLOW_SPECIFICATION.md` | Content lifecycle/editorial workflow | TDOC-04 | Retain as source; normalize to canonical TDOC-04. |
+| `07_COMMUNITY_MODERATION_AND_APPEALS_SPECIFICATION.md` | Moderation/appeals | TDOC-07 | Retain as core; integrate community interaction requirements. |
+| `08_COMMUNITY_INTERACTION_AND_DISCUSSION_SPECIFICATION.md` | Community interaction | TDOC-07 | Merge by content into TDOC-07, maintaining a distinct interaction subsection. |
+| `09_NOTIFICATION_SYSTEM_SPECIFICATION.md` | Notifications/jobs | TDOC-09 | Retain as core. |
+| `10_PRIVACY_DATA_RETENTION_AND_USER_DATA_MANAGEMENT_SPECIFICATION.md` | Privacy/data lifecycle | Cross-cutting inputs to TDOC-03, TDOC-07, TDOC-10 and TDOC-14 | Preserve as source until requirement-level traceability confirms full incorporation. |
+| `11_SECURITY_ARCHITECTURE_THREAT_MODEL_AND_SECURITY_CONTROLS_SPECIFICATION.md` | Security architecture/threat model | Cross-cutting inputs to TDOC-01, TDOC-03, TDOC-07, TDOC-10, TDOC-12, TDOC-13 and TDOC-14 | Preserve as source until requirement-level traceability confirms full incorporation. |
+
+## 6. Supplementary documents
+
+The Owner's OD-04 scope identifies exactly two supplementary documents:
+
+1. `DESIGN_SYSTEM` — visual tokens, typography, components, interaction and accessibility standards.
+2. `CLAUDE_PROJECT_RULES` — project-specific operating constraints and engineering workflow rules for Claude.
+
+These are supplementary and must not consume TDOC-01–TDOC-14 identifiers. Neither file was present in the inspected branch tree at the baseline commit. Their source material and final paths must be located or authored as separate controlled documents; they must not be represented as already migrated.
+
+## 7. Required consistency actions
+
+Before the documentation package can be considered complete:
+
+1. Add the M1 Preparation Decision Register to the repository, recording OD-01 through OD-08 and their evidence/authority.
+2. Record this provisional crosswalk in the controlled decision register or formally supersede it with the Owner-approved inventory.
+3. Reconcile the OD-07 phase-gated documentation decision with CR-037's complete-documentation-package-before-implementation statement. Preserve the accepted phase-gating intent, but record the exact interpretation and approval trail before G2.
+4. Perform requirement-level merging of current TDOC-04/06 and TDOC-07/08; preserve every requirement and source reference.
+5. Trace every privacy and security requirement from current TDOC-10 and TDOC-11 into the canonical documents. Do not close the source drafts until traceability is evidenced.
+6. Create the missing canonical documents only after the mapping is stable.
+7. Update README and all internal links after canonical paths are established.
+8. Re-run TR-005 workstreams AW-01 through AW-06 against the resulting repository tree.
+
+## 8. Guardrails
+
+- All current technical specifications remain DRAFT unless their own approval record says otherwise.
+- This reconciliation does not authorize migrations, schema changes, application code, production configuration, or deployment.
+- Do not rename or delete the current source drafts during this reconciliation stage.
+- Do not create TDOC-12 merely because the current branch already contains a file numbered TDOC-11.
+- Do not modify `main`, open a pull request, or merge this branch as part of this register.
+
+## 9. Completion criteria
+
+This reconciliation can be closed when:
+
+- The 14 canonical TDOC IDs each have one unambiguous subject and path.
+- The two supplementary documents are separately identified.
+- Every current draft is mapped to a canonical destination or explicitly retained as a controlled source/annex.
+- No requirement is lost during consolidation.
+- The OD-01–OD-08 decision register is checked in and linked.
+- CR-037 / OD-07 sequencing is explicitly reconciled.
+- All internal references resolve on the working branch.
+
+**Current result:** Inventory conflict identified and mapped provisionally. Reconciliation remains OPEN; no existing TDOC file has been renamed or deleted.
