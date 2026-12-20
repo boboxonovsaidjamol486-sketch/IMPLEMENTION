@@ -53,9 +53,9 @@ These documents define procedures and checklists. They do not claim that the ful
 
 ## Current Repository Scope
 
-The currently verified working branch contains the twelve PRD files, CR-037, the TR/Claude readiness records, the M1 Owner Decision Register, the TDOC inventory reconciliation, and ten technical-documentation working drafts numbered 02–11.
+The currently verified working branch contains the twelve PRD files, CR-037, the TR/Claude readiness records, the M1 Owner Decision Register, the TDOC inventory reconciliation, all fourteen canonical technical-documentation Drafts (TDOC-01–TDOC-14), and the two supplementary Drafts.
 
-The technical-documentation files are drafts and do not establish implementation approval. The canonical TDOC-01–TDOC-14 inventory is still under reconciliation. The supplementary DESIGN_SYSTEM and CLAUDE_PROJECT_RULES documents are not yet present as separate files in this branch. Do not create placeholder files or treat summaries as full specifications.
+The canonical technical specifications are tracked in [docs/TECHNICAL_DOCUMENTATION](docs/TECHNICAL_DOCUMENTATION/). The supplementary documents are [DESIGN_SYSTEM](docs/DESIGN_SYSTEM.md) and [CLAUDE_PROJECT_RULES](docs/CLAUDE_PROJECT_RULES.md). All sixteen documents remain Drafts and do not establish implementation approval. Requirement-level traceability, privacy/security source redistribution, cross-reference normalization, semantic verification and Owner approval remain outstanding.
 
 ## Governance and Approval
 
