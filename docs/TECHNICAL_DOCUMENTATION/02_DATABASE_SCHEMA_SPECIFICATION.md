@@ -367,3 +367,192 @@ No numeric queue, performance, retention, or retry values are approved by this d
 ---
 
 **END — TDOC-02 WORKING DRAFT**
+
+---
+
+## 12. Phase-1 logical data dictionary — proposed
+
+This section advances the Phase-1 foundation entities from a table inventory to a logical field-level proposal. Names and types are PostgreSQL-oriented, but this is not executable DDL. Fields marked optional or proposed require validation against the complete TDOC-03 security model before G2.
+
+### 12.1 `profiles`
+
+| Field | Logical type | Rules / purpose |
+|---|---|---|
+| `id` | `uuid` | PK; references `auth.users(id)`; one profile per Auth identity. |
+| `username` | `text` | Unique normalized public handle; exact normalization and change policy remain TDOC-03 / profile-spec work. |
+| `display_name` | `text` | Public display label; length bounds required. |
+| `account_status` | enum | OD-03 values only; default for newly created accounts must follow verification flow. |
+| `created_at` | `timestamptz` | UTC instant; set by database. |
+| `updated_at` | `timestamptz` | UTC instant; maintained consistently. |
+| `deletion_requested_at` | `timestamptz null` | Set when deletion is requested. |
+| `deletion_scheduled_at` | `timestamptz null` | Set when the 30-day cancellation period has been calculated. |
+| `anonymized_at` | `timestamptz null` | Set when anonymization is completed, not merely requested. |
+
+**Constraints:** PK/FK to Auth identity; unique normalized username; check that deletion timestamps are logically ordered; account status constrained to the OD-03 enum. Do not duplicate email, password, verification secrets, or session tokens in this table. Whether display/profile fields need additional columns must be settled against Section 07.
+
+### 12.2 RBAC tables
+
+#### `roles`
+
+| Field | Logical type | Rules / purpose |
+|---|---|---|
+| `id` | `uuid` | PK. |
+| `code` | `text` | Unique stable identifier, e.g. OWNER, ADMIN, MODERATOR, CONTENT_EDITOR, REGISTERED_USER, GUEST. |
+| `name` | `text` | Display name. |
+| `description` | `text` | Human-readable scope. |
+| `is_system_role` | `boolean` | Prevents ordinary role-management flows from deleting canonical roles. |
+| `created_at` | `timestamptz` | UTC creation time. |
+
+#### `permissions`
+
+| Field | Logical type | Rules / purpose |
+|---|---|---|
+| `id` | `uuid` | PK. |
+| `code` | `text` | Unique permission key, e.g. `users.view`, `content.publish`, `finance.view`. |
+| `description` | `text` | Meaning and protected operation. |
+| `created_at` | `timestamptz` | UTC creation time. |
+
+#### `role_permissions`
+
+| Field | Logical type | Rules / purpose |
+|---|---|---|
+| `role_id` | `uuid` | FK to `roles.id`. |
+| `permission_id` | `uuid` | FK to `permissions.id`. |
+| `created_at` | `timestamptz` | UTC grant time. |
+
+**Constraints:** composite PK (`role_id`, `permission_id`); FK delete behavior must prevent accidental loss of referenced authorization definitions.
+
+#### `user_roles`
+
+| Field | Logical type | Rules / purpose |
+|---|---|---|
+| `id` | `uuid` | PK. |
+| `user_id` | `uuid` | FK to `profiles.id`. |
+| `role_id` | `uuid` | FK to `roles.id`. |
+| `granted_by` | `uuid` | FK to granting profile; system actor requires a documented representation. |
+| `granted_at` | `timestamptz` | UTC grant time. |
+| `expires_at` | `timestamptz null` | Required for temporary role assignments; null means no scheduled expiry. |
+| `revoked_at` | `timestamptz null` | Set on revocation; preserve assignment history. |
+| `revoked_by` | `uuid null` | Actor who revoked the assignment. |
+| `reason` | `text null` | Required for sensitive or temporary administrative grants as defined by TDOC-03. |
+
+**Constraints:** indexes on active user-role lookup and expiry processing; prevent duplicate simultaneously active assignments; never hard-delete role history as an ordinary revocation operation.
+
+#### `user_permission_overrides`
+
+| Field | Logical type | Rules / purpose |
+|---|---|---|
+| `id` | `uuid` | PK. |
+| `user_id` | `uuid` | FK to `profiles.id`. |
+| `permission_id` | `uuid` | FK to `permissions.id`. |
+| `effect` | enum | `ALLOW` or `DENY`; explicit DENY overrides role grants. |
+| `granted_by` | `uuid` | Actor who created the override. |
+| `created_at` | `timestamptz` | UTC creation time. |
+| `expires_at` | `timestamptz null` | Optional expiry for temporary overrides. |
+| `revoked_at` | `timestamptz null` | Preserve revocation history. |
+| `reason` | `text` | Required explanation for the override. |
+
+**Open:** Owner decision and Section 03 define deny-overrides and Owner protection, but exact conflict handling for multiple active overrides and Owner bypass protection must be specified in TDOC-03 before policy SQL is written.
+
+### 12.3 `audit_logs`
+
+| Field | Logical type | Rules / purpose |
+|---|---|---|
+| `id` | `uuid` | PK / immutable event identifier. |
+| `actor_user_id` | `uuid null` | FK to profile where an authenticated human actor exists. |
+| `actor_type` | `text` | Controlled actor class, e.g. USER, SYSTEM, WORKER. |
+| `action` | `text` | Stable action identifier. |
+| `target_type` | `text` | Target entity type. |
+| `target_id` | `text null` | Target identifier; text allows non-UUID external identifiers where justified. |
+| `occurred_at` | `timestamptz` | UTC event time. |
+| `reason` | `text null` | Required for specified sensitive operations. |
+| `outcome` | `text` | Controlled result such as SUCCESS or DENIED. |
+| `request_id` | `text null` | Correlation ID for request tracing. |
+| `metadata` | `jsonb` | Allowlisted non-secret context only; schema and size limits required. |
+| `previous_hash` | `text null` | Prior event hash / chain anchor. |
+| `record_hash` | `text` | Tamper-evidence digest; algorithm and key strategy remain security-design work. |
+
+Audit entries are append-only. Application roles must not update or delete records. The final design must specify canonical serialization, hash verification, partitioning, retention, and a trusted timestamp strategy. Do not store passwords, tokens, payment credentials, or unnecessary personal data in `metadata`.
+
+### 12.4 `platform_settings`
+
+| Field | Logical type | Rules / purpose |
+|---|---|---|
+| `key` | `text` | PK; stable setting identifier. |
+| `value` | `jsonb` | Non-secret setting value, validated against a setting-specific schema. |
+| `version` | `integer` | Monotonic configuration version. |
+| `updated_by` | `uuid null` | Actor who changed the setting. |
+| `updated_at` | `timestamptz` | UTC update time. |
+
+Secrets and provider credentials must remain in an appropriate secrets manager, not in this table. Sensitive changes require re-authentication, reason capture, and an audit event.
+
+### 12.5 Reliable-processing foundation
+
+The following field lists are minimum logical proposals; exact status enums, retry values, lease durations, and worker concurrency remain TDOC-09 / TDOC-14 decisions.
+
+**`outbox_events`**
+- `id uuid PK`
+- `aggregate_type text`, `aggregate_id text`
+- `event_type text`
+- `payload jsonb` (allowlisted event data; no secrets)
+- `occurred_at timestamptz`, `created_at timestamptz`
+- `published_at timestamptz null`
+- `status text`, `attempt_count integer`
+- `next_attempt_at timestamptz null`
+- `last_error_code text null` (sanitized, no secrets)
+
+**`background_jobs`**
+- `id uuid PK`
+- `job_type text`, `payload jsonb`
+- `status text`
+- `scheduled_at timestamptz`
+- `attempt_count integer`, `max_attempts integer`
+- `lease_owner text null`, `lease_expires_at timestamptz null`
+- `last_error_code text null`
+- `created_at timestamptz`, `updated_at timestamptz`
+
+**`job_attempts`**
+- `id uuid PK`
+- `job_id uuid FK`
+- `attempt_number integer`
+- `started_at timestamptz`, `finished_at timestamptz null`
+- `outcome text`
+- `error_code text null`
+- `diagnostic_metadata jsonb` (sanitized)
+
+**`dead_letter_jobs`**
+- `id uuid PK`
+- `job_id uuid FK`
+- `dead_lettered_at timestamptz`
+- `reason_code text`
+- `reviewed_by uuid null`
+- `reviewed_at timestamptz null`
+- `resolution text null`
+
+The relationship between a failed job and its dead-letter record must prevent duplicate DLQ entries. Replay must be an audited, authorized action.
+
+### 12.6 Required Phase-1 constraints and indexes
+
+The final SQL design must include, at minimum:
+- PK and FK constraints for every relationship listed above.
+- Unique index on normalized `profiles.username`.
+- Unique index on `roles.code` and `permissions.code`.
+- Composite uniqueness for `role_permissions(role_id, permission_id)`.
+- Indexes supporting active role lookup by `user_id`, role expiry scans by `expires_at`, and audit chronology by `occurred_at`.
+- Partial indexes for pending outbox events and runnable/expired-lease jobs.
+- Check constraints for non-negative retry counters and valid timestamp ordering.
+- Explicit FK deletion behavior for users, roles, permissions, audit, jobs, and settings; cascade deletion must not erase required audit evidence.
+
+All index definitions must be validated with representative query plans before acceptance.
+
+### 12.7 Field-level design status
+
+This is a logical proposal for review, not final DDL. Before G2:
+- [ ] Confirm exact Phase-1 table set (especially outbox/jobs/DLQ).
+- [ ] Confirm profile fields against Section 07.
+- [ ] Confirm the full permission catalog and override precedence in TDOC-03.
+- [ ] Approve audit integrity and retention design.
+- [ ] Approve all FK delete/update actions.
+- [ ] Approve exact enum values and check constraints.
+- [ ] Produce ERD and migration ordering.
+- [ ] Test RLS and authorization boundaries.
