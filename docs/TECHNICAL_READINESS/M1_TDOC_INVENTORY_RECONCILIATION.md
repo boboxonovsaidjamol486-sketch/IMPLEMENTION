@@ -921,3 +921,25 @@ A read-only GitHub tree and file scan was performed on `docs/ar-01-schema-union`
 - This was a structural inventory/reference scan only. It is not a semantic requirement audit, executable link check, security review, test run or approval.
 
 **Current status:** 14/14 canonical TDOC Drafts and 2/2 supplementary Drafts exist. Full semantic verification and source retirement remain OPEN.
+
+## 29. Focused privacy/security clause-level audit
+
+A focused clause-level audit was completed and committed as:
+
+- `docs/TECHNICAL_READINESS/M1_PRIVACY_SECURITY_CLAUSE_TRACEABILITY_AUDIT.md`
+- Audit commit: `7e6e7d2dd65f9ed20efd6745216e1380ef4f4526`
+- Verified audit blob SHA: `5971d38c15992cd68da0245674b62a1fefde055f`
+
+The audit re-fetched both preserved historical source drafts and the relevant canonical TDOC destinations from `docs/ar-01-schema-union`. It records exact source sections, canonical destination sections, status, evidence/gaps and follow-up for the previously identified high-risk areas:
+
+- Privacy consent purposes, consent record schema, withdrawal propagation and policy versioning.
+- Category-level retention matrix, Discovery History lifecycle and automated retention evidence.
+- Processor registry, international transfer assessment and provider exit.
+- Security risk-register operation and risk acceptance.
+- Browser security headers and tested deployment configuration.
+- Secret inventory, ownership, rotation and revocation.
+- Incident severity/response ownership, evidence handling and legal-notification review.
+
+**Focused audit conclusion:** the previously recorded semantic-gap warnings are substantiated. Related principles exist across canonical drafts, but the inspected destinations do not yet provide complete operational contracts for the listed areas. The audit assigns explicit follow-up gap IDs PRIV-G01–PRIV-G05 and SEC-G01–SEC-G06. It does not assign numeric retention periods, legal bases, age thresholds, incident deadlines, risk scores or named personnel.
+
+This audit is intentionally limited; it does not complete PRIV-01–PRIV-20 / SEC-01–SEC-18 issue-by-issue mapping, does not establish full semantic coverage and does not authorize source retirement. Both historical source drafts remain preserved. All canonical documents remain Draft/not approved for implementation. No production code, migrations, provider integrations or infrastructure were changed.
