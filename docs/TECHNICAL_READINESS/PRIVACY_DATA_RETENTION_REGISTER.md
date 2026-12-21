@@ -259,3 +259,58 @@ The following profiles extend the category-level lifecycle review to support/mod
 | Unresolved | Approved treatment for each content type and interaction type; creator attribution policy and user notice; copyright/licence/Terms review; identity-linkage minimization; tombstone schema and access; shared-object dependency rules; retention/legal basis; processor/backup propagation; jurisdiction-specific legal review and Owner approval. |
 
 **Cross-profile rule:** A support/moderation hold, analytics purpose or public-content preservation rule must never become a blanket account-wide retention exception. Scope each exception to the minimum record, purpose and duration independently justified; record the authority, review/expiry and release evidence. No profile above is an approved schedule or implementation authorization.
+
+
+## 3.3 Category-level lifecycle and user-control profiles — PRIV-10 to PRIV-12
+
+These profiles extend the privacy register to privacy defaults, user data exports and user data imports. They distinguish product policy from API/storage enforcement and test evidence. All remain OPEN; no default visibility matrix, final export format, supported import catalogue or artifact expiry duration is approved by this section.
+
+### PRIV-DATA-002A — Profile, interest, Collection and activity privacy controls (PRIV-10)
+
+**Canonical owners:** TDOC-03 (profile-field authorization and account permissions); TDOC-04 (content publication/visibility state); TDOC-05 (content identity and provenance); TDOC-07 (community visibility and moderation precedence); TDOC-08 (search, Discovery History and Personal Interest Graph); TDOC-02 (schema and policy metadata); TDOC-12 (API enforcement); TDOC-13 (acceptance evidence).
+
+| Element | Required profile |
+|---|---|
+| In-scope records | Profile fields; profile visibility; Interest Nodes and Personal Interest Graph; Collections and saved items; Discovery History, recent searches and activity; public creator fields; privacy preferences and their change history; derived search/recommendation projections. |
+| Purpose | Give users understandable control over public profile information, personal interests, saved content and activity while allowing platform features to enforce visibility consistently. |
+| Classification | Public profile/content fields are PUBLIC only when explicitly configured and currently eligible for public display. Private profile fields, interests, Collections, history and activity are CONFIDENTIAL. Privacy preference changes and sensitive access/audit metadata are restricted to authorized scopes. |
+| Retention trigger | User preference change; account lifecycle event; feature-purpose end; history expiry/clear/pause action; content visibility or moderation transition; or deletion request. Each category follows its own lifecycle and must not inherit a single account-wide default. |
+| Disposition | Apply a field/resource-specific visibility matrix. Private interests and activity must not enter public search, autocomplete, creator pages, notification previews or exports for other users. A privacy toggle cannot bypass account authorization, blocking, moderation, editorial publication or legal restrictions. Delete history independently without deleting Collections or authored content. |
+| Propagation | Profile/API responses; public creator pages; search/autocomplete indexes; recommendation inputs; Discover/related content; Collections; notification/email previews; caches/CDN; exports; analytics projections and backups. Changes must invalidate or recompute affected projections without leaking stale private data. |
+| Access | Users manage only their own permitted settings. Public reads expose only explicitly public fields and eligible resources. Staff access to private fields requires explicit permission and purpose; moderation and security exceptions remain scoped and audited. |
+| Verification | Field/resource matrix tests across anonymous and authenticated roles; search/autocomplete/count non-disclosure tests; cache and notification-preview tests; block/moderation precedence tests; history pause/clear/delete tests; privacy-default tests for eligible minor-safety requirements after legal review. |
+| Unresolved | Exact default visibility for every profile field, Interest Node, Collection and activity type; minor-specific defaults by launch jurisdiction; user-facing explanations; physical preference schema; consistency rules for stale projections; permission matrix and executable acceptance evidence. |
+
+### PRIV-DATA-012A — User data export requests and temporary export packages (PRIV-11)
+
+**Canonical owners:** TDOC-03 (requester identity, authorization and account lifecycle); TDOC-02 (export request/metadata records); TDOC-12 (API request/response, validation, idempotency and race handling); TDOC-10 (private artifact storage, signed delivery and cleanup); TDOC-11 (privacy operations dashboard); TDOC-13 (acceptance tests); TDOC-14 (backup/recovery).
+
+| Element | Required profile |
+|---|---|
+| In-scope records | Export request and status; requester/account reference; selected data categories and scope; schema/format version; generation metadata; integrity manifest/checksum; temporary package and object metadata; download attempts; expiry/deletion state; sanitized failure and audit references. |
+| Purpose | Provide an authenticated user with a portable copy of supported personal data without exposing another person's private information, secrets, restricted moderation material or unauthorized retained records. |
+| Classification | Export request metadata is CONFIDENTIAL; package contents inherit the strictest classification of included data and must be stored as CONFIDENTIAL or RESTRICTED as appropriate. Download credentials/URLs are sensitive and must not be logged. |
+| Retention trigger | Request creation, package generation, successful/failed delivery, download completion, cancellation, account deletion race or approved package expiry. Exact artifact lifetime remains OPEN pending approval. |
+| Disposition | Generate large exports asynchronously; provide authenticated/account-bound or short-lived revocable delivery; expire and delete temporary packages under an approved schedule. Never publish a guessable URL. Do not mark a partial/failed package complete. Do not use export as a raw database dump. |
+| Propagation | Export API/job/outbox; private storage object and derivatives; notification-ready status; audit metadata; temporary download path; caches; provider backups; deletion workflow and account deletion race handling. A package must be revoked or denied if the requester's authorization becomes invalid under the approved race policy. |
+| Access | Requester may access only their own eligible export after ownership verification and any required re-authentication. Staff access is limited to support/operations roles with explicit permission and audited purpose. Bulk administrative exports require stronger verification and scope limits. |
+| Verification | Ownership and re-authentication tests; category allowlist/exclusion tests; cross-user data isolation; package integrity/schema-version tests; signed-link expiry/revocation tests; no-content-in-logs tests; retry/idempotency and partial-failure tests; deletion/export race tests; expiry and restore-cleanup evidence. |
+| Unresolved | Final supported categories and field-level mapping; final machine-readable format/package structure and schema-version policy; exact download lifetime, package-size/concurrency limits, revocation behavior, temporary retention duration, processor/region, request prioritization and legal/jurisdiction review. |
+
+### PRIV-DATA-013A — User data import requests and temporary import packages (PRIV-12)
+
+**Canonical owners:** TDOC-03 (requester identity and permissions); TDOC-02 (import metadata and domain integrity); TDOC-12 (API contracts, validation and idempotency); TDOC-10 (private temporary artifact storage and file safety); TDOC-04/05 (content ownership, editorial review and provenance); TDOC-07 (community/moderation boundaries); TDOC-13 (acceptance tests); TDOC-14 (backup/recovery where relevant).
+
+| Element | Required profile |
+|---|---|
+| In-scope records | Import request; authenticated requester reference; uploaded temporary file/object metadata; detected file type and size; declared schema/version; validation and safety-scan results; preview; duplicate/conflict decisions; explicit confirmation; import job status; sanitized errors; temporary cleanup evidence. |
+| Purpose | Allow users to bring supported user-owned account data into WHAT IF LAB through a validated, reviewable process without restoring databases, overwriting security state, claiming another person's data or bypassing editorial/moderation controls. |
+| Classification | Temporary import files and validation reports are CONFIDENTIAL or RESTRICTED according to contents. File metadata and ownership references are protected; untrusted imported content must not be publicly accessible before validation and authorized domain processing. |
+| Retention trigger | Upload completion; validation failure; preview/confirmation decision; import completion/cancellation; or account deletion. Temporary objects must be deleted after completion/failure according to an approved schedule; exact duration remains OPEN. |
+| Disposition | Define supported user-owned categories and formats before enabling import. Require type/size/schema/version validation, safe parsing, malware/content checks where supported, preview and explicit confirmation, ownership checks, duplicate/conflict handling and staged/transactional application. Reject credentials, sessions, payment secrets, roles/permissions, account status, moderation evidence, legally retained records and other users' data. Imported content must not auto-publish. |
+| Propagation | Private isolated storage; validation/scanning workers; import API/job/outbox; domain records; editorial/moderation queues; audit metadata; failure/dead-letter handling; temporary object cleanup; backups and restore reconciliation. Never execute imported scripts/macros or trust client-provided ownership/IDs. |
+| Access | Only the authenticated owner may submit and preview their import. Processing services use scoped credentials. Staff access to failed or sensitive packages requires explicit role, case purpose and audit. |
+| Verification | File-type/size/schema/version tests; malformed and adversarial-file tests; archive/path traversal and script/macro non-execution tests; malware-scan failure handling; cross-user ownership tests; duplicate/conflict tests; preview/confirmation tests; editorial/moderation bypass tests; idempotency/retry and cleanup tests. |
+| Unresolved | Initial supported categories; accepted file formats and schema versions; size limits; scanning capability/provider; duplicate/conflict policy; import of user-authored content and rights evidence; retention/cleanup duration; accountable roles; API error/preview contract and acceptance evidence. |
+
+**Cross-profile rule:** Privacy controls must be enforced at the server/API and data-projection layers, not merely hidden in the UI. Export/import artifact controls do not themselves define the user's substantive data rights or the final supported product scope. No profile above is an approved policy, format, duration or implementation authorization.
