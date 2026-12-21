@@ -275,3 +275,11 @@ The privacy governance register now includes §2.1 with the required processor/s
 Verified register blob SHA: `368daf4d70296d3c3b9a020e5f84c47945937900`.
 
 This improves the PRIV-14 traceability contract, but it does not approve any processor, DPA, region, transfer mechanism or provider capability. All actual provider entries and legal reviews remain OPEN.
+
+## 17. Issue-routing coverage summary
+
+The initial source open-issue routing pass now covers all 38 source IDs:
+- PRIV-01 through PRIV-20: 20/20 mapped to proposed canonical destination sections.
+- SEC-01 through SEC-18: 18/18 mapped to proposed canonical destination sections.
+
+**Routing coverage: 38/38. Closure: 0/38.** All issue rows remain ROUTED — NOT VERIFIED. The mapping preserves source IDs and identifies destination sections, but does not establish that every requirement is fully implemented, legally resolved, tested or approved. The next audit pass must verify each issue's full source text, destination evidence, acceptance criteria, accountable role and closure state. Do not retire either historical source draft.
