@@ -1448,3 +1448,26 @@ The current audit records privacy passes in §§18–24 and security passes in �
 Historical source drafts remain preserved. Canonical TDOCs and planning artifacts remain Draft/not approved for implementation. No PRD/CR-037 source was edited; `main` was not changed; no PR/merge, implementation, migration, provider activation, production configuration, deployment or live security test was performed.
 
 **Disposition:** tracked privacy/security issue-level semantic audit COMPLETE; all 38 issues remain PARTIAL/OPEN. Broader source-clause reconciliation and development handoff remain OPEN.
+
+## 53. TDOC-02 document structure and Markdown integrity correction
+
+A structural review of the current TDOC-02 draft identified a section-ordering and formatting defect:
+
+- Sections 13 and 14 (consent/policy-acceptance and cross-domain retention contracts) appeared before Section 12 (Phase-1 logical data dictionary).
+- The draft's END marker appeared before Section 12, making the document appear to terminate before its final data-dictionary section.
+- Five entity-list entries had unclosed inline-code delimiters: `appeals`, `collection_items`, `search_events`, `notification_preferences` and `team_tasks`.
+
+The document was corrected without changing the substantive requirements:
+1. Restored numerical top-level order: Sections 1–14.
+2. Moved Sections 13 and 14 after Section 12.
+3. Moved the END marker to the actual end of the document.
+4. Closed the five malformed inline-code spans.
+
+### Verification
+
+- File: `docs/TECHNICAL_DOCUMENTATION/02_DATABASE_SCHEMA_SPECIFICATION.md`
+- Verified current blob SHA: `32c0cf2f15a08e8bfdb2e1ebc4a82adc3de2b7f6`
+- Commit: `1a285f9a7b528d178a7fe54d6bd3b53a67690a9a`
+- Re-fetch confirmed Sections 1–14 are in order, the END marker is last, and no malformed entity-list code spans remain.
+
+This is a documentation-structure correction only. TDOC-02 remains Draft / NOT APPROVED FOR IMPLEMENTATION. No schema SQL, migration, RLS policy, production database or runtime behavior was changed.
