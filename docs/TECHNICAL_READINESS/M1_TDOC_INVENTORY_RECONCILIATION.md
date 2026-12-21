@@ -1027,9 +1027,9 @@ These are acceptance requirements only. No tests, CI scans, browser configuratio
 A GitHub compare of `main` against `docs/ar-01-schema-union` was performed after the latest documentation updates.
 
 - Compare status: `ahead`.
-- Working branch ahead of `main`: 77 commits.
+- Working branch ahead of `main`: 79 commits.
 - Working branch behind `main`: 0 commits.
-- No merge or pull request was performed by this workstream.
+- The comparison reported 35 changed paths. No merge or pull request was performed by this workstream.
 - All current edits remain on `docs/ar-01-schema-union`.
 
 This confirms the working branch has not been merged into `main` as of this check. Re-run the comparison before any future PR/merge because branch state can change.
