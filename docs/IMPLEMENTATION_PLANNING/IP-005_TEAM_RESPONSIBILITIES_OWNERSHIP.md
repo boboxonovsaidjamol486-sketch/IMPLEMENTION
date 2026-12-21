@@ -2,7 +2,7 @@
 
 **Project:** WHAT IF LAB  
 **Document ID:** IP-005  
-**Version:** Working Draft 0.1  
+**Version:** Working Draft 0.2  
 **Status:** DRAFT — OWNER REVIEW REQUIRED  
 **Branch:** `docs/ar-01-schema-union`  
 **Authority:** PRD Sections 03/10; CR-037; OD-01–OD-08; IP-001–IP-004; CLAUDE_PROJECT_RULES
@@ -64,6 +64,7 @@ This is a responsibility proposal. Legal counsel, finance/accounting, independen
 | Finance/accounting reviewer | Payment, refund, tax, payout and reconciliation review | OPEN |
 | Release operator / backup | Controlled Staging/Production operations and recovery | OPEN |
 | Independent security assessor | Formal security review/penetration assessment | OPEN |
+| User support owner / backup | Feedback and Support intake, triage, escalation and response ownership | OPEN |
 
 These are role requirements, not appointments. Names must not be fabricated.
 
@@ -108,4 +109,4 @@ Claude must stop before any action that exceeds the explicit authorization. No p
 
 Working Draft 0.1 — Owner review required. Confirmed roles are recorded; additional technical, legal, security, finance and operational appointments remain OPEN.
 
-**END — IP-005 WORKING DRAFT 0.1**
+**END — IP-005 WORKING DRAFT 0.2**
