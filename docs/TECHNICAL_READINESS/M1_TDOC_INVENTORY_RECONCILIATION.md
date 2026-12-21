@@ -1322,3 +1322,30 @@ Final schema and permission catalog; actual provider plans/capabilities; exact c
 - No PRD or CR-037 source was edited.
 - `main` was not changed; no PR or merge was opened.
 - No production configuration, migration, provider activation, deployment or live security test was performed.
+
+
+## 49. Implementation planning inventory and Claude handoff readiness
+
+The eight planned implementation documents in TR-003 §4.3 were created on the working branch and re-fetched from GitHub. All eight are Working Draft 0.1 and require final Owner review.
+
+| ID | Canonical path | Verified blob SHA | Status |
+|---|---|---|---|
+| IP-001 | `docs/IMPLEMENTATION_PLANNING/IP-001_MVP_SCOPE_FEATURE_BREAKDOWN.md` | `66419a31891f470cf204ed49e6b4d9b7edd78978` | Draft — Owner review required |
+| IP-002 | `docs/IMPLEMENTATION_PLANNING/IP-002_DEPENDENCY_MAP_IMPLEMENTATION_ORDER.md` | `b0e62232fdabab5db0698d269f2c90768d670d03` | Draft — Owner review required |
+| IP-003 | `docs/IMPLEMENTATION_PLANNING/IP-003_IMPLEMENTATION_ROADMAP.md` | `31e2cfa49e2f321ffa5a670ecab1c207c4b86617` | Draft — Owner review required |
+| IP-004 | `docs/IMPLEMENTATION_PLANNING/IP-004_RELEASE_PLAN.md` | `9ae4fe8bc9734d40dab082e738f2b3a94dc0c0f2` | Draft — Owner review required |
+| IP-005 | `docs/IMPLEMENTATION_PLANNING/IP-005_TEAM_RESPONSIBILITIES_OWNERSHIP.md` | `a6d2d9f78e959111806cbf2c4f349003d9136153` | Draft — Owner review required |
+| IP-006 | `docs/IMPLEMENTATION_PLANNING/IP-006_GITHUB_PROJECTS_ISSUES_STRUCTURE.md` | `5bf992ec890111902db886d9cd3c486ac3f09177` | Draft — Owner review required |
+| IP-007 | `docs/IMPLEMENTATION_PLANNING/IP-007_DEFINITION_OF_DONE_QUALITY_GATES.md` | `8ac2f384e8f2ba8d2812bfb3931bb9e677a8dc8a` | Draft — Owner review required |
+| IP-008 | `docs/IMPLEMENTATION_PLANNING/IP-008_DEVELOPMENT_HANDOFF_PACKAGE.md` | `245f107966dfcc68fec73ccb03f64ac2b8056e61` | Draft — NOT HANDED OFF |
+
+### Handoff disposition
+
+- Documentation package count: 8/8 created and re-fetched.
+- Final Owner Review: OPEN.
+- Actual task assignment to Claude: OPEN.
+- Repository/branch/starting commit pin for the task: must be refreshed immediately before handoff.
+- Applicable implementation gate: must be verified for the assigned task. M1 implementation remains prohibited until explicit Owner G2 authorization; later-phase work requires approval of its dependent TDOCs under OD-07.
+- No PR, merge, production configuration, migration, deployment or code implementation was performed by this planning update.
+
+The README now links all eight IP documents. Their creation does not mean they are approved, that a stage gate passed, or that a development handoff occurred.
