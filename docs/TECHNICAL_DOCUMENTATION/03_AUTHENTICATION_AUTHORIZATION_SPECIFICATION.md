@@ -755,6 +755,35 @@ Use layered controls based on account/email, IP and relevant abuse signals. Do n
 - Operational logs are sanitized.
 - Support staff cannot directly alter account status or bypass identity verification outside approved, audited procedures.
 
+### 19.4 Consent and policy-acceptance contract
+
+The platform must distinguish optional legal consent from essential service processing and from policy/terms acknowledgement. Notification channel/frequency preferences in TDOC-09 are not a legal-consent record.
+
+Where consent is the applicable and required basis for a processing purpose:
+- Present a clear purpose-specific choice and the relevant notice/policy version.
+- Keep optional purposes separate; do not preselect an affirmative choice where explicit consent is required.
+- Support accept, reject, customize, save, change and withdraw actions as applicable to the jurisdiction and purpose.
+- Do not condition essential account security or transactional service functionality on optional consent.
+- Record the choice through the append-only consent event model defined in TDOC-02.
+- Do not permit an administrator or support operator to grant optional consent on the user's behalf.
+- Apply withdrawal to future processing that depends on the consent, subject to legally reviewed exceptions.
+- Trigger idempotent downstream suppression/update tasks for affected processors and optional communication workflows.
+- Record task outcomes and failures without placing sensitive consent payloads in logs.
+- Preserve evidence that a choice/withdrawal occurred for the approved retention period; withdrawal is not represented as erasure of every record previously lawfully processed.
+- Require a new choice only when a material notice/purpose change or jurisdiction rule requires it; do not silently migrate a prior choice to a new purpose.
+
+Policy/terms acknowledgement is a separate record from optional consent. It must identify the subject, exact policy version, action, UTC timestamp and collection channel. Acknowledgement must not be interpreted as consent to unrelated optional processing.
+
+**Cross-document responsibilities**
+- TDOC-02: logical consent-event and policy-acknowledgement data model, integrity and access constraints.
+- TDOC-03: account identity, authorization, user-facing change/withdrawal authorization and security requirements.
+- TDOC-09: notification preferences, channel suppression and delivery behavior; these do not replace consent evidence.
+- TDOC-12: authenticated API contracts, validation, idempotency and safe errors.
+- TDOC-13: tests for affirmative/negative choices, withdrawal, stale updates, duplicate submissions, processor-task failure and access isolation.
+- Privacy governance: purpose catalogue, lawful-basis assessment, jurisdiction rules, retention and processor register; qualified legal review is required.
+
+**Unresolved:** exact purpose catalogue, applicable legal basis by purpose/jurisdiction, consent UI wording, evidence retention, processor propagation timeframe, cookie/analytics implementation and policy re-acceptance triggers. No legal basis, numeric deadline or jurisdictional rule is invented by this specification.
+
 ---
 
 ## 20. Cross-document contracts and ownership
