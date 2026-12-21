@@ -364,6 +364,70 @@ No numeric queue, performance, retention, or retry values are approved by this d
 - `docs/CONSISTENCY_REVIEW/CR-037_FINAL_CROSS_CHECK_REPORT.md` — CR-021–CR-036 and consolidated architecture.
 - Owner decisions OD-01 = A, OD-02 = C, OD-03 = A, OD-08 = A; OD-07 = B for phase-gated documentation.
 
+### 13. Privacy consent and policy-acceptance records — proposed logical model
+
+Consent must not be treated as a universal legal basis for all account/service processing. Record a user's choice only for purposes where consent is the applicable and required basis. Essential service processing, contract necessity, legal obligations and other lawful bases must not be mislabeled as consent. Notification delivery preferences are separate from legal consent.
+
+The logical model must distinguish the controlled purpose/notice catalogue from immutable user-choice evidence:
+
+**Consent purpose catalogue (logical entity; final physical name open)**
+- Stable purpose code and human-readable purpose description.
+- Purpose category and whether the purpose is optional.
+- Jurisdiction/eligibility scope where the rule differs.
+- Applicable notice/policy version reference.
+- Whether affirmative consent is required before processing.
+- Owning module and accountable policy owner.
+- Effective-from / effective-to timestamps and active state.
+- Version/change history; do not overwrite historical purpose definitions in place.
+
+**Consent choice events (append-only logical entity)**
+- Unique event ID and subject/profile reference.
+- Stable purpose code and purpose-catalogue version.
+- Choice/action: GRANTED, REFUSED, WITHDRAWN or RECONFIRMED (final enum to be reviewed).
+- UTC event timestamp.
+- Notice/policy version shown to the user.
+- Collection channel/source and application context/version.
+- Jurisdiction reference only where required and justified.
+- Correlation/request ID and minimal evidence reference sufficient to demonstrate the choice.
+- Actor/source classification; a staff actor must not be able to grant optional consent on a user's behalf.
+- No raw identity documents, passwords, OTPs, access tokens, refresh tokens or unnecessary personal data.
+
+**Policy acknowledgement records** must be logically distinct from optional-consent events. They record the relevant policy/terms version, acknowledgement action, timestamp, channel and subject reference. Acknowledgement does not imply consent to unrelated optional purposes.
+
+**Current consent state** may be derived from the append-only events or maintained as a rebuildable projection. If a projection is stored, it must reference the latest authoritative event and must not replace the immutable history. Withdrawal must remain provable after the current state changes.
+
+**Integrity and access requirements**
+- Enforce uniqueness/idempotency for repeated submissions using a stable request/event key.
+- Prevent a stale client from overwriting a newer choice.
+- Restrict read access to the subject and specifically authorized privacy/operations roles.
+- Audit privileged access and policy-catalogue changes.
+- Do not place detailed consent evidence in general application logs.
+- Define foreign-key deletion/anonymization behavior with TDOC-03 and the approved retention/legal-hold policy.
+- Keep consent and policy-acknowledgement records separate from notification channel/frequency preferences in TDOC-09.
+
+This is a logical design requirement, not final SQL. Exact physical table names, enums, retention periods, evidence granularity and jurisdiction rules remain OPEN for the privacy/legal design review.
+
+### 14. Cross-domain retention register — required logical contract
+
+A controlled retention register must be maintained for each personal-data and sensitive-operational-data category before the relevant production processing begins. The register is a governance artifact; it does not require a generic retention-duration column to be added mechanically to every database table.
+
+Each register entry must identify:
+- stable category/record ID and canonical owning module;
+- data category, classification and data subjects affected;
+- processing purpose and applicable lawful basis/consent reference;
+- systems, tables, object stores, caches, indexes, backups, jobs and processors that hold or derive the data;
+- retention trigger (for example, account closure, event creation, contract end or case closure);
+- approved duration or event-based review rule, with legal reviewer/status where applicable;
+- legal-hold or other lawful-retention exception and its authorized scope;
+- disposition method (delete, anonymize, aggregate, archive or restrict);
+- propagation requirements to processors, backups, caches, search projections and exports;
+- verification evidence, failure/alert behavior and responsible operational role;
+- policy version, approval date, effective date and next review date.
+
+No duration is inferred by this schema draft. Until a category has an approved retention entry, the system must not invent a silent expiry period; the relevant processing owner must resolve the lifecycle before production use. Any lawful retention exception must be narrowly scoped, access-restricted, reviewed and audited.
+
+**Ownership boundary:** domain TDOCs define the data they create and consume; the cross-domain privacy governance artifact maintains the consolidated register; TDOC-10 specifies storage-object enforcement; TDOC-14 specifies backup/restore reconciliation; TDOC-03 specifies account-state and user-request authorization. A single authoritative retention-register owner and artifact location must be confirmed before G2.
+
 ---
 
 **END — TDOC-02 WORKING DRAFT**
