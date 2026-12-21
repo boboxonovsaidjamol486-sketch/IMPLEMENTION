@@ -1250,11 +1250,11 @@ Source/destination evidence re-fetched:
 
 The first security semantic verification pass compared preserved security-source requirements with canonical architecture, deployment, authentication, API and testing drafts.
 
-- **SEC-01 — Cloudflare edge products/features and plan availability: PARTIAL.** TDOC-01 §§3–4 assigns Cloudflare DNS/CDN/edge security and requires actual topology/provider verification; TDOC-14 §§3.4/5 requires origin/proxy verification and prohibits assuming origin protection is deployed. Security Configuration Register §4 now records required capability checks and current public-documentation references. Missing: actual account/zone plan and add-ons, entitlements/quotas, logging/alert retention, support tier, origin configuration and Staging evidence.
-- **SEC-02 — Numeric endpoint rate limits, bursts and lockout policy: PARTIAL.** TDOC-01/03 define security boundaries; TDOC-12 §11 requires layered edge/application limits and leaves numeric values open for threat/load validation; TDOC-13 requires auth/API/abuse tests. Security Configuration Register §5 now defines endpoint classes, dimensions, false-positive constraints and required evidence. Missing: numeric per-route limits, burst/lockout values, shared-network recovery policy, escalation, monitoring thresholds and executed abuse/load tests.
-- **SEC-03 — MFA freshness/re-authentication windows: PARTIAL.** TDOC-03 §§8/14 defines role-based MFA and sensitive-action re-authentication but leaves risk-based freshness open; TDOC-13 requires MFA/recovery/privileged-action tests. Security Configuration Register §6 now defines action classes and verification requirements. Missing: approved action-to-risk matrix, exact freshness windows, accepted factors/fallback, provider metadata, re-challenge and recovery rules, owner and test evidence.
+- **SEC-01 — Cloudflare edge products/features and plan availability: PARTIAL.** TDOC-01 §§3–4 assigns Cloudflare DNS/CDN/edge security and requires actual topology/provider verification; TDOC-14 §§3.4/5 requires origin/proxy verification and prohibits assuming origin protection is deployed. Security Configuration Register §6 now records required capability checks and current public-documentation references. Missing: actual account/zone plan and add-ons, entitlements/quotas, logging/alert retention, support tier, origin configuration and Staging evidence.
+- **SEC-02 — Numeric endpoint rate limits, bursts and lockout policy: PARTIAL.** TDOC-01/03 define security boundaries; TDOC-12 §11 requires layered edge/application limits and leaves numeric values open for threat/load validation; TDOC-13 requires auth/API/abuse tests. Security Configuration Register §7 now defines endpoint classes, dimensions, false-positive constraints and required evidence. Missing: numeric per-route limits, burst/lockout values, shared-network recovery policy, escalation, monitoring thresholds and executed abuse/load tests.
+- **SEC-03 — MFA freshness/re-authentication windows: PARTIAL.** TDOC-03 §§8/14 defines role-based MFA and sensitive-action re-authentication but leaves risk-based freshness open; TDOC-13 requires MFA/recovery/privileged-action tests. Security Configuration Register §8 now defines action classes and verification requirements. Missing: approved action-to-risk matrix, exact freshness windows, accepted factors/fallback, provider metadata, re-challenge and recovery rules, owner and test evidence.
 
-Security Configuration Register §4–6 now contains edge capability/plan verification, endpoint abuse/rate-limit matrix and MFA freshness/step-up policy profiles.
+Security Configuration Register §6–8 now contains edge capability/plan verification, endpoint abuse/rate-limit matrix and MFA freshness/step-up policy profiles.
 
 Verified Security Configuration Register blob SHA: `f99ea76eeaccd5e2493af3d2c8863c571dd13019`; commit `bce45c68ce21a8429ba764f06dd233d5e3b94692`.
 
@@ -1274,7 +1274,7 @@ The public documentation is a planning reference only; it does not prove the pro
 ## 48. Security semantic verification — SEC-04 to SEC-18
 
 The preserved security source and current canonical destinations were semantically inspected for the remaining 15 security issues. The work is recorded in:
-- Security Configuration Register §§7–21 — control contracts, required evidence and unresolved decisions for SEC-04–SEC-18.
+- Security Configuration Register §9–23 — control contracts, required evidence and unresolved decisions for SEC-04–SEC-18.
 - M1 Privacy & Security Clause-Level Traceability Audit §§26–28 — issue-by-issue semantic findings and gaps.
 
 ### Verified artifacts
@@ -1284,7 +1284,7 @@ The preserved security source and current canonical destinations were semantical
   - 400 lines; contains SEC-04–SEC-18 profiles in §§7–21.
   - Commit: `ecffd1b1e60fc5da612f9699f4daacea7d1640b7`
 - **Privacy & Security Clause-Level Traceability Audit:** `docs/TECHNICAL_READINESS/M1_PRIVACY_SECURITY_CLAUSE_TRACEABILITY_AUDIT.md`
-  - Verified blob SHA: `184093f857dd61c4ed3fb2051a53704126cd2183`
+  - Verified blob SHA: `aef1532681a3443c34dea0622d4095d4caddd190`
   - 458 lines; semantic passes 2–4 in §§26–28 and consolidated status in §29.
   - Commit: `f432075bc0e711deb34c26adf8d0c9916b6aa697`
 - **Preserved security source:** `docs/TECHNICAL_DOCUMENTATION/11_SECURITY_ARCHITECTURE_THREAT_MODEL_AND_SECURITY_CONTROLS_SPECIFICATION.md`
@@ -1426,7 +1426,7 @@ The current clause-level audit was re-fetched from the working branch and its co
 - Security: SEC-01–SEC-18, **18/18 semantically inspected**; 0 FULL, 18 PARTIAL, 0 GAP, 0 CLOSED.
 - Combined: **38/38 tracked issues semantically inspected**; 0 FULL, 38 PARTIAL, 0 GAP, 0 CLOSED.
 
-The current audit records privacy passes in §§18–24 and security passes in §§25–29. Security Configuration Register §§4–21 contains the control/evidence profiles for SEC-01–SEC-18. The audit's current verified blob SHA is `184093f857dd61c4ed3fb2051a53704126cd2183`; the preserved historical security source remains `41d76ad0f71b699dc4d418dd2600dc25807a04ce`.
+The current audit records privacy passes in §§18–24 and security passes in §§25–29. Security Configuration Register §6–23 contains the control/evidence profiles for SEC-01–SEC-18. The audit's current verified blob SHA is `aef1532681a3443c34dea0622d4095d4caddd190`; the preserved historical security source remains `41d76ad0f71b699dc4d418dd2600dc25807a04ce`.
 
 **Interpretation:** issue-level semantic inspection is complete, but requirement closure is not. PARTIAL means a canonical requirement or governance profile exists while one or more approvals, operational decisions, provider evidence, named ownership, implementation details or executable verification artifacts remain outstanding. No issue is closed, and neither historical source draft may be retired.
 
@@ -1471,3 +1471,29 @@ The document was corrected without changing the substantive requirements:
 - Re-fetch confirmed Sections 1–14 are in order, the END marker is last, and no malformed entity-list code spans remain.
 
 This is a documentation-structure correction only. TDOC-02 remains Draft / NOT APPROVED FOR IMPLEMENTATION. No schema SQL, migration, RLS policy, production database or runtime behavior was changed.
+
+## 54. Security Configuration Register numbering, scope and cross-reference correction
+
+A structural audit found that the Security Configuration Register had two competing numbering sequences: its original Sections 1–5 and the appended SEC-01–SEC-18 profiles, which restarted at Section 4. Its original END marker also appeared before the appended profiles. The document metadata described only the original secret/header scope despite the expanded security-control content.
+
+### Corrections
+
+- Preserved the original Sections 1–5.
+- Renumbered SEC-01–SEC-18 profiles consecutively as Sections 6–23.
+- Renumbered the consolidated SEC-04–SEC-18 disposition as Section 24.
+- Moved the END marker to the actual end of the register.
+- Updated the register scope description and advanced its working-draft version to 0.2.
+- Updated cross-references in the Privacy/Security Traceability Audit and this reconciliation register to match the new section numbers.
+
+### Current verified artifacts
+
+- Security Configuration Register: `docs/TECHNICAL_READINESS/SECURITY_CONFIGURATION_REGISTER.md`
+  - Current fetched blob SHA: `66aef7fe1049d60bd8ca5e76d2294dc957275ee9`
+  - Update commit: `758d2dd33f9f707e2033b7623ee113fc13d715c9`
+- Privacy/Security Traceability Audit:
+  - Current fetched blob SHA: `aef1532681a3443c34dea0622d4095d4caddd190`
+  - Update commit: `d9a0f99480dd29a3ea2c53148549ea607d58d357`
+
+The numbering correction does not change any SEC issue disposition: SEC-01–SEC-18 remain PARTIAL/OPEN. No secret value, security configuration, provider, production control, migration or runtime code was added or activated. The register remains Draft / NOT APPROVED.
+
+**Disposition:** structural numbering and cross-reference correction recorded; implementation and evidence dependencies remain open.
