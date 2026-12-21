@@ -1190,3 +1190,31 @@ Source/destination evidence re-fetched:
 - TDOC-09: `1d9b333173656c01e8845e3970aae83dccfd5b7e`.
 
 **Pass 5 result:** 3 issues inspected; 0 FULL; 3 PARTIAL; 0 GAP; 0 CLOSED. No retention period, provider/region, transfer mechanism, legal basis, hold authority or measured recovery result was invented. No provider activation, production configuration, restore test, PR or merge was performed.
+
+
+## 45. Privacy semantic verification — PRIV-16 to PRIV-18
+
+A sixth semantic verification pass compared the preserved privacy source clauses with the current canonical consent, authentication, search/personalization, support-dashboard and testing requirements.
+
+- **PRIV-16 — Consent categories and cookie/analytics behavior by jurisdiction: PARTIAL.** TDOC-02 §13 defines the logical purpose catalogue and append-only choice events; TDOC-03 §19.4 defines withdrawal propagation; TDOC-08 protects private history/interests and permits personalization-source controls; TDOC-11 defines analytics presentation. Missing: approved purpose/legal-basis catalogue, launch-jurisdiction matrix, actual cookie/SDK/pixel inventory, providers/regions, lifetimes, consent UI, re-prompt policy and jurisdiction-reviewed tests.
+- **PRIV-17 — Data protection request support channel and operational ownership: PARTIAL.** TDOC-11 §§11.1–11.2 defines ordinary private support tickets and assignments; TDOC-03 defines identity and deletion authorization; TDOC-02 requires responsible operational-role metadata; TDOC-13 requires support and cross-user isolation tests. Missing: dedicated privacy request intake, verified public contact channel, designated privacy owner/deputies, representative verification, rights-by-jurisdiction catalogue, response deadlines/extensions, appeal route and domain response contracts.
+- **PRIV-18 — Exact anonymization method for each retained shared-data category: PARTIAL.** TDOC-03 defines terminal account deletion; TDOC-04/05 define content lifecycle and provenance; TDOC-07 owns community dependencies; TDOC-08 protects search/history/interests; TDOC-10/14 define object and restore propagation. Missing: approved per-category transformations for profiles, authored content, comments, reactions, Collections, history/interests, analytics, support/moderation, billing, audit and aggregates; field-level data map; linkage-key design; re-identification threshold; method/legal approval and executed validation evidence.
+
+The Privacy Data Retention Register §3.5 now contains:
+- PRIV-DATA-017A — consent categories, cookie and analytics behavior;
+- PRIV-DATA-018A — data-protection request intake and operational ownership;
+- PRIV-DATA-019A — data-category-specific anonymization and re-identification assessment.
+
+Verified register blob SHA: `6ef24e6bf23f1c459f394537eea60d2dc9e2982e`; commit `4b2b983ab5871b024f9bcfd86cc5433141b3c9a0`.
+
+The clause-level audit §23 records pass 6. Verified audit blob SHA: `5ffa81f78aea3b33d9e2248d46153c3af45399b8`; commit `158fd09ae9164445b7cd243bae174ef22b1efc4a`.
+
+Source/destination evidence re-fetched:
+- Historical privacy source: `d5d14011271df2a3b02c43a4a260959d70421ad6`.
+- TDOC-02: `4e12cc24e5e01ec9ad01b4d0b960980405d53202`.
+- TDOC-03: `0c7ecabe782ac059345deb580df22cb6909a3617`.
+- TDOC-08: `7327744f4ab89b3dce4df36d0933aafbc991e7d1`.
+- TDOC-11: `f46eb6a07a55721c204de86426a5ef12ff8e128b`.
+- TDOC-13: `1685e9391c82ed03db1738572c106c509922c2a8`.
+
+**Pass 6 result:** 3 issues inspected; 0 FULL; 3 PARTIAL; 0 GAP; 0 CLOSED. No jurisdictional legal conclusion, contact address, accountable role appointment, response SLA, anonymization technique or re-identification threshold was invented. Historical source drafts remain preserved. No production configuration, consent interface, support channel, migration, PR or merge was performed.
