@@ -1132,3 +1132,33 @@ Source and destination evidence re-fetched for this pass:
 - TDOC-10: `51c7d84c070eb927ab212c8c90bf702c4a1a8abf`.
 
 **Pass 3 result:** 3 issues inspected; 0 FULL; 3 PARTIAL; 0 GAP; 0 CLOSED. The three profiles are draft governance contracts only. No numeric retention period, legal basis, provider/region, attribution policy or jurisdictional interpretation was invented. Historical source drafts remain preserved; all canonical TDOCs remain Draft/not approved for implementation. No tests, production changes, migrations, provider activation, PR or merge were performed.
+
+
+## 43. Privacy semantic verification — PRIV-10 to PRIV-12
+
+A fourth semantic verification pass compared the preserved privacy source clauses with the current canonical destination drafts.
+
+- **PRIV-10 — Profile, Interest Node, Collection and activity privacy defaults: PARTIAL.** TDOC-03 field-level authorization, TDOC-04/05 publication and visibility separation, TDOC-07 moderation precedence, TDOC-08 private Discovery History/Personal Interest Graph rules, and TDOC-12 server authorization provide supporting controls. Missing: complete field/resource default matrix, minor-specific jurisdictional defaults, user-facing explanations, cross-surface projection/invalidation rules and executable tests.
+- **PRIV-11 — Supported export format, categories and download expiry: PARTIAL.** TDOC-03 defines self-export permission; TDOC-10 defines private export artifacts and secure expiry behavior; TDOC-12 routes file/export API security; TDOC-11 defines administrative export scope. Missing: approved user data categories/field mapping, final machine-readable format/schema version, exact link/package expiry, size/concurrency limits, revocation, request prioritization, deletion race behavior and executed verification evidence.
+- **PRIV-12 — Initial supported import categories and file formats: PARTIAL.** TDOC-10 defines private isolated temporary import artifacts, validation, safety checks, preview/confirmation and cleanup; TDOC-12 defines API validation; TDOC-04/05/07 own editorial/content/moderation boundaries. Missing: approved category and format catalogue, schema versions, size limits, duplicate/conflict policy, rights/ownership evidence, scanning/provider capability, API preview/error contract and executed tests for security-state/other-user-data/editorial bypass prevention.
+
+The Privacy Data Retention Register §3.3 now contains:
+- PRIV-DATA-002A — privacy controls and visibility defaults;
+- PRIV-DATA-012A — export requests and temporary export packages;
+- PRIV-DATA-013A — import requests and temporary import packages.
+
+Verified register blob SHA: `b77c7176d8be8e14527c0b9ea2661a65ff098090`; commit `a20d94f93c9f516f6703e9127b154319a48ecd7d`.
+
+The clause-level audit §21 records pass 4. Verified audit blob SHA: `012645585b4e61867efca441d6f9f053f0cd4d81`; commit `3af122b7136c4e8f508667b01af5bb9b98354890`.
+
+Source/destination evidence re-fetched:
+- Historical privacy source: `d5d14011271df2a3b02c43a4a260959d70421ad6`.
+- TDOC-03: `0c7ecabe782ac059345deb580df22cb6909a3617`.
+- TDOC-04: `11d5f50d8a0c1e0b48611ffe96e44de52eb10317`.
+- TDOC-05: `616f3cba67024cd422793381de70bdfdea28c793`.
+- TDOC-08: `7327744f4ab89b3dce4df36d0933aafbc991e7d1`.
+- TDOC-10: `51c7d84c070eb927ab212c8c90bf702c4a1a8abf`.
+- TDOC-12: `3a2a54844e911343f3112017ad061d4ca23f1f30`.
+- TDOC-13: `1685e9391c82ed03db1738572c106c509922c2a8`.
+
+**Pass 4 result:** 3 issues inspected; 0 FULL; 3 PARTIAL; 0 GAP; 0 CLOSED. No default visibility policy, legal interpretation, export/import format, expiry duration, provider or production implementation was invented. The historical source drafts remain preserved. No tests, migrations, provider activation, PR or merge were performed.
