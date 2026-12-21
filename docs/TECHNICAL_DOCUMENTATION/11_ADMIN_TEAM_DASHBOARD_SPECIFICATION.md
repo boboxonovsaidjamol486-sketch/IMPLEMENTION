@@ -595,10 +595,12 @@ Error record includes unique Error ID, category, severity, first/last observed t
 
 ### 16.3 Incident management
 
-Incident workflow:
+The dashboard incident workflow is an operational work-management projection:
 `DETECTED → INVESTIGATING → IDENTIFIED → FIXING → MONITORING → RESOLVED`.
 
-Owner can create incidents, set severity, assign team members, monitor progress, record resolution and produce reports. This is an operational incident projection; platform-wide incident response/security procedures remain governed by TDOC-01/13/14.
+This projection must not replace the platform-wide security incident lifecycle in TDOC-01/14: Detection → Triage/Classification → Containment → Investigation → Recovery → Post-Incident Review. The incident record must preserve both the operational status and the security-response phase where applicable; transitions must not imply that containment, recovery or post-incident review is complete merely because a dashboard ticket is marked RESOLVED.
+
+Owner can create incidents, set severity with rationale, assign response roles, monitor progress, record actions and resolution evidence, and produce reports. Access to restricted evidence is separately permissioned and audited. The dashboard must support evidence references and access history, not duplicate sensitive evidence into ordinary notes. Response targets, escalation windows and named on-call assignments remain open until approved in the security/operations runbook.
 
 ### 16.4 Backup and maintenance views
 
