@@ -2,7 +2,7 @@
 
 **Project:** WHAT IF LAB  
 **Document ID:** IP-008  
-**Version:** Working Draft 0.1  
+**Version:** Working Draft 0.2  
 **Status:** DRAFT — FINAL OWNER REVIEW REQUIRED; NOT YET HANDED OFF  
 **Target recipient:** Claude development agent  
 **Repository:** `boboxonovsaidjamol486-sketch/IMPLEMENTION`  
@@ -170,6 +170,25 @@ Required final record:
 
 Only after the checklist is reviewed and the Owner decision is recorded may this package be marked HANDED OFF.
 
+## 12. Preliminary cross-document review — 2026-12-21
+
+A documentation-level pre-review was performed against the current Owner Decision Register, CR-037 and TR-003. The following consistency corrections were applied to the planning set:
+
+1. Feedback and Support was explicitly represented in the MVP capability map because CR-037 lists it in the MVP scope. Its detailed workflow, permissions and operational ownership remain subject to the relevant specification and Owner review.
+2. Search delivery was clarified as staged: M2 provides the basic search slice required for core discovery; M4 completes the broader global search and filter capability.
+3. Feedback/Support operational ownership is explicitly unassigned in IP-005 rather than assumed.
+
+### Remaining pre-handoff blockers
+
+- The canonical TDOC subject/filename crosswalk remains open in the reconciliation register.
+- The current canonical TDOCs remain Draft / not approved for implementation.
+- G1/G2/G3 passage has not been established by this documentation review.
+- The first task-specific Claude assignment, scope, starting commit and authorized phase have not been recorded.
+- Final Owner review and explicit handoff decision remain required.
+- No repository setting, CI workflow, GitHub Project, environment, production service or provider capability was validated by this document review.
+
+This review is a consistency pre-check, not Owner approval, technical verification, legal review, implementation authorization or handoff.
+
 ## 11. Traceability
 
 - IP-001: MVP scope and exclusions.
@@ -183,4 +202,4 @@ Only after the checklist is reviewed and the Owner decision is recorded may this
 - TDOC-13/14: testing, deployment and recovery.
 - OD-07/OD-08: phase-gated approval and M1 Foundation scope.
 
-**END — IP-008 WORKING DRAFT 0.1 — FINAL OWNER REVIEW REQUIRED**
+**END — IP-008 WORKING DRAFT 0.2 — FINAL OWNER REVIEW REQUIRED**
