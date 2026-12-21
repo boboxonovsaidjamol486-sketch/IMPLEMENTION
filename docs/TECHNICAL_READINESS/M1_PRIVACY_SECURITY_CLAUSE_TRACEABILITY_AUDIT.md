@@ -148,3 +148,68 @@ The historical source tables contain 20 privacy issues and 18 security issues. T
 | SEC-18 | Security dashboard permissions and incident workflow schema | TDOC-03 / TDOC-11 | ROUTED — NOT VERIFIED |
 
 **Important:** This routing table is not the final issue-by-issue traceability proof. Each ID still needs exact destination-section mapping, acceptance evidence, accountable owner and closure state. Legal-review dependencies remain external. No issue is marked CLOSED.
+
+## 9. Exact canonical section routing for all source open issues
+
+This section sharpens the initial routing in §8 by naming the destination sections present in the current canonical drafts. It is a navigation/ownership map, **not semantic closure**. Every row remains **ROUTED — NOT VERIFIED** until the destination text is checked against the full source issue, the required evidence is defined and the relevant acceptance criteria pass.
+
+### 9.1 Privacy — exact destination sections
+
+| Source ID | Canonical destination section(s) | Status / verification still required |
+|---|---|---|
+| PRIV-01 | TDOC-03 §§2, 4–5, 19; TDOC-07 §16; TDOC-10 §§1–2 | ROUTED — NOT VERIFIED. Jurisdiction-specific age/assurance policy and launch legal review are not established by these general sections. |
+| PRIV-02 | TDOC-02 §§3.1–3.2, 7; TDOC-03 §§5, 19; TDOC-07 §16 | ROUTED — NOT VERIFIED. Guardian authority, evidence schema, consent lifecycle and jurisdiction-specific conditions need explicit requirements. |
+| PRIV-03 | TDOC-01 §12.3; TDOC-02 §§6–7; TDOC-10 §§2, 4, 10; TDOC-11 §17 | ROUTED — NOT VERIFIED. Build a processing-activity register that maps purpose, data, legal basis and owner; legal basis needs counsel review. |
+| PRIV-04 | TDOC-02 §§3, 6, 8–9; TDOC-03 §18; TDOC-10 §10; TDOC-14 §§9, 11 | ROUTED — NOT VERIFIED. Account/profile retention durations, triggers and deletion evidence remain unresolved. |
+| PRIV-05 | TDOC-02 §§3.4, 7, 12.3; TDOC-03 §16; TDOC-11 §17; TDOC-14 §§9, 13 | ROUTED — NOT VERIFIED. Security-log purpose, access, retention, deletion and legal-hold rules require a controlled schedule. |
+| PRIV-06 | TDOC-06 §§7, 14, 16–19; TDOC-14 §§9, 11 | ROUTED — NOT VERIFIED. Accounting/tax retention and provider-specific records need legal/accounting approval. |
+| PRIV-07 | TDOC-07 §§11, 14, 16, 19; TDOC-11 §§6, 11, 17; TDOC-14 §§9, 13 | ROUTED — NOT VERIFIED. Support/moderation evidence categories, holds, access and expiry need an approved matrix. |
+| PRIV-08 | TDOC-01 §§12–13, 15; TDOC-11 §§3, 13, 17; TDOC-14 §§9–10 | ROUTED — NOT VERIFIED. Analytics event inventory, aggregation/anonymization threshold and raw-event expiry are not approved. |
+| PRIV-09 | TDOC-03 §§18–20; TDOC-04/05 content lifecycle and provenance clauses; TDOC-07 §§5–6, 16; TDOC-10 §10 | ROUTED — NOT VERIFIED. Per-content-type treatment, attribution, tombstones and shared-data impact require product/legal review. |
+| PRIV-10 | TDOC-03 §§3–5, 19; TDOC-04 profile/content visibility; TDOC-05 graph/privacy; TDOC-08 §§3, 11, 15 | ROUTED — NOT VERIFIED. Exact default visibility and privacy controls need a consistent cross-domain matrix. |
+| PRIV-11 | TDOC-03 §§18–20; TDOC-10 §9; TDOC-12 §§13–14; TDOC-14 §11 | ROUTED — NOT VERIFIED. Export categories, format, authorization, expiry, download audit and user-facing delivery need acceptance tests. |
+| PRIV-12 | TDOC-10 §§6, 9; TDOC-12 §§6, 13; TDOC-13 §§7.6, 8 | ROUTED — NOT VERIFIED. Supported import types, malware/content validation, isolation, ownership and failure cleanup need explicit product scope. |
+| PRIV-13 | TDOC-10 §§10, 12, 15; TDOC-14 §§9–12 | ROUTED — NOT VERIFIED. Backup expiry, restore reconciliation, RPO/RTO and deleted-record handling need approved targets and restore evidence. |
+| PRIV-14 | TDOC-01 §§4, 10; TDOC-06 §6; TDOC-09 §13; TDOC-10 §11; TDOC-14 §§3, 8 | ROUTED — NOT VERIFIED. A current processor/subprocessor/region/DPA/transfer register and legal review remain required. |
+| PRIV-15 | TDOC-03 §§18–19; TDOC-07 §§11–13, 16; TDOC-10 §§10, 12; TDOC-14 §§9, 11 | ROUTED — NOT VERIFIED. Authority, scope, review cadence, access and release evidence for legal holds remain open. |
+| PRIV-16 | TDOC-01 §12.3; TDOC-03 §§19–20; TDOC-09 §§7–8, 14; TDOC-12 §14 | ROUTED — NOT VERIFIED. Cookie/analytics categories, consent choices and jurisdiction-specific behavior require legal/product decision and tests. |
+| PRIV-17 | TDOC-11 §11; TDOC-12 §§13–14; TDOC-13 §§7, 15–16 | ROUTED — NOT VERIFIED. User-facing intake, identity verification, assignment, deadlines and completion evidence need a workflow contract. |
+| PRIV-18 | TDOC-02 §§4.1–4.4, 6–7; TDOC-03 §§18–19; TDOC-04/05 content and graph lifecycle; TDOC-07 §16; TDOC-10 §10 | ROUTED — NOT VERIFIED. Re-identification risk and per-category transformations require data mapping and review; no universal anonymization method is assumed. |
+| PRIV-19 | TDOC-03 §18; TDOC-10 §§9–10, 14–15; TDOC-12 §§10, 13, 17; TDOC-13 §§8, 15 | ROUTED — NOT VERIFIED. Define precedence, idempotency, concurrency, cancellation and restore behavior with race-condition tests. |
+| PRIV-20 | TDOC-03 §§11–13, 16; TDOC-10 §§2, 10; TDOC-11 §§12, 17 | ROUTED — NOT VERIFIED. Policy version, approver permissions, effective date, user acceptance and audit history require governance design. |
+
+### 9.2 Security — exact destination sections
+
+| Source ID | Canonical destination section(s) | Status / verification still required |
+|---|---|---|
+| SEC-01 | TDOC-01 §§3–4, 10, 14; TDOC-14 §§3, 5, 14 | ROUTED — NOT VERIFIED. Validate selected Cloudflare product/plan capabilities, trusted-origin design and operational limits against current provider documentation. |
+| SEC-02 | TDOC-03 §§5, 7, 19; TDOC-12 §11; TDOC-13 §§6, 9 | ROUTED — NOT VERIFIED. Per-endpoint limits, burst behavior, lockout and false-positive recovery require threat/load testing and Owner decision. |
+| SEC-03 | TDOC-03 §§8, 14; TDOC-13 §§6, 9 | ROUTED — NOT VERIFIED. MFA freshness/re-authentication windows and factor recovery need explicit risk-based policy and tests. |
+| SEC-04 | TDOC-02 §7; TDOC-03 §15; TDOC-13 §6.3 | ROUTED — NOT VERIFIED. Final table/action/role RLS matrix and executable policy tests are not yet established. |
+| SEC-05 | TDOC-01 §§5, 7; TDOC-02 §§2–3, 7; TDOC-03 §§13–15 | ROUTED — NOT VERIFIED. Trusted context propagation, service-role boundary and central authorization pattern need a reviewed implementation design. |
+| SEC-06 | TDOC-01 §12; TDOC-12 §14; TDOC-14 §14 | ROUTED — NOT VERIFIED. Exact CSP/header values and integration-safe browser configuration need implementation and browser-level verification. |
+| SEC-07 | TDOC-01 §12.4; TDOC-10 §11; TDOC-14 §8, 14 | ROUTED — NOT VERIFIED. Secret manager, per-secret owner, access scope, rotation/revocation and exposure drill remain open. |
+| SEC-08 | TDOC-02 §§3.4, 7; TDOC-03 §16; TDOC-11 §17; TDOC-13 §§6, 9, 13 | ROUTED — NOT VERIFIED. Hash algorithm, canonical serialization, key management, verification and tamper-test evidence require explicit design. |
+| SEC-09 | TDOC-01 §13; TDOC-11 §§16–17; TDOC-14 §§10, 13 | ROUTED — NOT VERIFIED. Monitoring provider, alert taxonomy, retention, access and operational ownership are not selected/approved. |
+| SEC-10 | TDOC-01 §13.4; TDOC-11 §16.3; TDOC-14 §13.4 | ROUTED — NOT VERIFIED. Severity-to-response targets, escalation path and on-call coverage need Owner-approved operational policy. |
+| SEC-11 | TDOC-13 §§4, 9, 13–15; TDOC-14 §§4–5 | ROUTED — NOT VERIFIED. Scanner selection, thresholds, CI failure behavior, exceptions and evidence retention remain open. |
+| SEC-12 | TDOC-13 §§4, 9, 14; TDOC-14 §§4–5; CLAUDE_PROJECT_RULES | ROUTED — NOT VERIFIED. Update cadence, vulnerability SLA, exception authority and dependency provenance need explicit operational policy. |
+| SEC-13 | TDOC-01 §§3.3, 4, 14; TDOC-14 §§3, 5, 14 | ROUTED — NOT VERIFIED. Origin restriction, proxy trust, direct-origin denial and edge bypass tests need final deployment design. |
+| SEC-14 | TDOC-06 §§6.3–6.4; TDOC-09 §13.3; TDOC-12 §12; TDOC-13 §8 | ROUTED — NOT VERIFIED. Provider-specific signature verification, replay window, idempotency and negative tests must follow provider selection. |
+| SEC-15 | TDOC-10 §§6.3, 6.4, 12; TDOC-13 §§7.6, 9 | ROUTED — NOT VERIFIED. Provider capability, quarantine/failure policy and whether scanning is required for the approved MVP media scope need decision. |
+| SEC-16 | TDOC-11 §§16–17, 19; TDOC-13 §§9, 14, 17 | ROUTED — NOT VERIFIED. Public security contact, disclosure intake, response ownership and safe reporting channel need Owner/legal approval. |
+| SEC-17 | TDOC-13 §§9, 15–17; TDOC-14 §§12–15 | ROUTED — NOT VERIFIED. Review cadence, independent assessment scope, trigger criteria and budget/approval remain open. |
+| SEC-18 | TDOC-03 §§10–13, 16; TDOC-11 §§16–17, 19 | ROUTED — NOT VERIFIED. Dashboard permission matrix, incident schema, audit linkage and sensitive-action safeguards need explicit acceptance tests. |
+
+## 10. Next verification pass
+
+The next pass should close traceability at the clause level rather than merely expand routing:
+
+1. For each source ID, inspect the full source clause and each named canonical destination section.
+2. Quote or paraphrase the exact destination evidence in a compact matrix and classify FULL / PARTIAL / GAP.
+3. For PARTIAL/GAP items, create an explicit destination change proposal or identify the exact existing open-decision row that blocks closure.
+4. Attach acceptance evidence/test identifiers and an accountable role; do not invent a person's name.
+5. Re-fetch every changed file, verify blob SHA and content, and update the reconciliation register.
+6. Keep source drafts preserved until the full mapping and Owner retirement review are complete.
+
+No issue in §8–9 is marked CLOSED by this routing pass.
