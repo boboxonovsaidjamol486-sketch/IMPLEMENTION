@@ -1372,7 +1372,7 @@ A cross-document pre-review was performed against the current Owner Decision Reg
 | IP-005 | `0aa3b10f3984796edb18e22005f7371c904f97a5` | Draft 0.2 — Owner review required |
 | IP-006 | `5bf992ec890111902db886d9cd3c486ac3f09177` | Draft 0.1 — Owner review required |
 | IP-007 | `8ac2f384e8f2ba8d2812bfb3931bb9e677a8dc8a` | Draft 0.1 — Owner review required |
-| IP-008 | `772191f02e1e99fed65796d03e2f1e36b04cd8a7` | Draft 0.2 — Final Owner review required; NOT HANDED OFF |
+| IP-008 | `cc45ff1fd1570cf8d9a74951c143d725493f7f15` | Draft 0.2 — Final Owner review required; NOT HANDED OFF |
 
 ### Remaining handoff blockers
 
@@ -1391,3 +1391,27 @@ A cross-document pre-review was performed against the current Owner Decision Reg
 - All eight IP documents remain drafts. No stage gate is passed by this review.
 
 **Pre-review disposition:** consistency corrections applied; handoff readiness remains BLOCKED pending the items above and explicit Owner decision.
+
+
+## 51. Canonical TDOC path cross-check and TR-003 filename correction
+
+The current canonical technical-documentation directory was re-fetched on the working branch. All 14 expected canonical files are present, and each file's opening metadata identifies the matching TDOC ID and canonical subject. All remain Draft / not approved for implementation.
+
+The TR-003 inventory contained one filename typo: TDOC-08 was listed as `08_SEARCH_RECOMMENDATION_SPECIFICATION.md`, while the actual canonical file is `08_SEARCH_RECOMMENDATIONS_SPECIFICATION.md`. The TR-003 entry was corrected to the plural canonical filename.
+
+This closes the narrow **current canonical ID/subject/path inventory check**. It does not close the broader historical source-draft-to-canonical clause-level traceability work, requirement disposition, cross-reference normalization or Owner approval.
+
+### Current evidence
+
+- TR-003 corrected file: `docs/TECHNICAL_READINESS/TR-003_DOCUMENTATION_MIGRATION_GITHUB_ORGANIZATION_PLAN.md`
+- Current TR-003 blob SHA: `378ca0d82761d46d10a6f316977fda5e0b856e7b`
+- IP-008 updated handoff package: `docs/IMPLEMENTATION_PLANNING/IP-008_DEVELOPMENT_HANDOFF_PACKAGE.md`
+- Current IP-008 blob SHA: `cc45ff1fd1570cf8d9a74951c143d725493f7f15`
+
+### Disposition
+
+- Canonical TDOC ID/subject/path presence: VERIFIED.
+- TDOC draft approval: NOT GRANTED.
+- Historical source-to-canonical semantic traceability: OPEN.
+- M1 G2 authorization: NOT GRANTED.
+- Development handoff: NOT COMPLETED.
