@@ -502,7 +502,7 @@ Every material security incident record must be able to reference:
 
 Evidence must be restricted to authorized responders, minimized to relevant material, and protected against silent alteration. Preserve provenance and UTC timestamps; record who collected, viewed, exported or changed evidence. Do not alter canonical audit records. Sanitize logs/screenshots before external sharing. Legal holds and retention follow the approved privacy governance policy. Evidence handling must not become a reason to collect unrelated personal data.
 
-Critical/high security issues block release unless a documented exception is explicitly accepted through the approved governance process. Detailed severity definitions and release blockers are owned by TDOC-13 and the security baseline; operational runbooks and recovery actions are owned by TDOC-14. Severity response targets, on-call coverage and named operational assignments remain OPEN until approved.
+Critical and High security issues block release. They may be reclassified only when documented evidence demonstrates that the original severity assessment was incorrect or material conditions changed; a risk-acceptance exception must not waive this release blocker. Detailed severity definitions and release blockers are owned by TDOC-13 and the security baseline; operational runbooks and recovery actions are owned by TDOC-14. Severity response targets, on-call coverage and named operational assignments remain OPEN until approved.
 
 ## 14. Environment, source control and CI/CD architecture
 
