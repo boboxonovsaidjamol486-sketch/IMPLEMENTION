@@ -45,6 +45,26 @@ Each activity must have a stable ID and maintain the following fields:
 | Policy version | Version, approval/effective date and next review |
 | Status | OPEN / LEGAL_REVIEW / DESIGN / APPROVED / IMPLEMENTED / VERIFIED |
 
+
+### 2.1 Processor and international-transfer register fields
+
+Every external processor/subprocessor or recipient that handles platform data must also have a linked processor record containing:
+- processor-register ID, legal entity/provider name and service/product;
+- processing role (processor, subprocessor, independent recipient or other reviewed role);
+- data categories and processing purposes;
+- data subjects and processing operations;
+- primary processing region and all known subprocessor regions;
+- DPA/contract status, version/date and accountable review role;
+- subprocessor list, change-notice mechanism and review date;
+- international-transfer destination and approved safeguard/mechanism reference, or OPEN pending legal review;
+- security assurance and relevant audit/certification evidence where available;
+- incident/breach notification and cooperation terms;
+- data return/export, deletion confirmation and provider-exit capability;
+- retention/deletion behavior for provider backups and derived data;
+- integration owner role, last review and next review date.
+
+A provider must not be marked APPROVED solely because its API works or it is named in an architecture draft. Provider/plan eligibility, contractual terms, data location and legal transfer assessment must be verified before production data is sent. Do not invent a DPA, certification, region or transfer safeguard.
+
 ## 3. Initial processing inventory
 
 This is an initial coverage inventory derived from the preserved privacy source's processing-purpose map. It is not a complete data-element inventory. All rows begin OPEN.
