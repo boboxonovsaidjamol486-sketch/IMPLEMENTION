@@ -943,3 +943,21 @@ The audit re-fetched both preserved historical source drafts and the relevant ca
 **Focused audit conclusion:** the previously recorded semantic-gap warnings are substantiated. Related principles exist across canonical drafts, but the inspected destinations do not yet provide complete operational contracts for the listed areas. The audit assigns explicit follow-up gap IDs PRIV-G01–PRIV-G05 and SEC-G01–SEC-G06. It does not assign numeric retention periods, legal bases, age thresholds, incident deadlines, risk scores or named personnel.
 
 This audit is intentionally limited; it does not complete PRIV-01–PRIV-20 / SEC-01–SEC-18 issue-by-issue mapping, does not establish full semantic coverage and does not authorize source retirement. Both historical source drafts remain preserved. All canonical documents remain Draft/not approved for implementation. No production code, migrations, provider integrations or infrastructure were changed.
+
+## 30. Consent and retention contract amendments
+
+Following the focused privacy/security audit, two canonical Drafts were amended on this branch:
+
+- TDOC-02 — Database Schema Specification: added §13 proposed logical consent/policy-acknowledgement model and §14 cross-domain retention-register contract. Verified blob SHA: `4e12cc24e5e01ec9ad01b4d0b960980405d53202`.
+- TDOC-03 — Authentication & Authorization Specification: added §19.4 consent and policy-acceptance contract, including withdrawal, downstream idempotent suppression/update tasks, staff restrictions and cross-document responsibilities. Verified blob SHA: `0c7ecabe782ac059345deb580df22cb6909a3617`.
+
+The audit artifact `M1_PRIVACY_SECURITY_CLAUSE_TRACEABILITY_AUDIT.md` was updated to reflect these amendments (verified blob SHA at the time of this register update: `fe0547ecee83b0d1213ed4077f1e01d958a712b9`). Consent evidence and withdrawal remain PARTIAL, not CLOSED: physical schema, final purpose catalogue, legal/jurisdiction rules, processor-specific contracts, retention approval and executable acceptance evidence remain open.
+
+TDOC-02 §14 clarifies the privacy ownership boundary:
+- Domain TDOCs define the data they create and consume.
+- A consolidated cross-domain privacy governance artifact must maintain the retention register; its accountable owner and canonical location must be confirmed before G2.
+- TDOC-10 specifies storage-object enforcement.
+- TDOC-14 specifies backup/restore reconciliation.
+- TDOC-03 specifies account-state and user-request authorization.
+
+No numeric retention period, legal basis, jurisdiction-specific age rule, or processor propagation deadline was selected. These changes are documentation-only; they do not authorize implementation, migration or production processing.
