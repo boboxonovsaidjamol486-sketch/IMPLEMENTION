@@ -65,7 +65,8 @@ The following is the proposed first coherent product scope. Detailed acceptance 
 | Notifications | Essential account, content, community and billing notifications through an idempotent background-job pattern | TDOC-09 |
 | Basic/Pro access | Basic and Pro entitlements, manual purchase/renewal, expiry and downgrade behavior; no auto-renewal | TDOC-06 |
 | Billing operations | Payment verification, receipts/history, refunds, discount/gift grants and reconciliation controls as provider/legal eligibility permits | TDOC-06/09/12 |
-| Owner operations | Role-scoped operational dashboards for users, content, moderation, billing/finance, audit and platform health | TDOC-11 |\n| Feedback and Support | User feedback/support intake and operational tracking within the approved PRD scope; detailed workflow and permissions must be specified before implementation | TDOC-11/12; TDOC-09 where notifications are required |
+| Owner operations | Role-scoped operational dashboards for users, content, moderation, billing/finance, audit and platform health | TDOC-11 |
+| Feedback and Support | User feedback/support intake and operational tracking within the approved PRD scope; detailed workflow and permissions must be specified before implementation | TDOC-11/12; TDOC-09 where notifications are required |
 | Security and privacy | RLS, server-side authorization, MFA for privileged roles, audit, retention, consent, abuse protection, incident readiness and secure deployment | TDOC-01/02/03/10/12/13/14 |
 | Design system | Responsive accessible UI, approved typography, tokens, component rules and illustration direction | DESIGN_SYSTEM |
 
