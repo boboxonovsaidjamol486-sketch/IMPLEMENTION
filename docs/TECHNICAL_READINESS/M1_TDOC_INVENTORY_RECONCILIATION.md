@@ -1372,7 +1372,7 @@ A cross-document pre-review was performed against the current Owner Decision Reg
 | IP-005 | `0aa3b10f3984796edb18e22005f7371c904f97a5` | Draft 0.2 — Owner review required |
 | IP-006 | `5bf992ec890111902db886d9cd3c486ac3f09177` | Draft 0.1 — Owner review required |
 | IP-007 | `8ac2f384e8f2ba8d2812bfb3931bb9e677a8dc8a` | Draft 0.1 — Owner review required |
-| IP-008 | `cc45ff1fd1570cf8d9a74951c143d725493f7f15` | Draft 0.2 — Final Owner review required; NOT HANDED OFF |
+| IP-008 | `85341a47949195e050c6fd0223dcd8bc645057fc` | Draft 0.2 — Final Owner review required; NOT HANDED OFF |
 
 ### Remaining handoff blockers
 
@@ -1399,19 +1399,52 @@ The current canonical technical-documentation directory was re-fetched on the wo
 
 The TR-003 inventory contained one filename typo: TDOC-08 was listed as `08_SEARCH_RECOMMENDATION_SPECIFICATION.md`, while the actual canonical file is `08_SEARCH_RECOMMENDATIONS_SPECIFICATION.md`. The TR-003 entry was corrected to the plural canonical filename.
 
-This closes the narrow **current canonical ID/subject/path inventory check**. It does not close the broader historical source-draft-to-canonical clause-level traceability work, requirement disposition, cross-reference normalization or Owner approval.
+This closes the narrow **current canonical ID/subject/path inventory check**. The issue-level semantic audit is now complete for all 38 tracked source issues (PRIV-01–PRIV-20 and SEC-01–SEC-18), but every issue remains PARTIAL. Broader paragraph-by-paragraph source-clause reconciliation, requirement closure, cross-reference normalization and Owner approval remain open.
 
 ### Current evidence
 
 - TR-003 corrected file: `docs/TECHNICAL_READINESS/TR-003_DOCUMENTATION_MIGRATION_GITHUB_ORGANIZATION_PLAN.md`
 - Current TR-003 blob SHA: `378ca0d82761d46d10a6f316977fda5e0b856e7b`
 - IP-008 updated handoff package: `docs/IMPLEMENTATION_PLANNING/IP-008_DEVELOPMENT_HANDOFF_PACKAGE.md`
-- Current IP-008 blob SHA: `cc45ff1fd1570cf8d9a74951c143d725493f7f15`
+- Current IP-008 blob SHA: `85341a47949195e050c6fd0223dcd8bc645057fc`
 
 ### Disposition
 
 - Canonical TDOC ID/subject/path presence: VERIFIED.
 - TDOC draft approval: NOT GRANTED.
-- Historical source-to-canonical semantic traceability: OPEN.
+- Tracked issue-level semantic verification: 38/38 inspected; 0 FULL, 38 PARTIAL, 0 CLOSED. Broader source-clause reconciliation remains OPEN.
 - M1 G2 authorization: NOT GRANTED.
 - Development handoff: NOT COMPLETED.
+
+## 52. Privacy/security issue-level semantic audit completion and handoff evidence refresh
+
+The current clause-level audit was re-fetched from the working branch and its consolidated findings were checked against the preserved source drafts and canonical destination drafts.
+
+### Issue-level semantic disposition
+
+- Privacy: PRIV-01–PRIV-20, **20/20 semantically inspected**; 0 FULL, 20 PARTIAL, 0 GAP, 0 CLOSED.
+- Security: SEC-01–SEC-18, **18/18 semantically inspected**; 0 FULL, 18 PARTIAL, 0 GAP, 0 CLOSED.
+- Combined: **38/38 tracked issues semantically inspected**; 0 FULL, 38 PARTIAL, 0 GAP, 0 CLOSED.
+
+The current audit records privacy passes in §§18–24 and security passes in §§25–29. Security Configuration Register §§4–21 contains the control/evidence profiles for SEC-01–SEC-18. The audit's current verified blob SHA is `184093f857dd61c4ed3fb2051a53704126cd2183`; the preserved historical security source remains `41d76ad0f71b699dc4d418dd2600dc25807a04ce`.
+
+**Interpretation:** issue-level semantic inspection is complete, but requirement closure is not. PARTIAL means a canonical requirement or governance profile exists while one or more approvals, operational decisions, provider evidence, named ownership, implementation details or executable verification artifacts remain outstanding. No issue is closed, and neither historical source draft may be retired.
+
+### Handoff artifact revision refresh
+
+- IP-008 current fetched blob SHA: `85341a47949195e050c6fd0223dcd8bc645057fc` (Working Draft 0.2; NOT HANDED OFF).
+- TR-003 current fetched blob SHA: `10cbd5a09373391d2395f353cfe0e106d1428023`.
+- Reconciliation §50/§51 IP-008 references were refreshed to the current fetched blob SHA.
+
+### Remaining work
+
+1. Complete broader paragraph-by-paragraph source-clause disposition beyond the 38 tracked issue IDs; preserve exclusions with explicit reasons.
+2. Reconcile remaining cross-document links and ownership references.
+3. Resolve genuine governance/provider/legal/operational dependencies through their proper approval paths.
+4. Complete final Owner review, confirm applicable stage-gate evidence, and record a task-specific Claude assignment only after explicit authorization.
+
+### Scope and safeguards
+
+Historical source drafts remain preserved. Canonical TDOCs and planning artifacts remain Draft/not approved for implementation. No PRD/CR-037 source was edited; `main` was not changed; no PR/merge, implementation, migration, provider activation, production configuration, deployment or live security test was performed.
+
+**Disposition:** tracked privacy/security issue-level semantic audit COMPLETE; all 38 issues remain PARTIAL/OPEN. Broader source-clause reconciliation and development handoff remain OPEN.
