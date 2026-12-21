@@ -51,9 +51,25 @@ The Claude prompt authorizes repository inspection and reporting only. It does n
 
 These documents define procedures and checklists. They do not claim that the full migration or repository-wide audit has been completed.
 
+
+## Implementation Planning
+
+The eight implementation-planning documents are available under [docs/IMPLEMENTATION_PLANNING](docs/IMPLEMENTATION_PLANNING/):
+
+- [IP-001 — MVP Scope & Feature Breakdown](docs/IMPLEMENTATION_PLANNING/IP-001_MVP_SCOPE_FEATURE_BREAKDOWN.md)
+- [IP-002 — Dependency Map & Implementation Order](docs/IMPLEMENTATION_PLANNING/IP-002_DEPENDENCY_MAP_IMPLEMENTATION_ORDER.md)
+- [IP-003 — Implementation Roadmap](docs/IMPLEMENTATION_PLANNING/IP-003_IMPLEMENTATION_ROADMAP.md)
+- [IP-004 — Release Plan](docs/IMPLEMENTATION_PLANNING/IP-004_RELEASE_PLAN.md)
+- [IP-005 — Team Responsibilities & Ownership](docs/IMPLEMENTATION_PLANNING/IP-005_TEAM_RESPONSIBILITIES_OWNERSHIP.md)
+- [IP-006 — GitHub Projects & Issues Structure](docs/IMPLEMENTATION_PLANNING/IP-006_GITHUB_PROJECTS_ISSUES_STRUCTURE.md)
+- [IP-007 — Definition of Done & Quality Gates](docs/IMPLEMENTATION_PLANNING/IP-007_DEFINITION_OF_DONE_QUALITY_GATES.md)
+- [IP-008 — Development Handoff Package](docs/IMPLEMENTATION_PLANNING/IP-008_DEVELOPMENT_HANDOFF_PACKAGE.md)
+
+All eight are Working Draft 0.1 and require final Owner review. IP-008 is **NOT HANDED OFF**; its presence is not an implementation authorization or stage-gate approval.
+
 ## Current Repository Scope
 
-The currently verified working branch contains the twelve PRD files, CR-037, the TR/Claude readiness records, the M1 Owner Decision Register, the TDOC inventory reconciliation, all fourteen canonical technical-documentation Drafts (TDOC-01–TDOC-14), and the two supplementary Drafts.
+The currently verified working branch contains the twelve PRD files, CR-037, the TR/Claude readiness records, the M1 Owner Decision Register, the TDOC inventory reconciliation, all eight implementation-planning Drafts (IP-001–IP-008), all fourteen canonical technical-documentation Drafts (TDOC-01–TDOC-14), and the two supplementary Drafts.
 
 The canonical technical specifications are tracked in [docs/TECHNICAL_DOCUMENTATION](docs/TECHNICAL_DOCUMENTATION/). The supplementary documents are [DESIGN_SYSTEM](docs/DESIGN_SYSTEM.md) and [CLAUDE_PROJECT_RULES](docs/CLAUDE_PROJECT_RULES.md). All sixteen documents remain Drafts and do not establish implementation approval. Requirement-level traceability, privacy/security source redistribution, cross-reference normalization, semantic verification and Owner approval remain outstanding.
 
