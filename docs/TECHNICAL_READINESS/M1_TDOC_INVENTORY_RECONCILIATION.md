@@ -1106,3 +1106,29 @@ Evidence:
 - TDOC-02 §14, TDOC-03 §18, TDOC-06 §§7–8 and TDOC-14 §§9/11 remain the relevant canonical contracts; their current Draft status is unchanged.
 
 The 30-day account-deletion cancellation period is explicitly not treated as a post-deletion data-retention duration. Historical source drafts remain preserved; no issue is closed and no production implementation is authorized.
+
+
+## 42. Privacy retention semantic verification — PRIV-07 to PRIV-09
+
+A third semantic verification pass compared the preserved privacy source issue definitions and clauses against the current canonical destination drafts.
+
+- **PRIV-07 — Support ticket and moderation evidence retention: PARTIAL.** TDOC-07 defines minimum-necessary evidence, reporter confidentiality, audited access, appeal/case dependencies and scoped retention principles; TDOC-10 defines restricted evidence-object handling and deletion propagation; TDOC-11 defines private support-ticket workflow. Missing: approved support-vs-moderation data inventory, retention classes/durations, dispute/reopen windows, hold authority/review, legal basis, processor/region, accountable roles and expiry/deletion/restore evidence.
+- **PRIV-08 — Analytics raw-event retention and anonymization threshold: PARTIAL.** Consent and analytics concepts, dashboard metrics and general privacy controls exist. Missing: complete event/property inventory, essential-vs-optional catalogue, jurisdiction-specific cookie/analytics decisions, aggregation/anonymization threshold, raw/derived retention durations, provider/region, legal-basis approvals and executable propagation/expiry evidence.
+- **PRIV-09 — Public contribution treatment after account deletion: PARTIAL.** TDOC-03 account deletion, TDOC-04 content lifecycle, TDOC-05 immutable provenance/contribution credit, TDOC-07 community dependencies and TDOC-10 storage deletion provide related contracts. Missing: approved per-content-type disposition/attribution matrix, reconciliation of contribution credit with anonymization, tombstone/identity-linkage design, shared-object dependency rules, downstream cleanup evidence and legal/licensing review.
+
+New governance profiles were added to:
+- `docs/TECHNICAL_READINESS/PRIVACY_DATA_RETENTION_REGISTER.md` §3.2 — PRIV-DATA-005A (support/moderation), PRIV-DATA-010A (analytics), PRIV-DATA-004A (public/shared contributions). Verified blob SHA: `13682af909d111c03f9a4d09bb8d6cc8c573757b`; commit `8abadd1baac4593c3fa1b929febbde5dc8cebe5f`.
+- `docs/TECHNICAL_READINESS/M1_PRIVACY_SECURITY_CLAUSE_TRACEABILITY_AUDIT.md` §20 — pass 3. Verified blob SHA: `7ac65fef2bc7ab6873556fbd08df5a072d71fe57`; commit `1c61ccab770431725810d87e596568c289853aab`.
+
+Source and destination evidence re-fetched for this pass:
+- Historical privacy source: `d5d14011271df2a3b02c43a4a260959d70421ad6`.
+- TDOC-07: `7389ad7b812a3edfc229d8b84dc5330de5a38250`.
+- TDOC-11: `f46eb6a07a55721c204de86426a5ef12ff8e128b`.
+- TDOC-01: `a58819c05f140fda356a267a43f4b9f871d1dbd9`.
+- TDOC-14: `b5986efd801c221e2c658886567f6b582997087e`.
+- TDOC-03: `0c7ecabe782ac059345deb580df22cb6909a3617`.
+- TDOC-04: `11d5f50d8a0c1e0b48611ffe96e44de52eb10317`.
+- TDOC-05: `616f3cba67024cd422793381de70bdfdea28c793`.
+- TDOC-10: `51c7d84c070eb927ab212c8c90bf702c4a1a8abf`.
+
+**Pass 3 result:** 3 issues inspected; 0 FULL; 3 PARTIAL; 0 GAP; 0 CLOSED. The three profiles are draft governance contracts only. No numeric retention period, legal basis, provider/region, attribution policy or jurisdictional interpretation was invented. Historical source drafts remain preserved; all canonical TDOCs remain Draft/not approved for implementation. No tests, production changes, migrations, provider activation, PR or merge were performed.
