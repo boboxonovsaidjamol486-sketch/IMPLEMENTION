@@ -149,3 +149,58 @@ Move to IMPLEMENTED only after the corresponding canonical TDOC implementation a
 This register is a Draft governance artifact. It contains no approved retention durations, legal bases, jurisdictional age rules, provider transfer mechanisms or named operational assignments. It does not certify legal compliance or production readiness. It does not authorize data collection, implementation, migration or deployment.
 
 **END — PRIVACY DATA RETENTION REGISTER DRAFT 0.1**
+
+
+## 3.1 Category-level lifecycle profiles — PRIV-04 to PRIV-06
+
+The following profiles refine the initial inventory into data-class-specific lifecycle contracts. They deliberately do not set numeric retention periods. Each profile remains OPEN until its legal/accounting review, exact data inventory, accountable role and verification evidence are recorded.
+
+### PRIV-DATA-001A — Account and profile data (PRIV-04)
+
+**Canonical owners:** TDOC-02 (logical records), TDOC-03 (identity/account and deletion state), TDOC-14 (recovery reconciliation).
+
+| Element | Required profile |
+|---|---|
+| In-scope records | Supabase Auth identity reference; application profile fields; account status and verification state; profile privacy settings; account lifecycle timestamps; user-controlled preferences and profile metadata. Do not include password hashes, tokens or provider-managed credentials in application records. |
+| Purpose | Account creation, authentication linkage, profile operation, user-requested account controls and lawful account administration. Each optional profile field must have its own documented purpose. |
+| Classification | At least CONFIDENTIAL for non-public profile/contact data; public profile fields remain PUBLIC only while intentionally published. Classification is field/record-specific. |
+| Retention trigger | Field-specific purpose end; account deletion request/scheduling; account anonymization completion; or another documented lifecycle event. Creation time alone is not a universal trigger. |
+| Disposition | Delete or anonymize fields no longer required; preserve only separately justified records under a documented legal/contractual exception. Do not cascade-delete shared content or other users' references without the owning domain's integrity rules. |
+| Propagation | Auth identity/session controls; profile and dependent relational records; search/recommendation projections; caches; outbox/jobs; exports; processors; backup/restore tombstones. |
+| Access | Subject self-service for eligible fields; staff access only by explicit permission and purpose. Security/admin access must be audited. |
+| Verification | Field-level deletion/anonymization report; Auth/session revocation evidence; projection/cache invalidation evidence; exception/hold linkage; restore reconciliation test. |
+| Unresolved | Exact profile-field inventory, target jurisdiction/legal basis, retention trigger and duration per field, exception scope, named accountable role, and provider-specific Auth deletion/backup behavior. |
+
+### PRIV-DATA-006A — Security logs and audit records (PRIV-05)
+
+**Canonical owners:** TDOC-01 (cross-cutting security architecture), TDOC-02 (global audit schema/integrity), TDOC-03 (authentication/security event semantics), TDOC-14 (backup/recovery).
+
+| Element | Required profile |
+|---|---|
+| In-scope records | Sanitized authentication/security events, session/security metadata, authorization-denial events, privileged-action audit events, incident references and integrity metadata. Distinguish operational/security logs from the append-only global audit stream; do not duplicate the same event as competing authorities. |
+| Purpose | Detect and investigate account compromise, abuse, unauthorized access, privileged changes and security incidents; demonstrate accountability for protected actions. |
+| Classification | RESTRICTED by default for authentication/security event detail and sensitive audit evidence; individual fields may be less restrictive only after classification review. |
+| Retention trigger | Event timestamp, incident/case lifecycle, or a documented security/audit obligation. Incident-linked preservation must be scoped to relevant records and reviewed. |
+| Disposition | Expire/delete operational logs under an approved schedule. Preserve append-only audit integrity during its approved lifecycle; ordinary application roles must not update/delete audit events. A lawful hold is narrow, time-bounded/reviewed and must not preserve unrelated records. |
+| Propagation | Logging/monitoring provider, database audit stream, incident/evidence store, backups, exports and any derived alert/analytics projection. |
+| Access | Least-privilege security/operations roles; access, search and export of restricted records are themselves auditable. Never log passwords, OTPs, tokens, secret values, full payment credentials or unnecessary personal content. |
+| Verification | Scheduled expiry/deletion test; access-control test; audit-integrity verification; hold/release test; backup restore reconciliation; evidence that logs exclude prohibited secrets. |
+| Unresolved | Separate retention classes and durations for operational logs vs immutable audit; exact event-field inventory; security/legal basis; incident hold authority and review cadence; monitoring provider/region; accountable roles; integrity/key verification procedure. |
+
+### PRIV-DATA-007A — Billing and financial records (PRIV-06)
+
+**Canonical owners:** TDOC-06 (billing/payment/refund/entitlement business state), TDOC-02 (logical schema and audit integrity), TDOC-14 (backup/recovery).
+
+| Element | Required profile |
+|---|---|
+| In-scope records | Purchase/plan/price version, payment and provider transaction references, amount/currency, discount, tax/fee data where available, refund request/calculation/result, invoice/receipt references, entitlement linkage, reconciliation and billing audit evidence. Card numbers, CVV and provider credentials are excluded. |
+| Purpose | Execute and reconcile user-initiated purchases/refunds; provide user payment history/receipts; resolve disputes; meet reviewed accounting/tax/contractual obligations. |
+| Classification | RESTRICTED for financial records and sensitive provider references; user-visible payment history is a minimized projection and does not change the source classification. |
+| Retention trigger | Transaction event, refund/dispute lifecycle, invoice issuance, contract/accounting period end or a jurisdiction-specific statutory trigger confirmed by legal/accounting review. Account deletion is not by itself authority to erase required financial evidence. |
+| Disposition | Retain only records required for the approved purpose/obligation; segregate and restrict records that must survive account deletion; delete/anonymize unnecessary account linkage when legally and technically permitted. Preserve transaction integrity and reconciliation evidence. |
+| Propagation | Billing database, global audit/outbox, provider transaction/invoice records, user receipt/export, finance reports, backups and provider-exit workflow. |
+| Access | User may view own permitted payment history/receipts; finance/Owner roles access restricted records by explicit permission. Moderator/content roles receive no general billing access. Bulk export and sensitive actions require additional verification and audit. |
+| Verification | Payment/refund reconciliation; access/RLS tests; deletion-exception test; invoice/receipt integrity; provider deletion/retention confirmation; restore reconciliation. |
+| Unresolved | Applicable statutory/accounting periods by launch jurisdiction; legal basis and required invoice fields; provider and processor regions; dispute/chargeback windows; exact data minimization/anonymization treatment; named finance/legal reviewer and accountable role. |
+
+**Cross-profile control:** A category may not be marked APPROVED by copying a duration from another category or provider default. Where one record serves multiple purposes, document each purpose and retain only the minimum record/fields for the longest independently justified obligation. Record the legal/accounting reviewer and evidence reference per affected jurisdiction.
