@@ -1021,3 +1021,15 @@ TDOC-13 §9.5 and §16 now explicitly require future-phase test coverage for con
 - Privacy/security audit updated to record this coverage; verified blob SHA: `77be8ce4ccb6afd04c474c61a8fc71d73d94cf84`.
 
 These are acceptance requirements only. No tests, CI scans, browser configuration, provider integration, secret rotation or restore exercise has been run. Test-tool selection and exact configuration values remain OPEN. All affected TDOCs remain Draft/not approved for implementation.
+
+## 35. Branch isolation check
+
+A GitHub compare of `main` against `docs/ar-01-schema-union` was performed after the latest documentation updates.
+
+- Compare status: `ahead`.
+- Working branch ahead of `main`: 77 commits.
+- Working branch behind `main`: 0 commits.
+- No merge or pull request was performed by this workstream.
+- All current edits remain on `docs/ar-01-schema-union`.
+
+This confirms the working branch has not been merged into `main) as of this check. Re-run the comparison before any future PR/merge because branch state can change.
