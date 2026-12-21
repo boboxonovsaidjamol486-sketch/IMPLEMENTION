@@ -1,8 +1,8 @@
 # WHAT IF LAB — Security Configuration Register
 
-**Status:** Working governance artifact — Draft 0.1; NOT APPROVED  
+**Status:** Working governance artifact — Draft 0.2; NOT APPROVED  
 **Branch:** `docs/ar-01-schema-union`  
-**Scope:** Secret metadata inventory and browser security-header validation register. This document must never contain secret values.
+**Scope:** Security configuration and evidence register covering secret inventory, browser security headers, edge-provider capabilities, abuse controls, authentication step-up, RLS, authorization context, audit integrity, monitoring, incident readiness, CI/security tooling, origin protection, webhooks, storage scanning and vulnerability disclosure. This document must never contain secret values.
 
 ## 1. Secret inventory — metadata only
 
@@ -105,10 +105,10 @@ Do not deploy an untested CSP that breaks authentication or compensate by adding
 
 All inventory rows and configuration controls remain OPEN. This register contains no secret values and does not approve a secret manager, provider, rotation interval, CSP directive, cookie setting or production configuration. It does not authorize implementation or deployment.
 
-**END — SECURITY CONFIGURATION REGISTER DRAFT 0.1**
 
 
-## 4. Edge security provider capability and plan verification — SEC-01
+
+## 6. Edge security provider capability and plan verification — SEC-01
 
 **Status:** OPEN — provider capability inventory only; no Cloudflare plan or production configuration is approved.
 
@@ -151,7 +151,7 @@ Official references:
 
 **Approval blockers:** actual plan/add-on inventory; origin topology; required feature set; provider limits; logging/alert access; test evidence; accountable operator. Do not claim the platform is protected merely because DNS is proxied or Turnstile is displayed in the UI.
 
-## 5. Endpoint abuse and rate-limit decision matrix — SEC-02
+## 7. Endpoint abuse and rate-limit decision matrix — SEC-02
 
 **Status:** OPEN — policy structure defined; numeric thresholds, burst allowances and lockout durations are not approved.
 
@@ -176,7 +176,7 @@ Official references:
 
 **Required evidence:** per-route matrix; load/abuse test results; false-positive and shared-network tests; account-enumeration tests; retry/idempotency behavior; alert thresholds; owner and rollback procedure.
 
-## 6. MFA freshness and sensitive-action re-authentication — SEC-03
+## 8. MFA freshness and sensitive-action re-authentication — SEC-03
 
 **Status:** OPEN — risk-based policy contract; no universal freshness timeout is approved.
 
@@ -202,7 +202,7 @@ Official references:
 **Open decisions:** exact freshness windows by action; accepted MFA factors and fallback; provider support and metadata; recovery proof; re-challenge behavior for multi-step flows; permission codes; named policy owner and approval record.
 
 
-## 7. PostgreSQL RLS policy-matrix contract — SEC-04
+## 9. PostgreSQL RLS policy-matrix contract — SEC-04
 
 **Status:** OPEN — policy design requirements are consolidated; no executable SQL or production policy is approved.
 
@@ -229,7 +229,7 @@ The policy matrix must be maintained per protected table and operation, with at 
 
 **Open decisions:** final table inventory; exact policy predicates; Supabase JWT/DB context contract; function ownership/search_path; migration reviewer and test runner; approved service-role exceptions.
 
-## 8. Central authorization and trusted database context — SEC-05
+## 10. Central authorization and trusted database context — SEC-05
 
 **Status:** OPEN — canonical decision flow is specified; implementation pattern and trusted context are not selected or tested.
 
@@ -241,7 +241,7 @@ The architecture decision must compare supported server-side patterns for passin
 
 **Open decisions:** selected context propagation pattern; trusted claims/metadata source; server-only/service-role exception inventory; cache invalidation/revocation strategy; database function conventions; code ownership and review.
 
-## 9. CSP and browser security-header policy — SEC-06
+## 11. CSP and browser security-header policy — SEC-06
 
 **Status:** OPEN — header families and validation scope are defined; exact directives and deployed evidence remain unapproved.
 
@@ -255,7 +255,7 @@ Maintain a directive register containing directive, intended source, business/te
 
 **Open decisions:** nonce/hash versus other script authorization strategy; exact source allowlist/directives; report endpoint and privacy-safe retention; HSTS max-age/includeSubDomains/preload; cookie scope/SameSite/Secure/HttpOnly values; enforcement approval.
 
-## 10. Secret manager, key ownership and rotation — SEC-07
+## 12. Secret manager, key ownership and rotation — SEC-07
 
 **Status:** OPEN — metadata inventory exists; manager, key custody and operational schedule are not selected.
 
@@ -267,7 +267,7 @@ Secrets must be environment-separated, least-privilege, unavailable to browser b
 
 **Open decisions:** manager product; key custodians and separation of duties; rotation intervals/triggers by class; KMS/HSM need; break-glass access; backup-key recovery and dual-control rules.
 
-## 11. Append-only audit integrity and verification — SEC-08
+## 13. Append-only audit integrity and verification — SEC-08
 
 **Status:** OPEN — immutable/auditable event requirements exist; cryptographic construction is not selected.
 
@@ -279,7 +279,7 @@ Do not store secrets or unnecessary personal data in the event payload. Define h
 
 **Open decisions:** hash/signature algorithm; canonical serialization standard; chain vs periodic signed checkpoints; key custody; partition and retention compatibility; verification job ownership and alert routing.
 
-## 12. Security monitoring provider, signals and retention — SEC-09
+## 14. Security monitoring provider, signals and retention — SEC-09
 
 **Status:** OPEN — monitoring requirements are routed; provider, signal catalogue and retention remain unselected.
 
@@ -291,7 +291,7 @@ Separate operational telemetry from append-only audit and restricted incident ev
 
 **Open decisions:** monitoring/SIEM provider; event sources and sampling; alert thresholds; retention periods; on-call routing; privacy/legal approval and budget.
 
-## 13. Incident severity targets and on-call coverage — SEC-10
+## 15. Incident severity targets and on-call coverage — SEC-10
 
 **Status:** OPEN — lifecycle and record contract exist; response-time objectives and staffing are not approved.
 
@@ -301,7 +301,7 @@ Define an operational severity-response matrix for Critical/High/Medium/Low with
 
 **Open decisions:** response targets by severity; operating hours; named role assignments; backup coverage; external response provider; escalation channels; review cadence.
 
-## 14. Security scanning and CI enforcement — SEC-11
+## 16. Security scanning and CI enforcement — SEC-11
 
 **Status:** OPEN — required security checks are described; tools, thresholds and enforcement workflow remain unselected.
 
@@ -313,7 +313,7 @@ Critical/High findings block release; they cannot be waived by risk acceptance. 
 
 **Open decisions:** toolchain and licensing; scan frequency; severity mapping; merge/deploy gate; exception approver; DAST environment and credentials; evidence retention.
 
-## 15. Dependency update cadence and exceptions — SEC-12
+## 17. Dependency update cadence and exceptions — SEC-12
 
 **Status:** OPEN — supply-chain governance is required; cadence and exception authority are not approved.
 
@@ -325,7 +325,7 @@ Exceptions require affected package/version, vulnerability/advisory, reason, exp
 
 **Open decisions:** exact cadence and response SLAs; advisory sources; tool/provider; package-owner roles; exception permission; EOL policy; license review scope.
 
-## 16. Production origin restriction and edge topology — SEC-13
+## 18. Production origin restriction and edge topology — SEC-13
 
 **Status:** OPEN — logical edge boundary is documented; deployed origin isolation is unverified.
 
@@ -335,7 +335,7 @@ The deployment decision must document DNS/proxy topology, Vercel origin behavior
 
 **Open decisions:** final Vercel/Cloudflare topology; origin restriction mechanism supported by selected plan; trusted proxy list; preview deployment policy; health-check exceptions; operator access and failover.
 
-## 17. Provider webhook verification and replay controls — SEC-14
+## 19. Provider webhook verification and replay controls — SEC-14
 
 **Status:** OPEN — provider-neutral contract exists; provider-specific cryptographic and freshness details remain unverified.
 
@@ -347,7 +347,7 @@ Do not invent a universal replay window or signature algorithm; use the provider
 
 **Open decisions:** final providers; per-provider signing algorithm/headers/timestamp tolerance; event allowlist; idempotency retention; retry/response contract; credential owner.
 
-## 18. Storage malware/content scanning capability — SEC-15
+## 20. Storage malware/content scanning capability — SEC-15
 
 **Status:** OPEN — safe-ingestion requirements exist; scanning provider and coverage are unverified.
 
@@ -359,7 +359,7 @@ Do not assume Supabase Storage supplies a specific malware-scanning capability w
 
 **Open decisions:** scanner/provider; supported content categories; scanning for admin-managed assets; file limits; quarantine location/access; timeout/retry; fallback and approval.
 
-## 19. Security contact and vulnerability disclosure workflow — SEC-16
+## 21. Security contact and vulnerability disclosure workflow — SEC-16
 
 **Status:** OPEN — public contact and response process are not established.
 
@@ -371,7 +371,7 @@ Do not publish an address or response promise until the channel is provisioned, 
 
 **Open decisions:** channel/address; accountable monitored role; acknowledgement/triage targets; disclosure/safe-harbor wording; legal reviewer; escalation and publication authority.
 
-## 20. Security review cadence and independent assessment — SEC-17
+## 22. Security review cadence and independent assessment — SEC-17
 
 **Status:** OPEN — review triggers exist; recurring schedule and external scope are not approved.
 
@@ -381,7 +381,7 @@ Define security review at minimum for material architecture/authentication/autho
 
 **Open decisions:** periodic cadence; internal reviewer roles; external assessor and budget; assessment timing/scope; remediation SLAs; independence/conflict rules.
 
-## 21. Security dashboard permissions and incident workflow schema — SEC-18
+## 23. Security dashboard permissions and incident workflow schema — SEC-18
 
 **Status:** OPEN — incident record contract and dashboard projection exist; complete permission/schema mapping remains unresolved.
 
@@ -393,8 +393,10 @@ Create a role-action matrix for Owner, Security/Incident Commander role (if appr
 
 **Open decisions:** incident-specific permission catalog; role assignments and deputies; schema fields/state transition ownership; evidence reference model; export authority; close/reopen approval; retention/hold permissions.
 
-## 22. SEC-04–SEC-18 consolidated disposition
+## 24. SEC-04–SEC-18 consolidated disposition
 
 All 15 issue profiles above are **PARTIAL / OPEN**. This is a substantive requirements consolidation, not implementation or closure. No RLS SQL, authorization middleware, CSP values, secret manager, cryptographic audit scheme, monitoring provider, incident rota, scanner toolchain, dependency policy, origin restriction, webhook verification code, malware scanner, public security contact or dashboard schema has been configured or deployed.
 
 The following remain explicit approval/evidence dependencies: final schema and permission catalog; provider/plan capability; environment-specific Staging tests; named accountable roles; operational staffing; legal review; tool/provider procurement; Owner-approved policy decisions.
+
+**END — SECURITY CONFIGURATION REGISTER DRAFT 0.2**
