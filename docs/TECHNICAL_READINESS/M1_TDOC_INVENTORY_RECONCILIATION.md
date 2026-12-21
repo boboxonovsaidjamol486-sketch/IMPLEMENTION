@@ -1053,3 +1053,15 @@ The Privacy Data Retention Register now includes §2.1, defining mandatory proce
 - Privacy/security audit updated to reflect the refined PRIV-14 route; verified blob SHA: `93b1d61be611466585d515a81f8a2aa46c6e5d4b`.
 
 No provider, DPA, region, transfer safeguard or legal status was approved. Actual processor entries and legal reviews remain OPEN.
+
+## 38. Privacy/security source issue-routing milestone
+
+The focused audit now maps all source open-issue IDs to proposed canonical destination sections:
+
+- PRIV-01–PRIV-20: 20/20 routed.
+- SEC-01–SEC-18: 18/18 routed.
+- Total: 38/38 routed; 0/38 closed.
+
+The audit explicitly labels each as ROUTED — NOT VERIFIED. This is complete initial routing coverage only, not semantic closure, legal approval, test evidence or implementation. The historical privacy/security source drafts remain preserved and must not be retired until clause-level verification and Owner review.
+
+Latest verified audit blob SHA: `252e70169789184553441e405562b7259e55ec7d`.
