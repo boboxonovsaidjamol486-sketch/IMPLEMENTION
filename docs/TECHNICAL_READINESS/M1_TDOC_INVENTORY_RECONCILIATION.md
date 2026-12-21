@@ -1043,3 +1043,13 @@ A cross-document inconsistency was found and corrected against the preserved sec
 - Privacy/security audit updated with the correction; verified blob SHA: `eebfc600a263a24902acfa3ac8285fac52139062`.
 
 This restores alignment with the preserved security source. It does not score or accept any risk. All affected documents remain Draft/not approved.
+
+## 37. Processor and international-transfer register refinement
+
+The Privacy Data Retention Register now includes §2.1, defining mandatory processor/subprocessor fields: legal entity/service, processing role, data categories/purposes, regions, subprocessor change notices, DPA/contract status, transfer safeguards, security assurance, incident cooperation, deletion/exit capability and review evidence.
+
+- Register path: `docs/TECHNICAL_READINESS/PRIVACY_DATA_RETENTION_REGISTER.md`
+- Verified blob SHA: `368daf4d70296d3c3b9a020e5f84c47945937900`
+- Privacy/security audit updated to reflect the refined PRIV-14 route; verified blob SHA: `93b1d61be611466585d515a81f8a2aa46c6e5d4b`.
+
+No provider, DPA, region, transfer safeguard or legal status was approved. Actual processor entries and legal reviews remain OPEN.
