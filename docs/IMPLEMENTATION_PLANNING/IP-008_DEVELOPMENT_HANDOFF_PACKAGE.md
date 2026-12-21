@@ -180,7 +180,7 @@ A documentation-level pre-review was performed against the current Owner Decisio
 
 ### Remaining pre-handoff blockers
 
-- The canonical TDOC subject/filename crosswalk remains open in the reconciliation register.
+- The 14 canonical TDOC IDs, subjects and current paths are present and structurally verified. Historical source-draft-to-canonical clause-level traceability and requirement closure remain open in the reconciliation register.
 - The current canonical TDOCs remain Draft / not approved for implementation.
 - G1/G2/G3 passage has not been established by this documentation review.
 - The first task-specific Claude assignment, scope, starting commit and authorized phase have not been recorded.
