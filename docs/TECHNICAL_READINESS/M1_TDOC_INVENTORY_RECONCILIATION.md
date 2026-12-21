@@ -1032,4 +1032,4 @@ A GitHub compare of `main` against `docs/ar-01-schema-union` was performed after
 - No merge or pull request was performed by this workstream.
 - All current edits remain on `docs/ar-01-schema-union`.
 
-This confirms the working branch has not been merged into `main) as of this check. Re-run the comparison before any future PR/merge because branch state can change.
+This confirms the working branch has not been merged into `main` as of this check. Re-run the comparison before any future PR/merge because branch state can change.
