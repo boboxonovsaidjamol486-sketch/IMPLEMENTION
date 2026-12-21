@@ -314,3 +314,58 @@ These profiles extend the privacy register to privacy defaults, user data export
 | Unresolved | Initial supported categories; accepted file formats and schema versions; size limits; scanning capability/provider; duplicate/conflict policy; import of user-authored content and rights evidence; retention/cleanup duration; accountable roles; API error/preview contract and acceptance evidence. |
 
 **Cross-profile rule:** Privacy controls must be enforced at the server/API and data-projection layers, not merely hidden in the UI. Export/import artifact controls do not themselves define the user's substantive data rights or the final supported product scope. No profile above is an approved policy, format, duration or implementation authorization.
+
+
+## 3.4 Category-level lifecycle profiles — PRIV-13 to PRIV-15
+
+These profiles cover backup/restore privacy reconciliation, third-party processors/international transfers and legal holds. They distinguish documented targets from verified provider capability and operational evidence. All remain OPEN.
+
+### PRIV-DATA-014A — Backups, expiry and deletion reconciliation (PRIV-13)
+
+**Canonical owners:** TDOC-14 (backup architecture, recovery targets, restore and recovery evidence); TDOC-10 (storage objects, legal holds and deletion propagation); TDOC-02 (authoritative data/audit/tombstone records); TDOC-03 (account deletion state); TDOC-08 (search/history projections); TDOC-13 (restore/privacy acceptance evidence).
+
+| Element | Required profile |
+|---|---|
+| In-scope records | Database backups and point-in-time recovery data; storage originals/derivatives and metadata; configuration backups; backup catalog/manifest; restore points; deletion/anonymization tombstones; legal-hold references; recovery logs and test evidence. |
+| Purpose | Recover a consistent platform after accidental deletion, corruption, operator error, provider outage or disaster while preventing deleted/anonymized data, revoked consent or restricted accounts from being silently reintroduced. |
+| Classification | CONFIDENTIAL or RESTRICTED according to the backed-up dataset; backup catalogs, restore credentials and recovery evidence are access-restricted. Backups must not become ordinary query sources. |
+| Retention trigger | Backup creation and approved backup schedule; backup-set expiry; point-in-time recovery window; pre-change snapshot lifecycle; restore-test and incident-evidence lifecycle. The documented daily backup and quarterly restore-test targets require provider/configuration validation. |
+| Disposition | Expire backup sets under an approved schedule; restrict backup access; do not keep a separate proof copy indefinitely. After restore, replay authoritative deletion/anonymization tombstones, consent withdrawals and restrictions before public relaunch. Reconcile DB rows, storage objects, caches, search projections, outbox/jobs and provider state. |
+| Propagation | Supabase/database backup and PITR; storage backup/replication; configuration backup; backup catalogs; restore environment; cache/search rebuild; object metadata; providers and job queues. Restore must distinguish the backup's point-in-time from subsequent authoritative privacy events. |
+| Access | Restore privileges are separate from ordinary application/dashboard permissions. Only explicitly authorized recovery/security roles may access backups or initiate restore; access and restore actions are audited. |
+| Verification | Provider-plan capability check; backup completion/integrity monitoring; scheduled database and storage restore exercises; measured RPO/RTO; deletion/consent tombstone replay; RLS/role checks; financial/provider and Outbox reconciliation; evidence of no deleted-data resurrection before relaunch. |
+| Unresolved | Actual backup provider/plan capabilities and regions; verified PITR availability; backup/storage retention and expiry durations; cross-region strategy; encryption/key recovery; measured RPO/RTO against the PRD targets (RPO 24 hours or better; RTO 8 hours or less); restore-test schedule approval and executed evidence. |
+
+### PRIV-DATA-015A — Third-party processors, subprocessors and international transfers (PRIV-14)
+
+**Canonical owners:** TDOC-01 (provider topology and trust boundaries); TDOC-02 (data inventory and processing metadata); TDOC-06 (payment provider data and contractual interface); TDOC-09 (email/notification provider data); TDOC-10 (storage provider data and deletion); TDOC-12 (provider/API integration contracts); TDOC-14 (backup/recovery providers and operational access); qualified legal/privacy review.
+
+| Element | Required profile |
+|---|---|
+| In-scope records | Provider and legal-entity identity; service/product; processing role; data categories/purposes; data subjects; region and subprocessor locations; DPA/contract and version; transfer mechanism/safeguards; security assurance; support access; incident terms; retention/deletion/backup behavior; exit/migration and deletion confirmations; review history. |
+| Purpose | Use external services for hosting, identity, storage, email, payment, analytics, monitoring, source control and recovery only where the processing purpose, data scope, contractual terms and applicable transfer requirements have been reviewed. |
+| Classification | Provider inventory and contract metadata are INTERNAL/CONFIDENTIAL; credentials, security assessments and sensitive support-access details are RESTRICTED. Data sent to a provider retains the classification of the underlying data. |
+| Retention trigger | Provider onboarding/contract execution; material change to service, data category, purpose, region, subprocessor or terms; periodic review; incident; provider exit; deletion/return confirmation. |
+| Disposition | Do not send production personal data before required privacy/security/contract review. Minimize data shared with each provider. On exit, export required records, verify integrity, revoke credentials, request provider-held copy deletion, track backup expiry and retain only independently justified records. |
+| Propagation | Provider/subprocessor systems; support access; replicated/backup regions; webhooks and logs; data export/migration; deletion/return workflows; internal provider register and approval evidence. Include onward transfers and provider backup copies where known. |
+| Access | Only authorized Owner/legal/security/integration roles may approve or change provider processing. Secrets remain in approved server-side secret management, not this register. Provider access and material configuration changes are audited. |
+| Verification | Provider/plan eligibility and region verification; DPA/terms review; subprocessor and transfer assessment; security assurance review; incident/deletion cooperation check; data export/exit rehearsal where proportionate; provider deletion confirmation and periodic re-review. |
+| Unresolved | Actual provider selections and legal entities; current processing regions and subprocessors; DPA/contract status; applicable transfer mechanism and supplementary safeguards; support access locations; provider retention/backup/deletion capabilities; legal approval and named accountable role for each processor. |
+
+### PRIV-DATA-016A — Legal holds and retention exceptions (PRIV-15)
+
+**Canonical owners:** TDOC-03 (account lifecycle and request authorization); TDOC-07 (moderation cases, appeals and evidence); TDOC-10 (storage-object holds and enforcement); TDOC-14 (backup/restore reconciliation); TDOC-02 (record/audit integrity); qualified legal counsel and Owner governance.
+
+| Element | Required profile |
+|---|---|
+| In-scope records | Hold request and authority reference; legal/contractual basis; affected data subjects and exact record/object identifiers; purpose and scope; creation actor/time; affected deletion/retention tasks; review/expiry date; access history; modification/release decision; downstream provider/backup actions. |
+| Purpose | Pause deletion or alteration only for records that must be preserved for a documented legal, regulatory, dispute, security or contractual obligation, while allowing unrelated user-data deletion and normal retention to continue where safe and lawful. |
+| Classification | RESTRICTED by default for legal-hold rationale, affected-record mapping, privileged/legal material and access history. Do not copy privileged legal advice into general support or dashboard notes. |
+| Retention trigger | Authorized hold creation; scheduled review; material scope change; resolution/expiry of the underlying matter; release authorization; and completion of post-release deletion/retention actions. |
+| Disposition | A hold must identify exact records and prevent only the scoped deletion actions that must pause. It must not create a blanket indefinite hold. Review/renew or release according to approved authority. After release, resume the underlying retention/deletion workflow and verify downstream propagation. |
+| Propagation | Primary DB records; object storage/derivatives; moderation/support cases; exports; caches/search where applicable; providers/subprocessors; backup and restore tombstones; background jobs and dead-letter records. A hold must not silently block unrelated deletion or be lost during restore. |
+| Access | Creation, modification, review and release require explicit role authority, separation of duties where approved, reason and audit. Access to held records is need-to-know. Ordinary administrators cannot create or broaden holds by convenience. |
+| Verification | Scope-enforcement tests proving unrelated records continue through deletion; authorization and audit tests; review/expiry/release workflow tests; hold persistence through restore; provider notification/confirmation where required; post-release deletion completion evidence. |
+| Unresolved | Jurisdiction-specific legal authority and eligible grounds; authorized roles and approval thresholds; review interval and expiry policy; emergency hold procedure; scope representation/schema; conflict resolution with user requests; provider/backup hold capability; release authority and evidence; qualified legal approval. |
+
+**Cross-profile rule:** A backup, processor or legal hold is not a blanket reason to retain all user data. Each exception must be limited to identified records, purpose, authority and review/expiry, and must be reconciled across providers and restores. The PRD RPO/RTO targets and backup frequency are planning requirements until verified by actual provider configuration and executed recovery evidence.
