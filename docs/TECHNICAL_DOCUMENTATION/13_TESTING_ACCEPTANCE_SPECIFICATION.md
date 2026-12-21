@@ -408,7 +408,7 @@ Security tests must address:
 
 Security severity levels are Critical, High, Medium and Low.
 
-Unresolved Critical or High security issues block release. Exceptions require documented risk acceptance by the authorized Owner process and must not override legal or provider requirements. Vulnerability disclosure must provide a responsible reporting channel consistent with PRD Section 11.
+Unresolved Critical or High security issues block release and cannot be waived through risk acceptance. A severity may be reclassified only when documented evidence demonstrates that the original assessment was incorrect or material conditions changed, with the authorized security/Owner review recorded. Medium/Low risks may require scoped, time-bounded acceptance under the approved governance process. No risk acceptance may override legal or provider requirements. Vulnerability disclosure must provide a responsible reporting channel consistent with PRD Section 11.
 
 ### 9.4 Security evidence
 
