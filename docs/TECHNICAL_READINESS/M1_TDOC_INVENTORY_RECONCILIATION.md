@@ -996,3 +996,19 @@ The privacy/security audit was updated after the canonical amendments and this a
 - Verified blob SHA: `9f5218a48f5b6e794a2443eadeafc55dff755735`
 
 TDOC-01 §13.4, TDOC-11 §16.3 and TDOC-14 §13.4 now align the platform security lifecycle, dashboard projection and operational response/evidence requirements. These remain Drafts. Severity response targets, on-call coverage, restricted evidence-store design, chain-of-custody verification, processor communication workflow and legal-notification authority remain OPEN. No incident system or production control was deployed.
+
+## 33. Security configuration register and canonical control updates
+
+Created and verified:
+
+- Path: `docs/TECHNICAL_READINESS/SECURITY_CONFIGURATION_REGISTER.md`
+- Verified blob SHA: `68c9dd60d06039a1e521af5152ce8ca199d9a3f0`
+- Draft 0.1; 109 lines.
+
+It defines a metadata-only secret inventory, the minimum secret classes to inventory, a browser security-header validation matrix, required staging evidence and nine open configuration decisions. It must never contain secret values.
+
+Canonical updates:
+- TDOC-01 §12.5: browser security-header baseline and Staging validation requirements; verified blob SHA `84e896a57869f5273043c6e97c852ca3c33a2e55`.
+- TDOC-14 §8.3: secret inventory/lifecycle metadata contract; verified blob SHA `b5986efd801c221e2c658886567f6b582997087e`.
+
+The clause-level audit was updated (verified blob SHA `f4f1510c9c283785aee51aa8f767ecb1a84c4865`). Browser header and secret lifecycle clauses remain PARTIAL: exact CSP/HSTS/cookie values, secret manager, rotation intervals, key ownership/recovery, break-glass procedure and staging/rotation evidence are still OPEN. No production secret, browser header or infrastructure configuration was changed.
