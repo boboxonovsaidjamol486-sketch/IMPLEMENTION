@@ -505,11 +505,27 @@ Error records should include unique ID, timestamp, environment, module/service, 
 
 Owner alerts must cover production downtime, critical API errors, database failures, failed/overdue backups, payment outages, queue failures and storage availability problems. Alert thresholds and escalation windows require operational review.
 
-### 13.4 Incident lifecycle
+### 13.4 Incident lifecycle and operational evidence
 
-Detection → Classification → Containment → Investigation → Recovery → Post-incident Review.
+The platform-wide lifecycle is Detection → Triage/Classification → Containment → Investigation → Recovery → Post-incident Review.
 
-Incident severity and response authority align with PRD Section 11 and security operations. All material production changes and recovery actions are audited.
+For a suspected security incident, responders must:
+1. identify the affected asset, service and trust boundary;
+2. classify severity and immediate user impact using the approved security model;
+3. contain exposure using authorized procedures;
+4. preserve relevant evidence with restricted access and provenance;
+5. revoke/rotate affected credentials where indicated;
+6. restrict compromised accounts/services where justified;
+7. assess confidentiality, integrity and availability impact;
+8. identify affected users, providers and jurisdictions where possible;
+9. restore secure operation and verify recovery;
+10. record corrective actions, accountable roles, target dates and closure evidence.
+
+Material response and recovery actions must be audited. Incident records must reference the unique incident ID, timestamps, affected services/data classes, severity rationale, response role, containment/recovery actions, evidence references, communication/legal assessment state and post-incident review. Do not store secrets, raw credentials or unnecessary personal data in incident notes.
+
+Evidence must be access-restricted, minimized, provenance-preserving and protected against silent alteration. Record collection, access, export and change history. Do not alter canonical audit records. Sanitize screenshots/logs before external sharing. Apply legal holds and retention only under the approved privacy governance process.
+
+Critical incidents trigger Owner notification and appropriate escalation. Applicable user/provider/regulatory notification duties must be assessed with qualified counsel; no universal deadline is invented. Severity response targets, escalation windows, on-call coverage and named assignments remain OPEN pending Owner-approved operations policy.
 
 ### 13.5 Maintenance mode
 
