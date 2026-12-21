@@ -450,6 +450,22 @@ The platform must apply data minimization, public/private separation, consent an
 
 Never commit or expose Supabase service-role keys, payment secrets, email credentials, signing keys, deployment tokens or other secrets. Do not include secrets in logs, analytics, error reports, client bundles or issue comments. Rotation and incident response must be documented.
 
+
+### 12.5 Browser security baseline
+
+The browser-facing deployment must define and validate, at minimum:
+- Content-Security-Policy (CSP), with explicit source directives for required scripts, styles, connections, images, fonts, frames, base URI and form actions;
+- Strict-Transport-Security (HSTS), after domain/subdomain readiness is confirmed;
+- frame-ancestors or equivalent clickjacking protection;
+- X-Content-Type-Options;
+- Referrer-Policy;
+- Permissions-Policy;
+- Secure, HttpOnly and SameSite cookie attributes for cookies actually used.
+
+Exact directives/values must be validated against the final frontend, Supabase Auth, Google OAuth callbacks, email verification/recovery links, payment checkout/return flows, Cloudflare proxy behavior and required third-party assets. Do not use broad wildcard sources or unsafe directives merely to silence browser errors. Test in Staging, record the response-header evidence and verify critical user journeys before production. CSP reporting endpoints and report-data retention require privacy review.
+
+The detailed header-by-header evidence checklist is maintained in the Security Configuration Register under Technical Readiness. This architecture requirement does not approve any exact header value.
+
 ## 13. Observability, audit and incident architecture
 
 ### 13.1 Structured observability
