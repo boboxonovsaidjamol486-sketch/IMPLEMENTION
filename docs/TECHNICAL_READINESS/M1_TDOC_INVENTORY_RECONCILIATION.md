@@ -961,3 +961,22 @@ TDOC-02 §14 clarifies the privacy ownership boundary:
 - TDOC-03 specifies account-state and user-request authorization.
 
 No numeric retention period, legal basis, jurisdiction-specific age rule, or processor propagation deadline was selected. These changes are documentation-only; they do not authorize implementation, migration or production processing.
+
+## 31. Consolidated privacy processing and retention register created
+
+Created and re-fetched the working governance artifact:
+
+- Path: `docs/TECHNICAL_READINESS/PRIVACY_DATA_RETENTION_REGISTER.md`
+- Verified blob SHA: `c976ea99f14f6d955cc295092c37dd3ee464a391`
+- 132 lines; Draft 0.1.
+
+The register establishes:
+- required metadata for each processing activity and retention entry;
+- an initial 11-category processing inventory derived from the preserved privacy source;
+- explicit fields for purpose, data category/classification, canonical owner, systems, processors/regions, legal basis, consent, retention trigger/duration, legal holds, disposition, propagation, verification and accountability;
+- cross-system deletion/restore reconciliation requirements;
+- an approval/evidence workflow and ten open governance decisions (PDR-01–PDR-10).
+
+All initial rows remain OPEN. No retention duration, lawful basis, age rule, transfer mechanism or provider capability was invented. PDR-01 (accountable owner and canonical location) is explicitly OPEN and must be resolved before G2. The register is a readiness governance artifact, not a new canonical TDOC and not an implementation authorization.
+
+The register does not replace the 14 canonical TDOCs or the two supplementary documents. The canonical inventory remains 14 TDOC Drafts + 2 supplementary Drafts; this is an additional readiness artifact.
