@@ -2,7 +2,7 @@
 
 **Project:** WHAT IF LAB  
 **Document ID:** IP-001  
-**Version:** Working Draft 0.1  
+**Version:** Working Draft 0.2  
 **Status:** DRAFT — OWNER REVIEW REQUIRED  
 **Branch:** `docs/ar-01-schema-union`  
 **Authority:** CR-037 approved PRD baseline; M1 Owner Decision Register OD-01–OD-08; canonical TDOC-01–TDOC-14 (all currently Draft)  
@@ -65,7 +65,7 @@ The following is the proposed first coherent product scope. Detailed acceptance 
 | Notifications | Essential account, content, community and billing notifications through an idempotent background-job pattern | TDOC-09 |
 | Basic/Pro access | Basic and Pro entitlements, manual purchase/renewal, expiry and downgrade behavior; no auto-renewal | TDOC-06 |
 | Billing operations | Payment verification, receipts/history, refunds, discount/gift grants and reconciliation controls as provider/legal eligibility permits | TDOC-06/09/12 |
-| Owner operations | Role-scoped operational dashboards for users, content, moderation, billing/finance, audit and platform health | TDOC-11 |
+| Owner operations | Role-scoped operational dashboards for users, content, moderation, billing/finance, audit and platform health | TDOC-11 |\n| Feedback and Support | User feedback/support intake and operational tracking within the approved PRD scope; detailed workflow and permissions must be specified before implementation | TDOC-11/12; TDOC-09 where notifications are required |
 | Security and privacy | RLS, server-side authorization, MFA for privileged roles, audit, retention, consent, abuse protection, incident readiness and secure deployment | TDOC-01/02/03/10/12/13/14 |
 | Design system | Responsive accessible UI, approved typography, tokens, component rules and illustration direction | DESIGN_SYSTEM |
 
@@ -197,4 +197,4 @@ The following are intentionally not decided by IP-001:
 - G1/G2/G3: not claimed as passed.
 - No code, database migration, provider activation, deployment or production configuration is authorized by this document.
 
-**END — IP-001 WORKING DRAFT 0.1**
+**END — IP-001 WORKING DRAFT 0.2**
