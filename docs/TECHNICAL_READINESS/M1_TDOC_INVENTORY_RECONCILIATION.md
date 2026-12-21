@@ -1244,3 +1244,28 @@ Source/destination evidence re-fetched:
 - TDOC-13: `1685e9391c82ed03db1738572c106c509922c2a8`.
 
 **Pass 7 result:** 2 issues inspected; 0 FULL; 2 PARTIAL; 0 GAP; 0 CLOSED. All PRIV-01–PRIV-20 have now received a semantic review pass; none is marked CLOSED. The 20 issues are still PARTIAL and require decisions, legal/provider evidence, operational ownership or executable tests. Historical source drafts remain preserved. No production configuration, migration, PR or merge was performed.
+
+
+## 47. Security semantic verification — SEC-01 to SEC-03
+
+The first security semantic verification pass compared preserved security-source requirements with canonical architecture, deployment, authentication, API and testing drafts.
+
+- **SEC-01 — Cloudflare edge products/features and plan availability: PARTIAL.** TDOC-01 §§3–4 assigns Cloudflare DNS/CDN/edge security and requires actual topology/provider verification; TDOC-14 §§3.4/5 requires origin/proxy verification and prohibits assuming origin protection is deployed. Security Configuration Register §4 now records required capability checks and current public-documentation references. Missing: actual account/zone plan and add-ons, entitlements/quotas, logging/alert retention, support tier, origin configuration and Staging evidence.
+- **SEC-02 — Numeric endpoint rate limits, bursts and lockout policy: PARTIAL.** TDOC-01/03 define security boundaries; TDOC-12 §11 requires layered edge/application limits and leaves numeric values open for threat/load validation; TDOC-13 requires auth/API/abuse tests. Security Configuration Register §5 now defines endpoint classes, dimensions, false-positive constraints and required evidence. Missing: numeric per-route limits, burst/lockout values, shared-network recovery policy, escalation, monitoring thresholds and executed abuse/load tests.
+- **SEC-03 — MFA freshness/re-authentication windows: PARTIAL.** TDOC-03 §§8/14 defines role-based MFA and sensitive-action re-authentication but leaves risk-based freshness open; TDOC-13 requires MFA/recovery/privileged-action tests. Security Configuration Register §6 now defines action classes and verification requirements. Missing: approved action-to-risk matrix, exact freshness windows, accepted factors/fallback, provider metadata, re-challenge and recovery rules, owner and test evidence.
+
+Security Configuration Register §4–6 now contains edge capability/plan verification, endpoint abuse/rate-limit matrix and MFA freshness/step-up policy profiles.
+
+Verified Security Configuration Register blob SHA: `f99ea76eeaccd5e2493af3d2c8863c571dd13019`; commit `bce45c68ce21a8429ba764f06dd233d5e3b94692`.
+
+The clause-level audit §25 records security pass 1. Verified audit blob SHA: `ebf83d71dbd15a140738ae553ad3645ad7329b19`; commit `3f769e7212698231b601868447e87dbf631cb7cb`.
+
+Cloudflare public feature documentation checked on 2026-12-21:
+- WAF overview: `https://developers.cloudflare.com/waf/`
+- Turnstile plans: `https://developers.cloudflare.com/turnstile/plans/`
+- Application Services plan comparison: `https://www.cloudflare.com/plans/application-services/`
+- Rate-limiting rules: `https://developers.cloudflare.com/waf/rate-limiting-rules/`
+
+The public documentation is a planning reference only; it does not prove the project's account entitlement or deployed configuration. No Cloudflare plan, numeric rate limit, lockout duration, MFA freshness window or production control was approved.
+
+**Pass 1 result:** 3 security issues inspected; 0 FULL; 3 PARTIAL; 0 GAP; 0 CLOSED. No production configuration, migration, PR or merge was performed.
