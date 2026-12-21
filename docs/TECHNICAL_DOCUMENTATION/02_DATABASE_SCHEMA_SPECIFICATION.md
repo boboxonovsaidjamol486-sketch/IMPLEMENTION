@@ -2,7 +2,7 @@
 
 **Project:** WHAT IF LAB  
 **Document ID:** TDOC-02  
-**Version:** 0.1 — Working Draft  
+**Version:** 0.2 — Working Draft  
 **Status:** DRAFT — NOT APPROVED  
 **Work item:** AR-01 — Schema Union  
 **Target branch:** `docs/ar-01-schema-union`  
