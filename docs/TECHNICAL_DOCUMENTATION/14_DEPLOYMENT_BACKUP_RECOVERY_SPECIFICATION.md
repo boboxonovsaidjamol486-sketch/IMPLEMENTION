@@ -328,6 +328,27 @@ Exact secret manager product, key rotation interval and break-glass procedure re
 
 Production configuration changes require authorization, review where risky, audit history and rollback where possible. Feature flags do not replace authorization. Do not place private credentials in Owner dashboard configuration fields.
 
+
+### 8.3 Secret inventory and lifecycle record
+
+Maintain a metadata-only inventory for every secret/credential used by an environment. The inventory must identify:
+- stable secret ID and class;
+- purpose and consuming service/worker/CI identity;
+- Development/Staging/Production environment;
+- accountable owner role;
+- approved secret-manager reference (never the secret value);
+- access scope and authorized consumers;
+- activation/last-rotation timestamps;
+- approved rotation trigger/policy or OPEN state;
+- revocation and exposure-response procedure;
+- verification evidence and current status.
+
+At minimum, cover Supabase service-role/database credentials, OAuth client secrets, payment API/webhook secrets, email/SMTP credentials, Cloudflare/deployment tokens, GitHub Actions/integration credentials, encryption/signing keys, backup credentials and internal service credentials where applicable.
+
+Never commit or expose secret values in Git, browser bundles, source maps, logs, analytics, issue comments or screenshots. Do not print a secret to test whether it exists. Access and rotation/revocation events must be audited. Production secrets must not be reused in Development or Staging. Exposed credentials must be revoked/rotated and investigated under the incident process.
+
+The metadata schema and checklist are maintained in the Technical Readiness Security Configuration Register. The secret manager product, exact rotation intervals, key ownership, break-glass procedure and recovery design remain OPEN pending provider/security review. The inventory must not become a second secret store.
+
 ## 9. Backup architecture
 
 ### 9.1 Backup objectives
