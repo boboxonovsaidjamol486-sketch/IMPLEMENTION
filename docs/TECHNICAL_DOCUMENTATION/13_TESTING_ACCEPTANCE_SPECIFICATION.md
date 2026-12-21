@@ -414,6 +414,48 @@ Unresolved Critical or High security issues block release. Exceptions require do
 
 Record test scope, environment, code revision, tools/version, findings, severity, remediation, retest and reviewer. Do not store exploit payloads that contain real secrets or personal data in ordinary issue trackers.
 
+
+### 9.5 Privacy, browser configuration and incident-evidence tests
+
+The security/privacy test plan must include the following when the corresponding feature/configuration enters its implementation phase:
+
+**Consent and policy records**
+- Consent purpose and notice version are explicit and versioned.
+- Optional purposes are not preselected where affirmative consent is required.
+- Essential service processing and notification preferences are not misrepresented as optional consent.
+- Refusal and withdrawal are persisted as append-only choice events.
+- Staff/admin APIs cannot grant optional consent on a user's behalf.
+- Stale updates and duplicate requests cannot overwrite a newer choice or create inconsistent state.
+- Withdrawal triggers the required idempotent downstream suppression/update work; provider failure remains visible and retryable.
+- Policy acknowledgement does not imply unrelated optional consent.
+
+**Retention and deletion**
+- Each production processing category has an approved retention-register entry before collection/processing begins.
+- Retention trigger, duration, lawful exception, disposition and accountable role are present.
+- Legal holds are scoped, authorized, audited and releasable.
+- Deletion/anonymization reaches database records, objects/derivatives, caches, search projections, exports and processors where applicable.
+- Backup restore reapplies deletion/anonymization tombstones before public relaunch.
+- Failed deletion or processor steps cannot be reported as completed.
+
+**Browser security configuration**
+- Required response headers are present in Staging and match the approved configuration.
+- CSP does not rely on broad wildcard/unsafe directives without a documented exception.
+- Auth, OAuth, verification/recovery links, payment flows and required assets function under the deployed CSP.
+- HSTS and subdomain behavior match the approved domain topology.
+- Cookie Secure/HttpOnly/SameSite attributes and CSRF/session behavior are verified in supported browsers.
+- Private responses cannot be shared-cached.
+
+**Secrets and incident evidence**
+- CI secret scanning detects seeded test secrets without exposing the value in logs.
+- Production secrets are isolated from non-production credentials.
+- Rotation/revocation is rehearsed in a safe environment; affected services recover without disclosing values.
+- Unauthorized roles cannot read/export restricted incident evidence.
+- Evidence access, export and change events are recorded with actor and UTC timestamp.
+- Evidence provenance/integrity references remain verifiable after controlled transfer or restore.
+- External incident reports are sanitized and do not disclose unrelated personal data or secrets.
+
+The exact scanner, header directives, retention values, provider behavior and test-environment configuration remain OPEN until the relevant providers and implementation are selected and verified.
+
 ## 10. Performance, load and resilience testing
 
 ### 10.1 Core Web Vitals
@@ -604,6 +646,10 @@ Production release requires critical functionality complete, critical security i
 - [ ] Payment, refund, entitlement, webhook and no-auto-renewal rules are tested.
 - [ ] Outbox, jobs, retries, leases and DLQ behavior are tested.
 - [ ] Storage, export, deletion and cache privacy are tested.
+- [ ] Consent purpose/version, refusal, withdrawal and downstream suppression are tested.
+- [ ] Retention-register completeness, legal-hold scope and backup deletion reconciliation are tested.
+- [ ] Browser security headers, CSP, HSTS, cookie attributes and critical integration flows are tested.
+- [ ] Secret scanning, rotation/revocation and restricted incident-evidence access are tested.
 - [ ] Critical user journeys and role-specific dashboards are tested.
 - [ ] Security test types from PRD Section 11 are integrated into release process.
 - [ ] Critical/High vulnerabilities block release.
