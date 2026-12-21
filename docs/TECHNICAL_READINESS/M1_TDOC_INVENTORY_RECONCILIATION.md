@@ -1033,3 +1033,13 @@ A GitHub compare of `main` against `docs/ar-01-schema-union` was performed after
 - All current edits remain on `docs/ar-01-schema-union`.
 
 This confirms the working branch has not been merged into `main` as of this check. Re-run the comparison before any future PR/merge because branch state can change.
+
+## 36. Critical/High security release-blocker consistency correction
+
+A cross-document inconsistency was found and corrected against the preserved security source:
+
+- TDOC-01 §13.4: Critical and High security issues block release; only evidence-based severity reclassification is possible, not waiver. Verified blob SHA: `a58819c05f140fda356a267a43f4b9f871d1dbd9`.
+- TDOC-13 §9.3: Critical/High issues cannot be waived through risk acceptance; Medium/Low acceptance remains governed and cannot override legal/provider requirements. Verified blob SHA: `1685e9391c82ed03db1738572c106c509922c2a8`.
+- Privacy/security audit updated with the correction; verified blob SHA: `eebfc600a263a24902acfa3ac8285fac52139062`.
+
+This restores alignment with the preserved security source. It does not score or accept any risk. All affected documents remain Draft/not approved.
