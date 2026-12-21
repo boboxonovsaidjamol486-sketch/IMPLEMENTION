@@ -245,3 +245,15 @@ Canonical amendments:
 - TDOC-14 §8.3 now requires a metadata-only secret inventory with owner role, purpose, environment, secret-manager reference, access scope, consumers, rotation/revocation and verification metadata. Verified blob SHA: `b5986efd801c221e2c658886567f6b582997087e`.
 
 SEC-06, SEC-07 and related secret lifecycle clauses remain PARTIAL. Exact CSP/HSTS/cookie values, secret manager, rotation intervals, key ownership/recovery and break-glass procedures are not selected; no production secrets or browser configuration were changed.
+
+## 14. Security/privacy acceptance-test coverage added
+
+TDOC-13 §9.5 and §16 were expanded to require future-phase tests for:
+- consent purpose/version, refusal, withdrawal, staff restrictions, stale/duplicate updates and downstream processor failure;
+- retention-register completeness, legal-hold scope, deletion propagation and backup tombstone reconciliation;
+- CSP/security headers, HSTS, cookie attributes, Auth/OAuth/email/payment integration compatibility and private-cache isolation;
+- secret scanning, environment separation, rotation/revocation and restricted incident-evidence access/provenance.
+
+Verified TDOC-13 blob SHA: `1744868dea63502aa597ffa3cfaf2c19da7ff5be`.
+
+These are test requirements, not test results. No automated suite, CI scan, browser configuration, provider integration or restore exercise was executed. Exact tools and configuration values remain open.
