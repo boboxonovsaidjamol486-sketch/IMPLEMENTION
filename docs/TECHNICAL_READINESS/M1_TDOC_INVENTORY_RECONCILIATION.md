@@ -1162,3 +1162,31 @@ Source/destination evidence re-fetched:
 - TDOC-13: `1685e9391c82ed03db1738572c106c509922c2a8`.
 
 **Pass 4 result:** 3 issues inspected; 0 FULL; 3 PARTIAL; 0 GAP; 0 CLOSED. No default visibility policy, legal interpretation, export/import format, expiry duration, provider or production implementation was invented. The historical source drafts remain preserved. No tests, migrations, provider activation, PR or merge were performed.
+
+
+## 44. Privacy semantic verification — PRIV-13 to PRIV-15
+
+A fifth semantic verification pass compared the preserved privacy source clauses with current canonical backup/recovery, storage, architecture and provider-domain requirements.
+
+- **PRIV-13 — Backup retention, expiry, RPO/RTO and deletion reconciliation: PARTIAL.** TDOC-14 §§9–12 defines database/storage/configuration backup coverage, monitoring, PRD recovery targets (RPO 24 hours or better; RTO 8 hours or less), quarterly restore testing as an initial target and deletion/consent reconciliation. TDOC-10 §10 defines storage deletion and scoped holds. Missing: provider/plan capability validation, verified PITR, storage coverage/regions, approved backup expiry, encryption/key recovery, measured RPO/RTO and executed restore/tombstone evidence.
+- **PRIV-14 — Provider list, regions, DPAs, subprocessors and transfer mechanisms: PARTIAL.** TDOC-01 defines provider boundaries; TDOC-06 and TDOC-09 leave payment/email provider selection open; TDOC-10 and TDOC-14 require provider-region, contract, deletion and capability review. Privacy Register §§2.1/3.4 define processor metadata and lifecycle. Missing: actual provider/legal entities, data categories, regions, subprocessors, DPA status, transfer safeguards, support-access locations, backup/deletion capabilities and legal/security approvals.
+- **PRIV-15 — Legal-hold authority, scope, review and release: PARTIAL.** TDOC-10 §10.3 requires scoped, authorized, audited holds with review/release; TDOC-07 defines case/evidence/appeal preservation dependencies; TDOC-14 requires hold/deletion reconciliation during recovery. Privacy Register §3.4 adds a cross-domain lifecycle profile. Missing: reviewed legal grounds, authorized roles/thresholds, review intervals, emergency workflow, hold schema, deletion-request conflict handling, provider/backup capability, release authority and post-release deletion evidence.
+
+The Privacy Data Retention Register §3.4 now contains:
+- PRIV-DATA-014A — backups, expiry and deletion reconciliation;
+- PRIV-DATA-015A — third-party processors, subprocessors and international transfers;
+- PRIV-DATA-016A — legal holds and retention exceptions.
+
+Verified register blob SHA: `dba9130ec8aa0265b80b39c59a14efd4eee8c02c`; commit `09edf16e14b28e2a454150ba77f65c96b9c81f7a`.
+
+The clause-level audit §22 records pass 5. Verified audit blob SHA: `1a374a1a50fa3a0d552bc5d1dc07e9dd37a705da`; commit `7b294bfdc9b1e660ef184e32166f78827a236d6a`.
+
+Source/destination evidence re-fetched:
+- Historical privacy source: `d5d14011271df2a3b02c43a4a260959d70421ad6`.
+- TDOC-14: `b5986efd801c221e2c658886567f6b582997087e`.
+- TDOC-10: `51c7d84c070eb927ab212c8c90bf702c4a1a8abf`.
+- TDOC-01: `a58819c05f140fda356a267a43f4b9f871d1dbd9`.
+- TDOC-06: `45ebd7edbecf7f01b59878d3bd07033120b2ff3f`.
+- TDOC-09: `1d9b333173656c01e8845e3970aae83dccfd5b7e`.
+
+**Pass 5 result:** 3 issues inspected; 0 FULL; 3 PARTIAL; 0 GAP; 0 CLOSED. No retention period, provider/region, transfer mechanism, legal basis, hold authority or measured recovery result was invented. No provider activation, production configuration, restore test, PR or merge was performed.
