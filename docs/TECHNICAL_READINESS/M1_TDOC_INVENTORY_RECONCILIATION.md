@@ -1065,3 +1065,14 @@ The focused audit now maps all source open-issue IDs to proposed canonical desti
 The audit explicitly labels each as ROUTED — NOT VERIFIED. This is complete initial routing coverage only, not semantic closure, legal approval, test evidence or implementation. The historical privacy/security source drafts remain preserved and must not be retired until clause-level verification and Owner review.
 
 Latest verified audit blob SHA: `252e70169789184553441e405562b7259e55ec7d`.
+
+## 39. Canonical TDOC status re-verification
+
+A fresh fetch of all 14 canonical TDOC paths on `docs/ar-01-schema-union` confirmed:
+
+- 14/14 canonical files are present.
+- 14/14 remain Draft / NOT APPROVED FOR IMPLEMENTATION.
+- TDOC-02, TDOC-03, TDOC-01, TDOC-11, TDOC-14 and TDOC-13 include the amendments recorded above.
+- No implementation authorization, production configuration, provider activation, migration or test execution was inferred from documentation edits.
+
+This is a status/content re-fetch, not a full semantic acceptance audit or test run. The remaining clause-level verification and Owner approval are still required.
