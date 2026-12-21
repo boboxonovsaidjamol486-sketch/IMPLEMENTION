@@ -2,7 +2,7 @@
 
 **Project:** WHAT IF LAB  
 **Document ID:** IP-004  
-**Version:** Working Draft 0.1  
+**Version:** Working Draft 0.2  
 **Status:** DRAFT — OWNER REVIEW REQUIRED  
 **Branch:** `docs/ar-01-schema-union`  
 **Authority:** CR-037; OD-01–OD-08; IP-001–IP-003; TDOC-01–14
@@ -43,7 +43,7 @@ Production-derived personal data must not be copied into lower environments with
 | R1 — Foundation | Architecture, DB, auth, security and design foundation | Explicit G2; M1 acceptance evidence; Owner G3 acceptance |
 | R2 — Core discovery | Editorial, Topics, Connections, What If and Discover | Relevant TDOCs approved; content/editorial tests pass |
 | R3 — Community & personal library | Profiles, collections, discussions, submissions and moderation | Role/privacy/moderation acceptance passes |
-| R4 — Monetization & operations | Search/notifications completion, billing, Owner operations | Provider/legal/sandbox checks and financial tests pass |
+| R4 — Monetization & operations | Search/notifications completion, billing, Owner operations, and Feedback/Support operations | Provider/legal/sandbox checks and financial tests pass; support workflow and ownership are verified |
 | R5 — MVP public release | Integrated MVP and operational readiness | Full release checklist and explicit Owner approval |
 
 Release identifiers are planning labels. Version numbers and dates must be assigned in the release record after scope and readiness are confirmed.
@@ -123,4 +123,4 @@ Payment provider selection, country eligibility, payout support, tax/legal oblig
 
 Working Draft 0.1 — Owner review required. No release date, production deployment, provider activation or production approval is established.
 
-**END — IP-004 WORKING DRAFT 0.1**
+**END — IP-004 WORKING DRAFT 0.2**
