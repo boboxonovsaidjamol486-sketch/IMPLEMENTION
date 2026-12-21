@@ -468,11 +468,25 @@ Privileged role/permission changes, account restrictions, sensitive finance acti
 
 Audit is append-only/tamper-evident under CR-031. Physical schema and hash/key/retention design are governed by TDOC-02/03 and security review.
 
-### 13.4 Incident lifecycle
+### 13.4 Incident lifecycle and evidence
 
-The platform incident lifecycle is Detection → Classification → Containment → Investigation → Recovery → Post-incident Review.
+The platform-wide security incident lifecycle is Detection → Triage/Classification → Containment → Investigation → Recovery → Post-Incident Review. TDOC-11 may expose a dashboard workflow projection, but it must not redefine or omit these security-response phases.
 
-Critical/high security issues block release unless a documented exception is explicitly accepted through the approved governance process. Detailed severity definitions, response runbooks and recovery objectives are owned by TDOC-13/14 and security specifications.
+Every material security incident record must be able to reference:
+- unique incident ID and UTC detection/record timestamps;
+- reporter/source and detection channel;
+- affected service, feature, trust boundary and data classification;
+- severity, rationale, confidence and current status;
+- incident commander/response role and assigned responders;
+- containment, credential revocation and recovery actions;
+- affected users, providers and jurisdictions where known;
+- linked evidence references, access history and integrity checks;
+- communication/legal assessment status without recording privileged legal advice in general dashboard notes;
+- corrective actions, accountable roles, target dates and closure evidence.
+
+Evidence must be restricted to authorized responders, minimized to relevant material, and protected against silent alteration. Preserve provenance and UTC timestamps; record who collected, viewed, exported or changed evidence. Do not alter canonical audit records. Sanitize logs/screenshots before external sharing. Legal holds and retention follow the approved privacy governance policy. Evidence handling must not become a reason to collect unrelated personal data.
+
+Critical/high security issues block release unless a documented exception is explicitly accepted through the approved governance process. Detailed severity definitions and release blockers are owned by TDOC-13 and the security baseline; operational runbooks and recovery actions are owned by TDOC-14. Severity response targets, on-call coverage and named operational assignments remain OPEN until approved.
 
 ## 14. Environment, source control and CI/CD architecture
 
