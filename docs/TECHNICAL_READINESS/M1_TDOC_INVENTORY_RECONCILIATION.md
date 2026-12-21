@@ -980,3 +980,19 @@ The register establishes:
 All initial rows remain OPEN. No retention duration, lawful basis, age rule, transfer mechanism or provider capability was invented. PDR-01 (accountable owner and canonical location) is explicitly OPEN and must be resolved before G2. The register is a readiness governance artifact, not a new canonical TDOC and not an implementation authorization.
 
 The register does not replace the 14 canonical TDOCs or the two supplementary documents. The canonical inventory remains 14 TDOC Drafts + 2 supplementary Drafts; this is an additional readiness artifact.
+
+## 32. Security risk and incident readiness artifact
+
+Created and verified:
+
+- Path: `docs/TECHNICAL_READINESS/SECURITY_RISK_AND_INCIDENT_READINESS_REGISTER.md`
+- Verified blob SHA: `a33cf44b1f4739a8787798b96cc2b64dc94f88b1`
+- Draft 0.1; 152 lines.
+
+The artifact contains a source-aligned risk record template, eight initial risk-assessment work items, a security incident record contract, evidence-handling register, response checklist and ten open operational decisions. All work items remain OPEN; no risk scores or named responders were invented.
+
+The privacy/security audit was updated after the canonical amendments and this artifact:
+- Audit path: `docs/TECHNICAL_READINESS/M1_PRIVACY_SECURITY_CLAUSE_TRACEABILITY_AUDIT.md`
+- Verified blob SHA: `9f5218a48f5b6e794a2443eadeafc55dff755735`
+
+TDOC-01 §13.4, TDOC-11 §16.3 and TDOC-14 §13.4 now align the platform security lifecycle, dashboard projection and operational response/evidence requirements. These remain Drafts. Severity response targets, on-call coverage, restricted evidence-store design, chain-of-custody verification, processor communication workflow and legal-notification authority remain OPEN. No incident system or production control was deployed.
