@@ -2,8 +2,8 @@
 
 **Project:** WHAT IF LAB  
 **Document ID:** IP-008  
-**Version:** Working Draft 0.3  
-**Status:** DRAFT — FINAL OWNER REVIEW REQUIRED; NOT YET HANDED OFF  
+**Version:** Working Draft 0.4  
+**Status:** HANDOFF PACKAGE PREPARED — DOCUMENTATION/READINESS TASK ONLY; M1 IMPLEMENTATION NOT AUTHORIZED  
 **Target recipient:** Claude development agent  
 **Repository:** `boboxonovsaidjamol486-sketch/IMPLEMENTION`  
 **Working branch at package preparation:** `docs/ar-01-schema-union`  
@@ -208,4 +208,59 @@ A documentation-level pre-review was performed against the current Owner Decisio
 
 This review is a consistency pre-check, not Owner approval, technical verification, legal review, implementation authorization or handoff.
 
-**END — IP-008 WORKING DRAFT 0.3 — FINAL OWNER REVIEW REQUIRED**
+
+## 13. Task-specific Claude handoff — WIF-M1-READINESS-01
+
+**Task status:** PREPARED FOR OWNER-INITIATED TRANSFER  
+**Task title:** Close M1 documentation readiness and prepare the G2 evidence pack  
+**Authorized work type:** Repository inspection, documentation reconciliation, consistency correction and readiness evidence only.  
+**Implementation authorization:** NOT GRANTED. G2 remains NOT PASSED.
+
+### 13.1 Repository pin
+
+- Repository: `boboxonovsaidjamol486-sketch/IMPLEMENTION`
+- Working branch: `docs/ar-01-schema-union`
+- Starting commit: The exact branch HEAD SHA supplied with this handoff instruction by the Owner. Claude must verify that it matches before editing.
+- Base branch: `main` — read-only; do not merge or modify.
+
+### 13.2 Assigned scope
+
+Claude must complete only the following work:
+
+1. Close the canonical TDOC-01–TDOC-14 ID/subject/filename crosswalk against CR-037, TR-003 and the preserved source drafts. Preserve every historical source file.
+2. Verify that `DESIGN_SYSTEM.md` and `CLAUDE_PROJECT_RULES.md` are present, correctly referenced and consistent with OD-01–OD-08.
+3. Complete the remaining M1-relevant source-clause reconciliation for Architecture, Database, Authentication, Security and Design System. Record each clause as FULL, PARTIAL, GAP or NOT_APPLICABLE with destination, evidence and unresolved dependency.
+4. Review the M1-relevant TDOCs for cross-document consistency, testable acceptance criteria, database/RLS/auth/security contract alignment and unresolved decisions.
+5. Prepare a concise G2 evidence checklist that separates:
+   - satisfied by repository evidence;
+   - requires Owner decision/approval;
+   - requires external provider, legal/privacy or operational evidence;
+   - requires later implementation/testing.
+6. Update IP-008 and the relevant readiness registers with exact file paths, versions, commit SHAs and verification results.
+
+### 13.3 Explicit non-goals and prohibitions
+
+- Do not write, modify or generate application code, SQL migrations, schema changes, RLS policies or production configuration.
+- Do not claim G1, G2 or G3 has passed.
+- Do not approve TDOCs on the Owner's behalf or close Owner-only decisions.
+- Do not invent legal, provider, staffing, security or test evidence.
+- Do not edit CR-037 or the approved PRD baseline.
+- Do not modify `main`, create a PR, merge, release, deploy, activate providers or change secrets/settings.
+- Do not delete, rename or retire historical source drafts.
+
+### 13.4 Acceptance criteria
+
+The task is complete when:
+
+- The 14 canonical TDOC paths and subjects have one unambiguous, evidence-backed crosswalk.
+- M1 source clauses have a complete clause-level disposition; any PARTIAL/GAP is explicitly listed with owner/dependency and does not disappear into a summary.
+- M1 documents agree on architecture, data model, identity/account lifecycle, authorization/RLS, security controls, design tokens and gate criteria.
+- The G2 evidence pack clearly distinguishes verified facts from items that still require Owner approval or external evidence.
+- Every modified file is re-fetched from the remote branch and its SHA recorded.
+- A concise report identifies exactly what is ready, what remains blocked, and the next Owner decision—without starting implementation.
+
+### 13.5 Handoff boundary
+
+This task is a real, bounded documentation/readiness assignment. It is not an M1 coding assignment. After this task is accepted, the Owner may review the evidence and separately decide whether to authorize G2 and issue an implementation task.
+
+**END — IP-008 WORKING DRAFT 0.4 — DOCUMENTATION/READINESS TASK PREPARED; M1 IMPLEMENTATION NOT AUTHORIZED**
