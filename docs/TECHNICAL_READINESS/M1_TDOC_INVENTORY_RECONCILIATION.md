@@ -1012,3 +1012,12 @@ Canonical updates:
 - TDOC-14 §8.3: secret inventory/lifecycle metadata contract; verified blob SHA `b5986efd801c221e2c658886567f6b582997087e`.
 
 The clause-level audit was updated (verified blob SHA `f4f1510c9c283785aee51aa8f767ecb1a84c4865`). Browser header and secret lifecycle clauses remain PARTIAL: exact CSP/HSTS/cookie values, secret manager, rotation intervals, key ownership/recovery, break-glass procedure and staging/rotation evidence are still OPEN. No production secret, browser header or infrastructure configuration was changed.
+
+## 34. Privacy/security acceptance test requirements
+
+TDOC-13 §9.5 and §16 now explicitly require future-phase test coverage for consent choices/withdrawal, retention and legal holds, deletion/restore reconciliation, browser security headers/CSP/cookies, secret scanning/rotation, and restricted incident-evidence access/provenance.
+
+- TDOC-13 verified blob SHA: `1744868dea63502aa597ffa3cfaf2c19da7ff5be`.
+- Privacy/security audit updated to record this coverage; verified blob SHA: `77be8ce4ccb6afd04c474c61a8fc71d73d94cf84`.
+
+These are acceptance requirements only. No tests, CI scans, browser configuration, provider integration, secret rotation or restore exercise has been run. Test-tool selection and exact configuration values remain OPEN. All affected TDOCs remain Draft/not approved for implementation.
