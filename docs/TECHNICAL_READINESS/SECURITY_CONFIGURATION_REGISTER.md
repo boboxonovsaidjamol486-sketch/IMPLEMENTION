@@ -200,3 +200,201 @@ Official references:
 **Required evidence:** action-to-risk matrix; trusted provider metadata capability; freshness decision and Owner/security approval; MFA recovery threat assessment; step-up tests at just-before/at/after the chosen threshold; concurrent-session and revoked-session tests; audit/log redaction tests.
 
 **Open decisions:** exact freshness windows by action; accepted MFA factors and fallback; provider support and metadata; recovery proof; re-challenge behavior for multi-step flows; permission codes; named policy owner and approval record.
+
+
+## 7. PostgreSQL RLS policy-matrix contract — SEC-04
+
+**Status:** OPEN — policy design requirements are consolidated; no executable SQL or production policy is approved.
+
+The policy matrix must be maintained per protected table and operation, with at least:
+- table/view/function and data classification;
+- canonical domain owner and data owner role;
+- operation (SELECT/INSERT/UPDATE/DELETE or approved RPC);
+- subject class (anonymous, authenticated user, staff role, service/worker);
+- account-status preconditions;
+- row ownership, visibility, relationship and resource-scope predicate;
+- required TDOC-03 permission identifier and DENY precedence;
+- trusted identity/context source;
+- whether a narrowly scoped server/service path is required and why;
+- expected allow and deny outcomes;
+- audit requirement;
+- positive, negative, cross-account, revoked-role and direct API/database test IDs;
+- reviewer, migration reference and approval state.
+
+**Mandatory policy families:** profiles/private settings; Collections and private activity; content drafts/editorial records; comments/reactions/blocks; reports/moderation cases/evidence/appeals; billing/payment/refund/entitlements; notifications/preferences; support; consent/export/deletion; security/audit; storage metadata/private object references; roles/permissions/platform settings/job administration.
+
+**Non-negotiable constraints:** deny by default; public reads only for currently public/published/visible records; do not trust user-editable JWT metadata for staff permissions; no service-role credential in browser; ordinary user requests must not depend on broad service-role bypass; audit rows are not mutable by ordinary application roles. Reviewed database functions must constrain execution privileges and search path.
+
+**Required evidence:** complete table-operation policy matrix; schema-to-policy coverage report; reviewed SQL/migration; automated allow/deny and cross-account tests; staff-scope and account-state tests; staging evidence. Final policy SQL depends on approved schema and TDOC-03 permission catalog.
+
+**Open decisions:** final table inventory; exact policy predicates; Supabase JWT/DB context contract; function ownership/search_path; migration reviewer and test runner; approved service-role exceptions.
+
+## 8. Central authorization and trusted database context — SEC-05
+
+**Status:** OPEN — canonical decision flow is specified; implementation pattern and trusted context are not selected or tested.
+
+For each protected request, the server must authenticate using verified Supabase Auth context, derive actor UUID server-side, load current account status and role/grant state, apply DENY-overrides, check resource ownership/visibility/scope, require step-up authentication where applicable, and execute under least privilege. Client-supplied user IDs, role labels, permission arrays, account status and ownership claims are untrusted. Frontend visibility is never an authorization control.
+
+The architecture decision must compare supported server-side patterns for passing trusted identity/context into PostgreSQL, including the security properties and limitations of Supabase request JWT claims, narrowly scoped database functions and server-mediated data access. It must explicitly cover transaction boundaries, connection pooling, context reset/isolation, RPC execution grants, function search_path, service-role use, stale authorization and immediate revocation behavior.
+
+**Required evidence:** architecture decision record; trust-boundary/data-flow diagram; permission-evaluation contract owned by TDOC-03; tests for forged client claims, cross-user object access, stale/revoked roles, restricted accounts, pooled-connection context leakage, function privilege escalation and fail-closed dependency failures.
+
+**Open decisions:** selected context propagation pattern; trusted claims/metadata source; server-only/service-role exception inventory; cache invalidation/revocation strategy; database function conventions; code ownership and review.
+
+## 9. CSP and browser security-header policy — SEC-06
+
+**Status:** OPEN — header families and validation scope are defined; exact directives and deployed evidence remain unapproved.
+
+The Staging policy must cover Content-Security-Policy (including an explicit script/style strategy and source allowlist), HSTS, frame-ancestors/clickjacking protection, X-Content-Type-Options, Referrer-Policy, Permissions-Policy and secure cookie attributes. The final CSP must be derived from actual application assets and approved integrations, not copied as a generic permissive wildcard policy.
+
+Maintain a directive register containing directive, intended source, business/technical reason, owning integration, whether it permits script execution or framing, report-only/enforce state, exception owner, review date and test evidence. Inventory Auth/OAuth, transactional email links, payment UI/webhooks, analytics (if approved), Cloudflare challenges and any third-party scripts. Validate redirects, callback routes, embedded content and error pages.
+
+**Rollout:** collect Staging report-only evidence first; resolve violations and false positives; obtain security review; then approve enforcement and regression tests. Do not enable HSTS preload or broad subdomain coverage without domain/subdomain inventory and rollback review.
+
+**Required evidence:** exact header snapshot per environment; CSP violation report review; browser tests for XSS defense, framing, MIME sniffing, referrer leakage, cookie flags and legitimate integrations; rollback plan.
+
+**Open decisions:** nonce/hash versus other script authorization strategy; exact source allowlist/directives; report endpoint and privacy-safe retention; HSTS max-age/includeSubDomains/preload; cookie scope/SameSite/Secure/HttpOnly values; enforcement approval.
+
+## 10. Secret manager, key ownership and rotation — SEC-07
+
+**Status:** OPEN — metadata inventory exists; manager, key custody and operational schedule are not selected.
+
+Every secret entry must identify stable secret ID/class, purpose, consuming service, environment, accountable owner role, secret-manager reference (not value), access scope, authorized identities, last-rotation/activation metadata, rotation trigger, revocation procedure, exposure response and verification evidence. Cover database/service-role credentials, OAuth client secrets, payment/email credentials, webhook signing secrets, Cloudflare/deployment/GitHub credentials, encryption/signing keys and backup/recovery credentials.
+
+Secrets must be environment-separated, least-privilege, unavailable to browser bundles and excluded from source, logs, analytics, screenshots and tickets. Rotation must support staged replacement where the provider permits, consumer update, verification, old-key revocation and incident linkage. Do not invent a universal rotation interval; use provider capability, exposure risk and key purpose.
+
+**Required evidence:** selected manager/provider capability review; access-control matrix; key ownership and recovery model; rotation/revocation runbook; staging rotation rehearsal; secret-scanning CI tests; audit evidence.
+
+**Open decisions:** manager product; key custodians and separation of duties; rotation intervals/triggers by class; KMS/HSM need; break-glass access; backup-key recovery and dual-control rules.
+
+## 11. Append-only audit integrity and verification — SEC-08
+
+**Status:** OPEN — immutable/auditable event requirements exist; cryptographic construction is not selected.
+
+The audit design must specify canonical event serialization, encoding, field ordering, timestamp normalization, null/omitted-field treatment, hash algorithm, chain/genesis or checkpoint model, key use if signatures/MACs are selected, key rotation, verification procedure, tamper detection, concurrency ordering, partitioning/retention interaction and recovery after backup restore. Hashing alone does not prove authenticity if an attacker can rewrite both records and hashes; the trust anchor and restricted write path must be explicit.
+
+Do not store secrets or unnecessary personal data in the event payload. Define how verification reports gaps, invalid links, missing checkpoints and authorized maintenance without silently rewriting history.
+
+**Required evidence:** design decision record; deterministic serialization test vectors; concurrent append tests; tamper/alter/delete/reorder detection tests; key rotation/recovery tests if keyed; restore/continuity test; restricted audit-write permission review.
+
+**Open decisions:** hash/signature algorithm; canonical serialization standard; chain vs periodic signed checkpoints; key custody; partition and retention compatibility; verification job ownership and alert routing.
+
+## 12. Security monitoring provider, signals and retention — SEC-09
+
+**Status:** OPEN — monitoring requirements are routed; provider, signal catalogue and retention remain unselected.
+
+Create a monitoring inventory across edge/WAF, authentication, API/application, database/RLS denials, storage, privileged administration, secrets/deployments, dependencies, payment/webhook verification, background jobs and backups. Each signal must state source, event schema, severity, privacy classification, minimization/redaction, sampling, destination, alert condition, responder role, retention profile and test method.
+
+Separate operational telemetry from append-only audit and restricted incident evidence. Do not treat dashboard metrics as a substitute for raw incident evidence. Avoid logging tokens, passwords, OTPs, payment secrets or full sensitive payloads. Provider selection must include regional processing, subprocessors, access control, export/deletion, outage behavior and cost.
+
+**Required evidence:** provider/plan review; source-to-signal coverage matrix; alert routing tests; detection simulation; log-redaction tests; retention/deletion verification; access review.
+
+**Open decisions:** monitoring/SIEM provider; event sources and sampling; alert thresholds; retention periods; on-call routing; privacy/legal approval and budget.
+
+## 13. Incident severity targets and on-call coverage — SEC-10
+
+**Status:** OPEN — lifecycle and record contract exist; response-time objectives and staffing are not approved.
+
+Define an operational severity-response matrix for Critical/High/Medium/Low with detection/acknowledgement, triage, containment, escalation, status update and recovery objectives; coverage hours; primary/backup incident commander roles; Owner escalation; provider escalation; handover; absence/holiday coverage; and post-incident review deadline. Objectives must be feasible for the actual team and provider support tier. Do not fabricate 24/7 coverage or response SLAs.
+
+**Required evidence:** approved rota/role coverage; contact and escalation tree; provider support entitlements; tabletop exercise; alert-to-acknowledgement timestamps; incident record completeness; post-incident action tracking.
+
+**Open decisions:** response targets by severity; operating hours; named role assignments; backup coverage; external response provider; escalation channels; review cadence.
+
+## 14. Security scanning and CI enforcement — SEC-11
+
+**Status:** OPEN — required security checks are described; tools, thresholds and enforcement workflow remain unselected.
+
+The CI security control plan must define source-code/static analysis, dependency and license review, secret scanning, infrastructure/configuration checks, container/build artifact scanning if applicable, dynamic testing in authorized Staging, and manual review for high-risk changes. Each check must specify tool/version, trigger, scope, severity mapping, failure behavior, suppression/exception process, evidence retention and owner.
+
+Critical/High findings block release; they cannot be waived by risk acceptance. Only evidence-based severity reclassification may change that posture. Medium/Low exceptions must be scoped, time-bounded and approved under governance, without overriding legal/provider obligations. DAST must run only against explicitly authorized project environments.
+
+**Required evidence:** tool-selection record; sample CI run; seeded-finding tests proving pipeline failure; suppression audit; authorized Staging DAST report; artifact/log redaction review.
+
+**Open decisions:** toolchain and licensing; scan frequency; severity mapping; merge/deploy gate; exception approver; DAST environment and credentials; evidence retention.
+
+## 15. Dependency update cadence and exceptions — SEC-12
+
+**Status:** OPEN — supply-chain governance is required; cadence and exception authority are not approved.
+
+Maintain an inventory of direct/transitive dependencies, runtime/toolchain, maintainer/source, license, current version, known vulnerability state, reachable usage where assessed and update owner. Define risk-based triage for actively exploited/Critical/High vulnerabilities, ordinary security fixes, routine updates and unsupported packages. The policy must include supported-version monitoring, lockfile integrity, provenance/signature checks where available, automated update PRs, compatibility testing, rollback and end-of-life response.
+
+Exceptions require affected package/version, vulnerability/advisory, reason, exposure/reachability assessment, compensating control, accountable approver, expiry/review date and remediation plan. No permanent silent exception.
+
+**Required evidence:** SBOM/dependency inventory; update PR workflow; vulnerability triage exercise; lockfile/provenance checks; expiry alerts; unsupported dependency report.
+
+**Open decisions:** exact cadence and response SLAs; advisory sources; tool/provider; package-owner roles; exception permission; EOL policy; license review scope.
+
+## 16. Production origin restriction and edge topology — SEC-13
+
+**Status:** OPEN — logical edge boundary is documented; deployed origin isolation is unverified.
+
+The deployment decision must document DNS/proxy topology, Vercel origin behavior, trusted proxy/header normalization, TLS mode and certificate lifecycle, direct-origin exposure, allowed ingress paths, health-check exceptions, preview/development separation, emergency access and edge-control failure behavior. Public traffic must not bypass controls merely by addressing an origin hostname/IP or an alternate deployment URL. Do not assume Cloudflare proxying alone hides or protects every origin path.
+
+**Required evidence:** architecture diagram; provider capability/plan evidence; Staging direct-origin bypass tests; forwarded-header spoof tests; TLS/redirect/certificate tests; preview-host isolation; monitored configuration drift and rollback procedure.
+
+**Open decisions:** final Vercel/Cloudflare topology; origin restriction mechanism supported by selected plan; trusted proxy list; preview deployment policy; health-check exceptions; operator access and failover.
+
+## 17. Provider webhook verification and replay controls — SEC-14
+
+**Status:** OPEN — provider-neutral contract exists; provider-specific cryptographic and freshness details remain unverified.
+
+For each payment, email and other inbound provider webhook, maintain a provider-specific profile: official verification method and secret/key source; exact signed bytes/canonicalization; signature header/version; timestamp/freshness rules; replay/idempotency key; event-ID uniqueness; endpoint path; expected event types; account/environment binding; response behavior; retry semantics; secret rotation; failure logging and alerting. Verify signatures before trusting payload fields or performing state changes. Process events idempotently and reconcile against provider-authoritative state for financially sensitive effects.
+
+Do not invent a universal replay window or signature algorithm; use the provider's current official specification and test vectors. Raw payload retention must be minimized and secrets redacted.
+
+**Required evidence:** provider docs/version snapshot; valid/invalid signature tests; altered-body tests; stale/replayed/duplicate event tests; out-of-order delivery tests; sandbox reconciliation; secret rotation rehearsal.
+
+**Open decisions:** final providers; per-provider signing algorithm/headers/timestamp tolerance; event allowlist; idempotency retention; retry/response contract; credential owner.
+
+## 18. Storage malware/content scanning capability — SEC-15
+
+**Status:** OPEN — safe-ingestion requirements exist; scanning provider and coverage are unverified.
+
+The storage pipeline must define accepted file categories (including the MVP no-user-uploaded-media constraint), trusted admin/content-ingestion paths, quarantine state, maximum size/type policy, MIME/content signature validation, archive/decompression limits where applicable, malware/content scanning capability, scan timeout/failure behavior, re-scan on signature updates, safe transformation/metadata stripping, release decision, audit and deletion. Unscanned or scan-failed content must not be made publicly accessible unless an explicitly reviewed low-risk exception is approved for the relevant content class.
+
+Do not assume Supabase Storage supplies a specific malware-scanning capability without provider evidence. If no supported scanner is selected, document the operational fallback and keep the affected ingestion path disabled or restricted.
+
+**Required evidence:** provider/scanner capability and contract; isolated quarantine workflow; benign/malicious test corpus results in authorized Staging; MIME spoof/polyglot/oversize/archive-limit tests; failure-closed behavior; scan result audit and cleanup.
+
+**Open decisions:** scanner/provider; supported content categories; scanning for admin-managed assets; file limits; quarantine location/access; timeout/retry; fallback and approval.
+
+## 19. Security contact and vulnerability disclosure workflow — SEC-16
+
+**Status:** OPEN — public contact and response process are not established.
+
+Define a monitored security contact channel (for example, a dedicated security email or web form) and public disclosure policy that explains authorized testing boundaries, report contents, acknowledgement expectations, safe harbor/coordination language where legally approved, confidentiality, prohibited data access, coordinated disclosure and status communication. Define intake triage, severity assessment, duplicate handling, reproduction in controlled environments, evidence minimization, reporter communication, remediation tracking and disclosure approval.
+
+Do not publish an address or response promise until the channel is provisioned, monitored and staffed. Do not invite testing against production or third-party systems without explicit authorization.
+
+**Required evidence:** verified channel ownership and delivery test; approved disclosure policy; intake template; triage/response role; tabletop exercise; legal review; public-page review.
+
+**Open decisions:** channel/address; accountable monitored role; acknowledgement/triage targets; disclosure/safe-harbor wording; legal reviewer; escalation and publication authority.
+
+## 20. Security review cadence and independent assessment — SEC-17
+
+**Status:** OPEN — review triggers exist; recurring schedule and external scope are not approved.
+
+Define security review at minimum for material architecture/authentication/authorization/schema/provider changes, before G2/G3 gate decisions, before production launch and after material incidents. Establish periodic review frequency only after team capacity, system change rate, threat exposure and budget are assessed. Independent assessment scope should cover identity/session, authorization/RLS, privacy boundaries, APIs/webhooks, storage, infrastructure/origin, CI/CD/supply chain, incident readiness and recovery. Assessors must be authorized, independent of the controls they assess, and bound by written scope and data-handling terms.
+
+**Required evidence:** approved review calendar; change-trigger checklist; assessor scope/authorization; findings register; remediation/retest records; Owner gate decision.
+
+**Open decisions:** periodic cadence; internal reviewer roles; external assessor and budget; assessment timing/scope; remediation SLAs; independence/conflict rules.
+
+## 21. Security dashboard permissions and incident workflow schema — SEC-18
+
+**Status:** OPEN — incident record contract and dashboard projection exist; complete permission/schema mapping remains unresolved.
+
+The security dashboard is a restricted operational projection, not the authoritative incident lifecycle or evidence store. Define data fields and access by role for incident list/detail, severity, affected services/data classes, assignments, response phase, containment/recovery milestones, evidence references, communications/legal assessment, corrective actions and closure evidence. Sensitive evidence payloads remain in a separate restricted store; dashboard users see only metadata permitted by TDOC-03.
+
+Create a role-action matrix for Owner, Security/Incident Commander role (if approved), Admin, Moderator, Content Editor and ordinary users, including view/list, assign, classify, escalate, add sanitized notes, attach evidence references, export, close/reopen and change retention/hold. Enforce server-side permissions, least privilege, separation of duties and append-only audit. A dashboard status must never silently mark a security incident resolved or alter the canonical audit trail.
+
+**Required evidence:** TDOC-03 permission IDs; TDOC-02 logical schema and relationships; TDOC-11 screen/data contract; restricted evidence-store linkage; RLS/server authorization tests; audit and cross-role access tests.
+
+**Open decisions:** incident-specific permission catalog; role assignments and deputies; schema fields/state transition ownership; evidence reference model; export authority; close/reopen approval; retention/hold permissions.
+
+## 22. SEC-04–SEC-18 consolidated disposition
+
+All 15 issue profiles above are **PARTIAL / OPEN**. This is a substantive requirements consolidation, not implementation or closure. No RLS SQL, authorization middleware, CSP values, secret manager, cryptographic audit scheme, monitoring provider, incident rota, scanner toolchain, dependency policy, origin restriction, webhook verification code, malware scanner, public security contact or dashboard schema has been configured or deployed.
+
+The following remain explicit approval/evidence dependencies: final schema and permission catalog; provider/plan capability; environment-specific Staging tests; named accountable roles; operational staffing; legal review; tool/provider procurement; Owner-approved policy decisions.
