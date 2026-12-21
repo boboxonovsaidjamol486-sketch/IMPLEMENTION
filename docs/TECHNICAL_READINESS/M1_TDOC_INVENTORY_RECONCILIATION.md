@@ -1089,3 +1089,20 @@ The clause-level audit now contains a first semantic verification pass for PRIV-
 Audit evidence: `M1_PRIVACY_SECURITY_CLAUSE_TRACEABILITY_AUDIT.md` §18, current blob SHA `8231fd5594fc867d2533b3f173c16d1eff46318c`.
 
 This pass does not close any issue. The historical privacy/security source drafts remain preserved. No legal basis, age threshold, guardian-consent rule, retention duration, provider or production control was invented or approved. All canonical TDOCs remain Draft/not approved for implementation.
+
+
+## 41. Privacy retention semantic verification — PRIV-04 to PRIV-06
+
+The privacy retention register now contains §3.1 category-level lifecycle profiles for:
+- **PRIV-04 — Account/profile data:** field-specific purpose, classification, lifecycle trigger, deletion/anonymization, cross-system propagation, access and verification requirements.
+- **PRIV-05 — Security logs/audit records:** separation of operational security logs from the append-only global audit stream; restricted access, scoped holds, integrity and expiry verification.
+- **PRIV-06 — Billing/financial records:** transaction/refund/invoice data scope, RESTRICTED classification, post-account-deletion exception handling, provider propagation and reconciliation.
+
+The clause-level audit §19 classifies all three **PARTIAL**. No numeric retention duration, legal basis, statutory accounting period, provider region or named reviewer was invented. The profiles remain OPEN and are not approved retention schedules.
+
+Evidence:
+- Audit §19 current blob SHA: `ab4a8a07c3db31f61944969b4a0961c94f640b05`.
+- Privacy retention register current blob SHA: `ad0854994ae3a0775e706e5c39ee37191d7bcc7a` (after §3.1 addition).
+- TDOC-02 §14, TDOC-03 §18, TDOC-06 §§7–8 and TDOC-14 §§9/11 remain the relevant canonical contracts; their current Draft status is unchanged.
+
+The 30-day account-deletion cancellation period is explicitly not treated as a post-deletion data-retention duration. Historical source drafts remain preserved; no issue is closed and no production implementation is authorized.
