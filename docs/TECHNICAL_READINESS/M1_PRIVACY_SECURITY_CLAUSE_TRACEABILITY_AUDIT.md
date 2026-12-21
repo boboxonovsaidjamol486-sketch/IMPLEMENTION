@@ -257,3 +257,13 @@ TDOC-13 §9.5 and §16 were expanded to require future-phase tests for:
 Verified TDOC-13 blob SHA: `1744868dea63502aa597ffa3cfaf2c19da7ff5be`.
 
 These are test requirements, not test results. No automated suite, CI scan, browser configuration, provider integration or restore exercise was executed. Exact tools and configuration values remain open.
+
+## 15. Critical/High security release-blocker consistency correction
+
+A cross-document inconsistency was identified: the earlier canonical wording allowed a documented risk-acceptance exception for Critical/High security issues, while the preserved security source states that Critical and High risks cannot be waived to ship a release.
+
+Corrected:
+- TDOC-01 §13.4 now states Critical and High security issues block release and can only be reclassified with documented evidence that the original assessment was incorrect or material conditions changed. Verified blob SHA: `a58819c05f140fda356a267a43f4b9f871d1dbd9`.
+- TDOC-13 §9.3 now states Critical/High issues cannot be waived through risk acceptance; Medium/Low acceptance remains subject to approved governance and cannot override legal/provider requirements. Verified blob SHA: `1685e9391c82ed03db1738572c106c509922c2a8`.
+
+This is a consistency correction to align canonical drafts with the preserved security source, not a new severity score or risk acceptance. Both documents remain Draft/not approved.
