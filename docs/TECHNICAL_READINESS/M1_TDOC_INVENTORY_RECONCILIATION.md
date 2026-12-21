@@ -1218,3 +1218,29 @@ Source/destination evidence re-fetched:
 - TDOC-13: `1685e9391c82ed03db1738572c106c509922c2a8`.
 
 **Pass 6 result:** 3 issues inspected; 0 FULL; 3 PARTIAL; 0 GAP; 0 CLOSED. No jurisdictional legal conclusion, contact address, accountable role appointment, response SLA, anonymization technique or re-identification threshold was invented. Historical source drafts remain preserved. No production configuration, consent interface, support channel, migration, PR or merge was performed.
+
+
+## 46. Privacy semantic verification — PRIV-19 to PRIV-20
+
+A seventh semantic verification pass compared the preserved privacy source clauses with current account lifecycle, retention, API concurrency and testing contracts.
+
+- **PRIV-19 — Export/deletion race behavior and request prioritization: PARTIAL.** TDOC-03 §18 defines secure deletion confirmation, exact 30-day UTC deadline, strict cancellation boundary, idempotent scheduling/cancellation and completion only after required processing. TDOC-10 §9.1 defines private export artifact handling. TDOC-12 §§10.1–10.3 requires idempotency for export and deletion operations. TDOC-13 defines cross-user isolation, API concurrency and export/deletion/restore tests. Missing: complete per-account arbitration matrix, snapshot consistency, serialization/locking, queued/running/ready package outcomes, revocation, user notifications, legal-hold interaction, provider race behavior and executed race-test evidence.
+- **PRIV-20 — Retention policy versioning and approval roles: PARTIAL.** TDOC-02 §14 requires policy version, approval/effective dates, next review and responsible role, and leaves consolidated register ownership open. TDOC-03 governs role/permission authority; TDOC-12 governs API/job idempotency; TDOC-13 governs evidence. Missing: approved PDR-01 owner/location, named domain/legal/privacy/security/finance/operational reviewers, legal authority, permission codes, approval quorum, effective-date/emergency rules, review cadence, evidence repository, formal policy lifecycle and runtime tests preventing execution from draft policies.
+
+The Privacy Data Retention Register §3.6 now contains:
+- PRIV-DATA-020A — export/deletion race arbitration and request prioritization;
+- PRIV-DATA-021A — retention policy versioning, approval authority and change control.
+
+Verified register blob SHA: `096eecfa5f872fefaea540c06ff07ac7306835ec`; commit `6f56b573bfd99c3ad217e7ae9b8432c697163382`.
+
+The clause-level audit §24 records pass 7. Verified audit blob SHA: `cbca532f3278f70ccc904882ebc5c68101f36f2b`; commit `cb8d75c3886f33743b4c75ba7773028a6366c606`.
+
+Source/destination evidence re-fetched:
+- Historical privacy source: `d5d14011271df2a3b02c43a4a260959d70421ad6`.
+- TDOC-02: `4e12cc24e5e01ec9ad01b4d0b960980405d53202`.
+- TDOC-03: `0c7ecabe782ac059345deb580df22cb6909a3617`.
+- TDOC-10: `51c7d84c070eb927ab212c8c90bf702c4a1a8abf`.
+- TDOC-12: `3a2a54844e911343f3112017ad061d4ca23f1f30`.
+- TDOC-13: `1685e9391c82ed03db1738572c106c509922c2a8`.
+
+**Pass 7 result:** 2 issues inspected; 0 FULL; 2 PARTIAL; 0 GAP; 0 CLOSED. All PRIV-01–PRIV-20 have now received a semantic review pass; none is marked CLOSED. The 20 issues are still PARTIAL and require decisions, legal/provider evidence, operational ownership or executable tests. Historical source drafts remain preserved. No production configuration, migration, PR or merge was performed.
