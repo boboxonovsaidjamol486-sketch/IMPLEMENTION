@@ -1076,3 +1076,16 @@ A fresh fetch of all 14 canonical TDOC paths on `docs/ar-01-schema-union` confir
 - No implementation authorization, production configuration, provider activation, migration or test execution was inferred from documentation edits.
 
 This is a status/content re-fetch, not a full semantic acceptance audit or test run. The remaining clause-level verification and Owner approval are still required.
+
+
+## 40. Privacy/security semantic verification — first pass
+
+The clause-level audit now contains a first semantic verification pass for PRIV-01 through PRIV-03, beyond the earlier routing-only mapping.
+
+- PRIV-01 (minimum age and age assurance by jurisdiction): **PARTIAL**. Canonical authentication and storage controls provide supporting principles, but the jurisdiction launch checklist, reviewed age rule, assurance decision, evidence contract and operational behavior are not consolidated/approved.
+- PRIV-02 (parental/guardian consent): **PARTIAL**. General consent-event and policy-acknowledgement contracts exist, but guardian authority/relationship verification, evidence minimization, guardian withdrawal and jurisdiction-specific conditions remain unresolved.
+- PRIV-03 (legal basis per processing activity): **PARTIAL**. The Privacy Processing & Data Retention Register defines the required fields and approval workflow, but its inventory is still a draft; legal-basis entries and jurisdictional approvals remain OPEN.
+
+Audit evidence: `M1_PRIVACY_SECURITY_CLAUSE_TRACEABILITY_AUDIT.md` §18, current blob SHA `8231fd5594fc867d2533b3f173c16d1eff46318c`.
+
+This pass does not close any issue. The historical privacy/security source drafts remain preserved. No legal basis, age threshold, guardian-consent rule, retention duration, provider or production control was invented or approved. All canonical TDOCs remain Draft/not approved for implementation.
