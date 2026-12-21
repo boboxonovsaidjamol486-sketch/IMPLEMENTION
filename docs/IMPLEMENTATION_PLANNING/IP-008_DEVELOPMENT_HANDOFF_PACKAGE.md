@@ -1,0 +1,186 @@
+# IP-008 — Development Handoff Package
+
+**Project:** WHAT IF LAB  
+**Document ID:** IP-008  
+**Version:** Working Draft 0.1  
+**Status:** DRAFT — FINAL OWNER REVIEW REQUIRED; NOT YET HANDED OFF  
+**Target recipient:** Claude development agent  
+**Repository:** `boboxonovsaidjamol486-sketch/IMPLEMENTION`  
+**Working branch at package preparation:** `docs/ar-01-schema-union`  
+**Authority:** CR-037; OD-01–OD-08; IP-001–IP-007; canonical TDOC-01–14; DESIGN_SYSTEM; CLAUDE_PROJECT_RULES
+
+---
+
+## 1. Purpose and handoff status
+
+This package is the controlled entry point for assigning a development task to Claude. It consolidates the approved scope, source precedence, dependencies, responsibilities, GitHub workflow, quality gates and execution boundaries.
+
+**This draft is not itself an instruction to begin coding.** The final Owner Review must verify this package and explicitly state:
+- the exact workstream/task being handed off;
+- the target branch and starting commit;
+- the applicable stage-gate authorization;
+- permitted actions and deliverables.
+
+If G2 has not been explicitly passed for M1, Claude may perform only the authorized planning, documentation review and readiness work. It must not begin M1 implementation. Later-phase implementation requires its relevant TDOCs to be approved under OD-07.
+
+## 2. Authoritative source precedence
+
+Claude must apply the following precedence:
+
+1. Explicit, recorded Owner decisions and approved change records.
+2. CR-037 approved PRD baseline and its approved clarifications.
+3. Approved PRD requirements and consistency decisions.
+4. Owner Decision Register OD-01–OD-08.
+5. Approved canonical TDOCs for the relevant implementation phase.
+6. DESIGN_SYSTEM and CLAUDE_PROJECT_RULES.
+7. IP-001–IP-008 planning documents.
+8. Technical readiness, gap, risk and traceability registers.
+9. Preserved historical source drafts, used for traceability and not as authority where superseded by an approved canonical document.
+10. Chat messages and informal notes only where explicitly confirmed as Owner decisions and recorded in the project decision system.
+
+If sources conflict, stop the affected work, identify the conflict and request/record Owner resolution. Do not silently choose a convenient interpretation.
+
+## 3. Product and architecture invariants
+
+- WHAT IF LAB is an English-first, international, multidisciplinary discovery and community platform.
+- Discover is the primary product entry point with editorial/Lab-original prominence and a balanced mix.
+- Initial curated content target: approximately 200–300 manually prepared entries; human editorial authority remains in control.
+- Stored content types: `TOPIC`, `CONNECTION`, `WHAT_IF`; origin is separate: `LAB_ORIGINAL`, `COMMUNITY`.
+- Unexpected Connections is a qualifying CONNECTION grouping, not a fourth stored content type.
+- Canonical account status and role/permission semantics belong to TDOC-03.
+- Initial architecture is a modular monolith with PostgreSQL-first relationships.
+- No user-uploaded avatar images, stickers or general community media uploads in the initial scope.
+- Basic/Pro billing must not auto-renew; each purchase is user-initiated.
+- Warm ochre/mustard and white/cream design direction; typography per OD-05: Playfair Display headings, Roboto UI, Roboto Slab accent.
+- Security, privacy, accessibility, auditability and moderation are baseline requirements.
+
+## 4. M1 boundary and stage-gate control
+
+M1 Foundation includes only:
+1. Architecture.
+2. Database.
+3. Authentication.
+4. Security.
+5. Design System.
+
+Gate rules:
+- G1: Design Start evidence and review.
+- G2: M1 specifications approved, testable acceptance criteria, consistent DB/auth/security contracts, environment and synthetic-data plan, CI checks and external dependencies validated, explicit Owner authorization.
+- G3: mandatory tests, RLS/auth verification, security review, performance/accessibility and recovery evidence as applicable, defect disposition, measured navigation baseline and Owner-approved budgets, explicit Owner acceptance.
+
+A document's existence, a GitHub commit or a chat instruction does not pass a gate.
+
+## 5. Required inputs before a task begins
+
+The handoff record must pin exact versions/commit SHAs for:
+- CR-037 and applicable PRD requirements;
+- relevant approved TDOCs;
+- relevant Owner decisions;
+- applicable IP planning documents;
+- current branch and starting commit;
+- test/environment instructions and allowed provider sandbox references.
+
+Do not rely on moving branch names alone where reproducibility requires an immutable commit SHA.
+
+## 6. Allowed and prohibited actions
+
+### Allowed only when within the explicit task authorization
+
+- Inspect repository files and report findings.
+- Draft or update documentation on the authorized working branch.
+- Implement only approved requirements after the relevant gate is passed.
+- Add tests and non-production fixtures.
+- Run approved local/CI/Staging checks.
+- Create a pull request for review when requested by the Owner.
+- Report exact files changed, commits, tests, limitations and open decisions.
+
+### Prohibited unless separately authorized
+
+- Editing CR-037 or approved PRD baseline.
+- Changing `main`, force-pushing shared branches, merging or releasing.
+- Starting implementation before explicit G2.
+- Changing production data, schema, secrets, provider settings, DNS, infrastructure or deployments.
+- Enabling payment processing or real-user billing.
+- Using production personal data in development/test environments without approved controls.
+- Inventing Owner decisions, legal conclusions, provider entitlements, staffing assignments or test results.
+- Closing security/privacy findings without required evidence.
+- Treating draft documents as approved specifications.
+- Exposing secrets, credentials, tokens or private user data in prompts, logs or commits.
+
+## 7. Execution protocol
+
+For each assigned task Claude must:
+
+1. Read this handoff package and CLAUDE_PROJECT_RULES.
+2. Verify repository, branch and starting commit.
+3. Fetch relevant authoritative source documents and current statuses.
+4. Confirm the task is within approved scope and gate authorization.
+5. Identify dependencies, risks and acceptance criteria before editing.
+6. Make the smallest coherent change on the authorized branch.
+7. Run applicable validation and record exact commands/results.
+8. Re-fetch changed files and verify remote content.
+9. Update traceability/readiness records where required.
+10. Report completion, evidence, unresolved items and any actions not performed.
+
+If an instruction conflicts with a higher-authority source or exceeds authorization, stop that portion and escalate.
+
+## 8. Required task handoff record
+
+Every actual development assignment must append or link a task-specific record containing:
+
+- Task ID and title.
+- Owner-authorized scope and non-goals.
+- Target milestone/phase and gate status.
+- Repository, branch and starting commit SHA.
+- Exact source documents and versions.
+- Required output files/code areas.
+- Acceptance criteria and test evidence.
+- Allowed tools/environments.
+- Prohibited actions and escalation triggers.
+- Reviewer and Owner acceptance path.
+
+This package is reusable governance; it does not itself identify a specific code task.
+
+## 9. Final Owner Review checklist
+
+- [ ] IP-001–IP-007 reviewed and accepted or returned with comments.
+- [ ] Scope, dependency order, roadmap and release plan agree.
+- [ ] Responsibility assignments are accurate; unassigned roles remain explicit.
+- [ ] GitHub workflow is approved and does not imply settings already configured.
+- [ ] Definition of Done and gate criteria are testable.
+- [ ] Canonical TDOC inventory and source traceability are reconciled.
+- [ ] Applicable TDOCs are approved for the exact implementation phase.
+- [ ] G1/G2/G3 status is verified from evidence; no gate is inferred.
+- [ ] Repository, branch and starting commit are freshly verified.
+- [ ] Actual first development task and permitted actions are stated.
+- [ ] No unresolved Critical/High security blocker is hidden or waived.
+- [ ] Owner explicitly authorizes the handoff and records the decision.
+
+## 10. Handoff decision record
+
+**Current status:** NOT HANDED OFF.
+
+Required final record:
+- Owner decision: OPEN.
+- Handoff recipient: Claude development agent.
+- Assigned task: OPEN.
+- Authorized phase/gate: OPEN.
+- Repository/branch/commit pin: must be refreshed immediately before handoff.
+- Review date and approval reference: OPEN.
+
+Only after the checklist is reviewed and the Owner decision is recorded may this package be marked HANDED OFF.
+
+## 11. Traceability
+
+- IP-001: MVP scope and exclusions.
+- IP-002: dependencies and implementation order.
+- IP-003: roadmap.
+- IP-004: release plan.
+- IP-005: roles and responsibilities.
+- IP-006: GitHub Projects/Issues workflow.
+- IP-007: Definition of Done and quality gates.
+- CLAUDE_PROJECT_RULES: operational instructions and safety boundaries.
+- TDOC-13/14: testing, deployment and recovery.
+- OD-07/OD-08: phase-gated approval and M1 Foundation scope.
+
+**END — IP-008 WORKING DRAFT 0.1 — FINAL OWNER REVIEW REQUIRED**
