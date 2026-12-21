@@ -2,7 +2,7 @@
 
 **Project:** WHAT IF LAB  
 **Document ID:** IP-003  
-**Version:** Working Draft 0.1  
+**Version:** Working Draft 0.2  
 **Status:** DRAFT — OWNER REVIEW REQUIRED  
 **Branch:** `docs/ar-01-schema-union`  
 **Authority:** CR-037; OD-01–OD-08; IP-001; IP-002; TDOC-01–14
@@ -79,7 +79,7 @@ Deliverables:
 - Initial 200–300 manually curated content entries as a launch content target.
 - Discover feed with editorial-first mixed discovery.
 - Topic, Connection and What If read journeys.
-- Search integration sufficient for core content discovery.
+- Basic search integration sufficient for core content discovery; this is the first usable search slice, not the complete global search/filter capability.
 
 Exit:
 - Users can discover and explore content end-to-end.
@@ -101,11 +101,12 @@ Exit:
 
 ### M4 — Search, notifications, billing and operations
 Deliverables:
-- Global search and basic filters.
+- Complete the global search and basic-filter capability beyond the basic discovery search slice delivered in M2.
 - Idempotent notification/background-job workflows.
 - Basic/Pro entitlement and manual purchase flows.
 - Expiry, downgrade, refund and reconciliation behavior.
 - Owner/Admin/Moderator/Content Editor operational dashboards within their permission scopes.
+- Feedback and Support intake/tracking workflows and their authorized operational ownership, as defined by the approved PRD and relevant specifications.
 
 Exit:
 - Payment provider eligibility and legal review are complete before activation.
@@ -160,4 +161,4 @@ A milestone may be resequenced only after dependency impact is reviewed. Scope r
 
 Working Draft 0.1 — Owner review required. No schedule dates, implementation authorization, stage-gate passage, production deployment or release approval is established by this document.
 
-**END — IP-003 WORKING DRAFT 0.1**
+**END — IP-003 WORKING DRAFT 0.2**
