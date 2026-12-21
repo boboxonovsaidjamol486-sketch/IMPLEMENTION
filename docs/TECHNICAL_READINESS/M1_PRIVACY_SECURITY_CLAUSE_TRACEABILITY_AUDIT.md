@@ -3,8 +3,8 @@
 **Project:** WHAT IF LAB  
 **Branch:** `docs/ar-01-schema-union`  
 **Status:** Working audit — OPEN; not an approval or implementation authorization  
-**Audit date:** 2026-12-20  
-**Scope:** Targeted clause-level verification of the four high-risk privacy/security areas previously identified in the M1 reconciliation register. This is a focused first pass, not a complete audit of every source paragraph or every PRIV/SEC issue.
+**Audit date:** 2026-12-21  
+**Scope:** Semantic verification of all 38 tracked source open-issue IDs (PRIV-01–PRIV-20 and SEC-01–SEC-18), with exact canonical destination mapping and documented gaps. All 38 issues are currently PARTIAL/OPEN. This audit does not claim exhaustive paragraph-by-paragraph reconciliation of every preserved source document; that broader source-clause pass remains OPEN.
 
 ## 1. Audit method and status definitions
 
