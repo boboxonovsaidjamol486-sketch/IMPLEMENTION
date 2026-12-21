@@ -1269,3 +1269,56 @@ Cloudflare public feature documentation checked on 2026-12-21:
 The public documentation is a planning reference only; it does not prove the project's account entitlement or deployed configuration. No Cloudflare plan, numeric rate limit, lockout duration, MFA freshness window or production control was approved.
 
 **Pass 1 result:** 3 security issues inspected; 0 FULL; 3 PARTIAL; 0 GAP; 0 CLOSED. No production configuration, migration, PR or merge was performed.
+
+
+## 48. Security semantic verification — SEC-04 to SEC-18
+
+The preserved security source and current canonical destinations were semantically inspected for the remaining 15 security issues. The work is recorded in:
+- Security Configuration Register §§7–21 — control contracts, required evidence and unresolved decisions for SEC-04–SEC-18.
+- M1 Privacy & Security Clause-Level Traceability Audit §§26–28 — issue-by-issue semantic findings and gaps.
+
+### Verified artifacts
+
+- **Security Configuration Register:** `docs/TECHNICAL_READINESS/SECURITY_CONFIGURATION_REGISTER.md`
+  - Verified blob SHA: `239b8995809180b8a0250e9e0630cca9214f541a`
+  - 400 lines; contains SEC-04–SEC-18 profiles in §§7–21.
+  - Commit: `ecffd1b1e60fc5da612f9699f4daacea7d1640b7`
+- **Privacy & Security Clause-Level Traceability Audit:** `docs/TECHNICAL_READINESS/M1_PRIVACY_SECURITY_CLAUSE_TRACEABILITY_AUDIT.md`
+  - Verified blob SHA: `184093f857dd61c4ed3fb2051a53704126cd2183`
+  - 458 lines; semantic passes 2–4 in §§26–28 and consolidated status in §29.
+  - Commit: `f432075bc0e711deb34c26adf8d0c9916b6aa697`
+- **Preserved security source:** `docs/TECHNICAL_DOCUMENTATION/11_SECURITY_ARCHITECTURE_THREAT_MODEL_AND_SECURITY_CONTROLS_SPECIFICATION.md`
+  - Source blob SHA inspected: `41d76ad0f71b699dc4d418dd2600dc25807a04ce`
+  - Source remains unchanged and preserved.
+
+### Issue disposition
+
+- SEC-04 — RLS policy matrix and SQL: PARTIAL.
+- SEC-05 — central authorization and trusted DB context: PARTIAL.
+- SEC-06 — CSP/browser security headers: PARTIAL.
+- SEC-07 — secret manager/key ownership/rotation: PARTIAL.
+- SEC-08 — audit integrity/hash/serialization: PARTIAL.
+- SEC-09 — security monitoring provider/signals/retention: PARTIAL.
+- SEC-10 — incident response targets/on-call: PARTIAL.
+- SEC-11 — SAST/DAST/scanner and CI enforcement: PARTIAL.
+- SEC-12 — dependency cadence and exception workflow: PARTIAL.
+- SEC-13 — production origin restriction/edge topology: PARTIAL.
+- SEC-14 — provider webhook verification/replay controls: PARTIAL.
+- SEC-15 — storage malware/content scanning: PARTIAL.
+- SEC-16 — security contact/vulnerability disclosure: PARTIAL.
+- SEC-17 — review cadence/independent assessment: PARTIAL.
+- SEC-18 — security dashboard permissions/incident schema: PARTIAL.
+
+**Cumulative security result:** SEC-01–SEC-18, 18/18 semantically inspected; 0 FULL, 18 PARTIAL, 0 GAP, 0 CLOSED. The control contracts and evidence gaps are now explicit. PARTIAL is not implementation, production verification, provider approval or release acceptance.
+
+### Remaining dependencies
+
+Final schema and permission catalog; actual provider plans/capabilities; exact configuration values; environment-specific Staging tests; tool/provider selection; named accountable roles and staffing; legal review; independent assessment; and Owner approval remain open. No executable RLS SQL, authorization middleware, CSP/header deployment, secret-manager configuration, audit cryptographic implementation, monitoring integration, incident rota, scanning tool, origin restriction, webhook code, public contact channel or dashboard schema was created.
+
+### Scope and branch safety
+
+- Historical privacy/security source drafts remain preserved.
+- Canonical documents remain Draft / NOT APPROVED FOR IMPLEMENTATION.
+- No PRD or CR-037 source was edited.
+- `main` was not changed; no PR or merge was opened.
+- No production configuration, migration, provider activation, deployment or live security test was performed.
