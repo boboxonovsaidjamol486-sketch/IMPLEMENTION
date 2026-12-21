@@ -1349,3 +1349,45 @@ The eight planned implementation documents in TR-003 §4.3 were created on the w
 - No PR, merge, production configuration, migration, deployment or code implementation was performed by this planning update.
 
 The README now links all eight IP documents. Their creation does not mean they are approved, that a stage gate passed, or that a development handoff occurred.
+
+
+## 50. Implementation planning pre-handoff consistency review
+
+A cross-document pre-review was performed against the current Owner Decision Register (OD-01–OD-08), CR-037 and TR-003. This review is limited to planning-document consistency; it is not Owner approval, technical validation or implementation acceptance.
+
+### Corrections recorded
+
+1. **MVP Feedback and Support coverage:** CR-037 §5 explicitly includes Feedback and Support in the MVP. IP-001 now includes a dedicated capability row; IP-003/IP-004 include its operational workflow; IP-005 records support ownership as OPEN rather than assigning it by assumption.
+2. **Search phase boundary:** IP-003 now distinguishes the basic search slice needed for M2 core discovery from the broader global search/filter completion in M4.
+3. **Handoff governance:** IP-008 now records the pre-review, outstanding blockers and explicit NOT HANDED OFF status.
+
+### Current verified IP artifact versions
+
+| ID | Verified blob SHA | Version / status |
+|---|---|---|
+| IP-001 | `34cb3652b2b645c556b391c47b1c0cfc944cced6` | Draft 0.2 — Owner review required |
+| IP-002 | `b0e62232fdabab5db0698d269f2c90768d670d03` | Draft 0.1 — Owner review required |
+| IP-003 | `162b5d40a48181fdcac8d529ae2b0c77fb64a92a` | Draft 0.2 — Owner review required |
+| IP-004 | `277b6b1c406b8b633e16cb93d5bc18380226bd18` | Draft 0.2 — Owner review required |
+| IP-005 | `0aa3b10f3984796edb18e22005f7371c904f97a5` | Draft 0.2 — Owner review required |
+| IP-006 | `5bf992ec890111902db886d9cd3c486ac3f09177` | Draft 0.1 — Owner review required |
+| IP-007 | `8ac2f384e8f2ba8d2812bfb3931bb9e677a8dc8a` | Draft 0.1 — Owner review required |
+| IP-008 | `772191f02e1e99fed65796d03e2f1e36b04cd8a7` | Draft 0.2 — Final Owner review required; NOT HANDED OFF |
+
+### Remaining handoff blockers
+
+- Canonical TDOC subject/filename crosswalk remains open; see the earlier reconciliation sections.
+- M1-relevant TDOCs are not yet Owner-approved for implementation.
+- G1/G2/G3 have not been evidenced as passed by this review.
+- The task-specific handoff record still lacks an Owner-authorized task, exact scope, starting commit and permitted phase.
+- Support ownership, technical lead, independent reviewer, legal/privacy reviewer, finance reviewer, release operator and security incident coverage remain open where not otherwise assigned.
+- Final Owner review and explicit handoff decision remain required.
+
+### Scope safeguards
+
+- CR-037 and the PRD source files were not modified.
+- `main` was not modified; no PR or merge was created.
+- No code implementation, migration, provider activation, production configuration, deployment or live security test was performed.
+- All eight IP documents remain drafts. No stage gate is passed by this review.
+
+**Pre-review disposition:** consistency corrections applied; handoff readiness remains BLOCKED pending the items above and explicit Owner decision.
