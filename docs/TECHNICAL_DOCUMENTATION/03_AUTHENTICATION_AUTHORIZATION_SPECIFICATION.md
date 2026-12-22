@@ -1133,3 +1133,73 @@ Accept the §23.4 provider-neutral design as the M1 architecture baseline: deriv
 These approvals resolve specification-level design defaults only. They do not pass G2, authorize production SQL/migrations, alter provider settings, or authorize implementation outside M1 Foundation. The test cases in §23.5 remain NOT RUN until a controlled environment and CI are established.
 
 **END — OWNER-APPROVED M1 AUTHORIZATION BASELINE**
+
+## 25. WIF-M1-READINESS-04 — canonical feature-to-permission crosswalk
+
+**Status:** Owner-approved M1 documentation baseline under the standing automatic-approval instruction. This is a logical authorization crosswalk, not a database seed, migration or grant assignment.  
+**Source of truth:** The permission identifiers listed in TDOC-03 §11 and role baselines in §12.  
+**Rule:** Every protected operation must resolve to an existing canonical permission and a resource/account-state check. An unmapped operation is DENY until its permission identifier and scope are explicitly defined and reviewed. Do not infer a grant from a UI route, feature name, role label or subscription tier.
+
+### 25.1 Feature operation crosswalk
+
+| Feature / operation | Canonical permission(s) | Required independent checks / notes |
+|---|---|---|
+| Public Discover/content/profile/collection reads | `content.read_public`, `profile.read_public`, `collections.read_public` | Public-field allowlist, visibility, publication/moderation state; public API/view only. |
+| Restricted editorial/moderation content reads | `content.read_restricted` | Explicit editorial or moderation scope; never a general private-data grant. |
+| Create Lab/original content | `content.create_lab` | Authorized editorial scope, source/provenance validation, draft lifecycle. |
+| Create community content | `content.create_community` | ACTIVE account, community eligibility, rate/safety controls. |
+| Edit own content | `content.edit_own` | Ownership, editable lifecycle state, moderation restrictions. |
+| Edit others' content | `content.edit_any` | Explicit staff grant plus assigned editorial scope; no default grant. |
+| Review/approve editorial content | `content.review` | Explicit scoped grant; not in Content Editor defaults (D2). |
+| Publish/unpublish content | `content.publish`, `content.unpublish` | Owner-only by default; delegated publishing requires explicit Owner authorization and audit. |
+| Delete content | `content.delete` | Ownership/editorial authority, retention/legal hold, collection integrity, audit. |
+| Manage sources/topic library | `sources.manage`, `topic_library.manage` | Editorial scope and provenance controls. |
+| Comment/react/report | `community.comment`, `community.react`, `community.report` | ACTIVE status, block/visibility rules, rate limits, target lifecycle. |
+| View/manage reports and moderation cases | `reports.view`, `reports.manage` | Assigned case scope, reporter/evidence privacy, audit. |
+| Hide/remove content; restrict users; review appeals | `moderation.hide_content`, `moderation.remove_content`, `moderation.restrict_user`, `moderation.review_appeals` | Human-review, reason, evidence minimization, separation of duties and appeal safeguards per TDOC-07. |
+| Self profile update/export/delete | `profile.update_self`, `profile.export_self`, `profile.delete_self` | Own identity only; secure re-authentication; TDOC-10 request/deadline/retention workflow. |
+| Staff user directory / sensitive profile access | `users.view`, `users.view_sensitive` | Need-to-know, field allowlist, scope and audit; no broad staff access. |
+| Staff account restriction/suspension/ban/restore/delete/export | `users.restrict`, `users.suspend`, `users.ban`, `users.restore`, `users.delete`, `users.export` | Separate action-specific authority, reason, MFA/re-authentication, appeal/legal/deletion state checks; no bulk bypass. |
+| Role and permission governance | `roles.view`, `roles.assign`, `roles.modify`, `roles.revoke`, `permissions.view`, `permissions.grant`, `permissions.revoke` | Owner-only by default; prevent self-elevation; audit before/after values; temporary-grant expiry enforced on every request. |
+| Platform settings / security configuration | `settings.view`, `settings.manage`, `security.manage` | Owner-only or explicitly delegated narrow scope; sensitive-action verification and audit. |
+| Audit access | `audit_logs.view` | Read-only, scoped, access itself audited; never expose secrets or unrestricted personal data. |
+| Analytics / reporting | `analytics.view`, `analytics.export` | Aggregation and data minimization; export requires stronger verification and scope. |
+| Finance, billing, discounts and refunds | `finance.view`, `billing.view`, `billing.manage`, `discounts.manage`, `refunds.manage` | Owner-only by default; customer self-service is separately constrained to own billing records; exact billing state machine belongs to TDOC-06. |
+| Integration administration | `integrations.manage` | Secret values never returned to UI/logs; server-side secret custody; sensitive-action verification. |
+| Background-job operations | `system.jobs.manage` | Operational scope only; no permission to read unrelated payloads or bypass domain authorization. |
+
+### 25.2 Operations with no distinct permission identifier yet
+
+The following feature operations are described in their owning TDOCs, but the current TDOC-03 catalog does not expose a distinct permission code for them. They must not be silently treated as authorized by a nearby permission:
+
+| Operation | Current disposition | Required resolution before the dependent feature phase |
+|---|---|---|
+| Search query and recommendation administration | Public search uses the underlying content/collection visibility checks; no separate search-admin permission is catalogued. | Define scoped search/recommendation admin permission(s) before implementing privileged tuning, curation or index administration. |
+| Notification preference management and notification-center operations | No dedicated notification permission code is catalogued. | Define self-service preference and staff notification-management boundaries in the notification phase; essential security notifications remain system-controlled. |
+| Consent/policy acknowledgement and consent withdrawal | No dedicated consent-management permission code is catalogued. | Define self-service and restricted staff/legal-review operations with TDOC-10 before implementing consent workflows. |
+| Data-subject request case management / legal-hold administration | Existing self export/delete and staff user export/delete codes do not fully express legal case/hold scope. | Define narrowly scoped privacy-operations permissions after qualified privacy/legal review. |
+| Storage/media asset administration | No distinct storage/media permission identifier is catalogued. | Define upload/review/quarantine/delete/admin scopes before the storage/media implementation phase. |
+| Support ticket access and response | No dedicated support permission identifier is catalogued. | Define support-role and sensitive-ticket scope before support implementation. |
+| Event/challenge administration | No dedicated event/challenge permission identifier is catalogued. | Map to an existing content operation only where semantics genuinely match; otherwise define separate scoped identifiers before that phase. |
+| Search index, notification dispatcher and job-payload inspection | `system.jobs.manage` covers operational job control only, not arbitrary personal-data or business-payload access. | Separate operational controls from domain-data permissions; inspect payloads only through explicitly authorized, audited workflows. |
+
+### 25.3 Role seed invariants
+
+1. OWNER receives the catalog baseline subject to Owner-protection, MFA, separation-of-duty, legal and audit invariants.
+2. ADMIN receives only individually granted permissions and scopes; no implicit broad bundle.
+3. MODERATOR receives only the moderation baseline in §12.2 and assigned case scope; no finance, billing, role governance or publication.
+4. CONTENT_EDITOR receives only the editorial baseline in §12.2. `content.review` is not default (D2); `content.publish` requires explicit Owner authorization.
+5. REGISTERED_USER and GUEST receive only the self/public baselines in §12.2.
+6. No role receives a permission that is absent from the canonical catalog. No unmapped operation is allowed by inference.
+7. Subscription tier/Pro entitlement never grants staff permissions.
+8. All grants are subject to account status, ownership, resource visibility, moderation state, scope, expiry, MFA and RLS.
+
+### 25.4 G2 evidence still required
+
+This crosswalk closes the documentation-level mapping baseline for existing catalog entries. It does not create seed rows or prove runtime enforcement. Before G2:
+- reconcile every canonical TDOC operation against this crosswalk and record any newly discovered operation;
+- decide/record the future-phase permission identifiers listed in §25.2 before those phases (they do not block unrelated M1 Foundation work unless M1 itself needs them);
+- review the actual seed data and RLS policy plan against the canonical catalog;
+- turn each row into positive and negative authorization test cases, including multi-role, DENY, expiry, scope, account-state and direct database/API access cases.
+
+**END — WIF-M1-READINESS-04 FEATURE PERMISSION CROSSWALK**
