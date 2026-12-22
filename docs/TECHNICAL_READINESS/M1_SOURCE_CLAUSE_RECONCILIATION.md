@@ -290,3 +290,13 @@ Routine documentation decisions within the approved M1 scope no longer require r
 This update closes the listed routine Owner-decision blockers only. It does not close legal, provider, operational, CI, test or implementation evidence requirements. G2 remains **NOT PASSED**.
 
 **END — OWNER AUTOMATIC-APPROVAL UPDATE**
+
+## 14. WIF-M1-READINESS-04 — feature permission mapping disposition
+
+The canonical permission-to-feature crosswalk is recorded in TDOC-03 §25. It maps existing catalog identifiers to the operations described by canonical feature TDOCs and explicitly lists operations for which no distinct permission identifier exists yet.
+
+**Owner-approved M1 documentation baseline:** use existing catalog identifiers only; never infer permission from a role name, UI route, subscription tier or adjacent feature. Any missing/unknown mapping fails closed. Existing role defaults remain governed by TDOC-03 §12 and D1–D5; in particular, Content Editor does not receive `content.review` by default and publication remains explicitly Owner-authorized.
+
+The crosswalk identifies later-phase gaps for search/recommendation administration, notification preferences/operations, consent and legal-hold administration, storage/media administration, support access and event/challenge administration. These gaps must be resolved before their dependent feature phases. They do not automatically expand M1 Foundation or authorize additional permissions.
+
+**G2 evidence status:** documentation-level crosswalk added; actual database seed rows, RLS policies, server-side enforcement and positive/negative authorization tests remain unimplemented and unverified. G2 remains NOT PASSED.
