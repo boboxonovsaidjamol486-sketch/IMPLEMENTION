@@ -973,3 +973,124 @@ The two source drafts remain unchanged. The inventory reconciliation register mu
 ---
 
 **END — TDOC-03 WORKING DRAFT 0.3**
+## 23. WIF-M1-READINESS-02 — proposed decision tables and M1 contracts
+
+**Status:** Proposed clarification for Owner review; not approved for implementation. This addendum makes the existing fail-closed requirements testable without resolving legal or provider-specific questions by assumption.
+
+### 23.1 Explicit override precedence — conservative proposal
+
+Evaluate only overrides that are active at server time, match the permission, and have a scope that can be evaluated. An expired, revoked or not-yet-effective override is ignored. If a potentially applicable scope cannot be evaluated, deny the requested operation.
+
+| Matching conditions | Proposed result | Rationale |
+|---|---|---|
+| No explicit override; at least one active role grant matches | ALLOW subject to account, resource, ownership and sensitive-action checks | Ordinary role grants combine. |
+| No role grant; an active explicit ALLOW scope matches | ALLOW subject to all independent controls | Explicit user grant can add a scoped permission. |
+| Any applicable explicit DENY matches | DENY | DENY vetoes role grants and direct ALLOW grants. |
+| Broad DENY and narrower ALLOW both match the same requested resource/action | DENY | A narrower ALLOW cannot punch through a broader DENY. |
+| Broad ALLOW and narrower DENY both match | DENY inside the narrower DENY scope; ALLOW may apply outside it | The deny is a local veto, not a global revocation. |
+| ALLOW and DENY have the same scope | DENY | Equal-scope conflict fails closed. |
+| Overlapping or incomparable scopes include a matching DENY | DENY | Any matching deny is a veto. |
+| Scope is missing, malformed, stale or cannot be evaluated | DENY for the affected request | An unresolved policy dependency cannot become an allow. |
+| Override is expired, revoked or not yet effective | Ignore that override; evaluate remaining grants | Expiry is checked at authorization time. |
+| Owner-protection invariant would be violated | DENY ordinary operation regardless of override | Owner protection is not bypassable through ordinary grants. |
+
+For multiple ALLOW scopes, the proposed rule is the union of the explicitly matched scopes, but any matching DENY vetoes the requested resource/action. No scope is inferred from a role name or client-supplied field. This table is a conservative recommendation; the exact scoped-override policy remains an Owner decision before G2.
+
+### 23.2 Account-state/action matrix — resolved baseline and explicit open cases
+
+Account status is evaluated before role/permission grants. The table describes the minimum safe baseline. A role or explicit ALLOW never overrides a prohibited account state.
+
+| Account status | Public read | Private/account data | Community writes | Staff/privileged actions | Security, support and lifecycle actions |
+|---|---|---|---|---|---|
+| PENDING_VERIFICATION | Public guest-level read only, if the public endpoint permits it | Verification-only data; no ordinary private account data | DENY | DENY | Verify, controlled resend, sign-out and support routes only |
+| ACTIVE | According to visibility and permission | According to ownership, visibility and permission | According to permission and community rules | According to role, explicit grant, MFA and scope | Own security/session controls and authorized lifecycle actions |
+| RESTRICTED | Public read remains subject to resource visibility | Only permitted safe fields/actions; restricted scopes denied | Deny capabilities named by the active restriction; unknown restriction scope fails closed | DENY unless the specific action is explicitly outside the restriction and independently authorized | Support/appeal and restriction review routes remain available |
+| SUSPENDED | Public visitor access may be used without the suspended identity; authenticated ordinary access DENIED | DENY ordinary access | DENY | DENY | Security, support and applicable appeal routes only |
+| BANNED | Public visitor access may be used without the banned identity; authenticated ordinary access DENIED | DENY ordinary access | DENY | DENY | Security, support and applicable appeal/reversal route only |
+| DELETION_REQUESTED | Public visitor access only; authenticated ordinary access is restricted | Only data needed for secure confirmation, cancellation, approved export or support | DENY ordinary writes | DENY | Confirm, cancel, export/support where approved, and required security/legal handling |
+| DELETION_SCHEDULED | Public visitor access only; authenticated ordinary access DENIED by default | Only secure cancellation, approved export/support and required legal/security handling | DENY | DENY | Cancel strictly before the stored UTC deadline; support/security routes |
+| DELETED_ANONYMIZED | Public content remains governed by content visibility and ownership rules, not the deleted identity | DENY access through the deleted identity | DENY | DENY | Restricted lawful-retention and audit handling by authorized system operators only; no account login |
+
+**Still blocked:** exact export eligibility during deletion states; handling of banned/suspended deletion requests; legal holds; public-contribution ownership; restoration with overlapping restrictions; and expired unverified-account cleanup timing. These require TDOC-07/TDOC-10 and qualified legal/privacy review. Do not infer a universal rule.
+
+### 23.3 Phase-1 foundation RLS and operation matrix — logical design only
+
+This matrix is a policy contract, not SQL. Table grants and RLS policies must both be restrictive. All client-facing access is denied unless a row below explicitly allows it.
+
+| Foundation table | anon | Authenticated permanent user | Authenticated anonymous user | Trusted server/worker |
+|---|---|---|---|---|
+| profiles | No direct access | Read own row; update only allowlisted self-profile columns through a controlled path; no account_status/role/security-field writes | No registered-user profile access; only explicitly permitted temporary profile behavior if later approved | Create/link profile; perform validated lifecycle and profile operations |
+| roles | No access | No direct access; expose safe role summary only through authorized server endpoint if required | No access | Read canonical roles; Owner-controlled audited changes only |
+| permissions | No access | No direct access; safe catalog endpoint only if required | No access | Read canonical catalog; controlled audited maintenance |
+| role_permissions | No access | No direct access | No access | Read grants; Owner-authorized audited changes |
+| user_roles | No access | No direct access; own effective-role summary only through server endpoint if required | No registered-user role access | Resolve, assign, revoke and expire roles under Owner-only controls |
+| user_permission_overrides | No access | No direct access | No access | Resolve and mutate under Owner-only audited controls |
+| audit_logs | No access | No direct access; own security-event summary only through a narrowly scoped endpoint if required | No access | Append events; restricted read/verification; ordinary application paths cannot update/delete |
+| platform_settings | No direct access | No direct access; expose explicitly public non-secret settings through an allowlisted endpoint | Same public endpoint only | Read/write under least privilege; sensitive changes audited |
+| outbox_events | No access | No access | No access | Transactional insert and authorized dispatcher read/update |
+| background_jobs | No access | No access | No access | Worker/service only; lease, retry and status transitions |
+| job_attempts | No access | No access | No access | Worker insert; restricted operational read |
+| dead_letter_jobs | No access | No access | No access | Restricted worker/operator inspection and audited replay |
+
+**Cross-cutting controls**
+
+- No direct client INSERT/DELETE on foundation tables. Profile creation, account-state changes, RBAC, audit, settings and job control use trusted server paths.
+- RLS does not provide column-level protection. For profiles, combine row ownership with column privileges and a server-side field allowlist; account_status, role/security metadata and verification state are never self-editable.
+- Do not expose the base profiles table to GUEST. Public nickname/avatar fields, if required, must be exposed through a minimal allowlisted view or server endpoint. A view must be reviewed for its own grants and RLS behavior; on supported PostgreSQL versions, use invoker security where appropriate.
+- Supabase Auth anonymous sign-ins use the authenticated database role, not anon. If enabled, every registered-user-only policy/path must also reject JWTs with is_anonymous=true. Anonymous sign-in is not currently assumed to be enabled.
+- The Supabase service_role/secret credential bypasses RLS. It must never reach a browser, and its use must be restricted to trusted backend/worker operations. Prefer narrowly scoped database roles where feasible.
+- Table GRANTs are evaluated before RLS. A missing GRANT is not repaired by a permissive policy. Default privileges and newly created tables require explicit review.
+- No executable RLS SQL is authorized by this design addendum.
+
+### 23.4 Trusted PostgreSQL identity context — proposed baseline
+
+- For user-originated Data API requests, derive identity from the verified Supabase Auth JWT using the provider-supported request context and auth.uid(); never accept actor UUID, role, account status or permission claims from request bodies.
+- Use auth.jwt() only for claims whose provenance is trusted. user_metadata is user-editable and must never drive authorization. Do not place staff permissions in client-editable metadata.
+- Distinguish Auth anonymous users from permanent users through the verified is_anonymous claim when anonymous sign-in is enabled.
+- Server-side elevated operations must use a separate trusted execution path and least-privilege credentials. A service-role credential is a privileged bypass boundary, not an ordinary user identity.
+- Any transaction-local custom context must be set only by a trusted server transaction and must not be client-settable. The exact helper-function and context implementation remains subject to TDOC-12, Supabase project verification and security review.
+
+### 23.5 M1 authorization and RLS test cases — NOT RUN
+
+| ID | Test | Expected result | Status |
+|---|---|---|---|
+| AZ-01 | Broad DENY and narrower ALLOW both match | DENY | NOT RUN |
+| AZ-02 | Applicable DENY scope cannot be evaluated | DENY | NOT RUN |
+| AZ-03 | content.publish is requested from a default role grant only | DENY | NOT RUN |
+| AZ-04 | Admin performs a sensitive action without required MFA | DENY | NOT RUN |
+| AZ-05 | Same-scope ALLOW and DENY both match | DENY | NOT RUN |
+| AZ-06 | Expired or revoked override is the only grant | DENY | NOT RUN |
+| RLS-01 | anon reads any of the 12 foundation tables | No rows / no privilege | NOT RUN |
+| RLS-02 | Permanent user reads another user's profile row | No row | NOT RUN |
+| RLS-03 | User attempts to update own account_status | Rejected | NOT RUN |
+| RLS-04 | Auth anonymous user calls a registered-user-only path | Rejected | NOT RUN |
+| RLS-05 | Guest reads public profile endpoint | Only explicitly allowlisted public fields | NOT RUN |
+| RLS-06 | Client attempts direct INSERT/DELETE on RBAC, audit or job tables | Rejected | NOT RUN |
+| RLS-07 | Browser attempts to use a service-role credential | No credential is present/exposed; security test fails if exposed | NOT RUN |
+
+These are planned cases, not test evidence. TDOC-13 owns execution records and environment evidence.
+
+### 23.6 M1 flow trace and scope boundary
+
+| Flow | Required sequence and data boundary | M1 treatment |
+|---|---|---|
+| Registration and verification | Supabase Auth identity → profile PENDING_VERIFICATION → trusted verification → audited transition to ACTIVE; retries are idempotent | Auth/account foundation only; provider configuration remains to verify |
+| Sign-in and authorization | Verified Auth context → account-state check → MFA requirement → active roles/overrides → resource/visibility check → RLS | M1 contract; no implementation until G2 |
+| Privileged/account-state change | Validate actor and target → verify authority/MFA/reason → transactional state change + append-only audit event | Audit and authorization foundation |
+| Authentication security event | Sanitized event → audit/security record; no passwords, OTPs, recovery codes or tokens | Logical event contract; exact storage projection remains subject to TDOC-02 |
+| Essential security notification | Security event → transactional outbox → dispatcher/job retry/DLQ → TDOC-09 delivery | M1 establishes reliable-processing primitives only; notification delivery workflow is later scope |
+| Consent and policy acknowledgement | Purpose-specific optional choice event is separate from policy acknowledgement and notification preferences; withdrawal emits an idempotent downstream task | Logical consent and acknowledgement contract in TDOC-02 §13; physical names, purpose catalogue, lawful basis and retention remain blocked |
+| Deletion | Secure request/confirmation → exact 30-day UTC deadline → cancellation or TDOC-10 deletion/anonymization workflow → audit/outbox | M1 defines auth/state contract only; detailed deletion execution is later scope |
+
+Do not add notification-delivery or consent-purpose tables to the 12 foundation tables by implication. Their physical schema and implementation scope remain separate decisions.
+
+### 23.7 External references checked
+
+- Supabase RLS and trusted request context: https://supabase.com/docs/guides/database/postgres/row-level-security
+- Supabase anonymous-user distinction: https://supabase.com/docs/guides/auth/auth-anonymous
+- Supabase anonymous-user RLS controls: https://supabase.com/docs/guides/auth/auth-anonymous/access-control
+- Supabase API keys and service-role boundary: https://supabase.com/docs/guides/getting-started/api-keys
+
+Public documentation confirms the documented product behavior only; it does not prove that WHAT IF LAB's Supabase project has anonymous sign-in disabled, RLS enabled, correct grants or secure secrets configured.
+
+**Owner decisions still required:** approve the scoped-override precedence; approve the account-state matrix where it goes beyond existing explicit requirements; approve the exact Phase-1 schema subset (O-01); and approve the trusted identity-context design before implementation.
