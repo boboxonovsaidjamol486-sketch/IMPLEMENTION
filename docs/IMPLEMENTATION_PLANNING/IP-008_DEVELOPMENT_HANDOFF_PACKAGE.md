@@ -305,4 +305,32 @@ This task is a real, bounded documentation/readiness assignment. It is not an M1
 
 This is a verified documentation/readiness progress update, not task acceptance or an implementation handoff.
 
-**END — IP-008 WORKING DRAFT 0.5 — DOCUMENTATION/READINESS TASK IN PROGRESS; G2 NOT PASSED; M1 IMPLEMENTATION NOT AUTHORIZED**
+
+## 15. Owner-authorized execution record — WIF-M1-READINESS-02
+
+**Recorded:** 2026-12-22  
+**Owner authorization:** Explicitly granted in the project conversation. The Owner authorized proceeding with the already-approved decisions and directed that routine confirmation requests stop.  
+**Task tracker:** https://github.com/boboxonovsaidjamol486-sketch/IMPLEMENTION/issues/1  
+**Task status:** OPEN — PRE-G2 READINESS EXECUTION  
+**Authorized executor:** ChatGPT-assisted repository operations; Claude is not connected as an executable agent in this session.  
+**Repository:** `boboxonovsaidjamol486-sketch/IMPLEMENTION`  
+**Branch:** `docs/ar-01-schema-union`  
+**Starting commit verified:** `6e8d529414d2ee8d727b31a2dae152d72d6ae89e`  
+**Base branch:** `main` — read-only.
+
+### 15.1 Authorized work
+
+Proceed without repeated Owner confirmation on documentation/readiness work already within M1 and consistent with OD-01–OD-08 and D1–D5. Consolidate the remaining G2 tasks in the existing canonical documents and this handoff package. Keep proposals, verified facts, Owner-only decisions and external dependencies distinctly labelled.
+
+### 15.2 Explicit boundaries
+
+- This authorization is for pre-G2 readiness only; it does not declare G2 passed.
+- No application implementation, executable SQL/migrations, production settings, secrets, DNS, provider-account changes, deployment, merge or edits to `main` are authorized.
+- Do not invent legal review, provider-account entitlements, operational ownership, CI execution or test evidence.
+- Security/privacy/legal blockers remain open until supported by appropriate evidence; they cannot be waived by a general approval.
+
+### 15.3 Completion rule
+
+The task tracker must show each item either completed with a verified repository/evidence reference or blocked with its exact external dependency. Update this existing package and the existing reconciliation/registers only where necessary. G2 may be recorded PASSED only when every IP-007 G2 criterion has verifiable evidence; otherwise retain NOT PASSED and report only the remaining blockers.
+
+**END — IP-008 WORKING DRAFT 0.6 — OWNER-AUTHORIZED PRE-G2 READINESS TASK ACTIVE; G2 NOT PASSED; M1 IMPLEMENTATION NOT AUTHORIZED**
