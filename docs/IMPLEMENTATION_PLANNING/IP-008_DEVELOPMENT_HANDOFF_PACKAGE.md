@@ -449,3 +449,12 @@ The audit is targeted and does not close the broader source-clause semantic audi
 **G2 remains NOT PASSED. M1 implementation remains NOT AUTHORIZED.** No code, SQL, migration, workflow, provider configuration, deployment, merge or `main` change was made.
 
 **END — WIF-M1-READINESS-06 HANDOFF UPDATE**
+
+### 19.1 Additional artifact checks
+
+- TDOC-02 §9/§10 now consistently record O-01 as closed for logical scope; physical schema and migration remain gated.
+- DESIGN_SYSTEM has one final END marker after its M1 addendum.
+- CLAUDE_PROJECT_RULES metadata and final END marker both identify Working Draft 0.2.
+- TDOC-01 / CLAUDE_PROJECT_RULES provider baselines and DESIGN_SYSTEM typography were spot-checked for consistency with the recorded Owner decisions.
+
+These are documentation checks only, not provider-account verification or rendered accessibility evidence.
