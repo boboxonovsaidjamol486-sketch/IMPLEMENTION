@@ -701,7 +701,7 @@ Actual WHAT IF LAB zone ownership, DNS records, proxy mode, TLS configuration, o
 |---|---|---|
 | Development/Staging/Production separation | Specified | BLOCKED — project/account resources not inspected |
 | Synthetic test data | Specified in TDOC-13 §5 and §17.1 | BLOCKED — test projects/accounts not verified |
-| Mandatory CI checks | Specified in TDOC-13 §17.2 | BLOCKED — workflow and required-check settings not verified |
+| Mandatory CI checks | Specified in TDOC-13 §19.2 | BLOCKED — workflow and required-check settings not verified |
 | Vercel staging capability | Public docs checked | BLOCKED — actual plan/project entitlement unknown |
 | Supabase Auth/RLS capabilities | Public docs checked | BLOCKED — project configuration and test evidence unavailable |
 | Cloudflare DNS/CDN/origin security | Architecture requirement recorded | BLOCKED — zone/account configuration unavailable |
