@@ -193,13 +193,13 @@ Supplementary controlled documents: docs/DESIGN_SYSTEM.md and docs/CLAUDE_PROJEC
 |---|---|---|
 | TDOC-03 §§13–15 comparison | Completed at specification level | Conservative deny-first scoped-override precedence and trusted identity-context baseline are Owner-approved for M1 specification purposes in TDOC-03 Appendix A.8; account-state behavior follows TDOC-04 with legal/exception edge cases still open. No SQL or tests. |
 | Phase-1 schema scope | Owner-approved | All 12 existing foundation entities retained in M1 logical schema scope under Decision Register §9. Consent-choice events and policy acknowledgements remain separate logical models in TDOC-02 §13; physical schema and legal treatment remain open. |
-| Account-state/action matrix | Conservative M1 baseline Owner-approved | TDOC-03 §23.8 adopts TDOC-04 canonical states and cumulative restrictions; legal holds, jurisdiction-specific retention and unusual deletion/appeal cases remain subject to TDOC-07/10 and qualified review. |
-| Permission conflict rules | Owner-approved design baseline | TDOC-03 §23.8; DENY vetoes, unknown scope fails closed. Feature-specific permission seed mapping remains open for reconciliation. |
+| Account-state/action matrix | Conservative M1 baseline Owner-approved | TDOC-03 Appendix A.8 adopts TDOC-04 canonical states and cumulative restrictions; legal holds, jurisdiction-specific retention and unusual deletion/appeal cases remain subject to TDOC-07/10 and qualified review. |
+| Permission conflict rules | Owner-approved design baseline | TDOC-03 Appendix A.8; DENY vetoes, unknown scope fails closed. Feature-specific permission seed mapping remains open for reconciliation. |
 | RLS and trusted identity context | Logical matrix completed | TDOC-03 Appendix A.3–A.4 covers all 12 tables, guest/public profile exposure, anonymous Auth users, service-role boundary, column restrictions and trusted context. SQL remains prohibited before G2. |
 | Authorization/RLS tests | Planned cases recorded | TDOC-03 Appendix A.5 and TDOC-13 §19. All are NOT RUN; no passing test is claimed. |
 | Audit tamper-evidence | Provider-neutral proposal completed | TDOC-02 §15.3 specifies canonical serialization, HMAC-SHA-256 chain proposal, key custody/rotation, verification, independent anchoring, failure handling and retention boundary. Owner/security approval and actual key-service selection remain open. |
 | Design System tokens | Candidate proposal advanced | DESIGN_SYSTEM §16 adds semantic status colors, calculated contrast ratios and provisional spacing/type/radius scales. Full component-state, theme and manual WCAG verification has not run. |
-| CI, environment and synthetic data | Requirements consolidated | TDOC-13 §17 and TDOC-14 §18. Actual workflows, branch protection, environments and test projects are not verified. |
+| CI, environment and synthetic data | Requirements consolidated | TDOC-13 §19 and TDOC-14 §18. Actual workflows, branch protection, environments and test projects are not verified. |
 | Public provider capability review | Completed from public documentation | Supabase Auth/RLS, Vercel environment behavior and Cloudflare proxy/origin guidance are documented in TDOC-03/14. This is not evidence of project-account settings or entitlements. |
 
 ### 11.2 M1 flow trace
@@ -218,7 +218,7 @@ Supplementary controlled documents: docs/DESIGN_SYSTEM.md and docs/CLAUDE_PROJEC
 |---|---|---|
 | M1 specification approval | Owner has authorized automatic approval of routine M1-scope decisions; complete technical QA and document-by-document acceptance evidence are not yet recorded | Complete the consolidated M1 specification review, traceability and acceptance evidence; do not ask for repeated minor approvals |
 | O-01 Phase-1 subset | CLOSED — Owner-approved logical schema scope | 12 foundation entities approved; production migration remains gated by G2 |
-| Scoped override precedence | CLOSED — Owner-approved M1 design baseline | TDOC-03 §23.8; implementation and test evidence remain gated by G2 |
+| Scoped override precedence | CLOSED — Owner-approved M1 design baseline | TDOC-03 Appendix A.8; implementation and test evidence remain gated by G2 |
 | Account-state edge cases | Some cases depend on moderation, deletion, public-contribution and legal rules | TDOC-07/10 plus qualified legal/privacy review |
 | Permission seed mapping | Full operation-to-permission mapping across all feature TDOCs is not complete | Complete feature TDOC crosswalk and reconcile missing/duplicate permissions |
 | Audit key custody | Cryptographic design is proposed; no key service/account configuration verified | Security review and approved key-service/account evidence |
@@ -281,8 +281,8 @@ The Product Owner explicitly instructed that routine and recommended decisions w
 
 This resolves the remaining routine M1 design approvals as follows:
 - O-01: CLOSED; all 12 TDOC-02 §3 foundation entities are approved for the M1 logical schema scope. No production migration is authorized.
-- Scoped permission override precedence: CLOSED; the conservative deny-first matrix in TDOC-03 §23.8 is Owner-approved as the M1 specification baseline.
-- Trusted identity context: CLOSED at architecture-baseline level under TDOC-03 §23.8. Actual Supabase configuration, SQL helpers, grants, RLS and secret controls still require verification and tests.
+- Scoped permission override precedence: CLOSED; the conservative deny-first matrix in TDOC-03 Appendix A.8 is Owner-approved as the M1 specification baseline.
+- Trusted identity context: CLOSED at architecture-baseline level under TDOC-03 Appendix A.8. Actual Supabase configuration, SQL helpers, grants, RLS and secret controls still require verification and tests.
 - Account-state defaults: use canonical TDOC-04 statuses and conservative postures, including cumulative restrictions. Jurisdiction-specific legal holds, age/consent rules, retention and unusual deletion/moderation edge cases remain external review items, not assumed resolved.
 
 Routine documentation decisions within the approved M1 scope no longer require repeated confirmation. Production deployment, spending, legal commitments, publishing, real-user data deletion, merging to `main`, production provider/account setting changes and work outside M1 remain separately gated.
