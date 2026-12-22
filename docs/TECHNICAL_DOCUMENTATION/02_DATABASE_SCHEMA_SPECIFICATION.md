@@ -624,3 +624,61 @@ No duration is inferred by this schema draft. Until a category has an approved r
 **Ownership boundary:** domain TDOCs define the data they create and consume; the cross-domain privacy governance artifact maintains the consolidated register; TDOC-10 specifies storage-object enforcement; TDOC-14 specifies backup/restore reconciliation; TDOC-03 specifies account-state and user-request authorization. A single authoritative retention-register owner and artifact location must be confirmed before G2.
 
 **END — TDOC-02 WORKING DRAFT**
+## 15. WIF-M1-READINESS-02 — Phase-1 scope, audit and consent disposition
+
+**Status:** Proposed design clarification; TDOC-02 remains DRAFT — NOT APPROVED FOR IMPLEMENTATION.
+
+### 15.1 Phase-1 table set — provisional, not final Owner schema approval
+
+The current proposed Phase-1 Foundation set remains all 12 entities in §3:
+
+1. profiles
+2. roles
+3. permissions
+4. role_permissions
+5. user_roles
+6. user_permission_overrides
+7. audit_logs
+8. platform_settings
+9. outbox_events
+10. background_jobs
+11. job_attempts
+12. dead_letter_jobs
+
+The first eight support identity/profile, RBAC, audit and controlled settings. The final four establish the approved CR-030/CR-035 reliable-processing foundation. This does not authorize notification delivery, billing, content, or other later-phase business workflows.
+
+**O-01 remains OPEN:** the Architect recommendation is to retain all 12 provisionally because the outbox/job/DLQ architecture is part of the approved baseline. The Owner must explicitly approve the exact migration subset at G2. No entity is silently marked Owner-approved by this proposal.
+
+### 15.2 Consent and policy-acknowledgement entity boundary
+
+Section 13 defines two separate logical evidence models:
+- append-only, purpose-specific consent-choice events; and
+- policy/terms acknowledgement records tied to the exact policy version.
+
+Neither is the same as notification preferences or essential service processing. These logical models are not included in the 12-table Foundation set by default. Their physical table names, enum values, purpose catalogue, foreign keys, access rules, retention and migration phase remain OPEN. The privacy/consent schema decision must be made only after qualified jurisdictional review and the owning policy/retention design.
+
+### 15.3 Audit tamper-evidence — recommended design for review
+
+The current audit field inventory in §3.4 is necessary but not sufficient. The following is a concrete, provider-neutral proposal; it is not yet approved or configured.
+
+1. **Canonical event representation:** serialize an allowlisted audit envelope using RFC 8785 JSON Canonicalization Scheme (JCS), UTF-8, stable field names, normalized numeric representation and UTC timestamps. Exclude credentials, tokens, OTPs, recovery codes and unnecessary personal data.
+2. **Chain construction:** maintain an ordered hash chain per defined audit stream. Each event includes stream identifier, monotonic sequence, event identifier, previous hash, algorithm identifier and key version. Candidate construction: HMAC-SHA-256 over a domain separator, stream identifier, sequence, previous hash and canonical event bytes.
+3. **Key custody:** signing keys must be held outside PostgreSQL in an approved managed secret/key service. They must never be stored beside audit rows or exposed to browsers, ordinary workers or logs. Only the trusted audit-writing component may request signatures; verification access is separate and read-only.
+4. **Rotation:** each record stores a key-version identifier. Rotation creates a new key version and a verifiable chain transition/checkpoint; old verification material is retained for the approved evidence-retention period. Suspected compromise triggers key revocation, incident handling and a new independently verifiable checkpoint.
+5. **Verification:** verify sequence continuity, previous-hash linkage, event canonicalization and HMAC using the recorded key version. Provide an auditable verifier and periodic integrity scans. A successful insert alone is not proof that the full chain remains intact.
+6. **Independent anchoring:** periodically export a signed chain checkpoint to a separately controlled, append-only or immutable evidence location. The provider and storage configuration are intentionally unspecified pending security/account review.
+7. **Failure handling:** privileged/sensitive business changes and their audit event must commit atomically. If the audit write/signature cannot be completed, roll back the protected state change and fail closed. Never silently continue and enqueue the only audit record after the fact.
+8. **Retention and access:** retention duration, legal holds, partitioning, reviewer access and destruction rules are defined by the approved privacy-retention register and qualified legal review. Do not invent a numeric duration.
+
+The HMAC-SHA-256 chain is a recommendation for Owner/security review, not an approved cryptographic configuration. The selected key service, custody roles, independent anchor and operational rotation procedure remain blocked pending provider and security review.
+
+### 15.4 M1 data-flow boundary
+
+- Auth identity is owned by Supabase Auth; profiles link to the Auth UUID.
+- Account-state and RBAC changes are server-authorized and audited.
+- Security-sensitive state changes write the audit event in the same transaction.
+- Essential security notification work is emitted through the transactional outbox; delivery and notification preferences remain TDOC-09.
+- Consent-choice events and policy acknowledgements remain logically separate from notification preferences.
+- Background jobs, attempts and dead-letter records provide reliable execution primitives; they do not imply that later notification or billing workflows are implemented in M1.
+
+**END — WIF-M1-READINESS-02 TDOC-02 ADDENDUM**
