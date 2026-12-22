@@ -74,7 +74,34 @@ The exact brand HEX/RGB values, neutral scale and semantic status colors must be
 
 Primary brand color must not be the only indicator of state. Pair color with text, iconography or shape. Success/warning/danger colors are semantic and must not replace the brand palette.
 
-### 3.3 Contrast
+### 3.3 Candidate palette and measured contrast (proposed; not yet final)
+
+The following restrained warm palette is a concrete starting proposal aligned with the approved ochre/mustard + white/cream direction. It is deliberately labelled as a proposal until the Owner reviews the rendered interface and the full component-state contrast matrix.
+
+| Semantic token | Candidate value | Intended use |
+|---|---|---|
+| `brand.primary` | `#8A5A00` | Primary ochre/gold action and brand accent |
+| `brand.primary-hover` | `#6B4600` | Hover, active and high-emphasis focus treatment |
+| `surface.default` | `#FFF9EE` | Warm-cream page surface |
+| `surface.elevated` | `#FFFFFF` | Elevated cards, menus and dialogs |
+| `text.primary` | `#252018` | Main text |
+| `text.secondary` | `#5E554A` | Secondary text and metadata |
+| `border.strong` | `#756A5A` | Strong component boundaries and separators |
+
+**Calculated WCAG contrast ratios (sRGB relative luminance):**
+
+| Foreground | Background | Ratio | WCAG 2.2 AA result |
+|---|---|---:|---|
+| `#252018` | `#FFF9EE` | 15.43:1 | Pass — normal text |
+| `#5E554A` | `#FFF9EE` | 6.97:1 | Pass — normal text |
+| `#8A5A00` | `#FFFFFF` | 5.93:1 | Pass — normal text / white label on primary control |
+| `#8A5A00` | `#FFF9EE` | 5.66:1 | Pass — normal text |
+| `#6B4600` | `#FFF9EE` | 8.01:1 | Pass — normal text / focus treatment |
+| `#756A5A` | `#FFF9EE` | 5.05:1 | Pass — exceeds 3:1 non-text contrast threshold |
+
+Ratios are calculated for the listed solid-color pairs only. This is not a complete WCAG conformance claim: component states, opacity, gradients, images, focus geometry, disabled controls, charts, error/success/warning colors and actual rendered combinations still require automated and manual checks in the implemented interface. Do not lower text opacity over these surfaces without recalculating contrast.
+
+### 3.4 Contrast acceptance checks
 
 All text and interactive controls must meet WCAG 2.2 AA contrast requirements. Test normal text, large text, icons, focus rings, borders and disabled states. Disabled text must remain understandable and must not be used to hide important information.
 
