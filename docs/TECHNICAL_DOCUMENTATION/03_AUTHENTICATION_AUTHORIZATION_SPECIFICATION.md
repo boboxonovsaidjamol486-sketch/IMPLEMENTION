@@ -2,7 +2,7 @@
 
 **Project:** WHAT IF LAB  
 **Document ID:** TDOC-03  
-**Version:** Working Draft 0.3  
+**Version:** Working Draft 0.4  
 **Status:** DRAFT — NOT APPROVED FOR IMPLEMENTATION  
 **Workstream:** Authentication, Authorization & Account Lifecycle  
 **Branch:** `docs/ar-01-schema-union`  
@@ -972,12 +972,11 @@ The two source drafts remain unchanged. The inventory reconciliation register mu
 
 ---
 
-**END — TDOC-03 WORKING DRAFT 0.3**
-## 23. WIF-M1-READINESS-02 — proposed decision tables and M1 contracts
+## Appendix A — WIF-M1-READINESS-02: proposed decision tables and M1 contracts
 
 **Status:** Proposed clarification for Owner review; not approved for implementation. This addendum makes the existing fail-closed requirements testable without resolving legal or provider-specific questions by assumption.
 
-### 23.1 Explicit override precedence — conservative proposal
+### A.1 Explicit override precedence — conservative proposal
 
 Evaluate only overrides that are active at server time, match the permission, and have a scope that can be evaluated. An expired, revoked or not-yet-effective override is ignored. If a potentially applicable scope cannot be evaluated, deny the requested operation.
 
@@ -996,7 +995,7 @@ Evaluate only overrides that are active at server time, match the permission, an
 
 For multiple ALLOW scopes, the proposed rule is the union of the explicitly matched scopes, but any matching DENY vetoes the requested resource/action. No scope is inferred from a role name or client-supplied field. This table is a conservative recommendation; the exact scoped-override policy remains an Owner decision before G2.
 
-### 23.2 Account-state/action matrix — resolved baseline and explicit open cases
+### A.2 Account-state/action matrix — resolved baseline and explicit open cases
 
 Account status is evaluated before role/permission grants. The table describes the minimum safe baseline. A role or explicit ALLOW never overrides a prohibited account state.
 
@@ -1013,7 +1012,7 @@ Account status is evaluated before role/permission grants. The table describes t
 
 **Still blocked:** exact export eligibility during deletion states; handling of banned/suspended deletion requests; legal holds; public-contribution ownership; restoration with overlapping restrictions; and expired unverified-account cleanup timing. These require TDOC-07/TDOC-10 and qualified legal/privacy review. Do not infer a universal rule.
 
-### 23.3 Phase-1 foundation RLS and operation matrix — logical design only
+### A.3 Phase-1 foundation RLS and operation matrix — logical design only
 
 This matrix is a policy contract, not SQL. Table grants and RLS policies must both be restrictive. All client-facing access is denied unless a row below explicitly allows it.
 
@@ -1042,7 +1041,7 @@ This matrix is a policy contract, not SQL. Table grants and RLS policies must bo
 - Table GRANTs are evaluated before RLS. A missing GRANT is not repaired by a permissive policy. Default privileges and newly created tables require explicit review.
 - No executable RLS SQL is authorized by this design addendum.
 
-### 23.4 Trusted PostgreSQL identity context — proposed baseline
+### A.4 Trusted PostgreSQL identity context — proposed baseline
 
 - For user-originated Data API requests, derive identity from the verified Supabase Auth JWT using the provider-supported request context and auth.uid(); never accept actor UUID, role, account status or permission claims from request bodies.
 - Use auth.jwt() only for claims whose provenance is trusted. user_metadata is user-editable and must never drive authorization. Do not place staff permissions in client-editable metadata.
@@ -1050,7 +1049,7 @@ This matrix is a policy contract, not SQL. Table grants and RLS policies must bo
 - Server-side elevated operations must use a separate trusted execution path and least-privilege credentials. A service-role credential is a privileged bypass boundary, not an ordinary user identity.
 - Any transaction-local custom context must be set only by a trusted server transaction and must not be client-settable. The exact helper-function and context implementation remains subject to TDOC-12, Supabase project verification and security review.
 
-### 23.5 M1 authorization and RLS test cases — NOT RUN
+### A.5 M1 authorization and RLS test cases — NOT RUN
 
 | ID | Test | Expected result | Status |
 |---|---|---|---|
@@ -1070,7 +1069,7 @@ This matrix is a policy contract, not SQL. Table grants and RLS policies must bo
 
 These are planned cases, not test evidence. TDOC-13 owns execution records and environment evidence.
 
-### 23.6 M1 flow trace and scope boundary
+### A.6 M1 flow trace and scope boundary
 
 | Flow | Required sequence and data boundary | M1 treatment |
 |---|---|---|
@@ -1084,7 +1083,7 @@ These are planned cases, not test evidence. TDOC-13 owns execution records and e
 
 Do not add notification-delivery or consent-purpose tables to the 12 foundation tables by implication. Their physical schema and implementation scope remain separate decisions.
 
-### 23.7 External references checked
+### A.7 External references checked
 
 - Supabase RLS and trusted request context: https://supabase.com/docs/guides/database/postgres/row-level-security
 - Supabase anonymous-user distinction: https://supabase.com/docs/guides/auth/auth-anonymous
@@ -1093,10 +1092,10 @@ Do not add notification-delivery or consent-purpose tables to the 12 foundation 
 
 Public documentation confirms the documented product behavior only; it does not prove that WHAT IF LAB's Supabase project has anonymous sign-in disabled, RLS enabled, correct grants or secure secrets configured.
 
-**Decision status as of 2026-12-22:** the Product Owner has authorized automatic approval of routine, conservative technical decisions within the approved M1 Foundation scope. O-01 is Owner-approved in the M1 Preparation Decision Register. The scoped-override precedence and trusted identity-context baseline are resolved in §23.8 below. Account-state behavior follows canonical TDOC-04; unresolved legal, privacy and exceptional lifecycle cases remain blocked pending qualified review and evidence.
+**Decision status as of 2026-12-22:** the Product Owner has authorized automatic approval of routine, conservative technical decisions within the approved M1 Foundation scope. O-01 is Owner-approved in the M1 Preparation Decision Register. The scoped-override precedence and trusted identity-context baseline are resolved in Appendix A.8 below. Account-state behavior follows canonical TDOC-04; unresolved legal, privacy and exceptional lifecycle cases remain blocked pending qualified review and evidence.
 
 
-### 23.8 Owner-approved M1 authorization baseline — 2026-12-22
+### A.8 Owner-approved M1 authorization baseline — 2026-12-22
 
 Under the Owner's standing instruction to auto-approve routine and conservative technical decisions within the approved M1 Foundation scope, the following design baselines are accepted for M1 specification purposes:
 
@@ -1126,13 +1125,13 @@ No new legal hold, age threshold, parental-consent rule, retention exception or 
 
 **C. Trusted identity context**
 
-Accept the §23.4 provider-neutral design as the M1 architecture baseline: derive user identity from verified Supabase Auth request context; never trust client-supplied identity/role/status claims; treat user-editable metadata as untrusted; isolate service-role credentials to trusted server/worker execution; and fail closed on unresolved identity context. Exact Supabase project settings, SQL helper functions, grants, RLS policies and secret custody must be verified and tested before implementation acceptance.
+Accept the Appendix A.4 provider-neutral design as the M1 architecture baseline: derive user identity from verified Supabase Auth request context; never trust client-supplied identity/role/status claims; treat user-editable metadata as untrusted; isolate service-role credentials to trusted server/worker execution; and fail closed on unresolved identity context. Exact Supabase project settings, SQL helper functions, grants, RLS policies and secret custody must be verified and tested before implementation acceptance.
 
 **D. Scope and implementation boundary**
 
-These approvals resolve specification-level design defaults only. They do not pass G2, authorize production SQL/migrations, alter provider settings, or authorize implementation outside M1 Foundation. The test cases in §23.5 remain NOT RUN until a controlled environment and CI are established.
+These approvals resolve specification-level design defaults only. They do not pass G2, authorize production SQL/migrations, alter provider settings, or authorize implementation outside M1 Foundation. The test cases in Appendix A.5 remain NOT RUN until a controlled environment and CI are established.
 
-**END — OWNER-APPROVED M1 AUTHORIZATION BASELINE**
+---
 
 ## 25. WIF-M1-READINESS-04 — canonical feature-to-permission crosswalk
 
@@ -1202,4 +1201,4 @@ This crosswalk closes the documentation-level mapping baseline for existing cata
 - review the actual seed data and RLS policy plan against the canonical catalog;
 - turn each row into positive and negative authorization test cases, including multi-role, DENY, expiry, scope, account-state and direct database/API access cases.
 
-**END — WIF-M1-READINESS-04 FEATURE PERMISSION CROSSWALK**
+**END — TDOC-03 WORKING DRAFT 0.4 (BASE SPECIFICATION + M1 READINESS APPENDICES)**
