@@ -1547,7 +1547,7 @@ This update improves handoff accuracy but does not itself authorize Claude to be
 
 ## 58. WIF-M1-READINESS-01 source reconciliation and D1–D5 application
 
-The requirement-ID-level reconciliation is recorded in M1_SOURCE_CLAUSE_RECONCILIATION.md. It provides the working TDOC-01–TDOC-14 subject/path/source crosswalk, 67 requirement dispositions, D1–D5 resolutions and a G2 evidence checklist.
+The requirement-ID-level reconciliation is recorded in M1_SOURCE_CLAUSE_RECONCILIATION.md. It provides the working TDOC-01–TDOC-14 subject/path/source crosswalk, 67 requirement dispositions (FULL 30, PARTIAL 30, GAP 0, NOT_APPLICABLE 7 after full-text review of selected rows), D1–D5 resolutions and a G2 evidence checklist.
 
 ### Owner decision verification
 
@@ -1568,7 +1568,7 @@ D1–D5 were already present in M1_PREPARATION_DECISION_REGISTER.md when this pa
 | File | Verified blob SHA |
 |---|---|
 | docs/TECHNICAL_READINESS/M1_PREPARATION_DECISION_REGISTER.md | 68a7b15bea8d2c5907340990cbc040e175e574a6 |
-| docs/TECHNICAL_READINESS/M1_SOURCE_CLAUSE_RECONCILIATION.md | 49227447dcbbf31fd2976fdae808ba026b8985c5 |
+| docs/TECHNICAL_READINESS/M1_SOURCE_CLAUSE_RECONCILIATION.md | f76da6dc8fc1f03d24e346b3a3838097af9838ae |
 | docs/TECHNICAL_READINESS/LEGAL_POLICY_READINESS_REGISTER.md | 96f50fbddefc27ed3e3945702de0ac7da5fcaaee |
 | docs/TECHNICAL_DOCUMENTATION/02_DATABASE_SCHEMA_SPECIFICATION.md | b8a7d624341e7bab1a3082444266a3e449947917 |
 | docs/TECHNICAL_DOCUMENTATION/03_AUTHENTICATION_AUTHORIZATION_SPECIFICATION.md | 135bb059a52a7c4a42e27e8a04d1e3b5d173d7a6 |
@@ -1581,6 +1581,6 @@ D1–D5 were already present in M1_PREPARATION_DECISION_REGISTER.md when this pa
 
 - The crosswalk and dispositions remain DRAFT pending Owner review.
 - S-basis rows are not closed; source and destination text must be read and reconciled.
-- The 11.013 legal-policy gap is tracked but not resolved by the creation of the legal register.
+- 11.013 is now PARTIAL rather than GAP: the required policy set is tracked, but policy texts and legal approvals remain OPEN.
 - No legal/provider/operational evidence is fabricated or inferred.
 - G2 remains NOT PASSED; M1 implementation remains NOT AUTHORIZED.
