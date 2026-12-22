@@ -1144,6 +1144,7 @@ These approvals resolve specification-level design defaults only. They do not pa
 | Feature / operation | Canonical permission(s) | Required independent checks / notes |
 |---|---|---|
 | Public Discover/content/profile/collection reads | `content.read_public`, `profile.read_public`, `collections.read_public` | Public-field allowlist, visibility, publication/moderation state; public API/view only. |
+| Read and manage own collections | `collections.create_self`, `collections.read_private_self`, `collections.manage_self` | Own collections only; validate item visibility and ownership; never expose another user's private collection. |
 | Restricted editorial/moderation content reads | `content.read_restricted` | Explicit editorial or moderation scope; never a general private-data grant. |
 | Create Lab/original content | `content.create_lab` | Authorized editorial scope, source/provenance validation, draft lifecycle. |
 | Create community content | `content.create_community` | ACTIVE account, community eligibility, rate/safety controls. |
