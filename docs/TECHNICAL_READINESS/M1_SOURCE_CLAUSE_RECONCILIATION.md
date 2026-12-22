@@ -394,3 +394,51 @@ The TDOC-07 open-issue table contains a duplicate identifier: `M07-16` is assign
 - G2 remains **NOT PASSED**; M1 implementation remains **NOT AUTHORIZED**.
 
 **END — WIF-M1-READINESS-07 PERMISSION CROSS-CHECK**
+
+
+## 61. WIF-M1-READINESS-08 — proposed M1 Foundation entity-to-permission crosswalk
+
+**Recorded:** 2026-12-22  
+**Basis:** TDOC-02 §3 (12 Owner-approved logical Foundation entities) and TDOC-03 §§11–12 (canonical permission catalog and role baselines).  
+**Status:** PROPOSED DOCUMENTATION CROSSWALK — not a permission seed, SQL policy, runtime authorization implementation or G2 approval.
+
+### 61.1 Proposed operation mapping
+
+| M1 Foundation entity | Human/API operations | Candidate canonical permissions | Boundary / non-user operations |
+|---|---|---|---|
+| `profiles` | Read scoped user records; update own permitted profile; request own export/deletion; authorized staff account-state actions. | `users.view`, `users.view_sensitive`, `users.restrict`, `users.suspend`, `users.ban`, `users.restore`, `users.export`, `users.delete`, `profile.read_public`, `profile.update_self`, `profile.export_self`, `profile.delete_self`. | Self-service permissions apply only to the authenticated subject. Staff actions require exact scope, lifecycle preconditions, reason, audit and sensitive-action verification as applicable. |
+| `roles` | View role definitions; Owner-controlled role governance. | `roles.view`, `roles.assign`, `roles.modify`, `roles.revoke`. | Assignment/modification/revocation remain Owner-only protected operations; no self-elevation. |
+| `permissions` | View catalog/effective permission summary; create or revoke explicit grants/overrides. | `permissions.view`, `permissions.grant`, `permissions.revoke`. | Grant/revoke remain Owner-only protected operations; scope and expiry must be explicit; DENY vetoes applicable ALLOW. |
+| `role_permissions` | View role-permission definitions; change role grants only through the Owner-controlled governance workflow. | `permissions.view`, `permissions.grant`, `permissions.revoke`. | No direct client writes. Changes must be audited and protected against accidental Owner lockout. |
+| `user_roles` | View scoped assignments; assign, modify or revoke a user's role; process expiry. | `roles.view`, `roles.assign`, `roles.modify`, `roles.revoke`. | Expiry/revocation worker is a trusted system operation, not a user-grantable permission. Preserve grantor, target, scope, start, expiry and history. |
+| `user_permission_overrides` | View effective overrides; create/revoke explicit scoped ALLOW or DENY. | `permissions.view`, `permissions.grant`, `permissions.revoke`. | Owner-only governance; explicit DENY precedence and expiry are evaluated at authorization time. |
+| `audit_logs` | Search/read audit records within approved scope. | `audit_logs.view`. | Append is performed only by trusted application/system pathways. Ordinary roles must not update/delete audit records; no human-facing audit-write permission is proposed. |
+| `platform_settings` | View non-secret settings; change authorized settings. | `settings.view`, `settings.manage`. | Secrets are never returned through these permissions. Critical settings changes require additional verification, reason and audit. |
+| `outbox_events` | Operational inspection only where specifically authorized; no ordinary direct mutation. | `system.jobs.manage` for approved operational inspection/recovery actions, subject to a narrower action/scope policy. | Event creation is transactional with the originating domain write; dispatch is a trusted worker operation. |
+| `background_jobs` | Inspect queue/job state; perform authorized retry, cancellation or operational intervention only where the job contract allows it. | `system.jobs.manage`. | Enqueue/claim/lease/execute transitions are system-worker operations. Human replay must be audited and idempotent. |
+| `job_attempts` | Read diagnostic attempt history within operational scope. | `system.jobs.manage`. | Attempt creation is worker-only. Diagnostic payloads must be sanitized and must not expose secrets or unnecessary personal data. |
+| `dead_letter_jobs` | Inspect and perform controlled replay/resolve actions. | `system.jobs.manage`. | Replay is privileged, audited, idempotent and subject to the owning job's authorization and safety checks. |
+
+### 61.2 Role-seed interpretation
+
+The following is the conservative interpretation of TDOC-03 §12.2 for the M1 foundation:
+
+- **OWNER:** all catalog permissions, still subject to Owner invariants, sensitive-action controls, legal restrictions and audit.
+- **ADMIN:** no implicit Foundation grant bundle. Each role/permission is explicitly delegated with scope; finance, role governance, Owner security settings and Owner succession remain excluded unless separately reviewed and narrowly authorized.
+- **MODERATOR:** no role/permission governance, platform-settings, finance or job-operations grant by default. Any user-record access is limited to an explicitly defined moderation scope; the current default grant list does not independently enumerate `users.view`, so this must be reconciled before moderator-facing user lookup is implemented.
+- **CONTENT_EDITOR:** no role/permission governance, platform-settings, audit, security or job-operations grant by default. Content permissions remain limited to the editorial baseline in TDOC-03.
+- **REGISTERED_USER:** only self-profile operations already listed in the default baseline; no staff or Foundation administration permissions.
+- **GUEST:** public-read-only; no Foundation entity access.
+
+### 61.3 Items that remain unresolved
+
+1. TDOC-03 §12.2 says exact permission seed rows remain to be reconciled against all canonical feature TDOCs. This crosswalk proposes entity-level coverage but does not close feature-specific action mapping.
+2. `system.jobs.manage` currently groups inspection and controlled DLQ replay. Before implementation, split or constrain its action scopes if inspection and replay require different operators or risk levels.
+3. Audit append authority is a trusted system invariant, not a permission granted to ordinary users. The implementation must establish a protected write path and integrity verification.
+4. Moderator user-record visibility needs a precise mapping between the role-matrix phrase “Moderation scope only” and the explicit Moderator grant list.
+5. The feature-specific gaps in §60.3 remain open: TDOC-04 E-01, TDOC-07 M07-06/M07-17, TDOC-09 N09-14 and TDOC-11 ADM-02/ADM-15.
+6. This crosswalk does not define final RLS policies, SQL helper functions, trusted database context, service-role boundaries or test evidence.
+
+**Disposition:** all 12 logical Foundation entities now have a proposed canonical permission/operation mapping. The mapping is suitable for focused TDOC-02/03 review, but remains **PROPOSED / PARTIAL** until operation scopes, role seeds, trusted worker identities and testable acceptance criteria are reconciled. G2 remains **NOT PASSED**; M1 implementation remains **NOT AUTHORIZED**.
+
+**END — WIF-M1-READINESS-08 FOUNDATION PERMISSION CROSSWALK**
