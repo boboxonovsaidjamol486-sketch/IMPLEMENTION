@@ -702,3 +702,48 @@ Additional sources:
 **Implementation authorization:** None. No test suite, CI workflow, security scan, load test, acceptance run or production release has been executed or approved by this document.
 
 **END — TDOC-13 WORKING DRAFT 0.2**
+## 17. WIF-M1-READINESS-02 — M1 Foundation planned security test register
+
+**Execution status:** All cases below are PLANNED / NOT RUN. This section is a test plan, not evidence of a passing implementation.
+
+| ID | Area | Test | Expected result | Status |
+|---|---|---|---|---|
+| AZ-01 | Authorization | Broad DENY and narrower ALLOW both match | DENY | NOT RUN |
+| AZ-02 | Authorization | Applicable DENY scope cannot be evaluated | DENY | NOT RUN |
+| AZ-03 | Authorization | content.publish requested from a default role grant only | DENY | NOT RUN |
+| AZ-04 | MFA | Admin attempts a sensitive action without required MFA | DENY | NOT RUN |
+| AZ-05 | Authorization | Same-scope ALLOW and DENY both match | DENY | NOT RUN |
+| AZ-06 | Authorization | Expired/revoked override is the only grant | DENY | NOT RUN |
+| RLS-01 | RLS | anon reads any Phase-1 foundation table | No privilege / no rows | NOT RUN |
+| RLS-02 | RLS | User reads another user's profile | No row | NOT RUN |
+| RLS-03 | RLS | User updates own account_status | Rejected | NOT RUN |
+| RLS-04 | RLS | Supabase Auth anonymous user uses a registered-only path | Rejected | NOT RUN |
+| RLS-05 | RLS | Guest reads a public profile endpoint | Only allowlisted public fields | NOT RUN |
+| RLS-06 | RLS | Client directly inserts/deletes RBAC, audit or job records | Rejected | NOT RUN |
+| RLS-07 | Secrets | Browser bundle or client response contains a service-role/secret key | Test fails; no secret may be present | NOT RUN |
+| AUTH-01 | Authentication | Registration creates a pending profile before verified activation | PENDING_VERIFICATION until trusted verification | NOT RUN |
+| AUTH-02 | Authentication | Duplicate/replayed verification event | Idempotent; no duplicate profile or activation | NOT RUN |
+| AUD-01 | Audit | Audit write/signing fails during privileged state change | Protected transaction rolls back | NOT RUN |
+| AUD-02 | Audit | Stored event or chain link is modified | Integrity verifier detects mismatch | NOT RUN |
+| FLOW-01 | Outbox | Same business event is retried or delivered twice | Idempotent processing; no duplicate effect | NOT RUN |
+| FLOW-02 | Outbox | Essential security email delivery fails | Auth/account state remains correct; retry/DLQ is recorded | NOT RUN |
+| CONS-01 | Consent | Optional purpose is refused | Refusal recorded; optional processing not activated | NOT RUN |
+| CONS-02 | Consent | User withdraws a prior optional consent | Withdrawal event recorded; dependent suppression task queued | NOT RUN |
+| CONS-03 | Consent | Policy acknowledgement is submitted | Exact policy version and timestamp recorded separately from consent | NOT RUN |
+
+### 17.1 Test environment and synthetic-data controls
+
+- Use isolated Development/Staging projects and synthetic accounts only.
+- Include anon, Auth anonymous, permanent registered users and each of the six canonical roles.
+- Include all eight account states, multiple-role combinations, overlapping scopes, expired/revoked grants and public/private/restricted resources.
+- Use provider sandboxes or controlled fakes; no real user or payment data.
+- Record branch/commit, environment, tool/version, UTC execution time, expected/actual result, artifacts, reviewer and defect reference for each executed test.
+- No test in this register is considered passed until a reproducible result is attached to the exact revision.
+
+### 17.2 Mandatory CI checks for M1
+
+The agreed required check set is: dependency install from lockfile; type check; lint; unit tests; integration tests; production build; E2E tests in the appropriate isolated environment; dependency and security checks. A mandatory failed check blocks merge.
+
+**Repository evidence status:** the required check set is specified by the PRD and this document. Actual GitHub Actions workflow files, branch-protection required-check settings and successful CI runs have not been verified in this readiness pass. They remain operational evidence items, not assumed complete.
+
+**END — WIF-M1-READINESS-02 TDOC-13 ADDENDUM**
