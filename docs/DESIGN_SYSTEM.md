@@ -433,3 +433,71 @@ Performance budgets are measured and approved under OD-06; this document does no
 **Implementation authorization:** None. No final HEX palette, CSS token set, font hosting, component library customization or production UI implementation has been approved by this document.
 
 **END — DESIGN_SYSTEM WORKING DRAFT 0.2**
+## 16. WIF-M1-READINESS-02 — proposed token baseline and semantic contrast
+
+**Status:** Proposed token values for Owner review. OD-05 and D5 typography decisions remain unchanged. This section does not claim complete WCAG 2.2 AA conformance; final component-state verification requires a rendered implementation and manual accessibility review.
+
+### 16.1 Semantic status color candidates
+
+| Token | Candidate value | Foreground/background use |
+|---|---|---|
+| success.foreground | #246B45 | Text/icon on surface |
+| success.surface | #EAF4EC | Subtle success background |
+| warning.foreground | #7A4B00 | Text/icon on surface |
+| warning.surface | #FFF1D6 | Subtle warning background |
+| danger.foreground | #A12A24 | Text/icon on surface |
+| danger.surface | #FBEAE8 | Subtle danger background |
+| info.foreground | #245B73 | Text/icon on surface |
+| info.surface | #E8F1F5 | Subtle information background |
+| focus.ring | #6B4600 | Keyboard focus ring on warm cream |
+| border.strong | #756A5A | Component boundary on warm cream |
+
+Calculated sRGB relative-luminance contrast ratios:
+
+| Foreground | Background | Ratio | WCAG 2.2 AA interpretation |
+|---|---|---:|---|
+| #246B45 | #FFF9EE | 6.14:1 | Pass normal text |
+| #7A4B00 | #FFF9EE | 7.07:1 | Pass normal text |
+| #A12A24 | #FFF9EE | 6.98:1 | Pass normal text |
+| #245B73 | #FFF9EE | 7.11:1 | Pass normal text |
+| #FFFFFF | #246B45 | 6.43:1 | Pass normal text on success control |
+| #FFFFFF | #7A4B00 | 7.41:1 | Pass normal text on warning control |
+| #FFFFFF | #A12A24 | 7.31:1 | Pass normal text on danger control |
+| #FFFFFF | #245B73 | 7.45:1 | Pass normal text on info control |
+| #246B45 | #EAF4EC | 5.71:1 | Pass normal text |
+| #7A4B00 | #FFF1D6 | 6.64:1 | Pass normal text |
+| #A12A24 | #FBEAE8 | 6.28:1 | Pass normal text |
+| #245B73 | #E8F1F5 | 6.50:1 | Pass normal text |
+| #6B4600 | #FFF9EE | 8.01:1 | Pass text; exceeds 3:1 non-text threshold |
+| #756A5A | #FFF9EE | 5.05:1 | Pass; exceeds 3:1 non-text threshold |
+
+These calculations cover only the listed solid-color pairs. Do not assume that text on gradients, overlays, images, opacity-adjusted colors, disabled states, charts or every hover/focus/selected state passes.
+
+### 16.2 Proposed non-color token scale
+
+The following is a starting proposal, not an approved final CSS contract:
+
+| Token family | Proposed values |
+|---|---|
+| Spacing | 4, 8, 12, 16, 24, 32, 48, 64 px |
+| Radius | 6, 10, 16, 24 px; pill only for intentionally pill-shaped controls |
+| Typography sizes | 12/16, 14/20, 16/24, 18/28, 20/28, 24/32, 32/40, 40/48 px (font-size/line-height) |
+| Font roles | Playfair Display for headings; Roboto for UI/body; Roboto Slab for accent; IBM Plex Mono for monospace metadata/formulas |
+| Weights | 400 body, 500 medium UI, 600 emphasis, 700 strong heading/action where the font supports it |
+
+Responsive type scaling, exact font weights/files, licensing/hosting, container widths, breakpoints, elevation and motion durations remain open design decisions.
+
+### 16.3 WCAG verification boundary
+
+Before design acceptance, verify every semantic token pair and actual component state for:
+- normal text at least 4.5:1;
+- large text at least 3:1;
+- meaningful non-text controls, boundaries and focus indicators at least 3:1 against adjacent colors;
+- keyboard focus visibility and non-color state cues;
+- hover, active, selected, disabled, error, success, warning and loading states;
+- light, dark and sepia themes;
+- charts, data labels and graph alternatives.
+
+The calculated values above are reproducible palette evidence only. Automated contrast checks and manual keyboard/screen-reader review have not been run.
+
+**END — WIF-M1-READINESS-02 DESIGN SYSTEM ADDENDUM**
