@@ -87,9 +87,9 @@ Supplementary controlled documents: docs/DESIGN_SYSTEM.md and docs/CLAUDE_PROJEC
 | 11.009 | PARTIAL | S | TDOC-01 §§12, 12.5; TDOC-12 | Header values and deployed configuration open | SEC-06 |
 | 11.010 | FULL | R | TDOC-10; TDOC-14 §§9–12 | Backup, storage-security and restore requirements are represented; restore execution evidence is a later test gate | Provider capability and restore testing |
 | 11.011 | FULL | R | TDOC-01 §13; TDOC-11 §16; TDOC-14 §11 | Monitoring, incident lifecycle, Owner incident workflow and recovery linkage are represented | Response targets and named on-call assignments remain open |
-| 11.012 | PARTIAL | S | Privacy retention register §2.1 | No verified provider entries | PRIV-14 |
+| 11.012 | PARTIAL | R | Privacy retention register §2.1 | No verified provider entries | PRIV-14 |
 | 11.013 | PARTIAL | R | LEGAL_POLICY_READINESS_REGISTER.md | Required policy set and review obligations are now tracked; actual policy texts and approvals do not yet exist | D3 placement applied; qualified legal and jurisdiction review |
-| 11.014 | PARTIAL | S | TDOC-02 §13; TDOC-03 §19.4 | Cookie categories and Accept/Reject controls not found | PRIV-16 |
+| 11.014 | PARTIAL | R | TDOC-02 §13; TDOC-03 §19.4 | Cookie categories and Accept/Reject controls not found | PRIV-16 |
 | 11.015 | PARTIAL | R | TDOC-07 §13.5; TDOC-10 | Copyright notice, takedown and counter-notice workflow boundary is represented; statutory details remain open | D3 applied; qualified legal review and retention rules |
 | 11.016 | PARTIAL | R | TDOC-13 §§9, 14–16; LEGAL_POLICY_READINESS_REGISTER.md | Responsible disclosure requirement and tracking item are represented; actual monitored contact channel is not configured | SEC-16; accountable responder and contact channel |
 | 11.017 | PARTIAL | R | TDOC-02 §§3.4, 12.3; TDOC-03 §16 | Audit storage access separation not designed | SEC-08 |
@@ -175,7 +175,7 @@ Supplementary controlled documents: docs/DESIGN_SYSTEM.md and docs/CLAUDE_PROJEC
 ## 10. Limitations and next work
 
 1. This is requirement-ID-level reconciliation, not exhaustive paragraph-by-paragraph verification of all PRD sections.
-2. Every S row remains provisional until destination text is read and source wording is checked.
+2. Every remaining S row remains provisional until destination text is read and source wording is checked. In this pass, PRD 11.012 and 11.014 source clauses and their destination requirements were read; both remain PARTIAL because provider/legal evidence and jurisdiction-dependent implementation details remain open.
 3. The FULL disposition indicates text coverage only; it does not indicate implementation readiness, provider support, test success or legal compliance.
 4. The 11.013 GAP remains open. D3 determines document placement, not legal content or legal approval.
 5. G2 is NOT PASSED. No implementation authorization is granted by this document.
