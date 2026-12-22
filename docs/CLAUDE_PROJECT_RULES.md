@@ -1,7 +1,7 @@
 # WHAT IF LAB — Claude Project Rules
 
 **Document type:** Supplementary project operating rules  
-**Version:** Working Draft 0.1  
+**Version:** Working Draft 0.2  
 **Status:** DRAFT — NOT APPROVED FOR IMPLEMENTATION  
 **Applies to:** Claude-assisted analysis, documentation, coding, testing and repository operations for WHAT IF LAB  
 **Authority:** Product Owner decisions, CR-037, M1 Owner Decision Register, canonical TDOC-01–TDOC-14 and repository governance.
@@ -27,8 +27,8 @@ Use the following precedence:
 1. Explicit current Owner instruction, unless it conflicts with a higher safety/security/legal requirement.
 2. Owner-approved decision records and approved consistency decisions.
 3. CR-037 approved PRD baseline.
-4. Canonical TDOC-01–TDOC-14 specifications at their current approval status.
-5. PRD section requirements and supporting source documents.
+4. Approved PRD section requirements and supporting source documents.
+5. Canonical TDOC-01–TDOC-14 specifications at their current approval status.
 6. Existing implementation and repository conventions.
 7. Assistant recommendations, clearly labelled as proposals.
 
@@ -178,7 +178,7 @@ PRD source sections and CR-037 are the approved baseline. Do not rewrite, renumb
 - RLS complements application authorization.
 - Never trust client-provided role, permission, account status, owner ID or entitlement.
 - Never expose service-role credentials in browser code.
-- Owner and privileged Admin MFA requirements are mandatory.
+- Owner and every Admin require MFA.
 - Permission revocation must take effect on subsequent protected requests.
 
 ### 5.4 API and input validation
