@@ -188,7 +188,7 @@ The Product Owner approved the following five recommendations after reviewing th
 **END OF M1 READINESS DECISIONS D1–D5**
 ## 8. O-01 — provisional Phase-1 schema recommendation
 
-**Status:** OPEN — Owner decision required before G2. This section records a recommendation, not an approval.
+**Status:** SUPERSEDED BY OWNER APPROVAL — see §9. This historical section is retained for decision traceability and is no longer open.
 
 The architect recommendation is to retain all 12 TDOC-02 §3 foundation entities provisionally:
 profiles, roles, permissions, role_permissions, user_roles, user_permission_overrides, audit_logs, platform_settings, outbox_events, background_jobs, job_attempts and dead_letter_jobs.
@@ -197,9 +197,9 @@ Rationale: the first eight support identity, RBAC, audit and platform configurat
 
 Consent-choice events and policy-acknowledgement records are separate logical models in TDOC-02 §13. Their physical table names and migration phase are not included in the 12-table recommendation and remain subject to privacy/legal review.
 
-**Owner action still required:** explicitly approve or revise the exact Phase-1 migration subset at G2. Until then, O-01 remains OPEN and no schema migration is authorized.
+**Historical note:** this action was completed by the Owner approval recorded in §9. The approved logical scope does not authorize production migration execution.
 
-**END — O-01 PROVISIONAL RECOMMENDATION**
+**END — O-01 HISTORICAL PROPOSAL (SUPERSEDED BY §9)**
 
 
 ## 9. O-01 — Owner approval and standing execution authorization
