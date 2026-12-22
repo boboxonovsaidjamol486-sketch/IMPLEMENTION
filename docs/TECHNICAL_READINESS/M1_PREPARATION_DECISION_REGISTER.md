@@ -200,3 +200,28 @@ Consent-choice events and policy-acknowledgement records are separate logical mo
 **Owner action still required:** explicitly approve or revise the exact Phase-1 migration subset at G2. Until then, O-01 remains OPEN and no schema migration is authorized.
 
 **END — O-01 PROVISIONAL RECOMMENDATION**
+
+
+## 9. O-01 — Owner approval and standing execution authorization
+
+**Recorded:** 2026-12-22  
+**Status:** OWNER-APPROVED
+
+The Product Owner's explicit instruction in the project conversation is to treat routine and recommended decisions within the already approved M1 Foundation scope as automatically approved, without repeatedly requesting confirmation for each minor item.
+
+Accordingly, O-01 is resolved as follows:
+
+- Retain all 12 TDOC-02 §3 foundation entities in the M1 Foundation schema scope: `profiles`, `roles`, `permissions`, `role_permissions`, `user_roles`, `user_permission_overrides`, `audit_logs`, `platform_settings`, `outbox_events`, `background_jobs`, `job_attempts`, and `dead_letter_jobs`.
+- This is approval of the logical M1 schema scope, not authorization to execute a production migration.
+- Consent-choice events and policy acknowledgements remain separate logical models; their physical schema and migration treatment must follow the privacy/legal review and the controlled TDOC-02 specification.
+- The four reliable-processing foundation tables do not authorize later-phase notification delivery, billing or product workflows.
+
+### Standing approval boundary
+
+Within M1 Foundation, routine documentation decisions, conservative technical defaults, reconciliation edits and readiness evidence updates may proceed without repeated per-item approval. Record the decision and rationale in the existing controlled register.
+
+This standing authorization does not authorize production deployment, spending, legal commitments, public publishing, deletion of real user data, merging to `main`, changes to production provider/account settings, or implementation outside the approved M1 scope. Those actions remain separately gated.
+
+**O-01 is closed. G2 is not passed by this decision.**
+
+**END — O-01 OWNER APPROVAL**
