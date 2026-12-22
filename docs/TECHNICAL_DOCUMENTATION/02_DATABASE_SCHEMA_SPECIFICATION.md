@@ -2,7 +2,7 @@
 
 **Project:** WHAT IF LAB  
 **Document ID:** TDOC-02  
-**Version:** 0.3 — Working Draft  
+**Version:** 0.4 — Working Draft  
 **Status:** DRAFT — NOT APPROVED  
 **Work item:** AR-01 — Schema Union  
 **Target branch:** `docs/ar-01-schema-union`  
@@ -623,14 +623,13 @@ No duration is inferred by this schema draft. Until a category has an approved r
 
 **Ownership boundary:** domain TDOCs define the data they create and consume; the cross-domain privacy governance artifact maintains the consolidated register; TDOC-10 specifies storage-object enforcement; TDOC-14 specifies backup/restore reconciliation; TDOC-03 specifies account-state and user-request authorization. A single authoritative retention-register owner and artifact location must be confirmed before G2.
 
-**END — TDOC-02 WORKING DRAFT**
 ## 15. WIF-M1-READINESS-02 — Phase-1 scope, audit and consent disposition
 
-**Status:** Proposed design clarification; TDOC-02 remains DRAFT — NOT APPROVED FOR IMPLEMENTATION.
+**Status:** Owner-approved M1 logical-scope clarification; TDOC-02 remains DRAFT — NOT APPROVED FOR IMPLEMENTATION. No physical schema or migration is authorized.
 
-### 15.1 Phase-1 table set — provisional, not final Owner schema approval
+### 15.1 Phase-1 table set — Owner-approved logical scope
 
-The current proposed Phase-1 Foundation set remains all 12 entities in §3:
+The M1 logical Foundation scope includes all 12 entities in §3, as approved in M1_PREPARATION_DECISION_REGISTER.md §9:
 
 1. profiles
 2. roles
@@ -647,7 +646,7 @@ The current proposed Phase-1 Foundation set remains all 12 entities in §3:
 
 The first eight support identity/profile, RBAC, audit and controlled settings. The final four establish the approved CR-030/CR-035 reliable-processing foundation. This does not authorize notification delivery, billing, content, or other later-phase business workflows.
 
-**O-01 remains OPEN:** the Architect recommendation is to retain all 12 provisionally because the outbox/job/DLQ architecture is part of the approved baseline. The Owner must explicitly approve the exact migration subset at G2. No entity is silently marked Owner-approved by this proposal.
+**O-01: CLOSED — OWNER-APPROVED.** All 12 entities are accepted in the M1 logical schema scope. This decision approves the documentation-level scope only; physical schema details, SQL, migration design and execution remain subject to the G2 gate and subsequent implementation authorization.
 
 ### 15.2 Consent and policy-acknowledgement entity boundary
 
@@ -681,4 +680,4 @@ The HMAC-SHA-256 chain is a recommendation for Owner/security review, not an app
 - Consent-choice events and policy acknowledgements remain logically separate from notification preferences.
 - Background jobs, attempts and dead-letter records provide reliable execution primitives; they do not imply that later notification or billing workflows are implemented in M1.
 
-**END — WIF-M1-READINESS-02 TDOC-02 ADDENDUM**
+**END — TDOC-02 WORKING DRAFT 0.4 (BASE SPECIFICATION + M1 READINESS ADDENDUM)**
