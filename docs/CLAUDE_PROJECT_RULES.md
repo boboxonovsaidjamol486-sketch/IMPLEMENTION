@@ -343,4 +343,4 @@ These items do not authorize the assistant to invent decisions.
 
 This supplementary document is a working draft under the OD-04 scope. It does not independently authorize coding, migrations, production configuration, provider onboarding, deployment or release.
 
-**END — CLAUDE_PROJECT_RULES WORKING DRAFT 0.1**
+**END — CLAUDE_PROJECT_RULES WORKING DRAFT 0.2**
