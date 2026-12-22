@@ -85,3 +85,13 @@ The canonical technical specifications are tracked in [docs/TECHNICAL_DOCUMENTAT
 ## Repository
 
 GitHub: https://github.com/boboxonovsaidjamol486-sketch/IMPLEMENTION
+
+## Canonical Technical Documentation
+
+The 14 canonical TDOC paths are listed in [M1 TDOC Inventory and Numbering Reconciliation §59](docs/TECHNICAL_READINESS/M1_TDOC_INVENTORY_RECONCILIATION.md). Nine earlier subject drafts remain preserved as source history; their overlapping numeric filename prefixes do not make them canonical. New links and handoff references must use the canonical paths in that inventory.
+
+The M1 Owner Decision Register records OD-01–OD-08, D1–D5, O-01 and the standing Owner authorization. Routine/recommended decisions within the approved M1 Foundation scope may proceed without repeated per-item confirmation. This does not waive technical gate evidence or authorize production deployment, spending, legal commitments, publishing, real-user data deletion, merging to `main`, production provider/account setting changes or implementation outside M1.
+
+The current feature-to-permission crosswalk is in [TDOC-03 §25](TECHNICAL_DOCUMENTATION/03_AUTHENTICATION_AUTHORIZATION_SPECIFICATION.md). Missing permission identifiers are explicitly marked; unknown or unmapped operations fail closed.
+
+**Current gate:** G2 NOT PASSED; M1 implementation NOT AUTHORIZED. The presence of canonical documents and approved specification-level decisions does not mean runtime controls, CI, provider configuration, tests or legal/privacy reviews have been completed.
