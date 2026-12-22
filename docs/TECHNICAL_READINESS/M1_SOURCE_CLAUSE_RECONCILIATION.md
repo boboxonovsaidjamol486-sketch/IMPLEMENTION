@@ -530,3 +530,73 @@ The documentation correction in §63.1 is complete and re-fetched from the worki
 **M1 implementation: NOT AUTHORIZED.**
 
 The next work must close the OPEN/PARTIAL rows with actual artifacts and verification evidence, not status-only edits.
+
+## 64. WIF-M1-READINESS-11 — M1 test-environment and synthetic-data strategy
+
+**Status:** DOCUMENTED BASELINE — provisioning and provider validation remain OPEN.
+
+### 64.1 Environment separation
+
+| Environment | Purpose | Data | Credentials and external services |
+|---|---|---|---|
+| Local development | Developer implementation and deterministic tests | Generated synthetic fixtures only | Local Supabase or isolated test services; no production credentials; local email sink or test mail adapter. |
+| CI test | Repeatable pull-request checks | Ephemeral synthetic dataset rebuilt per run | CI-scoped least-privilege secrets only where required; no production project or production data access. |
+| Staging | Integrated auth, RLS, provider and end-to-end verification before release | Synthetic accounts and records; no copied production user data | Separate Supabase project, OAuth callback, email sender/test routing, Cloudflare/Vercel configuration and sandbox integrations. |
+| Production | Real-user service after separate release approval | Production data only | Production-only secrets, access controls, monitoring, backup and incident controls. Never used as a test environment. |
+
+Local, CI, Staging and Production must have separate project identifiers, credentials, callback URLs and storage boundaries. A missing or ambiguous environment identity must fail closed. Production secrets must never be copied into Local, CI or Staging.
+
+### 64.2 Synthetic-data baseline
+
+- Seed deterministic synthetic identities for Guest, Registered User, Content Editor, Moderator, Admin and Owner test personas; test personas must not correspond to real people.
+- Cover all eight account statuses, verified/unverified identity states, MFA-enrolled/not-enrolled states, multiple-role combinations, scoped ALLOW/DENY overrides, active/expired/revoked grants and representative resource ownership/visibility states.
+- Generate synthetic moderation cases, audit events, outbox events, background jobs, attempts and dead-letter records with non-sensitive payloads.
+- Use reserved example domains and clearly synthetic names/addresses. Do not send messages to real recipients; route email to a local sink or controlled test inboxes.
+- Never import production database snapshots, user exports, access logs, payment records or support tickets into test environments. If a future exception is considered, it requires a separate privacy/security approval and irreversible de-identification review.
+- Make seed generation deterministic and resettable; tests must declare required fixtures and clean up after execution.
+- Test secrets must be disposable, environment-scoped and least-privilege. No secret value may be committed to fixtures, logs or artifacts.
+
+### 64.3 Verification still required
+
+The strategy is now defined at the documentation level. Before G2, the team must provision or identify the isolated test project, verify environment separation, validate provider sandbox/callback/email behavior, confirm secret handling and demonstrate that synthetic fixtures can be created and reset. No such provisioning or provider verification is claimed by this section.
+
+## 65. WIF-M1-READINESS-12 — mandatory CI baseline and critical security test plan
+
+**Status:** CHECK SET DEFINED — CI implementation and test execution remain OPEN.
+
+### 65.1 Mandatory CI check set
+
+Every pull request targeting the controlled integration branch must eventually require these checks, with results tied to the exact commit:
+
+1. Markdown/document integrity: canonical paths, required metadata, internal links, duplicate document/requirement IDs and unresolved placeholders in controlled documents.
+2. Formatting and static analysis for every language/toolchain actually present in the repository.
+3. Dependency installation from the committed lockfile and dependency vulnerability/license review.
+4. Type checking and linting for application packages.
+5. Unit tests for deterministic domain rules, authorization evaluation and state transitions.
+6. Integration tests for database constraints, migrations, Supabase Auth contracts, RLS and trusted server authorization context.
+7. Production build and configuration validation.
+8. E2E tests for critical authentication, account lifecycle and role-specific workflows.
+9. Secret scanning and repository security checks.
+10. Migration/rollback validation against an ephemeral non-production database.
+
+Checks that require application source or a database must be added when those components exist; a documentation-only workflow must not be represented as satisfying application, RLS or runtime checks. Required status checks and branch protection must be enabled and verified before relying on CI as a gate.
+
+### 65.2 Critical M1 security test cases
+
+| Test family | Required positive/negative cases |
+|---|---|
+| Authentication and identity | Unauthenticated request denied; forged client identity/role/status ignored; invalid or expired verification/recovery challenge rejected; MFA enforced for Owner and every Admin. |
+| Account lifecycle | Each of the eight states enforces its allowlist; invalid transitions denied; restoration does not bypass overlapping restrictions; deletion state cannot be client-mutated. |
+| RBAC and overrides | Least-privilege role defaults; multi-role behavior; explicit DENY overrides ALLOW; expired/revoked grants do not authorize; scope mismatch and missing/stale context deny. |
+| Owner governance | Non-Owner cannot create/modify/assign/revoke roles or permission grants; self-elevation denied; sensitive actions require re-authentication, reason and audit. |
+| RLS and isolation | Cross-user reads/writes denied; public/private visibility enforced; direct database access cannot bypass server authorization; service-role credentials never reach client context. |
+| Moderator scope | Assigned/open-case-only access; read-only minimum fields; no general directory, email, credential, session or unrelated profile access. |
+| Background jobs | Human inspection limited to sanitized metadata; no implied retry/cancel/replay; DLQ replay Owner-only, audited and idempotent; worker-only transitions cannot be forged by human roles. |
+| Audit integrity | Ordinary application roles cannot update/delete audit records; required security actions append attributable records; secrets and unnecessary sensitive payloads are absent. |
+| Abuse and operational controls | Rate limits and lockout/recovery behavior resist enumeration and abuse; webhook signatures and idempotency are verified where enabled. |
+
+Each test must record commit, environment, tool/version, UTC time, test identifier, requirement link, expected/actual result, pass/fail and sanitized artifact location in accordance with IP-007 §7. No test in this table is claimed as executed.
+
+### 65.3 Gate impact
+
+The CI check set and critical security test plan are now defined at the documentation level. They are not operational: no workflow, application test harness, RLS test database, passing run or branch-protection requirement has been established. G2 remains NOT PASSED until the required implementation and evidence exist.
