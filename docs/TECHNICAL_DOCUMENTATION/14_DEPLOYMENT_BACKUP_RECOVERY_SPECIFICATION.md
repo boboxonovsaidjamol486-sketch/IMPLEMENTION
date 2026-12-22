@@ -712,3 +712,16 @@ Actual WHAT IF LAB zone ownership, DNS records, proxy mode, TLS configuration, o
 No provider/account capability, environment, CI run, backup, restore, security test or deployment is represented as verified by this document.
 
 **END — WIF-M1-READINESS-02 TDOC-14 ADDENDUM**
+### 15.5 Direct GitHub repository evidence — 2026-12-22
+
+The repository was queried at working branch `docs/ar-01-schema-union`, HEAD `26266b1049c6ebcff9ad344e6522250452714292`.
+
+- The recursive repository tree contained 68 entries and no `.github/` directory.
+- GitHub Actions returned zero workflow runs.
+- The candidate commit returned zero check runs and zero status contexts.
+- Repository rulesets returned an empty list.
+- The `main` branch endpoint returned `protected=false`, with required status checks disabled and no contexts configured. Its HEAD was `1d077ad67cc2c45bfa30992b4e45218e8767e665`.
+
+This evidence confirms that GitHub Actions CI and main-branch required-check protection are not configured/evidenced at the inspected revision. It does not rule out external CI services. No workflow, branch protection, ruleset or repository setting was changed.
+
+**Required before implementation handoff:** add and validate the agreed M1 CI workflow, configure required checks and branch protection for the chosen protected integration branch, and re-query the settings and successful runs. Keep the work on the controlled development branch; do not merge or deploy as part of G2 preparation.
