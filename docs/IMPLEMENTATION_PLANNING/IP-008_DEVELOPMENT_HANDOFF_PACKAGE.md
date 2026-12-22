@@ -372,3 +372,22 @@ Documentation and proposed contracts have advanced, but several required approva
 **Next step:** close the Owner decisions and external evidence listed in M1_SOURCE_CLAUSE_RECONCILIATION §11, then perform a fresh IP-007 gate review. Do not begin coding based solely on this documentation update.
 
 **END — IP-008 WIF-M1-READINESS-02 RESULT**
+
+
+## 17. Owner standing authorization and current decision closure — 2026-12-22
+
+The Product Owner has explicitly directed that routine and recommended decisions within the already approved M1 Foundation scope be treated as automatically approved, without repeated per-item confirmation.
+
+The following are now recorded as Owner-approved M1 specification decisions:
+- O-01: all 12 TDOC-02 §3 foundation entities are included in the M1 logical schema scope (M1 Preparation Decision Register §9).
+- TDOC-03 §23.8: conservative deny-first scoped permission override precedence.
+- TDOC-03 §23.8: trusted Supabase Auth identity-context architecture baseline.
+- Account-state defaults: follow canonical TDOC-04 and apply cumulative restrictions conservatively; legal/privacy edge cases remain subject to qualified review.
+
+Older progress entries in this package that describe O-01 or the TDOC-03 matrices as awaiting Owner approval are historical snapshots and are superseded by the later decision records above.
+
+The standing authorization does not permit production deployment, spending, legal commitments, public publishing, real-user data deletion, merging to `main`, production provider/account setting changes, or implementation outside the approved M1 scope without the applicable separate authorization.
+
+**Gate result remains unchanged:** G2 NOT PASSED; M1 implementation NOT AUTHORIZED. Operational CI, branch protection, test execution, provider/account configuration, external legal/privacy review, and formal review of the complete M1 specification package remain to be evidenced before handoff/implementation start.
+
+**END — OWNER AUTHORIZATION UPDATE**
