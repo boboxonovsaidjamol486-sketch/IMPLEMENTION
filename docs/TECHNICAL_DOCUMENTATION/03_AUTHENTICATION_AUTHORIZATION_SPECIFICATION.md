@@ -2,7 +2,7 @@
 
 **Project:** WHAT IF LAB  
 **Document ID:** TDOC-03  
-**Version:** Working Draft 0.2  
+**Version:** Working Draft 0.3  
 **Status:** DRAFT — NOT APPROVED FOR IMPLEMENTATION  
 **Workstream:** Authentication, Authorization & Account Lifecycle  
 **Branch:** `docs/ar-01-schema-union`  
@@ -260,7 +260,7 @@ Provider-specific edge cases, duplicate-account handling and unlink behavior rem
 ### 7.1 Authenticated password change
 
 1. Require a valid session and recent re-authentication.
-2. Require MFA for Owner and privileged Admin accounts.
+2. Require MFA for Owner and every Admin accounts.
 3. Validate the new password against the approved password policy.
 4. Update credentials through Supabase Auth.
 5. Revoke other sessions where supported and required by the security policy; high-risk changes must invoke the approved sign-out-all behavior.
@@ -291,7 +291,7 @@ Reset tokens must never be logged, exposed to analytics or stored in plaintext a
 | Account category | MFA policy |
 |---|---|
 | Owner | Mandatory. |
-| Privileged Admin | Mandatory. |
+| Admin | Mandatory. |
 | Moderator | Recommended. |
 | Content Editor | Recommended. |
 | Ordinary Registered User | Optional. |
@@ -498,7 +498,8 @@ Legend: **ALL** = all catalog permissions subject to Owner invariants; **Explici
 - No Finance/Billing, role governance, platform settings or content publishing.
 
 **CONTENT_EDITOR**
-- Default grants: `content.read_public`, `content.read_restricted` (editorial scope only), `content.create_lab`, `content.edit_own`, `content.review`, `sources.manage`, `topic_library.manage`.
+- Default grants: `content.read_public`, `content.read_restricted` (editorial scope only), `content.create_lab`, `content.edit_own`, `sources.manage`, `topic_library.manage`.
+- `content.review` requires an explicit, scoped grant; it is not part of the default Content Editor permission set.
 - No role governance or Finance/Billing.
 - `content.publish` is not granted by default; it requires explicit Owner authorization and an audit record.
 
@@ -669,7 +670,7 @@ Required notification triggers include:
 - MFA activation/deactivation/recovery;
 - account deletion request, scheduling and cancellation;
 - suspicious authentication attempts where actionable;
-- role/permission changes affecting the user, where required by the product baseline.
+- role changes (email to the affected user is mandatory under ROLE-007) and permission changes affecting the user.
 
 Notification content must avoid unnecessary personal data and provide a safe route to secure the account. Delivery, idempotency, retry, dead-letter and monitoring mechanics are owned by TDOC-09. Email delivery failure must not falsely mark an account verified or a deletion completed.
 
@@ -825,7 +826,7 @@ Policy/terms acknowledgement is a separate record from optional consent. It must
 - [ ] Successful password/email/MFA changes trigger essential security notifications.
 
 ### 21.2 MFA and sessions
-- [ ] Owner and privileged Admin require MFA.
+- [ ] Owner and every Admin require MFA.
 - [ ] Moderator and Content Editor MFA is recommended by policy.
 - [ ] Ordinary Registered User MFA remains optional.
 - [ ] Recovery codes are single-use and never stored in plaintext.
@@ -971,4 +972,4 @@ The two source drafts remain unchanged. The inventory reconciliation register mu
 
 ---
 
-**END — TDOC-03 WORKING DRAFT 0.2**
+**END — TDOC-03 WORKING DRAFT 0.3**
