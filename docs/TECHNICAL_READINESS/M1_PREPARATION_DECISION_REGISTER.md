@@ -2,17 +2,17 @@
 
 **Project:** WHAT IF LAB  
 **Document:** M1 Preparation Owner Decision Register  
-**Version:** 1.0  
+**Version:** 1.1  
 **Status:** OWNER DECISIONS RECORDED — implementation remains gated  
 **Branch:** `docs/ar-01-schema-union`  
-**Decision record date:** 2026-12-20  
+**Decision record date:** 2026-12-22  
 **Decision authority:** Product Owner
 
 ---
 
 ## 1. Purpose
 
-This register records the eight Owner decisions made during M1 preparation. It is the repository record of those decisions and must be used alongside the PRD, CR-037, TR-003 and the TDOC inventory reconciliation.
+This register records the eight foundational Owner decisions (OD-01–OD-08) and the five subsequent M1 readiness decisions (D1–D5) made during M1 preparation. It is the repository record of those decisions and must be used alongside the PRD, CR-037, TR-003 and the TDOC inventory reconciliation.
 
 The decisions below record the Owner's selected options. They do not imply that technical specifications are implementation-approved or that external legal, payment-provider, infrastructure or security validations are complete.
 
@@ -163,3 +163,26 @@ The detailed deliverables and evidence required at each gate must be defined in 
 | G3 | Not claimed as passed |
 
 **END OF OWNER DECISION REGISTER**
+
+
+## 7. M1 readiness decisions D1–D5 — 2026-12-22
+
+The Product Owner approved the following five recommendations after reviewing the M1 Source-Clause Reconciliation. These decisions resolve the listed Owner questions only; they do not approve draft TDOCs, close external/legal dependencies, pass G2 or authorize M1 implementation.
+
+| Decision | Owner-approved resolution | Status |
+|---|---|---|
+| D1 — Admin MFA | MFA is mandatory for every Admin, not only privileged Admins. | OWNER-APPROVED |
+| D2 — Content Editor review permission | Content Editor does not receive `content.review` by default. The permission must be granted explicitly. | OWNER-APPROVED |
+| D3 — Legal policies and copyright workflow | Legal policy requirements are tracked in a readiness register; the copyright takedown and counter-notice workflow belongs in TDOC-07. Legal substance and jurisdiction-specific wording still require appropriate legal review. | OWNER-APPROVED — placement decision only |
+| D4 — Critical/high non-security bug exception | The Owner may approve a documented exception for a Critical or High bug only when it is not security-related. No exception may waive a security bug or security acceptance requirement. The exception, rationale, risk owner and acceptance must be recorded. | OWNER-APPROVED |
+| D5 — Metadata/formula typeface | Retain IBM Plex Mono for monospace use in metadata and formulas, alongside OD-05 typography choices. It does not replace Playfair Display headings, Roboto UI or Roboto Slab accent/editorial use. | OWNER-APPROVED |
+
+### Decision integrity
+
+1. D1–D5 are explicit Owner decisions recorded on 2026-12-22.
+2. D1–D5 do not change OD-01–OD-08.
+3. D3 does not constitute legal advice, legal approval or completion of the policy text.
+4. D4 is a narrow exception authority for non-security defects only; it does not permit release with unresolved security defects or bypass mandatory gate evidence.
+5. G2 remains NOT PASSED. M1 implementation remains NOT AUTHORIZED.
+
+**END OF M1 READINESS DECISIONS D1–D5**
