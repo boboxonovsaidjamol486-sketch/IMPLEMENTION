@@ -1543,3 +1543,44 @@ The current IP-008 draft was re-reviewed after the Security Configuration Regist
 - Status remains DRAFT — FINAL OWNER REVIEW REQUIRED; NOT YET HANDED OFF.
 
 This update improves handoff accuracy but does not itself authorize Claude to begin implementation or claim that handoff has occurred.
+
+
+## 58. WIF-M1-READINESS-01 source reconciliation and D1–D5 application
+
+The requirement-ID-level reconciliation is recorded in M1_SOURCE_CLAUSE_RECONCILIATION.md. It provides the working TDOC-01–TDOC-14 subject/path/source crosswalk, 67 requirement dispositions, D1–D5 resolutions and a G2 evidence checklist.
+
+### Owner decision verification
+
+D1–D5 were already present in M1_PREPARATION_DECISION_REGISTER.md when this pass began; they were verified in the remote branch and were not re-recorded as new decisions. This avoids duplicate decision entries.
+
+### Consistency updates applied
+
+- TDOC-03 advanced to Working Draft 0.3: MFA applies to every Admin under D1; content.review is removed from Content Editor default grants under D2; role-change email notification is mandatory under ROLE-007.
+- TDOC-02 advanced to Working Draft 0.3: audit-log prior/result value fields were added with allowlist restrictions; proposed idempotency keys were added to outbox/job field lists, with uniqueness scope still open.
+- DESIGN_SYSTEM advanced to Working Draft 0.2: IBM Plex Mono is retained for monospace metadata/formulas under D5; Sepia reading mode and adjustable text size are represented.
+- TDOC-13 advanced to Working Draft 0.2: D4's narrow Owner exception for Critical/High non-security defects is documented; security findings remain non-waivable.
+- TDOC-07 advanced to Working Draft 0.2: copyright notice, takedown and counter-notice workflow boundary is assigned to §13.5 under D3; legal parameters remain open.
+- LEGAL_POLICY_READINESS_REGISTER.md was created as a tracking register only; it is not legal advice or policy approval.
+- CLAUDE_PROJECT_RULES.md advanced to Working Draft 0.2: approved PRD requirements now rank above unapproved draft TDOCs; MFA rule aligns with D1.
+
+### Verification snapshot
+
+| File | Verified blob SHA |
+|---|---|
+| docs/TECHNICAL_READINESS/M1_PREPARATION_DECISION_REGISTER.md | 68a7b15bea8d2c5907340990cbc040e175e574a6 |
+| docs/TECHNICAL_READINESS/M1_SOURCE_CLAUSE_RECONCILIATION.md | 49227447dcbbf31fd2976fdae808ba026b8985c5 |
+| docs/TECHNICAL_READINESS/LEGAL_POLICY_READINESS_REGISTER.md | 96f50fbddefc27ed3e3945702de0ac7da5fcaaee |
+| docs/TECHNICAL_DOCUMENTATION/02_DATABASE_SCHEMA_SPECIFICATION.md | b8a7d624341e7bab1a3082444266a3e449947917 |
+| docs/TECHNICAL_DOCUMENTATION/03_AUTHENTICATION_AUTHORIZATION_SPECIFICATION.md | 135bb059a52a7c4a42e27e8a04d1e3b5d173d7a6 |
+| docs/TECHNICAL_DOCUMENTATION/07_COMMUNITY_MODERATION_SPECIFICATION.md | dcdc741dabaea16662ba2b36714beb6821449d5e |
+| docs/TECHNICAL_DOCUMENTATION/13_TESTING_ACCEPTANCE_SPECIFICATION.md | b5d3d50f779f9339b4a015a4639bfc7e02439a83 |
+| docs/DESIGN_SYSTEM.md | c2a4c7702061ecc0b6dccbdcc9a0545b939e77b5 |
+| docs/CLAUDE_PROJECT_RULES.md | 30aa91217573ad3444bad2444266a3e449947917 |
+
+### Remaining limitations
+
+- The crosswalk and dispositions remain DRAFT pending Owner review.
+- S-basis rows are not closed; source and destination text must be read and reconciled.
+- The 11.013 legal-policy gap is tracked but not resolved by the creation of the legal register.
+- No legal/provider/operational evidence is fabricated or inferred.
+- G2 remains NOT PASSED; M1 implementation remains NOT AUTHORIZED.
