@@ -300,3 +300,36 @@ The canonical permission-to-feature crosswalk is recorded in TDOC-03 §25. It ma
 The crosswalk identifies later-phase gaps for search/recommendation administration, notification preferences/operations, consent and legal-hold administration, storage/media administration, support access and event/challenge administration. These gaps must be resolved before their dependent feature phases. They do not automatically expand M1 Foundation or authorize additional permissions.
 
 **G2 evidence status:** documentation-level crosswalk added; actual database seed rows, RLS policies, server-side enforcement and positive/negative authorization tests remain unimplemented and unverified. G2 remains NOT PASSED.
+
+## 15. WIF-M1-READINESS-06 — M1 document integrity and permission-catalog verification
+
+**Verified:** 2026-12-22  
+**Scope:** TDOC-02, TDOC-03, TDOC-13, TDOC-14, this reconciliation report and IP-008. This was a targeted structural and reference audit, not a complete semantic audit of every PRD clause.
+
+### 15.1 Structural corrections
+
+- TDOC-02: removed the premature END marker before its M1 addendum; changed the stale O-01 status from OPEN/provisional to CLOSED — OWNER-APPROVED; clarified that approval covers the 12-table logical M1 scope only, not physical schema or migration execution; advanced to Working Draft 0.4.
+- TDOC-03: removed duplicate top-level Section 23 numbering by identifying the M1 decision tables as Appendix A (A.1–A.8); retained canonical Section 25 for the feature permission crosswalk; moved the document END marker to the actual end; advanced to Working Draft 0.4.
+- TDOC-13: moved the M1 security test register to Section 19, avoiding the duplicate Section 17 heading; moved the END marker to the actual end; advanced to Working Draft 0.3.
+- TDOC-14: moved the environment/CI/provider evidence register to Section 18, avoiding the duplicate Section 15 heading; moved the END marker to the actual end; advanced to Working Draft 0.2.
+- Updated cross-references in this report, TDOC-14 and IP-008 to the corrected Appendix A / Sections 18–19 locations.
+
+### 15.2 Permission catalog completeness check
+
+A programmatic comparison was run between the permission identifiers in TDOC-03 §11 and the identifiers used by TDOC-03 §25:
+- **Canonical catalog identifiers missing from the crosswalk: 0.**
+- **Unknown identifiers used by the crosswalk: 0.**
+- All catalog identifiers, including the three self-collection permissions, are mapped.
+- The crosswalk separately identifies operations that do not yet have a dedicated catalog permission and must fail closed until their dependent phase defines one.
+
+This verifies identifier coverage only. It does not verify role seed assignments, database grants, RLS, server-side enforcement or runtime behavior.
+
+### 15.3 Current disposition
+
+The targeted structural defects and stale cross-references listed above are corrected and re-fetched from the working branch. Canonical TDOCs remain Draft / NOT APPROVED FOR IMPLEMENTATION. All planned tests remain NOT RUN. The full source-clause and package-wide semantic audit remains OPEN.
+
+**G2: NOT PASSED.**  
+**M1 implementation: NOT AUTHORIZED.**  
+No application code, SQL, migration, provider setting, workflow, deployment, merge or `main` change was made.
+
+**END — WIF-M1-READINESS-06 TARGETED DOCUMENT INTEGRITY RESULT**
