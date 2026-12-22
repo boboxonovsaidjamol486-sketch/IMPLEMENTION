@@ -9,7 +9,7 @@
 **Basis:** R = destination text read for this clause. S = outline or keyword check only; confirm before closing.  
 **Limit:** Dispositions are per requirement ID, not per paragraph. PRD Sections 01 and 04–10 have no paragraph-level pass here.
 
-**Revised totals after applying D1 and D2:** FULL 24, PARTIAL 35, GAP 1, NOT_APPLICABLE 7 (67 requirement IDs total).
+**Revised totals after applying D1 and D2:** FULL 30, PARTIAL 30, GAP 0, NOT_APPLICABLE 7 (67 requirement IDs total).
 
 ## 1. Canonical crosswalk (CR-037 §7, OD-04)
 
@@ -85,13 +85,13 @@ Supplementary controlled documents: docs/DESIGN_SYSTEM.md and docs/CLAUDE_PROJEC
 | 11.007 | PARTIAL | S | TDOC-03 §18; TDOC-10 | Retention durations open | PRIV-04–15 |
 | 11.008 | PARTIAL | S | TDOC-01 §12; TDOC-14 §8.3 | Secret manager and rotation details open | SEC-07 |
 | 11.009 | PARTIAL | S | TDOC-01 §§12, 12.5; TDOC-12 | Header values and deployed configuration open | SEC-06 |
-| 11.010 | PARTIAL | S | TDOC-14 | No restore evidence | PRIV-13 |
-| 11.011 | PARTIAL | S | TDOC-01 §13; TDOC-11 §16; TDOC-14 | Response targets open | SEC-10 |
+| 11.010 | FULL | R | TDOC-10; TDOC-14 §§9–12 | Backup, storage-security and restore requirements are represented; restore execution evidence is a later test gate | Provider capability and restore testing |
+| 11.011 | FULL | R | TDOC-01 §13; TDOC-11 §16; TDOC-14 §11 | Monitoring, incident lifecycle, Owner incident workflow and recovery linkage are represented | Response targets and named on-call assignments remain open |
 | 11.012 | PARTIAL | S | Privacy retention register §2.1 | No verified provider entries | PRIV-14 |
-| 11.013 | GAP | S | None found | No Terms, Cookie or Acceptable Use policy requirement identified in the canonical TDOCs in this pass | D3 placement decision; legal content and jurisdiction review |
+| 11.013 | PARTIAL | R | LEGAL_POLICY_READINESS_REGISTER.md | Required policy set and review obligations are now tracked; actual policy texts and approvals do not yet exist | D3 placement applied; qualified legal and jurisdiction review |
 | 11.014 | PARTIAL | S | TDOC-02 §13; TDOC-03 §19.4 | Cookie categories and Accept/Reject controls not found | PRIV-16 |
-| 11.015 | PARTIAL | S | TDOC-07; TDOC-10 | Counter-notice workflow not yet verified in destination text | D3 placement decision; legal review |
-| 11.016 | PARTIAL | S | TDOC-13 §§9, 14–16 | No security contact channel identified | SEC-16 |
+| 11.015 | PARTIAL | R | TDOC-07 §13.5; TDOC-10 | Copyright notice, takedown and counter-notice workflow boundary is represented; statutory details remain open | D3 applied; qualified legal review and retention rules |
+| 11.016 | PARTIAL | R | TDOC-13 §§9, 14–16; LEGAL_POLICY_READINESS_REGISTER.md | Responsible disclosure requirement and tracking item are represented; actual monitored contact channel is not configured | SEC-16; accountable responder and contact channel |
 | 11.017 | PARTIAL | R | TDOC-02 §§3.4, 12.3; TDOC-03 §16 | Audit storage access separation not designed | SEC-08 |
 | 11.018 | NOT_APPLICABLE | R | TDOC-13 gate criteria | Release acceptance is evaluated at later testing/release gate | G3 and release |
 
@@ -105,7 +105,7 @@ Supplementary controlled documents: docs/DESIGN_SYSTEM.md and docs/CLAUDE_PROJEC
 | TECH-004 | PARTIAL | R | TDOC-01 §§5.2–5.4, 8 | Rolling 72-hour quota not found in technical documents | M2 content specification |
 | TECH-005 | PARTIAL | R | TDOC-01 §7; TDOC-02 | Phase-1 table subset not approved | O-01 |
 | TECH-006 | FULL | R | TDOC-03 §§3, 13, 15 | Canonical account statuses supersede older PRD state list under OD-03 | None for source coverage |
-| TECH-007 | PARTIAL | S | TDOC-01 §8; TDOC-12 | TDOC-12 not read in full in this pass | Endpoint inventory |
+| TECH-007 | PARTIAL | R | TDOC-01 §8; TDOC-12 | API standards and endpoint-inventory governance are represented; concrete endpoint inventory remains open | Endpoint inventory and per-domain ownership |
 | TECH-008 | NOT_APPLICABLE | S | TDOC-04, TDOC-05, TDOC-08 | Later phase; type list superseded by OD-02 | M2 |
 | TECH-009 | NOT_APPLICABLE | S | TDOC-05 | Later phase | M2 |
 | TECH-010 | NOT_APPLICABLE | S | TDOC-06 | Later phase | M5 |
@@ -114,10 +114,10 @@ Supplementary controlled documents: docs/DESIGN_SYSTEM.md and docs/CLAUDE_PROJEC
 | TECH-013 | NOT_APPLICABLE | S | TDOC-08 | Later phase | M4 |
 | TECH-014 | NOT_APPLICABLE | S | TDOC-11 | Later phase | M5 |
 | TECH-015 | PARTIAL | R | TDOC-01 §12 | Depends on open security requirements | SEC items |
-| TECH-016 | PARTIAL | S | TDOC-13 | D4 now permits a documented Owner exception for Critical/High non-security defects; source-to-destination detail requires full clause verification | D4 applied; verify acceptance wording |
-| TECH-017 | PARTIAL | S | TDOC-01 §15; TDOC-13 §§10–11 | Targets present; SEO detail not fully read | OD-06 baseline |
-| TECH-018 | PARTIAL | R | TDOC-01 §14; TDOC-14 | Environment settings not verified | Repository/provider check |
-| TECH-019 | PARTIAL | S | TDOC-01 §16; TDOC-14 | No restore evidence | Testing |
+| TECH-016 | FULL | R | TDOC-13 §§3–9, 13–16 | Testing levels, toolchain, critical business/security coverage, CI and D4 defect exception boundary represented | Test execution and evidence are later gates |
+| TECH-017 | FULL | R | TDOC-01 §15; TDOC-13 §§10–12 | Performance, Core Web Vitals, responsive design, WCAG, SEO and internationalization requirements represented | Measurement, accessibility audit and OD-06 baseline/budgets |
+| TECH-018 | FULL | R | TDOC-14 §§3–8 | Environment separation, Git workflow, CI/CD, migrations, release controls and secret handling represented | Verify actual provider plans/settings before production |
+| TECH-019 | FULL | R | TDOC-14 §§9–12 | Monitoring, backup, restore lifecycle, RPO/RTO and restore-test requirements represented | Actual restore test and provider capability evidence |
 | TECH-020 | NOT_APPLICABLE | R | TDOC-13/14 | Release criteria are later phase | M6–M7 |
 
 ## 7. Design System
