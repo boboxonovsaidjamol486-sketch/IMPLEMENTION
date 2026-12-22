@@ -1584,3 +1584,58 @@ D1–D5 were already present in M1_PREPARATION_DECISION_REGISTER.md when this pa
 - 11.013 is now PARTIAL rather than GAP: the required policy set is tracked, but policy texts and legal approvals remain OPEN.
 - No legal/provider/operational evidence is fabricated or inferred.
 - G2 remains NOT PASSED; M1 implementation remains NOT AUTHORIZED.
+
+## 59. WIF-M1-READINESS-05 — current canonical inventory snapshot
+
+**Verified:** 2026-12-22  
+**Tree commit inspected:** `548b4350cc12a194b1eb9f404accbd3449b721c1`  
+**Repository tree:** 68 entries; TDOC directory: 23 Markdown files.
+
+The current tree contains one identifiable canonical path for each of the 14 approved TDOC subjects, plus nine preserved source drafts whose numeric prefixes overlap the canonical IDs. The duplicate numeric prefixes are therefore not additional canonical TDOCs. They are retained source history and must not be used as canonical references.
+
+### 59.1 Canonical 14 — exact paths
+
+| Canonical ID | Canonical path |
+|---|---|
+| TDOC-01 | `01_TECHNICAL_ARCHITECTURE_SPECIFICATION.md` |
+| TDOC-02 | `02_DATABASE_SCHEMA_SPECIFICATION.md` |
+| TDOC-03 | `03_AUTHENTICATION_AUTHORIZATION_SPECIFICATION.md` |
+| TDOC-04 | `04_CONTENT_MANAGEMENT_SPECIFICATION.md` |
+| TDOC-05 | `05_KNOWLEDGE_GRAPH_WHAT_IF_SPECIFICATION.md` |
+| TDOC-06 | `06_BILLING_ENTITLEMENT_SPECIFICATION.md` |
+| TDOC-07 | `07_COMMUNITY_MODERATION_SPECIFICATION.md` |
+| TDOC-08 | `08_SEARCH_RECOMMENDATIONS_SPECIFICATION.md` |
+| TDOC-09 | `09_NOTIFICATIONS_BACKGROUND_JOBS_SPECIFICATION.md` |
+| TDOC-10 | `10_STORAGE_MEDIA_SECURITY_SPECIFICATION.md` |
+| TDOC-11 | `11_ADMIN_TEAM_DASHBOARD_SPECIFICATION.md` |
+| TDOC-12 | `12_API_INTEGRATION_SPECIFICATION.md` |
+| TDOC-13 | `13_TESTING_ACCEPTANCE_SPECIFICATION.md` |
+| TDOC-14 | `14_DEPLOYMENT_BACKUP_RECOVERY_SPECIFICATION.md` |
+
+Supplementary files remain `docs/DESIGN_SYSTEM.md` and `docs/CLAUDE_PROJECT_RULES.md`; they do not consume TDOC IDs.
+
+### 59.2 Nine preserved source drafts
+
+The following files remain preserved and are not canonical TDOC IDs:
+
+- `03_AUTHENTICATION_AND_AUTHORIZATION_SPECIFICATION.md`
+- `04_ACCOUNT_LIFECYCLE_AND_AUTHENTICATION_FLOWS.md`
+- `05_CONTENT_MODEL_AND_VERSIONING_SPECIFICATION.md`
+- `06_CONTENT_LIFECYCLE_AND_EDITORIAL_WORKFLOW_SPECIFICATION.md`
+- `07_COMMUNITY_MODERATION_AND_APPEALS_SPECIFICATION.md`
+- `08_COMMUNITY_INTERACTION_AND_DISCUSSION_SPECIFICATION.md`
+- `09_NOTIFICATION_SYSTEM_SPECIFICATION.md`
+- `10_PRIVACY_DATA_RETENTION_AND_USER_DATA_MANAGEMENT_SPECIFICATION.md`
+- `11_SECURITY_ARCHITECTURE_THREAT_MODEL_AND_SECURITY_CONTROLS_SPECIFICATION.md`
+
+### 59.3 Inventory disposition
+
+- **Structural inventory:** the 14 canonical paths and two supplementary files are present in the inspected tree.
+- **Source preservation:** all nine historical/source drafts remain present; none was renamed or deleted.
+- **Numbering rule:** internal links, handoff instructions and new references must use the canonical path in §59.1. A source draft's filename prefix does not make it canonical.
+- **Remaining work:** requirement-level source-to-canonical traceability, internal-link normalization, semantic consistency and complete package QA remain open. The presence of all 14 files is not proof that every source requirement has been fully merged or approved.
+- **Gate:** this structural inventory snapshot does not pass G2 or authorize implementation.
+
+**Disposition:** canonical path inventory structurally reconciled; semantic reconciliation and final documentation integrity audit remain OPEN.
+
+**END — WIF-M1-READINESS-05 INVENTORY SNAPSHOT**
