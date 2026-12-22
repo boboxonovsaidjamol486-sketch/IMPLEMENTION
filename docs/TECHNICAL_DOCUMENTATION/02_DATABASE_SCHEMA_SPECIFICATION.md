@@ -2,7 +2,7 @@
 
 **Project:** WHAT IF LAB  
 **Document ID:** TDOC-02  
-**Version:** 0.2 — Working Draft  
+**Version:** 0.3 — Working Draft  
 **Status:** DRAFT — NOT APPROVED  
 **Work item:** AR-01 — Schema Union  
 **Target branch:** `docs/ar-01-schema-union`  
@@ -462,6 +462,8 @@ This section advances the Phase-1 foundation entities from a table inventory to 
 | `target_id` | `text null` | Target identifier; text allows non-UUID external identifiers where justified. |
 | `occurred_at` | `timestamptz` | UTC event time. |
 | `reason` | `text null` | Required for specified sensitive operations. |
+| `previous_value` | `jsonb null` | Allowlisted prior state, where safe and relevant (§3.4; PRD 11.017; ROLE-008). |
+| `new_value` | `jsonb null` | Allowlisted resulting state, under the same restrictions. |
 | `outcome` | `text` | Controlled result such as SUCCESS or DENIED. |
 | `request_id` | `text null` | Correlation ID for request tracing. |
 | `metadata` | `jsonb` | Allowlisted non-secret context only; schema and size limits required. |
@@ -490,6 +492,7 @@ The following field lists are minimum logical proposals; exact status enums, ret
 - `id uuid PK`
 - `aggregate_type text`, `aggregate_id text`
 - `event_type text`
+- `idempotency_key text` (proposed; uniqueness scope open)
 - `payload jsonb` (allowlisted event data; no secrets)
 - `occurred_at timestamptz`, `created_at timestamptz`
 - `published_at timestamptz null`
@@ -500,6 +503,7 @@ The following field lists are minimum logical proposals; exact status enums, ret
 **`background_jobs`**
 - `id uuid PK`
 - `job_type text`, `payload jsonb`
+- `idempotency_key text` (proposed; uniqueness scope open)
 - `status text`
 - `scheduled_at timestamptz`
 - `attempt_count integer`, `max_attempts integer`
