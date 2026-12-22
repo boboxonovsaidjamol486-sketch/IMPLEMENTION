@@ -1093,4 +1093,43 @@ Do not add notification-delivery or consent-purpose tables to the 12 foundation 
 
 Public documentation confirms the documented product behavior only; it does not prove that WHAT IF LAB's Supabase project has anonymous sign-in disabled, RLS enabled, correct grants or secure secrets configured.
 
-**Owner decisions still required:** approve the scoped-override precedence; approve the account-state matrix where it goes beyond existing explicit requirements; approve the exact Phase-1 schema subset (O-01); and approve the trusted identity-context design before implementation.
+**Decision status as of 2026-12-22:** the Product Owner has authorized automatic approval of routine, conservative technical decisions within the approved M1 Foundation scope. O-01 is Owner-approved in the M1 Preparation Decision Register. The scoped-override precedence and trusted identity-context baseline are resolved in §23.8 below. Account-state behavior follows canonical TDOC-04; unresolved legal, privacy and exceptional lifecycle cases remain blocked pending qualified review and evidence.
+
+
+### 23.8 Owner-approved M1 authorization baseline — 2026-12-22
+
+Under the Owner's standing instruction to auto-approve routine and conservative technical decisions within the approved M1 Foundation scope, the following design baselines are accepted for M1 specification purposes:
+
+**A. Scoped permission override precedence**
+
+| Priority | Condition | Resolution |
+|---|---|---|
+| 1 | Identity, account state, permission, scope or dependency is missing, stale, ambiguous or cannot be evaluated | DENY |
+| 2 | Any applicable explicit DENY matches the actor, action, resource and time window | DENY, regardless of a broader or narrower ALLOW |
+| 3 | No applicable DENY exists and at least one valid ALLOW fully covers the requested action and resource | Continue to resource, account-state, MFA and separation-of-duty checks |
+| 4 | No applicable ALLOW exists | DENY |
+| 5 | Multiple ALLOW grants apply | Their permissions may combine, but the effective resource scope is never broader than the union of the explicitly authorized scopes; no implicit wildcard or scope expansion is permitted |
+| 6 | Override is expired, revoked, malformed or has an unresolvable scope | Ignore as a grant; if no other valid ALLOW applies, DENY |
+
+This precedence is intentionally deny-first. No role grant or scoped ALLOW bypasses account restrictions, resource ownership/visibility, mandatory MFA, protected Owner invariants or separation-of-duty controls. This resolves the M1 design ambiguity; it does not create or grant any real permission.
+
+**B. Account-state baseline**
+
+Use the canonical eight statuses and transitions in TDOC-04. Apply the conservative default access postures already defined there. In particular:
+- `SUSPENDED` and `BANNED` deny ordinary product actions; only separately authorized support, security, appeal and legally required handling may remain available.
+- `DELETION_SCHEDULED` denies ordinary product use by default; secure cancellation and specifically required export/support routes remain available.
+- `RESTRICTED` denies the explicitly restricted capabilities and any separately prohibited actions; it does not silently become a blanket ban.
+- `DELETED_ANONYMIZED` is terminal for the original account identity.
+- Multiple simultaneous restrictions are cumulative; releasing one restriction does not restore a capability while another applicable restriction remains.
+
+No new legal hold, age threshold, parental-consent rule, retention exception or jurisdiction-specific processing basis is inferred here. Those remain subject to TDOC-10 and qualified legal/privacy review.
+
+**C. Trusted identity context**
+
+Accept the §23.4 provider-neutral design as the M1 architecture baseline: derive user identity from verified Supabase Auth request context; never trust client-supplied identity/role/status claims; treat user-editable metadata as untrusted; isolate service-role credentials to trusted server/worker execution; and fail closed on unresolved identity context. Exact Supabase project settings, SQL helper functions, grants, RLS policies and secret custody must be verified and tested before implementation acceptance.
+
+**D. Scope and implementation boundary**
+
+These approvals resolve specification-level design defaults only. They do not pass G2, authorize production SQL/migrations, alter provider settings, or authorize implementation outside M1 Foundation. The test cases in §23.5 remain NOT RUN until a controlled environment and CI are established.
+
+**END — OWNER-APPROVED M1 AUTHORIZATION BASELINE**
