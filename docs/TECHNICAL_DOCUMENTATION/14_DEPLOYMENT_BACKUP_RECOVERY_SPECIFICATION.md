@@ -2,7 +2,7 @@
 
 **Project:** WHAT IF LAB  
 **Document ID:** TDOC-14  
-**Version:** Working Draft 0.1  
+**Version:** Working Draft 0.2  
 **Status:** DRAFT — NOT APPROVED FOR IMPLEMENTATION  
 **Canonical subject:** Environments, CI/CD, release management, production deployment, database/storage backups, restore, disaster recovery and operational readiness  
 **Authority:** CR-037; PRD Section 12 TECH-018/019/020; PRD Section 11 SECURITY-008/010/011/018; CR-013/021/030/031/035/036; OD-07/OD-08.
@@ -645,12 +645,11 @@ Additional sources:
 **Document status:** Working Draft 0.1 — NOT APPROVED FOR IMPLEMENTATION.  
 **Implementation authorization:** None. No deployment pipeline, production environment, backup job, restore procedure, secret rotation, infrastructure setting or production release has been configured or executed by this document.
 
-**END — TDOC-14 WORKING DRAFT 0.1**
-## 15. WIF-M1-READINESS-02 — environment, CI and provider evidence register
+## 18. WIF-M1-READINESS-02 — environment, CI and provider evidence register
 
 **Status:** Requirements clarified; account-specific configuration remains unverified. No provider settings or deployments were changed.
 
-### 15.1 Environment separation
+### 18.1 Environment separation
 
 Development, Staging and Production must use separate application configuration, credentials, database/Auth/Storage resources, webhook secrets and test-data boundaries. Staging and Development use synthetic data and provider sandboxes/fakes. Production personal data and secrets must not be copied into ordinary test environments.
 
@@ -662,13 +661,13 @@ Vercel's public documentation currently describes Local, Preview and Production 
 
 Source: https://vercel.com/docs/deployments/environments
 
-### 15.2 CI and repository controls
+### 18.2 CI and repository controls
 
 The required CI checks are defined in TDOC-13 §17.2. Before G2, verify that the repository has the intended GitHub Actions workflow and that the branch protection/ruleset actually requires the mandatory checks. A written list of checks is not evidence that they are configured or passing.
 
 The current repository integration permits reading and changing documentation on the authorized branch. It does not establish that GitHub Actions are enabled, that required checks are configured, or that the connected account has permission to alter repository settings. Those facts remain unverified.
 
-### 15.3 Supabase and Cloudflare capability/configuration boundary
+### 18.3 Supabase and Cloudflare capability/configuration boundary
 
 Public Supabase documentation confirms:
 - user-originated RLS requests can derive the actor using auth.uid() from the verified request JWT;
@@ -696,7 +695,7 @@ Sources:
 
 Actual WHAT IF LAB zone ownership, DNS records, proxy mode, TLS configuration, origin protection, cache rules and account entitlements have not been verified.
 
-### 15.4 G2 operational evidence disposition
+### 18.4 G2 operational evidence disposition
 
 | Item | Documentation status | Actual evidence status |
 |---|---|---|
@@ -711,8 +710,8 @@ Actual WHAT IF LAB zone ownership, DNS records, proxy mode, TLS configuration, o
 
 No provider/account capability, environment, CI run, backup, restore, security test or deployment is represented as verified by this document.
 
-**END — WIF-M1-READINESS-02 TDOC-14 ADDENDUM**
-### 15.5 Direct GitHub repository evidence — 2026-12-22
+**END — TDOC-14 WORKING DRAFT 0.2 (BASE SPECIFICATION + M1 READINESS ADDENDUM)**
+### 18.5 Direct GitHub repository evidence — 2026-12-22
 
 The repository was queried at working branch `docs/ar-01-schema-union`, HEAD `26266b1049c6ebcff9ad344e6522250452714292`.
 
