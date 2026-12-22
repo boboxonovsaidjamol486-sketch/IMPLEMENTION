@@ -267,7 +267,7 @@ This task is a real, bounded documentation/readiness assignment. It is not an M1
 
 - Start commit reviewed: `ddee3583a0092e5d0dd254647ec95f590048dc1e`.
 - Owner decision register: D1–D5 were already recorded in `M1_PREPARATION_DECISION_REGISTER.md`; all five were verified as OWNER-APPROVED. No duplicate decision entries were created.
-- Requirement-level reconciliation created at `docs/TECHNICAL_READINESS/M1_SOURCE_CLAUSE_RECONCILIATION.md`: 67 requirement IDs; current disposition totals FULL 24, PARTIAL 35, GAP 1, NOT_APPLICABLE 7. S-basis rows and paragraph-level coverage limitations remain explicit.
+- Requirement-level reconciliation created at `docs/TECHNICAL_READINESS/M1_SOURCE_CLAUSE_RECONCILIATION.md`: 67 requirement IDs; refined disposition totals FULL 30, PARTIAL 30, GAP 0, NOT_APPLICABLE 7. S-basis rows and paragraph-level coverage limitations remain explicit.
 - Legal policy tracking register created at `docs/TECHNICAL_READINESS/LEGAL_POLICY_READINESS_REGISTER.md`; legal wording, jurisdiction and legal approval remain OPEN.
 - TDOC-03 advanced to Working Draft 0.3; D1 and D2 were applied, and role-change email notification was made mandatory under ROLE-007.
 - TDOC-02 advanced to Working Draft 0.3; audit prior/result value fields and proposed outbox/job idempotency keys were added. Uniqueness scope remains OPEN.
@@ -281,7 +281,7 @@ This task is a real, bounded documentation/readiness assignment. It is not an M1
 | File | Verified blob SHA |
 |---|---|
 | `docs/TECHNICAL_READINESS/M1_PREPARATION_DECISION_REGISTER.md` | `68a7b15bea8d2c5907340990cbc040e175e574a6` |
-| `docs/TECHNICAL_READINESS/M1_SOURCE_CLAUSE_RECONCILIATION.md` | `49227447dcbbf31fd2976fdae808ba026b8985c5` |
+| `docs/TECHNICAL_READINESS/M1_SOURCE_CLAUSE_RECONCILIATION.md` | `f76da6dc8fc1f03d24e346b3a3838097af9838ae` |
 | `docs/TECHNICAL_READINESS/LEGAL_POLICY_READINESS_REGISTER.md` | `96f50fbddefc27ed3e3945702de0ac7da5fcaaee` |
 | `docs/TECHNICAL_DOCUMENTATION/02_DATABASE_SCHEMA_SPECIFICATION.md` | `b8a7d624341e7bab1a3082444266a3e449947917` |
 | `docs/TECHNICAL_DOCUMENTATION/03_AUTHENTICATION_AUTHORIZATION_SPECIFICATION.md` | `135bb059a52a7c4a42e27e8a04d1e3b5d173d7a6` |
@@ -289,13 +289,14 @@ This task is a real, bounded documentation/readiness assignment. It is not an M1
 | `docs/TECHNICAL_DOCUMENTATION/13_TESTING_ACCEPTANCE_SPECIFICATION.md` | `b5d3d50f779f9339b4a015a4639bfc7e02439a83` |
 | `docs/DESIGN_SYSTEM.md` | `c2a4c7702061ecc0b6dccbdcc9a0545b939e77b5` |
 | `docs/CLAUDE_PROJECT_RULES.md` | `30aa91217573ad3444bad24412974f4ea4e7f1d4` |
-| `docs/TECHNICAL_READINESS/M1_TDOC_INVENTORY_RECONCILIATION.md` | `cb5ae657331fab1455e03f79985028fe326a1bde` |
+| `docs/TECHNICAL_READINESS/M1_TDOC_INVENTORY_RECONCILIATION.md` | `0faf78064c047c93b5942b70c14cd53408685512` |
 
 ### 14.1 Remaining work and gate status
 
 - The 67 dispositions are requirement-ID-level, not paragraph-level; PRD Sections 01 and 04–10 have no paragraph-level pass in this pass.
-- Every S-basis item remains provisional until destination text and source wording are read and reconciled.
-- The 11.013 legal-policy gap remains OPEN; D3 establishes placement only, not legal content or approval.
+- Requirement-ID dispositions for 11.010, 11.011, 11.015, 11.016, TECH-007, TECH-016, TECH-017, TECH-018 and TECH-019 were refined after reading the relevant source/destination text; the revised totals are reflected in the reconciliation file.
+- Remaining S-basis items are provisional until destination text and source wording are read and reconciled. Selected rows were upgraded to R only after full-text inspection of the relevant PRD and destination sections.
+- 11.013 is now PARTIAL, not GAP: the required policy set is tracked, but actual policy texts and qualified legal approvals remain OPEN. D3 establishes placement only.
 - TDOC-01 and all M1-relevant sections of TDOC-10, TDOC-12 and TDOC-14 still require full review and Owner approval; TDOC-02, TDOC-03, TDOC-13 and DESIGN_SYSTEM remain Draft and unapproved.
 - Phase-1 table subset (O-01), retention-register accountable owner, provider capabilities, jurisdiction/age/consent review, processor/region/DPA evidence and other external dependencies remain open.
 - No application code, migrations, RLS policies, production configuration, PR, merge, release or deployment were performed.
