@@ -1,7 +1,7 @@
 # WHAT IF LAB — Design System
 
 **Document type:** Supplementary design specification  
-**Version:** Working Draft 0.1  
+**Version:** Working Draft 0.2  
 **Status:** DRAFT — NOT APPROVED FOR IMPLEMENTATION  
 **Scope:** Brand direction, visual tokens, typography, layout, component behavior, accessibility and responsive design  
 **Authority:** OD-04/OD-05; PRD Sections 10 and 12; CR-037; canonical TDOC-01/11/13.
@@ -87,7 +87,8 @@ The accepted typography decision OD-05 is:
 | Role | Typeface | Use |
 |---|---|---|
 | Editorial / Display headings | Playfair Display | Major page titles and selected editorial headings |
-| UI / Body | Roboto | Navigation, controls, body text, forms, tables and metadata |
+| UI / Body | Roboto | Navigation, controls, body text, forms and general UI text |
+| Monospace / technical metadata | IBM Plex Mono | Formulae, technical identifiers and metadata where a monospace typeface is required |
 | Accent / Secondary editorial | Roboto Slab | Selected callouts, labels and accent headings |
 
 The type roles must remain consistent across public and administrative interfaces.
@@ -145,6 +146,16 @@ Layouts must adapt rather than simply shrink:
 - tables should use responsive column prioritization or alternate detail views;
 - charts must remain legible and provide text alternatives;
 - forms and dialogs must fit supported viewport sizes.
+
+### 5.4 Reading modes and typography controls
+
+Source: PRD Section 05 (reading experience) and PRD Section 10 (Design & Appearance).
+
+- Provide Light, Dark and Sepia Reading modes and save the user's preference.
+- Provide adjustable text size, comfortable line height and readable content width.
+- Every mode must meet the contrast requirements in Section 3.3.
+
+Sepia values remain open with DS-06.
 
 ## 6. Elevation, borders, radii and motion
 
@@ -317,7 +328,7 @@ Components must consume tokens rather than duplicating literal values throughout
 
 ### 11.2 Theme support
 
-The PRD requires light/dark modes. Both themes must preserve the warm brand identity, contrast and status semantics. Exact dark-mode palette values remain open; dark mode must not be created by mechanically inverting every light token.
+The PRD requires Light, Dark and Sepia reading modes. All modes must preserve the warm brand identity, contrast and status semantics. Exact Dark and Sepia palette values remain open; dark mode must not be created by mechanically inverting every light token.
 
 ### 11.3 Change governance
 
@@ -391,7 +402,7 @@ Performance budgets are measured and approved under OD-06; this document does no
 
 ---
 
-**Document status:** Working Draft 0.1 — NOT APPROVED FOR IMPLEMENTATION.  
+**Document status:** Working Draft 0.2 — NOT APPROVED FOR IMPLEMENTATION.  
 **Implementation authorization:** None. No final HEX palette, CSS token set, font hosting, component library customization or production UI implementation has been approved by this document.
 
-**END — DESIGN_SYSTEM WORKING DRAFT 0.1**
+**END — DESIGN_SYSTEM WORKING DRAFT 0.2**
