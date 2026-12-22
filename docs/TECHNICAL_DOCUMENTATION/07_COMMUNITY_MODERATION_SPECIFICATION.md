@@ -2,7 +2,7 @@
 
 **Project:** WHAT IF LAB  
 **Document ID:** TDOC-07  
-**Version:** Working Draft 0.1  
+**Version:** Working Draft 0.2  
 **Status:** DRAFT — NOT APPROVED FOR IMPLEMENTATION  
 **Canonical scope:** Community interaction, discussion, reporting, moderation, restrictions and appeals  
 **Authority:** CR-037; PRD Section 06 (COMM-001–COMM-015); relevant PRD Sections 02, 03, 04, 05, 07, 08, 10 and 11; TDOC-02 through TDOC-06; OD-02, OD-03, OD-07 and OD-08.
@@ -543,6 +543,38 @@ The original decision-maker must not be the final reviewer of their own decision
 
 Appeal acceptance against content removal does not publish a draft or override editorial archive/unpublish.
 
+### 13.5 Copyright notices, takedown and counter-notice workflow
+
+This section assigns the copyright notice and counter-notice workflow to TDOC-07 under Owner decision D3. It defines a technical workflow boundary only; it does not state legal sufficiency or set statutory deadlines.
+
+**Notice intake and case creation**
+1. Receive a copyright complaint through the designated, monitored contact channel recorded in LEGAL_POLICY_READINESS_REGISTER.md.
+2. Create or link a restricted-access case using the COPYRIGHT_VIOLATION category; assign a stable case identifier and record receipt time.
+3. Capture the submitted work/rights-holder identification, allegedly infringing material and location, reporter contact, authority/representation information, required declarations and supporting evidence as defined by the legally reviewed notice form.
+4. Record missing information as a case deficiency; do not silently treat an incomplete notice as legally valid or invalid.
+5. Restrict access to notice content and evidence to authorized reviewers. Preserve provenance, access events and audit history.
+
+**Triage and action**
+1. An authorized reviewer checks the notice against the approved policy and legally reviewed completeness criteria.
+2. Any visibility restriction, removal or preservation action must use the existing moderation action model, record its reason and evidence, and distinguish a copyright takedown from ordinary community moderation.
+3. Do not destroy the underlying content version, audit trail or case evidence merely because public visibility is restricted.
+4. Notify the affected contributor when required by the approved policy and applicable law; notification content must avoid disclosing unrelated personal data or confidential reporter information.
+5. Record the decision, reviewer, timestamp, affected content, notice reference and user notification outcome.
+
+**Counter-notice and review**
+1. Provide the affected contributor with the approved counter-notice channel and the legally reviewed instructions/required statements.
+2. Link a received counter-notice to the original case and preserve its original receipt time and submitted evidence.
+3. Route the counter-notice to an authorized reviewer; legal escalation is required where validity, eligibility, disclosure or statutory timing is uncertain.
+4. Record required forwarding/notice steps, recipient, timestamp and delivery outcome only as specified by the approved jurisdiction-specific procedure.
+5. Do not restore content solely because a counter-notice was submitted. Restoration eligibility, any waiting period and the final action must follow the legally approved policy.
+6. If restoration is authorized, append a corrective moderation action; preserve the original takedown action and case history. Restoration must not override an independent editorial, safety, privacy or legal restriction.
+
+**Controls and unresolved legal parameters**
+- The system must support auditable case states, restricted evidence access, notice/counter-notice linkage, deadlines as configured from approved policy, notifications, escalation and an append-only action history.
+- Exact notice/counter-notice form fields, legal declarations, jurisdictional applicability, designated agent/contact, forwarding obligations, response periods, repeat-infringer rules, restoration triggers and retention periods remain OPEN in LEGAL_POLICY_READINESS_REGISTER.md.
+- No statutory deadline or legal conclusion may be invented by implementation staff or an AI assistant.
+- Retention, legal holds, export and deletion propagation remain governed by TDOC-10 and the privacy retention register.
+
 ## 14. Moderation Center, roles and Owner oversight
 
 ### 14.1 Required views and metrics
@@ -743,6 +775,7 @@ No numeric latency SLO, throughput, rate limit, retention period or cache invali
 | M07-13 | Comment tombstone display and descendant behavior. | UX/privacy review. |
 | M07-14 | Three-level depth interpretation and hidden-parent reply rules. | Confirm final UX semantics. |
 | M07-15 | MOST_RELEVANT scoring and anti-manipulation inputs. | Canonical TDOC-08 Search & Recommendations. |
+| M07-16 | Copyright notice, takedown and counter-notice details, including jurisdiction-specific fields, deadlines and restoration rules. | D3 sets workflow placement in TDOC-07; complete LEGAL_POLICY_READINESS_REGISTER.md and obtain qualified legal review. |
 | M07-16 | Numeric spam/duplicate/link thresholds and false-positive path. | Security/abuse testing. |
 | M07-17 | Permission mapping for own-comment edit/delete, mentions, blocks and moderation actions. | TDOC-03. |
 | M07-18 | Notification triggers/preferences/deduplication identifiers. | TDOC-09. |
@@ -799,4 +832,4 @@ This document is a new Draft. It does not authorize implementation, migrations, 
 
 ---
 
-**END — TDOC-07 WORKING DRAFT 0.1**
+**END — TDOC-07 WORKING DRAFT 0.2**
