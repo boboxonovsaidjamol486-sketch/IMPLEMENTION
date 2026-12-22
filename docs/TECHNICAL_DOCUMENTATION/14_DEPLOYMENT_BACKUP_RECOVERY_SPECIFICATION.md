@@ -646,3 +646,60 @@ Additional sources:
 **Implementation authorization:** None. No deployment pipeline, production environment, backup job, restore procedure, secret rotation, infrastructure setting or production release has been configured or executed by this document.
 
 **END — TDOC-14 WORKING DRAFT 0.1**
+## 15. WIF-M1-READINESS-02 — environment, CI and provider evidence register
+
+**Status:** Requirements clarified; account-specific configuration remains unverified. No provider settings or deployments were changed.
+
+### 15.1 Environment separation
+
+Development, Staging and Production must use separate application configuration, credentials, database/Auth/Storage resources, webhook secrets and test-data boundaries. Staging and Development use synthetic data and provider sandboxes/fakes. Production personal data and secrets must not be copied into ordinary test environments.
+
+Vercel's public documentation currently describes Local, Preview and Production as its three default environments. Custom environments such as a named Staging environment are documented for Pro and Enterprise teams. Therefore:
+- the project must verify its actual Vercel plan and custom-environment entitlement before assuming a separate named Staging environment is available;
+- if unavailable, a Preview deployment may serve as the controlled staging surface only when it uses isolated Staging Supabase resources, separate environment variables, protected access and an explicit release procedure;
+- Preview must never point at Production data by default;
+- the first deployment of a new Vercel project is documented as a Production deployment, so initial project linking/deployment requires a deliberate safety check.
+
+Source: https://vercel.com/docs/deployments/environments
+
+### 15.2 CI and repository controls
+
+The required CI checks are defined in TDOC-13 §17.2. Before G2, verify that the repository has the intended GitHub Actions workflow and that the branch protection/ruleset actually requires the mandatory checks. A written list of checks is not evidence that they are configured or passing.
+
+The current repository integration permits reading and changing documentation on the authorized branch. It does not establish that GitHub Actions are enabled, that required checks are configured, or that the connected account has permission to alter repository settings. Those facts remain unverified.
+
+### 15.3 Supabase and Cloudflare capability/configuration boundary
+
+Public Supabase documentation confirms:
+- user-originated RLS requests can derive the actor using auth.uid() from the verified request JWT;
+- auth.jwt() exposes claims, but user-editable user_metadata must not be trusted for authorization;
+- Supabase Auth anonymous users use the authenticated Postgres role and carry is_anonymous=true;
+- the service_role/secret key bypasses RLS and must remain server-side;
+- table GRANTs and RLS policies are separate controls, and views require their own security review.
+
+Sources:
+- https://supabase.com/docs/guides/database/postgres/row-level-security
+- https://supabase.com/docs/guides/auth/auth-anonymous
+- https://supabase.com/docs/guides/auth/auth-anonymous/access-control
+- https://supabase.com/docs/guides/getting-started/api-keys
+
+These public capabilities do not verify the WHAT IF LAB Supabase project's settings, MFA configuration, anonymous-sign-in toggle, RLS state, grants, secrets, backups, regions or plan.
+
+The approved architecture uses Cloudflare DNS/CDN with Vercel hosting. Actual zone ownership, DNS records, proxy mode, TLS configuration, origin protection, cache rules and account entitlements have not been verified. They remain blocked pending authorized dashboard/account evidence.
+
+### 15.4 G2 operational evidence disposition
+
+| Item | Documentation status | Actual evidence status |
+|---|---|---|
+| Development/Staging/Production separation | Specified | BLOCKED — project/account resources not inspected |
+| Synthetic test data | Specified in TDOC-13 §5 and §17.1 | BLOCKED — test projects/accounts not verified |
+| Mandatory CI checks | Specified in TDOC-13 §17.2 | BLOCKED — workflow and required-check settings not verified |
+| Vercel staging capability | Public docs checked | BLOCKED — actual plan/project entitlement unknown |
+| Supabase Auth/RLS capabilities | Public docs checked | BLOCKED — project configuration and test evidence unavailable |
+| Cloudflare DNS/CDN/origin security | Architecture requirement recorded | BLOCKED — zone/account configuration unavailable |
+| Backup/restore capability | Requirements and RPO/RTO targets documented | BLOCKED — provider plan and restore evidence unavailable |
+| Provider regions and DPAs | Requirement tracked | BLOCKED — actual processor/region/contracts and legal review unavailable |
+
+No provider/account capability, environment, CI run, backup, restore, security test or deployment is represented as verified by this document.
+
+**END — WIF-M1-READINESS-02 TDOC-14 ADDENDUM**
