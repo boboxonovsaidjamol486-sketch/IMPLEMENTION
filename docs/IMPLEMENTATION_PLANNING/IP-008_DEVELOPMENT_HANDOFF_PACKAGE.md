@@ -334,3 +334,41 @@ Proceed without repeated Owner confirmation on documentation/readiness work alre
 The task tracker must show each item either completed with a verified repository/evidence reference or blocked with its exact external dependency. Update this existing package and the existing reconciliation/registers only where necessary. G2 may be recorded PASSED only when every IP-007 G2 criterion has verifiable evidence; otherwise retain NOT PASSED and report only the remaining blockers.
 
 **END — IP-008 WORKING DRAFT 0.6 — OWNER-AUTHORIZED PRE-G2 READINESS TASK ACTIVE; G2 NOT PASSED; M1 IMPLEMENTATION NOT AUTHORIZED**
+## 16. WIF-M1-READINESS-02 — consolidated G2 result
+
+**Recorded:** 2026-12-22  
+**Task status:** PRE-G2 DOCUMENTATION WORK COMPLETED TO THE EXTENT POSSIBLE; G2 NOT PASSED.  
+**M1 implementation authorization:** NOT GRANTED.
+
+### 16.1 Evidence produced
+
+- TDOC-03 §23: conservative scoped-override decision table, account-state/action matrix, 12-table RLS/operation matrix, trusted PostgreSQL identity-context proposal, planned AZ/RLS tests and M1 auth/audit/security-event/notification/consent/deletion flow trace.
+- TDOC-02 §15: all 12 foundation tables retained provisionally; consent and policy-acknowledgement entity boundary; provider-neutral audit tamper-evidence proposal.
+- TDOC-13 §17: M1 security/authorization/RLS/audit/outbox/consent test register. Every case is PLANNED / NOT RUN.
+- TDOC-14 §15: CI/environment/provider evidence register, including the Vercel environment model and account-verification boundaries.
+- DESIGN_SYSTEM §16: semantic color candidates, calculated contrast pairs and provisional non-color token scales.
+- M1_SOURCE_CLAUSE_RECONCILIATION §11: one consolidated disposition of completed work and remaining blockers.
+
+### 16.2 Items that are not approvals or completed verification
+
+- The 12-table Phase-1 subset remains provisional; O-01 requires explicit Owner approval.
+- Scoped DENY/ALLOW precedence and the expanded account-state matrix are recommendations pending Owner review.
+- The cryptographic audit design is a proposal; no key service, signing key, independent anchor or rotation process has been configured.
+- Design tokens remain proposed; rendered component/theme checks and manual accessibility review have not been run.
+- CI requirements are defined, but actual GitHub Actions workflows and required branch-protection checks have not been verified.
+- Development/Staging resources, synthetic accounts and provider sandboxes have not been inspected.
+- Supabase, Vercel and Cloudflare public documentation has been checked; actual account plans, settings, regions, secrets, DNS, origin protection, backup entitlements and DPAs remain unverified.
+- Legal/privacy review, age/jurisdiction rules, consent purposes/legal bases, policy texts, retention durations and processor agreements remain external blockers.
+- No test execution, implementation, SQL migration, deployment, merge or main-branch change is claimed.
+
+### 16.3 G2 gate result
+
+IP-007 §8 requires approved M1 specifications, consistent DB/RLS/Auth/security contracts, testable acceptance criteria, defined test environment and synthetic data, agreed mandatory CI checks, planned critical security coverage, validated external dependencies and explicit Owner G2 authorization.
+
+Documentation and proposed contracts have advanced, but several required approvals and operational/provider/legal evidence items remain open. Therefore:
+
+**G2: NOT PASSED.**  
+**M1 implementation: NOT AUTHORIZED.**  
+**Next step:** close the Owner decisions and external evidence listed in M1_SOURCE_CLAUSE_RECONCILIATION §11, then perform a fresh IP-007 gate review. Do not begin coding based solely on this documentation update.
+
+**END — IP-008 WIF-M1-READINESS-02 RESULT**
