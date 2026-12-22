@@ -2,7 +2,7 @@
 
 **Project:** WHAT IF LAB  
 **Document ID:** IP-008  
-**Version:** Working Draft 0.5  
+**Version:** Working Draft 0.6  
 **Status:** HANDOFF PACKAGE PREPARED — DOCUMENTATION/READINESS TASK ONLY; M1 IMPLEMENTATION NOT AUTHORIZED  
 **Target recipient:** Claude development agent  
 **Repository:** `boboxonovsaidjamol486-sketch/IMPLEMENTION`  
