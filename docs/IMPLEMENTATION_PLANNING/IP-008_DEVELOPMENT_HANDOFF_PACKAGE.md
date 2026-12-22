@@ -457,4 +457,4 @@ The audit is targeted and does not close the broader source-clause semantic audi
 - CLAUDE_PROJECT_RULES metadata and final END marker both identify Working Draft 0.2.
 - TDOC-01 / CLAUDE_PROJECT_RULES provider baselines and DESIGN_SYSTEM typography were spot-checked for consistency with the recorded Owner decisions.
 
-These are documentation checks only, not provider-account verification or rendered accessibility evidence.
+These are documentation checks only, not provider-account verification or rendered accessibility evidence. The current repository tree is documentation-only: root entries are README.md and `docs`; no package manifest/lockfile, application source, test/E2E directory or repository-local workflow exists. Therefore, meaningful application build/test CI cannot be configured until the application scaffold and real commands are present. A documentation-only workflow would not satisfy TDOC-13's full M1 CI requirement.
