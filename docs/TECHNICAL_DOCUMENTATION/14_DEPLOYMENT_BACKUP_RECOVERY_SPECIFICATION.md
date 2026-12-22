@@ -663,7 +663,7 @@ Source: https://vercel.com/docs/deployments/environments
 
 ### 18.2 CI and repository controls
 
-The required CI checks are defined in TDOC-13 §17.2. Before G2, verify that the repository has the intended GitHub Actions workflow and that the branch protection/ruleset actually requires the mandatory checks. A written list of checks is not evidence that they are configured or passing.
+The required CI checks are defined in TDOC-13 §19.2. Before G2, verify that the repository has the intended GitHub Actions workflow and that the branch protection/ruleset actually requires the mandatory checks. A written list of checks is not evidence that they are configured or passing.
 
 The current repository integration permits reading and changing documentation on the authorized branch. It does not establish that GitHub Actions are enabled, that required checks are configured, or that the connected account has permission to alter repository settings. Those facts remain unverified.
 
