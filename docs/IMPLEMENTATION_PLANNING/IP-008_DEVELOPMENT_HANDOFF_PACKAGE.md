@@ -342,10 +342,10 @@ The task tracker must show each item either completed with a verified repository
 
 ### 16.1 Evidence produced
 
-- TDOC-03 §23: conservative scoped-override decision table, account-state/action matrix, 12-table RLS/operation matrix, trusted PostgreSQL identity-context proposal, planned AZ/RLS tests and M1 auth/audit/security-event/notification/consent/deletion flow trace.
+- TDOC-03 Appendix A: conservative scoped-override decision table, account-state/action matrix, 12-table RLS/operation matrix, trusted PostgreSQL identity-context proposal, planned AZ/RLS tests and M1 auth/audit/security-event/notification/consent/deletion flow trace.
 - TDOC-02 §15: all 12 foundation tables retained provisionally; consent and policy-acknowledgement entity boundary; provider-neutral audit tamper-evidence proposal.
-- TDOC-13 §17: M1 security/authorization/RLS/audit/outbox/consent test register. Every case is PLANNED / NOT RUN.
-- TDOC-14 §15: CI/environment/provider evidence register, including the Vercel environment model and account-verification boundaries.
+- TDOC-13 §19: M1 security/authorization/RLS/audit/outbox/consent test register. Every case is PLANNED / NOT RUN.
+- TDOC-14 §18: CI/environment/provider evidence register, including the Vercel environment model and account-verification boundaries.
 - DESIGN_SYSTEM §16: semantic color candidates, calculated contrast pairs and provisional non-color token scales.
 - M1_SOURCE_CLAUSE_RECONCILIATION §11: one consolidated disposition of completed work and remaining blockers.
 
@@ -380,7 +380,7 @@ The Product Owner has explicitly directed that routine and recommended decisions
 
 The following are now recorded as Owner-approved M1 specification decisions:
 - O-01: all 12 TDOC-02 §3 foundation entities are included in the M1 logical schema scope (M1 Preparation Decision Register §9).
-- TDOC-03 §23.8: conservative deny-first scoped permission override precedence.
+- TDOC-03 Appendix A.8: conservative deny-first scoped permission override precedence.
 - TDOC-03 §23.8: trusted Supabase Auth identity-context architecture baseline.
 - Account-state defaults: follow canonical TDOC-04 and apply cumulative restrictions conservatively; legal/privacy edge cases remain subject to qualified review.
 
