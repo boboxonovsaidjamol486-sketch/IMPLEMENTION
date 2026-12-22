@@ -432,7 +432,6 @@ Performance budgets are measured and approved under OD-06; this document does no
 **Document status:** Working Draft 0.2 — NOT APPROVED FOR IMPLEMENTATION.  
 **Implementation authorization:** None. No final HEX palette, CSS token set, font hosting, component library customization or production UI implementation has been approved by this document.
 
-**END — DESIGN_SYSTEM WORKING DRAFT 0.2**
 ## 16. WIF-M1-READINESS-02 — proposed token baseline and semantic contrast
 
 **Status:** Proposed token values for Owner review. OD-05 and D5 typography decisions remain unchanged. This section does not claim complete WCAG 2.2 AA conformance; final component-state verification requires a rendered implementation and manual accessibility review.
@@ -500,4 +499,4 @@ Before design acceptance, verify every semantic token pair and actual component 
 
 The calculated values above are reproducible palette evidence only. Automated contrast checks and manual keyboard/screen-reader review have not been run.
 
-**END — WIF-M1-READINESS-02 DESIGN SYSTEM ADDENDUM**
+**END — DESIGN_SYSTEM WORKING DRAFT 0.2 (BASE SPECIFICATION + M1 READINESS ADDENDUM)**
