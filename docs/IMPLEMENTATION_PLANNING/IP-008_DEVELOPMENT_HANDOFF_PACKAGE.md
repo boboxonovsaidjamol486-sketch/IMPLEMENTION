@@ -391,3 +391,43 @@ The standing authorization does not permit production deployment, spending, lega
 **Gate result remains unchanged:** G2 NOT PASSED; M1 implementation NOT AUTHORIZED. Operational CI, branch protection, test execution, provider/account configuration, external legal/privacy review, and formal review of the complete M1 specification package remain to be evidenced before handoff/implementation start.
 
 **END — OWNER AUTHORIZATION UPDATE**
+
+## 18. WIF-M1-READINESS-04/05 — handoff status refresh
+
+**Recorded:** 2026-12-22  
+**Verified working branch:** `docs/ar-01-schema-union`
+
+This section supersedes earlier progress snapshots in this package wherever they describe O-01, scoped-override precedence, the account-state baseline or the feature permission crosswalk as awaiting routine Owner approval.
+
+### 18.1 Owner-approved M1 specification decisions
+
+- The M1 logical schema scope includes all 12 TDOC-02 §3 foundation entities (Decision Register §9). This does not authorize production migration execution.
+- TDOC-03 §23.8 is the accepted M1 baseline for deny-first scoped override precedence, conservative account-state behavior and trusted Supabase Auth identity context.
+- The standing Owner instruction automatically approves routine/recommended decisions within the approved M1 Foundation scope. It does not waive technical evidence or the G2 gate.
+- TDOC-03 §25 now contains the feature-to-permission crosswalk. Existing catalog identifiers are mapped to content, editorial, community/moderation, account lifecycle, role governance, settings, audit, analytics, finance/billing, integrations and background-job operations. Unmapped operations fail closed; future-phase missing permission identifiers are explicitly listed.
+- The canonical 14 TDOC paths and nine preserved source drafts are enumerated in M1_TDOC_INVENTORY_RECONCILIATION.md §59. Historical source drafts remain preserved.
+
+### 18.2 Verified repository controls
+
+At the inspected repository revision:
+- no `.github/` workflow directory exists;
+- GitHub Actions returned zero workflow runs;
+- the inspected candidate commit had zero check runs and zero status contexts;
+- repository rulesets returned empty;
+- `main` returned `protected=false`, with required status checks disabled/empty.
+
+This is direct evidence that GitHub Actions CI and main-branch required-check protection are not configured/evidenced in the inspected repository. It does not exclude external CI. No workflow or repository setting was changed.
+
+### 18.3 Current G2 blockers
+
+1. Complete M1 specification QA, semantic source-clause traceability and internal-link normalization; document-by-document acceptance evidence is not complete.
+2. Translate the authorization crosswalk into reviewed seed data, RLS policies and positive/negative tests in a controlled environment. No SQL or runtime test is claimed.
+3. Establish and verify development/test environment, synthetic accounts/data and the agreed CI checks.
+4. Verify actual Supabase, Vercel and Cloudflare project settings, account capabilities, secrets handling, backup/restore configuration and security boundaries through authorized account evidence.
+5. Complete qualified legal/privacy review and assign operational owners for unresolved retention/security responsibilities.
+6. Complete design component/theme and accessibility review with actual rendered evidence.
+7. Re-run IP-007 §8 and record the formal G2 gate result.
+
+**Current result:** G2 NOT PASSED. M1 implementation NOT AUTHORIZED. No production migration, application implementation, provider configuration, deployment, merge or `main` change is authorized by this document update.
+
+**END — WIF-M1-READINESS-04/05 HANDOFF STATUS**
