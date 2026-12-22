@@ -69,7 +69,7 @@ Supplementary controlled documents: docs/DESIGN_SYSTEM.md and docs/CLAUDE_PROJEC
 | ROLE-008 | FULL | R | TDOC-03 §16.1; TDOC-02 §12.3 | Audit value columns added; sensitive values remain allowlisted | Audit hashing and access separation |
 | ROLE-009 | FULL | R | TDOC-03 §§11, 15 | Granular permission codes, server checks and RLS principles represented | Policy SQL and tests |
 | ROLE-010 | PARTIAL | R | TDOC-03 §14 | Sensitive actions listed; reversal mechanisms not fully specified | Freshness window and reversal model |
-| ROLE-011 | PARTIAL | R | TDOC-03 §13 | Deny-overrides present; multi-override precedence open | Decision table |
+| ROLE-011 | FULL | R | TDOC-03 §§13, 23.8 | Owner-approved deny-first scoped override precedence; ambiguous states fail closed | Feature-specific permission seed crosswalk |
 | ROLE-012 | FULL | R | TDOC-03 §13.4 | Expiry enforced at authorization time | None for source coverage |
 
 ## 5. Security (PRD 11)
@@ -193,7 +193,7 @@ Supplementary controlled documents: docs/DESIGN_SYSTEM.md and docs/CLAUDE_PROJEC
 |---|---|---|
 | TDOC-03 §§13–15 comparison | Completed at specification level | Conservative deny-first scoped-override precedence and trusted identity-context baseline are Owner-approved for M1 specification purposes in TDOC-03 §23.8; account-state behavior follows TDOC-04 with legal/exception edge cases still open. No SQL or tests. |
 | Phase-1 schema scope | Owner-approved | All 12 existing foundation entities retained in M1 logical schema scope under Decision Register §9. Consent-choice events and policy acknowledgements remain separate logical models in TDOC-02 §13; physical schema and legal treatment remain open. |
-| Account-state/action matrix | Proposed baseline completed | TDOC-03 §23.2 resolves only requirements directly supported by existing text. Banned/suspended deletion, legal holds, deletion-state export and overlapping restrictions remain open. |
+| Account-state/action matrix | Conservative M1 baseline Owner-approved | TDOC-03 §23.8 adopts TDOC-04 canonical states and cumulative restrictions; legal holds, jurisdiction-specific retention and unusual deletion/appeal cases remain subject to TDOC-07/10 and qualified review. |
 | Permission conflict rules | Owner-approved design baseline | TDOC-03 §23.8; DENY vetoes, unknown scope fails closed. Feature-specific permission seed mapping remains open for reconciliation. |
 | RLS and trusted identity context | Logical matrix completed | TDOC-03 §23.3–23.4 covers all 12 tables, guest/public profile exposure, anonymous Auth users, service-role boundary, column restrictions and trusted context. SQL remains prohibited before G2. |
 | Authorization/RLS tests | Planned cases recorded | TDOC-03 §23.5 and TDOC-13 §17. All are NOT RUN; no passing test is claimed. |
@@ -216,17 +216,17 @@ Supplementary controlled documents: docs/DESIGN_SYSTEM.md and docs/CLAUDE_PROJEC
 
 | Blocker | Why it remains open | Responsible evidence / decision |
 |---|---|---|
-| M1 specification approval | Canonical M1 documents remain Draft / not approved for implementation | Owner review and approval of applicable TDOC-01/02/03, DESIGN_SYSTEM and M1-relevant TDOC-10/12/13/14 |
+| M1 specification approval | Owner has authorized automatic approval of routine M1-scope decisions; complete technical QA and document-by-document acceptance evidence are not yet recorded | Complete the consolidated M1 specification review, traceability and acceptance evidence; do not ask for repeated minor approvals |
 | O-01 Phase-1 subset | CLOSED — Owner-approved logical schema scope | 12 foundation entities approved; production migration remains gated by G2 |
 | Scoped override precedence | CLOSED — Owner-approved M1 design baseline | TDOC-03 §23.8; implementation and test evidence remain gated by G2 |
 | Account-state edge cases | Some cases depend on moderation, deletion, public-contribution and legal rules | TDOC-07/10 plus qualified legal/privacy review |
-| Permission seed mapping | Full operation-to-permission mapping across all feature TDOCs is not complete | Feature TDOC crosswalk and Owner review |
+| Permission seed mapping | Full operation-to-permission mapping across all feature TDOCs is not complete | Complete feature TDOC crosswalk and reconcile missing/duplicate permissions |
 | Audit key custody | Cryptographic design is proposed; no key service/account configuration verified | Security review and approved key-service/account evidence |
 | Design acceptance | Candidate ratios are calculated, but rendered components/themes and manual review are not tested | Owner token review plus automated/manual accessibility evidence |
 | CI and environment | Required checks and isolation strategy are specified; actual workflow/settings/projects not inspected | Repository settings and Development/Staging project evidence |
 | Provider accounts | Public docs do not prove account plans, settings, regions, backups or capabilities in the connected projects | Authorized Supabase, Vercel and Cloudflare account evidence |
 | Legal/privacy | Jurisdiction, age, consent purpose/legal basis, policy wording, retention and processor/DPA details require qualified review | Legal/privacy reviewer and accountable register owner |
-| G2 authorization | IP-007 requires all conditions plus explicit Owner authorization | Only after the preceding evidence is complete |
+| G2 authorization | Owner has granted standing authorization for routine M1 decisions; formal G2 gate has not been passed | Complete all IP-007 §8 evidence, then record the gate result; standing authorization does not waive technical gates |
 
 ### 11.4 Overall conclusion
 
