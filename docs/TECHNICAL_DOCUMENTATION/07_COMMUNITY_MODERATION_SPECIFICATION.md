@@ -776,7 +776,7 @@ No numeric latency SLO, throughput, rate limit, retention period or cache invali
 | M07-14 | Three-level depth interpretation and hidden-parent reply rules. | Confirm final UX semantics. |
 | M07-15 | MOST_RELEVANT scoring and anti-manipulation inputs. | Canonical TDOC-08 Search & Recommendations. |
 | M07-16 | Copyright notice, takedown and counter-notice details, including jurisdiction-specific fields, deadlines and restoration rules. | D3 sets workflow placement in TDOC-07; complete LEGAL_POLICY_READINESS_REGISTER.md and obtain qualified legal review. |
-| M07-16 | Numeric spam/duplicate/link thresholds and false-positive path. | Security/abuse testing. |
+| M07-16B | Numeric spam/duplicate/link thresholds and false-positive path. | Security/abuse testing. |
 | M07-17 | Permission mapping for own-comment edit/delete, mentions, blocks and moderation actions. | TDOC-03. |
 | M07-18 | Notification triggers/preferences/deduplication identifiers. | TDOC-09. |
 | M07-19 | Reputation/badges/awards scoring and display. | Recognition/profile specification; fairness constraints remain. |
