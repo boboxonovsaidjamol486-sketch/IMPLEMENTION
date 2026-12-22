@@ -687,6 +687,15 @@ These public capabilities do not verify the WHAT IF LAB Supabase project's setti
 
 The approved architecture uses Cloudflare DNS/CDN with Vercel hosting. Actual zone ownership, DNS records, proxy mode, TLS configuration, origin protection, cache rules and account entitlements have not been verified. They remain blocked pending authorized dashboard/account evidence.
 
+Cloudflare's public documentation confirms that proxied HTTP/HTTPS records route traffic through Cloudflare, while DNS-only records expose the origin address; origin protection guidance recommends proxying web records where possible. Authenticated Origin Pulls can add origin-side client-certificate verification, but require compatible TLS mode and origin-side enforcement. These are design capabilities, not a recommendation to enable a specific setting without validating Vercel compatibility and the project's deployment topology.
+
+Sources:
+- https://developers.cloudflare.com/dns/proxy-status/
+- https://developers.cloudflare.com/fundamentals/security/protect-your-origin-server/
+- https://developers.cloudflare.com/ssl/origin-configuration/authenticated-origin-pull/
+
+Actual WHAT IF LAB zone ownership, DNS records, proxy mode, TLS configuration, origin protection, cache rules and account entitlements have not been verified.
+
 ### 15.4 G2 operational evidence disposition
 
 | Item | Documentation status | Actual evidence status |
