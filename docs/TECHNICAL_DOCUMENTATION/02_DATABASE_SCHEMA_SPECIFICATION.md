@@ -66,7 +66,7 @@ Sources: PRD S02, S03, S09, S11, S12; CR-021–CR-036.
 
 ## 3. Phase-1 foundation schema — proposed
 
-The following is the recommended Phase-1 subset for G2 design approval. It is intentionally limited to the M1 Foundation boundary.
+The following is the Owner-approved Phase-1 logical entity scope for M1 Foundation. Field definitions and physical schema remain a draft for G2 review; no DDL or migration is authorized.
 
 | Proposed table | Purpose | Source / rationale |
 |---|---|---|
@@ -321,7 +321,7 @@ Their entities remain inventoried in Section 4 so later TDOCs can extend the mod
 
 | ID | Item | Owner / output needed |
 |---|---|---|
-| O-01 | Confirm exact Phase-1 table subset and whether outbox/jobs/DLQ are implemented in the first foundation migration. | Architect recommendation; Owner approves TDOC-02 at G2. |
+| O-01 | CLOSED — Owner approved all 12 entities as the M1 logical Foundation scope. | M1 Preparation Decision Register §9. Physical schema, DDL and migration sequencing remain subject to G2 and implementation authorization. |
 | O-02 | Finalize role and permission seed catalog, including aliases and deny semantics. | AR-02 / TDOC-03. |
 | O-03 | Define exact audit hash mechanism, key management, retention and verification. | TDOC-03 security design. |
 | O-04 | Define content subtype constraints and version foreign-key strategy. | TDOC-04 / TDOC-05. |
@@ -344,7 +344,7 @@ No numeric queue, performance, retention, or retry values are approved by this d
 - [x] OD-03 account-status decision represented.
 - [x] OD-08 M1 Foundation boundary represented.
 - [x] Phase-1 subset separated from later product-domain tables.
-- [ ] Exact Phase-1 subset approved by Owner.
+- [x] Exact Phase-1 logical table scope approved by Owner (O-01); physical schema and migration remain gated by G2.
 - [ ] Field-level schema, constraints, indexes and FK delete rules completed.
 - [ ] RLS policy matrix and security review completed.
 - [ ] Cross-reference validation against all relevant TDOCs completed.
