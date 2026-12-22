@@ -2,7 +2,7 @@
 
 **Project:** WHAT IF LAB  
 **Document ID:** TDOC-13  
-**Version:** Working Draft 0.1  
+**Version:** Working Draft 0.2  
 **Status:** DRAFT — NOT APPROVED FOR IMPLEMENTATION  
 **Canonical subject:** Quality strategy, verification levels, test architecture, security/performance/accessibility testing, acceptance evidence and release quality gates  
 **Authority:** CR-037; PRD Section 12 TECH-016/017/020; PRD Section 11 SECURITY-001–018; TDOC-01 through TDOC-12/14; OD-06/OD-07/OD-08.
@@ -584,9 +584,9 @@ Acceptance evidence must be retained in the approved project record system. Exac
 
 Defects must be categorized by severity, affected requirement, security/privacy impact, reproducibility and release impact.
 
-Critical and High security issues block release. Critical functionality defects block release. Medium/Low defects require documented prioritization and Owner acceptance where they affect the approved acceptance scope.
+Critical and High security issues block release and cannot be waived. Critical and High non-security functionality defects also block release by default; the Owner may approve a narrow, documented exception for a specific non-security defect under D4. The record must state the affected requirement, rationale, impact, compensating controls, accountable risk owner, expiry/review point and explicit Owner acceptance. This exception cannot waive a security finding, legal/provider requirement, mandatory gate evidence or a failed security acceptance criterion. Medium/Low defects require documented prioritization and Owner acceptance where they affect the approved acceptance scope.
 
-A defect is not closed merely because a workaround exists. Closure requires a verified fix or an explicitly accepted documented exception, regression coverage where appropriate and updated requirement traceability.
+A defect is not closed merely because a workaround exists. Closure requires a verified fix or an explicitly accepted documented exception within the D4 boundary, regression coverage where appropriate and updated requirement traceability.
 
 ## 15. Stage gates and release acceptance
 
@@ -701,4 +701,4 @@ Additional sources:
 **Document status:** Working Draft 0.1 — NOT APPROVED FOR IMPLEMENTATION.  
 **Implementation authorization:** None. No test suite, CI workflow, security scan, load test, acceptance run or production release has been executed or approved by this document.
 
-**END — TDOC-13 WORKING DRAFT 0.1**
+**END — TDOC-13 WORKING DRAFT 0.2**
