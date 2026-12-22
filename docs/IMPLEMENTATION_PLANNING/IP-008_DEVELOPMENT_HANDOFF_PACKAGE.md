@@ -431,3 +431,21 @@ This is direct evidence that GitHub Actions CI and main-branch required-check pr
 **Current result:** G2 NOT PASSED. M1 implementation NOT AUTHORIZED. No production migration, application implementation, provider configuration, deployment, merge or `main` change is authorized by this document update.
 
 **END — WIF-M1-READINESS-04/05 HANDOFF STATUS**
+
+## 19. WIF-M1-READINESS-06 — targeted document integrity verification
+
+The targeted M1 documentation audit is recorded in M1_SOURCE_CLAUSE_RECONCILIATION.md §15.
+
+Verified corrections:
+- TDOC-02 Working Draft 0.4: O-01 is CLOSED / OWNER-APPROVED for the 12-table logical M1 scope; no physical migration is authorized.
+- TDOC-03 Working Draft 0.4: M1 authorization decision tables are Appendix A.1–A.8; canonical feature-to-permission crosswalk remains §25; the duplicate Section 23 numbering and premature END markers are corrected.
+- TDOC-13 Working Draft 0.3: M1 planned security test register is §19, not §17; all cases remain NOT RUN.
+- TDOC-14 Working Draft 0.2: environment/CI/provider evidence register is §18, not §15.
+- Corrected cross-references are recorded in this handoff package, M1 reconciliation and TDOC-14.
+- Permission identifier comparison: all identifiers in TDOC-03 §11 are represented in §25; no unknown permission identifier is used. This is catalog coverage only, not proof of seed/RLS/runtime enforcement.
+
+The audit is targeted and does not close the broader source-clause semantic audit, external provider/legal evidence, test execution, CI setup or design accessibility verification.
+
+**G2 remains NOT PASSED. M1 implementation remains NOT AUTHORIZED.** No code, SQL, migration, workflow, provider configuration, deployment, merge or `main` change was made.
+
+**END — WIF-M1-READINESS-06 HANDOFF UPDATE**
