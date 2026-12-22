@@ -233,3 +233,43 @@ Supplementary controlled documents: docs/DESIGN_SYSTEM.md and docs/CLAUDE_PROJEC
 The documentation-level design gaps have been reduced and the proposed matrices/flows are now recorded in the canonical drafts. The remaining items are not safely closable by inventing configuration, legal conclusions, tests or Owner decisions. G2 therefore remains **NOT PASSED**. The next valid action is to resolve the listed Owner and external evidence blockers, then perform a fresh gate review. No implementation, migration, deployment, merge or main-branch change was performed.
 
 **END — WIF-M1-READINESS-02 CONSOLIDATED EVIDENCE DISPOSITION**
+## 12. WIF-M1-READINESS-03 — direct GitHub repository-control evidence
+
+**Recorded:** 2026-12-22  
+**Verified branch:** `docs/ar-01-schema-union`  
+**Verified HEAD before this addendum:** `26266b1049c6ebcff9ad344e6522250452714292`  
+**Result:** G2 remains NOT PASSED.
+
+### 12.1 Directly verified repository facts
+
+The GitHub API and recursive Git tree were queried for the repository at the verified working-branch commit.
+
+| Check | Observed result | G2 implication |
+|---|---|---|
+| Working branch ref | Resolves to `26266b1049c6ebcff9ad344e6522250452714292` | Baseline identified |
+| Recursive repository tree | 68 entries; not truncated | Inventory snapshot available |
+| `.github/` directory | Absent from the inspected tree | No repository-local GitHub Actions workflow files are present at this revision |
+| Actions workflow runs | 0 runs returned | No CI run evidence |
+| Commit check runs | 0 check runs | No required check evidence |
+| Commit statuses | 0 status contexts; aggregate state reports pending | No passing CI status evidence |
+| Repository rulesets | Empty list | No repository rulesets were returned |
+| `main` branch protection | `protected=false`; required status checks disabled/empty | Main has no active branch-protection required-check gate in the returned API evidence |
+| `main` HEAD | `1d077ad67cc2c45bfa30992b4e45218e8767e665` | Main was not changed by this audit |
+
+These are point-in-time GitHub API observations. They do not establish the absence of every possible external CI system, but they do establish that this repository revision has no `.github` workflow directory, no GitHub Actions runs/checks and no returned rulesets. The `main` branch protection response explicitly reports disabled protection.
+
+### 12.2 Required corrective work before implementation
+
+1. Define the minimal M1 GitHub Actions workflow corresponding to TDOC-13 §17.2 (lockfile install, type check, lint, unit/integration tests, production build, appropriate E2E, dependency/security checks).
+2. Add the workflow on the controlled development branch and validate it without deploying or changing production.
+3. Configure required status checks and appropriate branch protection/rulesets for the protected integration branch; verify the effective settings from GitHub after configuration.
+4. Confirm the intended pull-request review and merge policy.
+5. Record successful workflow runs against the exact candidate commit before any merge to the integration branch.
+
+No workflow or branch protection was created in this readiness pass. This addendum records verified gaps and a safe remediation plan; it does not change repository administration settings.
+
+### 12.3 Gate impact
+
+The CI check set is described in TDOC-13, but it is not operationally evidenced in this repository. The lack of repository-local workflow files, zero GitHub Actions runs/checks, and disabled `main` branch protection are material G2 readiness blockers. Do not claim CI is configured or passing.
+
+**END — WIF-M1-READINESS-03 REPOSITORY-CONTROL EVIDENCE**
