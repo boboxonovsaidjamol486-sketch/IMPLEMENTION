@@ -483,7 +483,11 @@ The following is the conservative interpretation of TDOC-03 §12.2 for the M1 fo
 
 ### 62.5 TDOC-07 identifier status
 
-The duplicate `M07-16` remains an open documentation defect. No replacement identifier is assigned in this update. The current available search evidence does not establish a complete repository-wide reference inventory, so selecting `M07-17` or another number without verifying every reference would risk breaking traceability. Keep both rows explicitly flagged as a duplicate until a complete branch-wide content search can identify all uses and reserved IDs; then update the row and every reference atomically.
+The duplicate identifier in the canonical TDOC-07 open-issue table has been disambiguated:
+- Copyright takedown/counter-notice and jurisdiction-specific legal workflow retains `M07-16`.
+- Numeric spam/duplicate/link thresholds and false-positive handling now use `M07-16B`.
+
+The canonical table no longer assigns the same identifier to two different issues. This is a local canonical-table correction only. A complete repository-wide reference inventory has not been established, so historical references to the former duplicated `M07-16` must be interpreted using their source context; no claim of global reference normalization is made. No other issue IDs were renumbered.
 
 ### 62.6 Verification boundary
 
@@ -493,3 +497,36 @@ The duplicate `M07-16` remains an open documentation defect. No replacement iden
 - G2 remains **NOT PASSED**; M1 implementation remains **NOT AUTHORIZED**.
 
 **END — WIF-M1-READINESS-09 CONSERVATIVE AUTHORIZATION CLARIFICATIONS**
+
+## 63. WIF-M1-READINESS-10 — TDOC-07 duplicate-ID correction and current G2 gate evidence
+
+**Recorded:** 2026-12-22  
+**Branch:** `docs/ar-01-schema-union`  
+**Starting revision:** `fa31b66fa4eb1149a54417a7dee887ae392893ba`  
+**Scope:** Canonical TDOC-07 duplicate-ID correction and a fresh documentation/repository evidence check against IP-007 §8. This is not a gate approval.
+
+### 63.1 Completed documentation correction
+
+The canonical TDOC-07 open-issue table previously assigned `M07-16` to two different issues. The numeric spam/duplicate/link-threshold issue now uses `M07-16B`; the copyright takedown/counter-notice issue retains `M07-16`. The canonical table is unambiguous. Repository-wide legacy-reference normalization remains unverified and is not claimed complete.
+
+### 63.2 IP-007 §8 G2 evidence matrix
+
+| G2 requirement | Current evidence | Status |
+|---|---|---|
+| M1-relevant specifications reviewed and approved | Canonical M1 specifications remain Draft / not approved for implementation; full source-clause reconciliation remains partial. | OPEN |
+| Acceptance criteria are testable | TDOC-02/03 and TDOC-13 contain acceptance/test requirements, but unresolved contracts and absent implementation/test harness prevent complete testability verification. | PARTIAL |
+| Database, RLS, authentication and security contracts are consistent | Logical entity and permission crosswalks exist; physical schema, complete RLS policy matrix, trusted-context implementation and negative authorization evidence are absent. | PARTIAL |
+| Test environment and synthetic-data strategy are defined | No executable test environment or verified provider project/configuration is evidenced in this repository. A concrete environment/data plan still needs to be recorded and provider access validated. | OPEN |
+| Mandatory CI checks are agreed | IP-007/TDOC-13 describe required check categories, but the repository has no `.github` workflow, no GitHub Actions runs/checks and no verified passing required-check configuration at the inspected revision. | PARTIAL |
+| Critical security test coverage is planned | TDOC-13 contains security test requirements/registers; test cases, fixtures, execution ownership and evidence are not yet complete. | PARTIAL |
+| External dependencies affecting M1 are validated | Security Configuration Register and provider dependencies remain OPEN; Supabase Auth/MFA, database/RLS, email, Cloudflare and deployment capabilities/configurations have not been validated against actual project accounts. | OPEN |
+| Explicit Owner G2 authorization is recorded | The Owner has approved M1 scope and routine Foundation design defaults; no explicit record states that all G2 criteria have passed and authorizes implementation start. | OPEN |
+
+### 63.3 Gate disposition
+
+The documentation correction in §63.1 is complete and re-fetched from the working branch. It does not close the remaining G2 requirements. No CI workflow, application code, SQL migration, provider configuration, deployment or runtime security test was created or executed in this update.
+
+**G2: NOT PASSED.**  
+**M1 implementation: NOT AUTHORIZED.**
+
+The next work must close the OPEN/PARTIAL rows with actual artifacts and verification evidence, not status-only edits.
