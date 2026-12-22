@@ -103,7 +103,7 @@ Supplementary controlled documents: docs/DESIGN_SYSTEM.md and docs/CLAUDE_PROJEC
 | TECH-002 | FULL | R | TDOC-01 §4 | Stack and engineering standards represented | None for source coverage |
 | TECH-003 | PARTIAL | R | TDOC-01 §5.1 | Project structure and main route list absent | Add before implementation |
 | TECH-004 | PARTIAL | R | TDOC-01 §§5.2–5.4, 8 | Rolling 72-hour quota not found in technical documents | M2 content specification |
-| TECH-005 | PARTIAL | R | TDOC-01 §7; TDOC-02 | Phase-1 table subset not approved | O-01 |
+| TECH-005 | FULL | R | TDOC-01 §7; TDOC-02 §3; Owner Decision Register §9 | 12-table M1 Foundation logical subset approved; migration remains gated by G2 | G2 implementation gate |
 | TECH-006 | FULL | R | TDOC-03 §§3, 13, 15 | Canonical account statuses supersede older PRD state list under OD-03 | None for source coverage |
 | TECH-007 | PARTIAL | R | TDOC-01 §8; TDOC-12 | API standards and endpoint-inventory governance are represented; concrete endpoint inventory remains open | Endpoint inventory and per-domain ownership |
 | TECH-008 | NOT_APPLICABLE | S | TDOC-04, TDOC-05, TDOC-08 | Later phase; type list superseded by OD-02 | M2 |
@@ -153,7 +153,7 @@ Supplementary controlled documents: docs/DESIGN_SYSTEM.md and docs/CLAUDE_PROJEC
 
 ### Requires Owner review or approval
 - Review and approval of TDOC-01, TDOC-02, TDOC-03, DESIGN_SYSTEM and the M1-relevant portions of TDOC-10, TDOC-12, TDOC-13 and TDOC-14.
-- Approve the Phase-1 table subset in TDOC-02 (O-01), including whether consent tables belong in it.
+- O-01 is closed: all 12 TDOC-02 §3 foundation entities are approved for the M1 logical schema scope; consent-choice and policy-acknowledgement physical schema remains separate and subject to privacy/legal review.
 - Assign an accountable owner for the privacy retention register (PDR-01).
 - Review this clause reconciliation and its S-basis rows.
 - Explicit G2 authorization after all G2 conditions are evidenced.
@@ -191,10 +191,10 @@ Supplementary controlled documents: docs/DESIGN_SYSTEM.md and docs/CLAUDE_PROJEC
 
 | Work item | Result | Evidence / remaining boundary |
 |---|---|---|
-| TDOC-03 §§13–15 comparison | Completed at specification level | Scoped override table, account-state/action matrix, foundation RLS matrix and trusted PostgreSQL identity-context proposal added to TDOC-03 §23. Proposals require Owner review; no SQL or tests. |
-| Phase-1 schema proposal | Completed as a provisional proposal | All 12 existing foundation entities retained provisionally. Consent-choice events and policy acknowledgements remain separate logical models in TDOC-02 §13; physical names and phase remain open. O-01 still requires explicit Owner approval. |
+| TDOC-03 §§13–15 comparison | Completed at specification level | Conservative deny-first scoped-override precedence and trusted identity-context baseline are Owner-approved for M1 specification purposes in TDOC-03 §23.8; account-state behavior follows TDOC-04 with legal/exception edge cases still open. No SQL or tests. |
+| Phase-1 schema scope | Owner-approved | All 12 existing foundation entities retained in M1 logical schema scope under Decision Register §9. Consent-choice events and policy acknowledgements remain separate logical models in TDOC-02 §13; physical schema and legal treatment remain open. |
 | Account-state/action matrix | Proposed baseline completed | TDOC-03 §23.2 resolves only requirements directly supported by existing text. Banned/suspended deletion, legal holds, deletion-state export and overlapping restrictions remain open. |
-| Permission conflict rules | Conservative decision table completed | TDOC-03 §23.1; DENY vetoes, unknown scope fails closed. This is a recommendation pending Owner approval, not a newly recorded Owner decision. Feature-specific seed mapping remains open. |
+| Permission conflict rules | Owner-approved design baseline | TDOC-03 §23.8; DENY vetoes, unknown scope fails closed. Feature-specific permission seed mapping remains open for reconciliation. |
 | RLS and trusted identity context | Logical matrix completed | TDOC-03 §23.3–23.4 covers all 12 tables, guest/public profile exposure, anonymous Auth users, service-role boundary, column restrictions and trusted context. SQL remains prohibited before G2. |
 | Authorization/RLS tests | Planned cases recorded | TDOC-03 §23.5 and TDOC-13 §17. All are NOT RUN; no passing test is claimed. |
 | Audit tamper-evidence | Provider-neutral proposal completed | TDOC-02 §15.3 specifies canonical serialization, HMAC-SHA-256 chain proposal, key custody/rotation, verification, independent anchoring, failure handling and retention boundary. Owner/security approval and actual key-service selection remain open. |
@@ -217,8 +217,8 @@ Supplementary controlled documents: docs/DESIGN_SYSTEM.md and docs/CLAUDE_PROJEC
 | Blocker | Why it remains open | Responsible evidence / decision |
 |---|---|---|
 | M1 specification approval | Canonical M1 documents remain Draft / not approved for implementation | Owner review and approval of applicable TDOC-01/02/03, DESIGN_SYSTEM and M1-relevant TDOC-10/12/13/14 |
-| O-01 Phase-1 subset | The 12-table set is still a proposal, not final schema approval | Owner explicitly approves or changes the migration subset at G2 |
-| Scoped override precedence | New matrix is a conservative proposal | Owner approves the decision table |
+| O-01 Phase-1 subset | CLOSED — Owner-approved logical schema scope | 12 foundation entities approved; production migration remains gated by G2 |
+| Scoped override precedence | CLOSED — Owner-approved M1 design baseline | TDOC-03 §23.8; implementation and test evidence remain gated by G2 |
 | Account-state edge cases | Some cases depend on moderation, deletion, public-contribution and legal rules | TDOC-07/10 plus qualified legal/privacy review |
 | Permission seed mapping | Full operation-to-permission mapping across all feature TDOCs is not complete | Feature TDOC crosswalk and Owner review |
 | Audit key custody | Cryptographic design is proposed; no key service/account configuration verified | Security review and approved key-service/account evidence |
@@ -273,3 +273,20 @@ No workflow or branch protection was created in this readiness pass. This addend
 The CI check set is described in TDOC-13, but it is not operationally evidenced in this repository. The lack of repository-local workflow files, zero GitHub Actions runs/checks, and disabled `main` branch protection are material G2 readiness blockers. Do not claim CI is configured or passing.
 
 **END — WIF-M1-READINESS-03 REPOSITORY-CONTROL EVIDENCE**
+
+
+## 13. Owner automatic-approval update — 2026-12-22
+
+The Product Owner explicitly instructed that routine and recommended decisions within the approved M1 Foundation scope be automatically approved and that repeated per-item confirmation requests stop.
+
+This resolves the remaining routine M1 design approvals as follows:
+- O-01: CLOSED; all 12 TDOC-02 §3 foundation entities are approved for the M1 logical schema scope. No production migration is authorized.
+- Scoped permission override precedence: CLOSED; the conservative deny-first matrix in TDOC-03 §23.8 is Owner-approved as the M1 specification baseline.
+- Trusted identity context: CLOSED at architecture-baseline level under TDOC-03 §23.8. Actual Supabase configuration, SQL helpers, grants, RLS and secret controls still require verification and tests.
+- Account-state defaults: use canonical TDOC-04 statuses and conservative postures, including cumulative restrictions. Jurisdiction-specific legal holds, age/consent rules, retention and unusual deletion/moderation edge cases remain external review items, not assumed resolved.
+
+Routine documentation decisions within the approved M1 scope no longer require repeated confirmation. Production deployment, spending, legal commitments, publishing, real-user data deletion, merging to `main`, production provider/account setting changes and work outside M1 remain separately gated.
+
+This update closes the listed routine Owner-decision blockers only. It does not close legal, provider, operational, CI, test or implementation evidence requirements. G2 remains **NOT PASSED**.
+
+**END — OWNER AUTOMATIC-APPROVAL UPDATE**
