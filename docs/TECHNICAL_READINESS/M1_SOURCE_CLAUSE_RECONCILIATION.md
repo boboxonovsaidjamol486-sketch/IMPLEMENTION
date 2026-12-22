@@ -341,3 +341,56 @@ No application code, SQL, migration, provider setting, workflow, deployment, mer
 - CLAUDE_PROJECT_RULES: aligned the final END marker with Working Draft 0.2 metadata.
 - Architecture baseline spot-check: TDOC-01 and CLAUDE_PROJECT_RULES consistently identify Supabase Auth/PostgreSQL/Storage, Vercel hosting and Cloudflare DNS/CDN. DESIGN_SYSTEM typography is consistent with OD-05 and D5 (Playfair Display, Roboto, Roboto Slab, IBM Plex Mono).
 - These checks establish documentary consistency only. They do not validate actual provider accounts/configuration or rendered UI/accessibility. A fresh tree inspection also confirmed this is currently a documentation-only repository snapshot: root entries are README.md and docs; no package manifest/lockfile, application source, test or E2E directory, or repository-local workflow is present. Therefore, application build/test CI cannot be made meaningful until the application scaffold and its actual commands exist. A documentation-only check would not satisfy the full TDOC-13 M1 CI requirement.
+
+
+## 60. WIF-M1-READINESS-07 — canonical permission-baseline and feature-operation cross-check
+
+**Recorded:** 2026-12-22  
+**Inspected ref:** `docs/ar-01-schema-union` at `9958fe3aef5b9047ccccbba3efb1306f24deb52d`.  
+**Scope:** source PRD Section 03 and the canonical role/permission contract plus feature specifications with explicit permission-mapping open items. This is a documentation-level traceability check, not runtime verification.
+
+### 60.1 Sources re-fetched
+
+| Artifact | Verified blob SHA | Inspected portion |
+|---|---|---|
+| PRD Section 03 — User Roles & Permissions | `ee9cd1360e145273fac2321dba289203a2f4260d` | Full document |
+| TDOC-03 — Authentication & Authorization | `6550330c215aec8d00119102a46d27127a618019` | §§10–12, especially §12.1–12.2 |
+| TDOC-04 — Content Management | `11d5f50d8a0c1e0b48611ffe96e44de52eb10317` | §16 open issues |
+| TDOC-07 — Community Moderation | `dcdc741dabaea16662ba2b36714beb6821449d5e` | §§14.2 and open-issue table |
+| TDOC-09 — Notifications & Background Jobs | `1d9b333173656c01e8845e3970aae83dccfd5b7e` | Open issues and phase boundary |
+| TDOC-11 — Admin & Team Dashboard | `f46eb6a07a55721c204de86426a5ef12ff8e128b` | Role-aware operations and §21 open issues |
+
+### 60.2 Confirmed alignment
+
+- PRD ROLE-001–ROLE-012 establish six roles, Owner-only role governance, least-privilege Admin delegation, Moderator restrictions, Content Editor publication limits, deny-overrides and temporary-role expiry.
+- TDOC-03 §12.1–12.2 reflects those six roles and conservative defaults. Admin receives no broad implicit bundle; Moderator receives only its listed moderation grants; Content Editor does not receive `content.review` by default; `content.publish` requires explicit Owner authorization and audit; Registered User and Guest grants are constrained to their own/public scope.
+- The Content Editor baseline and ROLE-004 are consistent on no independent publication. D2 is reflected in the canonical role baseline.
+- Feature specifications consistently delegate permission semantics to TDOC-03 rather than creating independent role systems.
+
+### 60.3 Remaining feature-level mapping blockers
+
+The catalog and role defaults are not yet a complete executable permission-seed or operation-to-permission matrix:
+
+| Canonical location | Open item | Required closure |
+|---|---|---|
+| TDOC-03 §12.2 | Exact permission seed rows and feature-specific operation mappings are expressly deferred until all canonical feature TDOCs are reconciled. | Produce one canonical operation-to-permission/scope crosswalk and verify every seed against it. |
+| TDOC-04 §16 E-01 | Review, approval, publish, archive and schedule role-to-permission mapping remains open. | Resolve each action, scope, separation-of-duty and Owner-delegation condition. |
+| TDOC-07 open issues M07-06 and M07-17 | Restriction authority and own-comment edit/delete, mentions, blocks and moderation permission mapping remain open. | Map each protected operation to a catalog permission, resource scope and required Owner/human-review condition. |
+| TDOC-09 open issue N09-14 | Templates, test sends, overrides and DLQ permissions remain open. | Define staff permission codes, scopes, sensitive-action controls and audit requirements before that phase. |
+| TDOC-11 §§21 ADM-02 and ADM-15 | Widget/action role matrix and audit search/export permissions remain open. | Map each dashboard action and export to the underlying domain permission; UI visibility must not grant access. |
+
+**Disposition:** PRD role intent and TDOC-03 default role baselines are textually aligned in the inspected areas. The feature-level permission matrix and exact seed rows remain **PARTIAL / OPEN**. This is a genuine pre-G2 specification dependency because the M1 Foundation must establish the authorization contract, even though later-phase feature permissions may be finalized in their own phase.
+
+### 60.4 Additional structural defect identified
+
+The TDOC-07 open-issue table contains a duplicate identifier: `M07-16` is assigned both to the copyright takedown/counter-notice issue and to numeric spam/duplicate/link thresholds. The subsequent permission-mapping row is labelled `M07-17`. No renumbering was made in this pass because all repository references to these issue IDs must first be searched and reconciled to avoid silently changing an established reference.
+
+### 60.5 Verification boundary and next action
+
+- No runtime permission seed, SQL, RLS policy, API implementation or security test was inspected or executed.
+- No role grants or permission defaults were changed.
+- No legal, provider or operational assumption was promoted to an approved fact.
+- Next documentation action: complete the repository-wide reference check for the duplicated TDOC-07 issue ID, then produce the consolidated operation-to-permission matrix for the M1 Foundation operations and clearly mark later-phase rows as deferred.
+- G2 remains **NOT PASSED**; M1 implementation remains **NOT AUTHORIZED**.
+
+**END — WIF-M1-READINESS-07 PERMISSION CROSS-CHECK**
