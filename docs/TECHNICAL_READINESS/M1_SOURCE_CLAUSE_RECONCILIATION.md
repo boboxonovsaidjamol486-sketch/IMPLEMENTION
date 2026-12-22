@@ -442,3 +442,54 @@ The following is the conservative interpretation of TDOC-03 §12.2 for the M1 fo
 **Disposition:** all 12 logical Foundation entities now have a proposed canonical permission/operation mapping. The mapping is suitable for focused TDOC-02/03 review, but remains **PROPOSED / PARTIAL** until operation scopes, role seeds, trusted worker identities and testable acceptance criteria are reconciled. G2 remains **NOT PASSED**; M1 implementation remains **NOT AUTHORIZED**.
 
 **END — WIF-M1-READINESS-08 FOUNDATION PERMISSION CROSSWALK**
+
+
+## 62. WIF-M1-READINESS-09 — conservative M1 authorization clarifications
+
+**Recorded:** 2026-12-22  
+**Basis:** TDOC-02 §3.5; TDOC-03 §§12.2–14, 15 and 25; existing Owner-approved least-privilege, deny-first and trusted-system boundaries.  
+**Status:** Conservative documentation clarification within the approved M1 Foundation scope. This does not create permission identifiers, seed rows, SQL, RLS policies or runtime evidence.
+
+### 62.1 Moderator user-record visibility
+
+- Moderator access to user records is read-only and limited to the user records necessary for an explicitly assigned or open moderation case.
+- The minimum case-scoped view may expose the user's platform nickname, account status and relevant moderation/case history.
+- Email addresses, authentication identity details, credentials, session data, recovery information and unrelated sensitive profile fields are excluded.
+- `reports.view` / `reports.manage` and moderation permissions do not imply a general user-directory grant.
+- The existing `users.view` catalog identifier must not be added to the Moderator default seed merely to make a UI lookup work. Any implementation requiring it must first define a narrowly scoped case-bound authorization contract and field allowlist; otherwise access is denied.
+- Access to the case and user record is itself auditable. This is consistent with TDOC-03 §25's assigned-case scope and no-broad-staff-access rule.
+
+### 62.2 Role and permission governance
+
+- Creating, modifying, assigning or revoking roles and permission grants/overrides is Owner-only under the current M1 baseline.
+- Require Owner MFA/re-authentication appropriate to the sensitive action, a non-empty reason, and an append-only audit event containing actor, target, previous/new state, scope and expiry where applicable.
+- No delegation of role/permission governance is introduced by this clarification. Admin's narrowly delegated operational permissions do not include authority to grant, modify or revoke roles or permissions.
+- Prevent self-elevation and preserve Owner-protection invariants.
+
+### 62.3 Background-job permissions and trusted operations
+
+- `system.jobs.manage` is limited to operational metadata inspection within an explicitly authorized operational scope. It does not grant unrestricted access to job payloads, business records, secrets or unrelated personal data.
+- Inspection does not imply retry, cancellation, replay, resolution or other state-changing authority.
+- Dead-letter-queue replay remains Owner-only under this conservative M1 baseline, with MFA/re-authentication, reason, audit and idempotency safeguards. No other human role receives replay authority by default.
+- Outbox dispatch, job claiming/lease transitions, worker execution/retry scheduling, attempt-record creation and audit appends are trusted application/system operations. They receive no human role-permission seed.
+- Human inspection must use sanitized metadata. Any future payload inspection requires a separately defined purpose, data scope and authorization path; absent that contract, deny.
+
+### 62.4 DENY and expiry semantics
+
+- An applicable active explicit DENY overrides every matching ordinary role grant and direct ALLOW.
+- Expired or revoked overrides are ignored as grants and cannot authorize a request. Expiry is checked at authorization time; a cleanup worker is not the enforcement boundary.
+- Missing, stale, ambiguous or unresolvable scope/context fails closed.
+- These rules clarify the existing TDOC-03 §§13 and 25 baseline; they do not alter the canonical permission catalog.
+
+### 62.5 TDOC-07 identifier status
+
+The duplicate `M07-16` remains an open documentation defect. No replacement identifier is assigned in this update. The current available search evidence does not establish a complete repository-wide reference inventory, so selecting `M07-17` or another number without verifying every reference would risk breaking traceability. Keep both rows explicitly flagged as a duplicate until a complete branch-wide content search can identify all uses and reserved IDs; then update the row and every reference atomically.
+
+### 62.6 Verification boundary
+
+- These clarifications are documentation-level defaults only.
+- No permission seed, SQL, RLS policy, application code, CI workflow or runtime test was created or executed.
+- The IP-007 G2 requirements for approved M1 specifications, test environment/synthetic data, operational CI checks, external dependency validation and explicit Owner G2 authorization are not all evidenced by this document.
+- G2 remains **NOT PASSED**; M1 implementation remains **NOT AUTHORIZED**.
+
+**END — WIF-M1-READINESS-09 CONSERVATIVE AUTHORIZATION CLARIFICATIONS**
