@@ -191,15 +191,15 @@ Supplementary controlled documents: docs/DESIGN_SYSTEM.md and docs/CLAUDE_PROJEC
 
 | Work item | Result | Evidence / remaining boundary |
 |---|---|---|
-| TDOC-03 §§13–15 comparison | Completed at specification level | Conservative deny-first scoped-override precedence and trusted identity-context baseline are Owner-approved for M1 specification purposes in TDOC-03 §23.8; account-state behavior follows TDOC-04 with legal/exception edge cases still open. No SQL or tests. |
+| TDOC-03 §§13–15 comparison | Completed at specification level | Conservative deny-first scoped-override precedence and trusted identity-context baseline are Owner-approved for M1 specification purposes in TDOC-03 Appendix A.8; account-state behavior follows TDOC-04 with legal/exception edge cases still open. No SQL or tests. |
 | Phase-1 schema scope | Owner-approved | All 12 existing foundation entities retained in M1 logical schema scope under Decision Register §9. Consent-choice events and policy acknowledgements remain separate logical models in TDOC-02 §13; physical schema and legal treatment remain open. |
 | Account-state/action matrix | Conservative M1 baseline Owner-approved | TDOC-03 §23.8 adopts TDOC-04 canonical states and cumulative restrictions; legal holds, jurisdiction-specific retention and unusual deletion/appeal cases remain subject to TDOC-07/10 and qualified review. |
 | Permission conflict rules | Owner-approved design baseline | TDOC-03 §23.8; DENY vetoes, unknown scope fails closed. Feature-specific permission seed mapping remains open for reconciliation. |
-| RLS and trusted identity context | Logical matrix completed | TDOC-03 §23.3–23.4 covers all 12 tables, guest/public profile exposure, anonymous Auth users, service-role boundary, column restrictions and trusted context. SQL remains prohibited before G2. |
-| Authorization/RLS tests | Planned cases recorded | TDOC-03 §23.5 and TDOC-13 §17. All are NOT RUN; no passing test is claimed. |
+| RLS and trusted identity context | Logical matrix completed | TDOC-03 Appendix A.3–A.4 covers all 12 tables, guest/public profile exposure, anonymous Auth users, service-role boundary, column restrictions and trusted context. SQL remains prohibited before G2. |
+| Authorization/RLS tests | Planned cases recorded | TDOC-03 Appendix A.5 and TDOC-13 §19. All are NOT RUN; no passing test is claimed. |
 | Audit tamper-evidence | Provider-neutral proposal completed | TDOC-02 §15.3 specifies canonical serialization, HMAC-SHA-256 chain proposal, key custody/rotation, verification, independent anchoring, failure handling and retention boundary. Owner/security approval and actual key-service selection remain open. |
 | Design System tokens | Candidate proposal advanced | DESIGN_SYSTEM §16 adds semantic status colors, calculated contrast ratios and provisional spacing/type/radius scales. Full component-state, theme and manual WCAG verification has not run. |
-| CI, environment and synthetic data | Requirements consolidated | TDOC-13 §17 and TDOC-14 §15. Actual workflows, branch protection, environments and test projects are not verified. |
+| CI, environment and synthetic data | Requirements consolidated | TDOC-13 §17 and TDOC-14 §18. Actual workflows, branch protection, environments and test projects are not verified. |
 | Public provider capability review | Completed from public documentation | Supabase Auth/RLS, Vercel environment behavior and Cloudflare proxy/origin guidance are documented in TDOC-03/14. This is not evidence of project-account settings or entitlements. |
 
 ### 11.2 M1 flow trace
@@ -260,7 +260,7 @@ These are point-in-time GitHub API observations. They do not establish the absen
 
 ### 12.2 Required corrective work before implementation
 
-1. Define the minimal M1 GitHub Actions workflow corresponding to TDOC-13 §17.2 (lockfile install, type check, lint, unit/integration tests, production build, appropriate E2E, dependency/security checks).
+1. Define the minimal M1 GitHub Actions workflow corresponding to TDOC-13 §19.2 (lockfile install, type check, lint, unit/integration tests, production build, appropriate E2E, dependency/security checks).
 2. Add the workflow on the controlled development branch and validate it without deploying or changing production.
 3. Configure required status checks and appropriate branch protection/rulesets for the protected integration branch; verify the effective settings from GitHub after configuration.
 4. Confirm the intended pull-request review and merge policy.
