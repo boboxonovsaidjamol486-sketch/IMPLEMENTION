@@ -333,3 +333,11 @@ The targeted structural defects and stale cross-references listed above are corr
 No application code, SQL, migration, provider setting, workflow, deployment, merge or `main` change was made.
 
 **END — WIF-M1-READINESS-06 TARGETED DOCUMENT INTEGRITY RESULT**
+
+### 15.4 Additional M1 status and artifact checks
+
+- TDOC-02 §9 and §10: the remaining stale O-01 open-item row and unchecked Owner-approval criterion were corrected. O-01 is closed for the 12-table logical scope; physical DDL/migration details remain gated.
+- DESIGN_SYSTEM: removed the premature base-document END marker; the combined document/addendum now has one final END marker.
+- CLAUDE_PROJECT_RULES: aligned the final END marker with Working Draft 0.2 metadata.
+- Architecture baseline spot-check: TDOC-01 and CLAUDE_PROJECT_RULES consistently identify Supabase Auth/PostgreSQL/Storage, Vercel hosting and Cloudflare DNS/CDN. DESIGN_SYSTEM typography is consistent with OD-05 and D5 (Playfair Display, Roboto, Roboto Slab, IBM Plex Mono).
+- These checks establish documentary consistency only. They do not validate actual provider accounts/configuration or rendered UI/accessibility.
