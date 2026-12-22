@@ -177,7 +177,7 @@ Supplementary controlled documents: docs/DESIGN_SYSTEM.md and docs/CLAUDE_PROJEC
 1. This is requirement-ID-level reconciliation, not exhaustive paragraph-by-paragraph verification of all PRD sections.
 2. Every remaining S row remains provisional until destination text is read and source wording is checked. In this pass, PRD 11.012 and 11.014 source clauses and their destination requirements were read; both remain PARTIAL because provider/legal evidence and jurisdiction-dependent implementation details remain open.
 3. The FULL disposition indicates text coverage only; it does not indicate implementation readiness, provider support, test success or legal compliance.
-4. The 11.013 GAP remains open. D3 determines document placement, not legal content or legal approval.
+4. PRD 11.013 remains PARTIAL, not GAP: the required policy set is tracked in LEGAL_POLICY_READINESS_REGISTER.md, but the policy texts and qualified legal approvals are not complete. D3 determines document placement, not legal content or legal approval.
 5. G2 is NOT PASSED. No implementation authorization is granted by this document.
 
 **END — M1 SOURCE-CLAUSE RECONCILIATION — DRAFT / OWNER REVIEW REQUIRED**
