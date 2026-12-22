@@ -2,7 +2,7 @@
 
 **Project:** WHAT IF LAB  
 **Document ID:** TDOC-13  
-**Version:** Working Draft 0.2  
+**Version:** Working Draft 0.3  
 **Status:** DRAFT — NOT APPROVED FOR IMPLEMENTATION  
 **Canonical subject:** Quality strategy, verification levels, test architecture, security/performance/accessibility testing, acceptance evidence and release quality gates  
 **Authority:** CR-037; PRD Section 12 TECH-016/017/020; PRD Section 11 SECURITY-001–018; TDOC-01 through TDOC-12/14; OD-06/OD-07/OD-08.
@@ -701,8 +701,7 @@ Additional sources:
 **Document status:** Working Draft 0.1 — NOT APPROVED FOR IMPLEMENTATION.  
 **Implementation authorization:** None. No test suite, CI workflow, security scan, load test, acceptance run or production release has been executed or approved by this document.
 
-**END — TDOC-13 WORKING DRAFT 0.2**
-## 17. WIF-M1-READINESS-02 — M1 Foundation planned security test register
+## 19. WIF-M1-READINESS-02 — M1 Foundation planned security test register
 
 **Execution status:** All cases below are PLANNED / NOT RUN. This section is a test plan, not evidence of a passing implementation.
 
@@ -731,7 +730,7 @@ Additional sources:
 | CONS-02 | Consent | User withdraws a prior optional consent | Withdrawal event recorded; dependent suppression task queued | NOT RUN |
 | CONS-03 | Consent | Policy acknowledgement is submitted | Exact policy version and timestamp recorded separately from consent | NOT RUN |
 
-### 17.1 Test environment and synthetic-data controls
+### 19.1 Test environment and synthetic-data controls
 
 - Use isolated Development/Staging projects and synthetic accounts only.
 - Include anon, Auth anonymous, permanent registered users and each of the six canonical roles.
@@ -740,10 +739,10 @@ Additional sources:
 - Record branch/commit, environment, tool/version, UTC execution time, expected/actual result, artifacts, reviewer and defect reference for each executed test.
 - No test in this register is considered passed until a reproducible result is attached to the exact revision.
 
-### 17.2 Mandatory CI checks for M1
+### 19.2 Mandatory CI checks for M1
 
 The agreed required check set is: dependency install from lockfile; type check; lint; unit tests; integration tests; production build; E2E tests in the appropriate isolated environment; dependency and security checks. A mandatory failed check blocks merge.
 
 **Repository evidence status:** the required check set is specified by the PRD and this document. Actual GitHub Actions workflow files, branch-protection required-check settings and successful CI runs have not been verified in this readiness pass. They remain operational evidence items, not assumed complete.
 
-**END — WIF-M1-READINESS-02 TDOC-13 ADDENDUM**
+**END — TDOC-13 WORKING DRAFT 0.3 (BASE SPECIFICATION + M1 READINESS ADDENDUM)**
