@@ -9,7 +9,7 @@
 **Basis:** R = destination text read for this clause. S = outline or keyword check only; confirm before closing.  
 **Limit:** Dispositions are per requirement ID, not per paragraph. PRD Sections 01 and 04–10 have no paragraph-level pass here.
 
-**Revised totals after applying D1 and D2:** FULL 30, PARTIAL 30, GAP 0, NOT_APPLICABLE 7 (67 requirement IDs total).
+**Revised totals after applying D1–D5 and the current evidence pass:** FULL 31, PARTIAL 29, GAP 0, NOT_APPLICABLE 7 (67 requirement IDs total).
 
 ## 1. Canonical crosswalk (CR-037 §7, OD-04)
 
