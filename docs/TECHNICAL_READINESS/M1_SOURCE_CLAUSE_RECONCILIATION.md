@@ -181,3 +181,55 @@ Supplementary controlled documents: docs/DESIGN_SYSTEM.md and docs/CLAUDE_PROJEC
 5. G2 is NOT PASSED. No implementation authorization is granted by this document.
 
 **END — M1 SOURCE-CLAUSE RECONCILIATION — DRAFT / OWNER REVIEW REQUIRED**
+## 11. WIF-M1-READINESS-02 — consolidated evidence disposition
+
+**Recorded:** 2026-12-22  
+**Working branch:** docs/ar-01-schema-union  
+**Readiness status:** PRE-G2 DOCUMENTATION ADVANCED; G2 NOT PASSED; M1 IMPLEMENTATION NOT AUTHORIZED.
+
+### 11.1 Work completed in the current evidence pass
+
+| Work item | Result | Evidence / remaining boundary |
+|---|---|---|
+| TDOC-03 §§13–15 comparison | Completed at specification level | Scoped override table, account-state/action matrix, foundation RLS matrix and trusted PostgreSQL identity-context proposal added to TDOC-03 §23. Proposals require Owner review; no SQL or tests. |
+| Phase-1 schema proposal | Completed as a provisional proposal | All 12 existing foundation entities retained provisionally. Consent-choice events and policy acknowledgements remain separate logical models in TDOC-02 §13; physical names and phase remain open. O-01 still requires explicit Owner approval. |
+| Account-state/action matrix | Proposed baseline completed | TDOC-03 §23.2 resolves only requirements directly supported by existing text. Banned/suspended deletion, legal holds, deletion-state export and overlapping restrictions remain open. |
+| Permission conflict rules | Conservative decision table completed | TDOC-03 §23.1; DENY vetoes, unknown scope fails closed. This is a recommendation pending Owner approval, not a newly recorded Owner decision. Feature-specific seed mapping remains open. |
+| RLS and trusted identity context | Logical matrix completed | TDOC-03 §23.3–23.4 covers all 12 tables, guest/public profile exposure, anonymous Auth users, service-role boundary, column restrictions and trusted context. SQL remains prohibited before G2. |
+| Authorization/RLS tests | Planned cases recorded | TDOC-03 §23.5 and TDOC-13 §17. All are NOT RUN; no passing test is claimed. |
+| Audit tamper-evidence | Provider-neutral proposal completed | TDOC-02 §15.3 specifies canonical serialization, HMAC-SHA-256 chain proposal, key custody/rotation, verification, independent anchoring, failure handling and retention boundary. Owner/security approval and actual key-service selection remain open. |
+| Design System tokens | Candidate proposal advanced | DESIGN_SYSTEM §16 adds semantic status colors, calculated contrast ratios and provisional spacing/type/radius scales. Full component-state, theme and manual WCAG verification has not run. |
+| CI, environment and synthetic data | Requirements consolidated | TDOC-13 §17 and TDOC-14 §15. Actual workflows, branch protection, environments and test projects are not verified. |
+| Public provider capability review | Completed from public documentation | Supabase Auth/RLS, Vercel environment behavior and Cloudflare proxy/origin guidance are documented in TDOC-03/14. This is not evidence of project-account settings or entitlements. |
+
+### 11.2 M1 flow trace
+
+1. **Auth:** Supabase Auth owns credentials and identity; profile creation begins at PENDING_VERIFICATION; trusted verification changes the account to ACTIVE through an audited, idempotent transition.
+2. **Authorization:** trusted identity → account status → MFA → active roles and overrides → resource ownership/visibility/lifecycle → RLS.
+3. **Audit:** privileged/account-state changes require an append-only audit event; protected state change and audit insertion must be atomic.
+4. **Security events:** sanitized authentication/security events are recorded without credentials, OTPs, recovery codes or tokens.
+5. **Essential notification:** event → transactional outbox → dispatcher/job retry/DLQ → TDOC-09 delivery. M1 establishes reliable-processing primitives only; it does not implement the full notification product.
+6. **Consent:** optional purpose-specific consent events, policy acknowledgement and notification preferences remain distinct. Withdrawal creates an idempotent downstream task.
+7. **Deletion:** secure request/confirmation → exact UTC 30-day cancellation deadline → cancellation or TDOC-10 deletion/anonymization; audit and reliable job processing preserve state.
+
+### 11.3 Remaining blockers — exact disposition
+
+| Blocker | Why it remains open | Responsible evidence / decision |
+|---|---|---|
+| M1 specification approval | Canonical M1 documents remain Draft / not approved for implementation | Owner review and approval of applicable TDOC-01/02/03, DESIGN_SYSTEM and M1-relevant TDOC-10/12/13/14 |
+| O-01 Phase-1 subset | The 12-table set is still a proposal, not final schema approval | Owner explicitly approves or changes the migration subset at G2 |
+| Scoped override precedence | New matrix is a conservative proposal | Owner approves the decision table |
+| Account-state edge cases | Some cases depend on moderation, deletion, public-contribution and legal rules | TDOC-07/10 plus qualified legal/privacy review |
+| Permission seed mapping | Full operation-to-permission mapping across all feature TDOCs is not complete | Feature TDOC crosswalk and Owner review |
+| Audit key custody | Cryptographic design is proposed; no key service/account configuration verified | Security review and approved key-service/account evidence |
+| Design acceptance | Candidate ratios are calculated, but rendered components/themes and manual review are not tested | Owner token review plus automated/manual accessibility evidence |
+| CI and environment | Required checks and isolation strategy are specified; actual workflow/settings/projects not inspected | Repository settings and Development/Staging project evidence |
+| Provider accounts | Public docs do not prove account plans, settings, regions, backups or capabilities in the connected projects | Authorized Supabase, Vercel and Cloudflare account evidence |
+| Legal/privacy | Jurisdiction, age, consent purpose/legal basis, policy wording, retention and processor/DPA details require qualified review | Legal/privacy reviewer and accountable register owner |
+| G2 authorization | IP-007 requires all conditions plus explicit Owner authorization | Only after the preceding evidence is complete |
+
+### 11.4 Overall conclusion
+
+The documentation-level design gaps have been reduced and the proposed matrices/flows are now recorded in the canonical drafts. The remaining items are not safely closable by inventing configuration, legal conclusions, tests or Owner decisions. G2 therefore remains **NOT PASSED**. The next valid action is to resolve the listed Owner and external evidence blockers, then perform a fresh gate review. No implementation, migration, deployment, merge or main-branch change was performed.
+
+**END — WIF-M1-READINESS-02 CONSOLIDATED EVIDENCE DISPOSITION**
