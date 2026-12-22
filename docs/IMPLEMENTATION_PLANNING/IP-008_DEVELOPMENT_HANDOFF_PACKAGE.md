@@ -381,7 +381,7 @@ The Product Owner has explicitly directed that routine and recommended decisions
 The following are now recorded as Owner-approved M1 specification decisions:
 - O-01: all 12 TDOC-02 §3 foundation entities are included in the M1 logical schema scope (M1 Preparation Decision Register §9).
 - TDOC-03 Appendix A.8: conservative deny-first scoped permission override precedence.
-- TDOC-03 §23.8: trusted Supabase Auth identity-context architecture baseline.
+- TDOC-03 Appendix A.8: trusted Supabase Auth identity-context architecture baseline.
 - Account-state defaults: follow canonical TDOC-04 and apply cumulative restrictions conservatively; legal/privacy edge cases remain subject to qualified review.
 
 Older progress entries in this package that describe O-01 or the TDOC-03 matrices as awaiting Owner approval are historical snapshots and are superseded by the later decision records above.
@@ -402,7 +402,7 @@ This section supersedes earlier progress snapshots in this package wherever they
 ### 18.1 Owner-approved M1 specification decisions
 
 - The M1 logical schema scope includes all 12 TDOC-02 §3 foundation entities (Decision Register §9). This does not authorize production migration execution.
-- TDOC-03 §23.8 is the accepted M1 baseline for deny-first scoped override precedence, conservative account-state behavior and trusted Supabase Auth identity context.
+- TDOC-03 Appendix A.8 is the accepted M1 baseline for deny-first scoped override precedence, conservative account-state behavior and trusted Supabase Auth identity context.
 - The standing Owner instruction automatically approves routine/recommended decisions within the approved M1 Foundation scope. It does not waive technical evidence or the G2 gate.
 - TDOC-03 §25 now contains the feature-to-permission crosswalk. Existing catalog identifiers are mapped to content, editorial, community/moderation, account lifecycle, role governance, settings, audit, analytics, finance/billing, integrations and background-job operations. Unmapped operations fail closed; future-phase missing permission identifiers are explicitly listed.
 - The canonical 14 TDOC paths and nine preserved source drafts are enumerated in M1_TDOC_INVENTORY_RECONCILIATION.md §59. Historical source drafts remain preserved.
