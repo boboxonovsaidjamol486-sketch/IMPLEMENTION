@@ -1,0 +1,30 @@
+project_id = "what-if-lab"
+
+[api]
+port = 54321
+
+[db]
+port = 54322
+major_version = 17
+
+[auth]
+enabled = true
+site_url = "http://localhost:3100"
+additional_redirect_urls = ["http://localhost:3000"]
+minimum_password_length = 10 # PROVISIONAL: confirm with the threat-model review
+
+[auth.email]
+enable_signup = true
+enable_confirmations = true
+
+[auth.email.template.confirmation]
+subject = "Confirm your WHAT IF LAB email"
+content_path = "./supabase/templates/confirmation.html"
+
+[auth.mfa.totp]
+enroll_enabled = true
+verify_enabled = true
+
+[inbucket]
+enabled = true
+port = 54324

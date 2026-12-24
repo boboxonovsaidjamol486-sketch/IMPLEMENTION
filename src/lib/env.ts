@@ -1,0 +1,20 @@
+import { z } from "zod";
+
+const schema = z.object({
+  APP_ENV: z.enum(["local", "ci", "staging", "production"]),
+  APP_URL: z.url(),
+  SUPABASE_URL: z.url(),
+  SUPABASE_ANON_KEY: z.string().min(1),
+});
+
+/** Fails closed: a missing or ambiguous environment identity stops the request. */
+export function serverEnv() {
+  const parsed = schema.safeParse(process.env);
+  if (!parsed.success) {
+    // Names only, never values.
+    throw new Error(`Invalid environment: ${parsed.error.issues.map((i) => i.path.join(".")).join(", ")}`);
+  }
+  return parsed.data;
+}
+
+export const secureCookies = () => ["staging", "production"].includes(process.env.APP_ENV ?? "production");

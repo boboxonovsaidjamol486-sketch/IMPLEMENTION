@@ -225,3 +225,32 @@ This standing authorization does not authorize production deployment, spending, 
 **O-01 is closed. G2 is not passed by this decision.**
 
 **END — O-01 OWNER APPROVAL**
+
+
+## 10. Owner instruction to begin implementation — 2026-12-23
+
+**Recorded by:** Claude, from the Owner's message in the project conversation. The Owner may correct or withdraw this record.
+
+The Owner instructed: "We are beginning actual development of WHAT IF LAB" and "Begin creating the real application in the repository", on branch `docs/ar-01-schema-union`, without modifying `main`.
+
+This is treated as authorization to implement **M1 Foundation only** (OD-08), in local and CI environments. It does **not** record G2 as passed: the G2 evidence items remain as listed elsewhere. It does not authorize provider provisioning, production migrations or deployment.
+
+### 10.1 Provisional implementation choices (need Owner review)
+
+| Topic | Choice in code |
+|---|---|
+| Username | Optional until chosen; `^[a-z0-9_]{3,30}$`. |
+| Display name | 1–50 characters. |
+| Password | Minimum 10 characters. |
+| Job, outbox and attempt status values | Listed in the foundation migration; TDOC-09/14 own the final values. |
+| Limited account states | Public reads only; self-export also for restricted and deletion states. |
+| Colors | DESIGN_SYSTEM §3.3 candidate palette, light theme only. |
+
+### 10.2 Open gaps found during implementation
+
+| Gap | Effect |
+|---|---|
+| Audit hash chain (TDOC-02 §15.3) is not approved. | No audit writer exists. TDOC-03 §4.2 requires audited transitions, so the automatic verification transition is **not yet audited**. Staff and role actions must not ship before this is closed. |
+| `user_permission_overrides` has no scope column, but TDOC-03 refers to scoped grants. | Overrides are global; scope is checked per record by the caller. |
+| Staff RLS policies (TDOC-02 §16.5) are not written. | Staff have no direct table access. |
+| MFA enrolment screens are not built. | Owner and Admin staff permissions are denied without `aal2`. |

@@ -95,3 +95,21 @@ The M1 Owner Decision Register records OD-01–OD-08, D1–D5, O-01 and the stan
 The current feature-to-permission crosswalk is in [TDOC-03 §25](TECHNICAL_DOCUMENTATION/03_AUTHENTICATION_AUTHORIZATION_SPECIFICATION.md). Missing permission identifiers are explicitly marked; unknown or unmapped operations fail closed.
 
 **Current gate:** G2 NOT PASSED; M1 implementation NOT AUTHORIZED. The presence of canonical documents and approved specification-level decisions does not mean runtime controls, CI, provider configuration, tests or legal/privacy reviews have been completed.
+
+## Application (M1 Foundation)
+
+Implementation started on this branch on the Owner's instruction of 2026-12-23 (see the M1 Owner Decision Register §10). This supersedes the "implementation NOT AUTHORIZED" statement above for M1 Foundation work only. It does not mean G2 evidence is complete, and earlier text is kept as history.
+
+    nvm use && npm ci
+    npx supabase start          # needs Docker
+    cp .env.example .env.local  # paste the anon key from `npx supabase status`
+    npm run dev
+
+Set `site_url` in `supabase/config.toml` to your app's URL so email links open the right port.
+
+| Check | Command | Needs |
+|---|---|---|
+| Format, lint, types | `npm run format:check && npm run lint && npm run typecheck` | nothing |
+| Unit tests | `npm test` | nothing |
+| Schema and RLS tests | `npm run test:db` | PostgreSQL 16+ superuser in `TEST_DATABASE_URL`; creates and drops `wil_m1_test` |
+| Browser tests | `npm run build && npm run test:e2e` | Chromium; set `E2E_SUPABASE=1` with `SUPABASE_URL` and `SUPABASE_ANON_KEY` for the auth flow |

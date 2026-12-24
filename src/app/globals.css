@@ -1,0 +1,42 @@
+@import "tailwindcss";
+
+/* Candidate tokens from DESIGN_SYSTEM §3.3 and §16 (DS-01 is still open). Light theme only: Dark and Sepia values are undecided. */
+@theme {
+  --color-*: initial;
+  --color-white: #ffffff;
+  --color-surface: #fff9ee;
+  --color-elevated: #ffffff;
+  --color-ink: #252018;
+  --color-secondary: #5e554a;
+  --color-strong: #756a5a;
+  --color-brand: #8a5a00;
+  --color-brand-hover: #6b4600;
+  --color-danger: #a12a24;
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-sans: "Roboto", system-ui, sans-serif;
+  --font-accent: "Roboto Slab", Georgia, serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  body {
+    background: var(--color-surface);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+  }
+  h1,
+  h2 {
+    font-family: var(--font-display);
+    line-height: 1.15;
+    text-wrap: balance;
+  }
+  a {
+    color: var(--color-brand);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-brand-hover);
+    outline-offset: 2px;
+  }
+}
