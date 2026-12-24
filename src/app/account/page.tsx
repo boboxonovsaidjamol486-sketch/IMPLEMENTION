@@ -1,15 +1,15 @@
-import { redirect } from "next/navigation";
+import Link from "next/link";
 import { signOut } from "@/app/auth/actions";
 import { Button } from "@/components/ui/button";
-import { currentAccount } from "@/lib/account";
+import { authorize } from "@/domain/authorization/policy";
+import { isPrivileged, requireAccount } from "@/lib/account";
 
 export const metadata = { title: "Account" };
 
 const words = (code: string) => code.toLowerCase().replaceAll("_", " ");
 
 export default async function AccountPage() {
-  const account = await currentAccount();
-  if (!account) redirect("/sign-in");
+  const account = await requireAccount();
   const { context } = account;
   return (
     <section className="max-w-md">
@@ -20,6 +20,21 @@ export default async function AccountPage() {
         <dt className="text-secondary">Roles</dt>
         <dd>{context.roles.map(words).join(", ") || "none yet"}</dd>
       </dl>
+      {isPrivileged(account) && !account.totpFactorId && (
+        <p role="alert" className="mb-6 border-l-4 border-danger pl-4">
+          Your role requires two-step verification. Staff permissions are locked until you set it up.
+        </p>
+      )}
+      <ul className="mb-8 grid gap-2">
+        <li>
+          <Link href="/account/security">Two-step verification</Link>
+        </li>
+        {authorize(context, "roles.view", { aal: account.aal }).allowed && (
+          <li>
+            <Link href="/admin/access">Manage access</Link>
+          </li>
+        )}
+      </ul>
       <form action={signOut}>
         <Button variant="secondary">Sign out</Button>
       </form>

@@ -1,9 +1,17 @@
 import "server-only";
+import { redirect } from "next/navigation";
 import { authorizationContext, type AuthorizationContext } from "@/domain/authorization/context";
 import { activateVerifiedAccount } from "@/lib/audit/server";
 import { supabaseServer } from "@/lib/supabase/server";
 
-export type Account = { context: AuthorizationContext; aal: "aal1" | "aal2" };
+export type Account = {
+  context: AuthorizationContext;
+  aal: "aal1" | "aal2";
+  /** A verified factor exists, so this session must reach aal2 before it is treated as fully signed in. */
+  hasVerifiedFactor: boolean;
+  totpFactorId: string | null;
+  viaRecoveryCode: boolean;
+};
 
 /** Identity comes from the Auth server (getUser), never from an unverified cookie. Returns null on any doubt. */
 export async function currentAccount(): Promise<Account | null> {
@@ -26,5 +34,25 @@ export async function currentAccount(): Promise<Account | null> {
   }
   if (!context.success || context.data.userId !== auth.user.id) return null;
   const { data: level } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
-  return { context: context.data, aal: level?.currentLevel === "aal2" ? "aal2" : "aal1" };
+  // Factors come from the Auth server, so a token that outlived a removed factor no longer counts as aal2.
+  const verified = (auth.user.factors ?? []).filter((f) => f.status === "verified");
+  return {
+    context: context.data,
+    aal: verified.length > 0 && level?.currentLevel === "aal2" ? "aal2" : "aal1",
+    hasVerifiedFactor: verified.length > 0,
+    totpFactorId: verified.find((f) => f.factor_type === "totp")?.id ?? null,
+    viaRecoveryCode:
+      level?.currentAuthenticationMethods?.some((m) => typeof m !== "string" && m.method === "mfa/recovery_code") ??
+      false,
+  };
+}
+
+export const isPrivileged = (account: Account) => account.context.roles.some((r) => r === "OWNER" || r === "ADMIN");
+
+/** For protected pages and actions: signed in, and past the second step whenever one is enrolled. */
+export async function requireAccount(): Promise<Account> {
+  const account = await currentAccount();
+  if (!account) redirect("/sign-in");
+  if (account.hasVerifiedFactor && account.aal !== "aal2") redirect("/mfa");
+  return account;
 }

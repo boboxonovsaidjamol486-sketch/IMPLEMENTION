@@ -25,6 +25,15 @@ content_path = "./supabase/templates/confirmation.html"
 enroll_enabled = true
 verify_enabled = true
 
+# Needs Supabase CLI 3.8.0 or later.
+[auth.mfa.recovery_codes]
+enroll_enabled = true
+verify_enabled = true
+
+# Local and CI only; hosted projects have their own limits.
+[auth.rate_limit]
+email_sent = 100
+
 [local_smtp]
 enabled = true
 port = 54324

@@ -119,3 +119,7 @@ Set `site_url` in `supabase/config.toml` to your app's URL so email links open t
 Set the three `AUDIT_*` variables from `.env.example`, then enable the writer login once per local database
 (`alter role wil_audit_writer login password '...';`). Guarantees, limitations and key rotation:
 [M1 audit writer record](docs/TECHNICAL_READINESS/M1_AUDIT_WRITER_IMPLEMENTATION.md).
+
+### Owner, roles and two-step verification
+
+See [the governance and MFA record](docs/TECHNICAL_READINESS/M1_GOVERNANCE_MFA_IMPLEMENTATION.md) for the bootstrap procedure, the rules and the limitations. Local Supabase needs CLI 3.8.0 or later.

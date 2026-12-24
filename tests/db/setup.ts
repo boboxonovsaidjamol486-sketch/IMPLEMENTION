@@ -34,7 +34,7 @@ export async function testDatabase(name: string) {
     await Promise.all([writer.end(), verifier.end(), sql.end()]);
     await root.end();
   };
-  return { sql, writer, verifier, close };
+  return { sql, writer, verifier, login, close };
 }
 
 let n = 0;

@@ -16,8 +16,10 @@
     "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run tests/unit",
     "test:db": "vitest run tests/db",
+    "test:integration": "vitest run tests/integration",
     "test:e2e": "playwright test",
-    "audit:verify": "tsx scripts/audit-verify.ts"
+    "audit:verify": "tsx scripts/audit-verify.ts",
+    "owner:bootstrap": "tsx scripts/owner-bootstrap.ts"
   },
   "dependencies": {
     "@fontsource/ibm-plex-mono": "^5.3.2",

@@ -28,6 +28,7 @@ jobs:
       - run: npm run lint
       - run: npm run typecheck
       - run: npm test
+      - run: npm run test:integration
       - run: npm run test:db
         env: { TEST_DATABASE_URL: "postgres://postgres:postgres@localhost:5432/postgres" }
 
@@ -38,7 +39,7 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version-file: .nvmrc, cache: npm }
       - uses: supabase/setup-cli@v1
-        with: { version: latest }
+        with: { version: 3.8.0 }
       - run: npm ci
       - run: supabase start
       - name: Export local Supabase settings
@@ -46,11 +47,15 @@ jobs:
           eval "$(supabase status -o env)"
           echo "SUPABASE_URL=$API_URL" >> "$GITHUB_ENV"
           echo "SUPABASE_ANON_KEY=$ANON_KEY" >> "$GITHUB_ENV"
+          echo "::add-mask::$SERVICE_ROLE_KEY"
+          # Read only by the operator bootstrap command that the browser test runs.
+          echo "SUPABASE_SERVICE_ROLE_KEY=$SERVICE_ROLE_KEY" >> "$GITHUB_ENV"
       - name: Enable CI-only audit logins and generate a throwaway key
         run: |
           eval "$(supabase status -o env)"
           psql "$DB_URL" -v ON_ERROR_STOP=1 -c "alter role wil_audit_writer login password 'ci-writer'" \
-            -c "alter role wil_audit_verifier login password 'ci-verifier'"
+            -c "alter role wil_audit_verifier login password 'ci-verifier'" \
+            -c "alter role wil_owner_bootstrap login password 'ci-bootstrap'"
           host="${DB_URL#*@}"
           key="$(openssl rand -base64 32)"
           echo "::add-mask::$key"
@@ -59,12 +64,14 @@ jobs:
             echo "AUDIT_VERIFY_DATABASE_URL=postgres://wil_audit_verifier:ci-verifier@$host"
             echo "AUDIT_HMAC_KEYS={\"1\":\"$key\"}"
             echo "AUDIT_HMAC_ACTIVE_KEY=1"
+            echo "BOOTSTRAP_DATABASE_URL=postgres://wil_owner_bootstrap:ci-bootstrap@$host"
           } >> "$GITHUB_ENV"
       - run: npm run build
       - name: No audit secrets in browser bundles
         run: |
           key="${AUDIT_HMAC_KEYS#*:\"}"
-          if grep -rqF -e "${key%\"\}}" -e AUDIT_HMAC -e AUDIT_DATABASE_URL .next/static; then
+          if grep -rqF -e "${key%\"\}}" -e AUDIT_HMAC -e AUDIT_DATABASE_URL \
+            -e "$SUPABASE_SERVICE_ROLE_KEY" -e SUPABASE_SERVICE_ROLE_KEY -e BOOTSTRAP_DATABASE_URL .next/static; then
             echo "audit secret material found in client bundle"; exit 1
           fi
       - run: npx playwright install --with-deps chromium

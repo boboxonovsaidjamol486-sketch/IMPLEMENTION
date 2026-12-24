@@ -24,6 +24,9 @@ export async function appendAudit(tx: TransactionSql, keys: Keyring, input: Audi
   }
   let headHash = row?.record_hash ?? null;
 
+  // SQL NULL, not a JSON null, when there is no value.
+  const json = (value: unknown) => (value === null ? null : tx.json(value as never));
+
   const insert = async (next: AuditEvent) => {
     const record: AuditRecord = {
       ...next,
@@ -42,8 +45,8 @@ export async function appendAudit(tx: TransactionSql, keys: Keyring, input: Audi
         outcome, request_id, metadata, record_hash, db_txid)
       values (${record.id}, ${record.streamId}, ${record.sequence}, ${record.previousHash}, ${record.algorithm},
         ${record.keyVersion}, ${record.actorUserId}, ${record.actorType}, ${record.action}, ${record.targetType},
-        ${record.targetId}, ${record.occurredAt}, ${record.reason}, ${tx.json(record.previousValue as never)},
-        ${tx.json(record.newValue as never)}, ${record.outcome}, ${record.requestId}, ${tx.json({})}, ${hash},
+        ${record.targetId}, ${record.occurredAt}, ${record.reason}, ${json(record.previousValue)},
+        ${json(record.newValue)}, ${record.outcome}, ${record.requestId}, ${tx.json({})}, ${hash},
         pg_current_xact_id())`;
     head = record;
     headHash = hash;

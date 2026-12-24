@@ -264,3 +264,7 @@ The TDOC-02 §15.3 design is approved for M1 implementation in local and CI envi
 managed key service and custody roles, the independent checkpoint anchor, retention duration and security
 review. No production deployment is authorized. The §10.2 audit-chain gap is closed for account activation;
 limits are recorded in `M1_AUDIT_WRITER_IMPLEMENTATION.md`.
+
+## 12. Owner implementation instruction: bootstrap, role assignment and MFA (2026-12-24)
+
+The Owner instructed implementation of audited Owner bootstrap, audited role assignment and mandatory MFA screens on `docs/ar-01-schema-union`, without changing `main` or deploying. The implementation and its limitations are recorded in `M1_GOVERNANCE_MFA_IMPLEMENTATION.md`. This entry does not approve any open item and does not pass G2.
