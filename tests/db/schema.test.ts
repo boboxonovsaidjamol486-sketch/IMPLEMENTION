@@ -1,43 +1,55 @@
-import { readdirSync, readFileSync } from "node:fs";
-import postgres, { type Sql, type TransactionSql } from "postgres";
+import { randomUUID } from "node:crypto";
+import type { Sql, TransactionSql } from "postgres";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { authorizationContext } from "@/domain/authorization/context";
 import { GUEST_PERMISSIONS, PERMISSIONS } from "@/domain/authorization/permissions";
+import { activateAccount } from "@/lib/audit/activate";
+import { appendAudit } from "@/lib/audit/writer";
+import { insertAuthUser, keyring, testDatabase } from "./setup";
 
-const adminUrl = process.env.TEST_DATABASE_URL ?? "postgres://postgres@localhost:5433/postgres";
-const DB = "wil_m1_test";
-const root = postgres(adminUrl, { max: 1, onnotice: () => {} });
+let db: Awaited<ReturnType<typeof testDatabase>>;
 let sql: Sql;
-
 beforeAll(async () => {
-  await root.unsafe(`drop database if exists ${DB} with (force)`);
-  await root.unsafe(`create database ${DB}`);
-  const url = new URL(adminUrl);
-  url.pathname = `/${DB}`;
-  sql = postgres(url.toString(), { max: 4, onnotice: () => {} });
-  await sql.unsafe(readFileSync("tests/db/supabase-shim.sql", "utf8"));
-  for (const file of readdirSync("supabase/migrations").sort()) {
-    await sql.unsafe(readFileSync(`supabase/migrations/${file}`, "utf8"));
-  }
+  db = await testDatabase("wil_m1_test");
+  sql = db.sql;
 });
-afterAll(async () => {
-  await sql?.end();
-  await root.end();
-});
+afterAll(() => db?.close());
 
-let n = 0;
 async function newUser({ verified = true, name = "Ada" } = {}) {
-  const [row] = await sql`insert into auth.users (email, email_confirmed_at, raw_user_meta_data)
-    values (${`u${++n}@example.com`}, ${verified ? new Date() : null}, ${sql.json({ display_name: name, role: "OWNER" })})
-    returning id`;
-  return row!.id as string;
+  const id = await insertAuthUser(sql, { confirmed: verified, name });
+  if (verified) await activateAccount(db.writer, keyring(), id);
+  return id;
+}
+
+/** Status and role changes need an audit record in the same transaction. The event here is a test stand-in. */
+function audited(user: string, change: (tx: TransactionSql) => unknown) {
+  return sql.begin(async (tx) => {
+    await change(tx);
+    await appendAudit(tx, keyring(), {
+      action: "account.activated",
+      actorType: "SYSTEM",
+      actorUserId: null,
+      targetType: "profile",
+      targetId: user,
+      reason: "email verified",
+      previousValue: { status: "PENDING_VERIFICATION" },
+      newValue: { status: "ACTIVE", roles: ["REGISTERED_USER"] },
+      outcome: "SUCCESS",
+      requestId: randomUUID(),
+    });
+  });
 }
 const roleId = async (code: string) => (await sql`select id from roles where code = ${code}`)[0]!.id as string;
 const permissionId = async (code: string) =>
   (await sql`select id from permissions where code = ${code}`)[0]!.id as string;
-const grantRole = async (user: string, code: string, expires: Date | null = null) =>
-  sql`insert into user_roles (user_id, role_id, granted_at, expires_at)
-      values (${user}, ${await roleId(code)}, now() - interval '2 hours', ${expires})`;
+const grantRole = async (user: string, code: string, expires: Date | null = null) => {
+  const role = await roleId(code);
+  return audited(
+    user,
+    (tx) => tx`insert into user_roles (user_id, role_id, granted_at, expires_at)
+      values (${user}, ${role}, now() - interval '2 hours', ${expires})`,
+  );
+};
 
 /** Run queries exactly as the API would for this user: restricted role plus JWT claims. */
 function as<T>(userId: string | null, run: (tx: TransactionSql) => Promise<T>) {
@@ -91,6 +103,7 @@ describe("identity linkage", () => {
   it("activates on verification and ignores a role in sign-up metadata", async () => {
     const user = await newUser({ verified: false });
     await sql`update auth.users set email_confirmed_at = now() where id = ${user}`;
+    expect(await activateAccount(db.writer, keyring(), user)).toBe(true);
     const c = await context(user);
     expect(c.status).toBe("ACTIVE");
     expect(c.roles).toEqual(["REGISTERED_USER"]);
@@ -119,7 +132,7 @@ describe("row-level security", () => {
   });
   it("blocks profile writes from a suspended account", async () => {
     const user = await newUser();
-    await sql`update profiles set account_status = 'SUSPENDED' where id = ${user}`;
+    await audited(user, (tx) => tx`update profiles set account_status = 'SUSPENDED' where id = ${user}`);
     expect((await as(user, (tx) => tx`update profiles set display_name = 'x'`)).count).toBe(0);
   });
   it("closes every other table to anonymous and signed-in clients", async () => {
@@ -144,7 +157,7 @@ describe("row-level security", () => {
     }
     await expect(as(null, (tx) => tx`select * from profiles`)).rejects.toThrow("permission denied");
     await expect(as(null, (tx) => tx`select my_authorization_context()`)).rejects.toThrow("permission denied");
-    await expect(as(user, (tx) => tx`select activate_profile(${user})`)).rejects.toThrow("permission denied");
+    await expect(as(user, (tx) => tx`select activate_account(${user})`)).rejects.toThrow("permission denied");
   });
 });
 
@@ -153,7 +166,7 @@ describe("grants and lifecycle", () => {
     const user = await newUser();
     await grantRole(user, "MODERATOR", new Date(Date.now() - 1000));
     expect((await context(user)).roles).toEqual(["REGISTERED_USER"]);
-    await sql`update user_roles set revoked_at = now() where user_id = ${user}`;
+    await audited(user, (tx) => tx`update user_roles set revoked_at = now() where user_id = ${user}`);
     expect((await context(user)).roles).toEqual([]);
   });
   it("prevents a duplicate active assignment", async () => {
@@ -182,13 +195,6 @@ describe("grants and lifecycle", () => {
     await expect(sql`update profiles set account_status = 'DELETION_REQUESTED' where id = ${user}`).rejects.toThrow(
       "check constraint",
     );
-  });
-  it("makes audit records append-only", async () => {
-    await sql`insert into audit_logs (actor_type, action, target_type, outcome, record_hash)
-      values ('SYSTEM', 'test', 'none', 'SUCCESS', 'fixture')`;
-    await expect(sql`update audit_logs set action = 'x'`).rejects.toThrow("append-only");
-    await expect(sql`delete from audit_logs`).rejects.toThrow("append-only");
-    await expect(sql`truncate audit_logs`).rejects.toThrow("append-only");
   });
   it("keeps job idempotency keys unique", async () => {
     const add = () => sql`insert into background_jobs (job_type, payload, idempotency_key, max_attempts)

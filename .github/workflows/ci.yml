@@ -46,7 +46,29 @@ jobs:
           eval "$(supabase status -o env)"
           echo "SUPABASE_URL=$API_URL" >> "$GITHUB_ENV"
           echo "SUPABASE_ANON_KEY=$ANON_KEY" >> "$GITHUB_ENV"
+      - name: Enable CI-only audit logins and generate a throwaway key
+        run: |
+          eval "$(supabase status -o env)"
+          psql "$DB_URL" -v ON_ERROR_STOP=1 -c "alter role wil_audit_writer login password 'ci-writer'" \
+            -c "alter role wil_audit_verifier login password 'ci-verifier'"
+          host="${DB_URL#*@}"
+          key="$(openssl rand -base64 32)"
+          echo "::add-mask::$key"
+          {
+            echo "AUDIT_DATABASE_URL=postgres://wil_audit_writer:ci-writer@$host"
+            echo "AUDIT_VERIFY_DATABASE_URL=postgres://wil_audit_verifier:ci-verifier@$host"
+            echo "AUDIT_HMAC_KEYS={\"1\":\"$key\"}"
+            echo "AUDIT_HMAC_ACTIVE_KEY=1"
+          } >> "$GITHUB_ENV"
       - run: npm run build
+      - name: No audit secrets in browser bundles
+        run: |
+          key="${AUDIT_HMAC_KEYS#*:\"}"
+          if grep -rqF -e "${key%\"\}}" -e AUDIT_HMAC -e AUDIT_DATABASE_URL .next/static; then
+            echo "audit secret material found in client bundle"; exit 1
+          fi
       - run: npx playwright install --with-deps chromium
       - run: npm run test:e2e
         env: { E2E_SUPABASE: "1" }
+      - name: Verify the audit chain written by the sign-up test
+        run: npm run audit:verify -- --min-records 1

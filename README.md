@@ -113,3 +113,9 @@ Set `site_url` in `supabase/config.toml` to your app's URL so email links open t
 | Unit tests | `npm test` | nothing |
 | Schema and RLS tests | `npm run test:db` | PostgreSQL 16+ superuser in `TEST_DATABASE_URL`; creates and drops `wil_m1_test` |
 | Browser tests | `npm run build && npm run test:e2e` | Chromium; set `E2E_SUPABASE=1` with `SUPABASE_URL` and `SUPABASE_ANON_KEY` for the auth flow |
+
+### Audit chain
+
+Set the three `AUDIT_*` variables from `.env.example`, then enable the writer login once per local database
+(`alter role wil_audit_writer login password '...';`). Guarantees, limitations and key rotation:
+[M1 audit writer record](docs/TECHNICAL_READINESS/M1_AUDIT_WRITER_IMPLEMENTATION.md).

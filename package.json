@@ -11,12 +11,13 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint . --max-warnings 0",
-    "format": "prettier --write src tests *.ts *.mjs",
-    "format:check": "prettier --check src tests *.ts *.mjs",
+    "format": "prettier --write src tests scripts *.ts *.mjs",
+    "format:check": "prettier --check src tests scripts *.ts *.mjs",
     "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run tests/unit",
     "test:db": "vitest run tests/db",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "audit:verify": "tsx scripts/audit-verify.ts"
   },
   "dependencies": {
     "@fontsource/ibm-plex-mono": "^5.3.2",
@@ -47,6 +48,7 @@
     "postgres": "^4.3.0",
     "prettier": "^3.10.3",
     "tailwindcss": "^4.3.5",
+    "tsx": "^4.23.16",
     "typescript": "^5.9.3",
     "vitest": "^5.1.2"
   }

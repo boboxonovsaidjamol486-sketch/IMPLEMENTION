@@ -16,6 +16,11 @@ export default defineConfig({
       // Without a Supabase stack, point at a closed port: public pages must still work.
       SUPABASE_URL: realSupabase ? process.env.SUPABASE_URL! : "http://127.0.0.1:9",
       SUPABASE_ANON_KEY: realSupabase ? process.env.SUPABASE_ANON_KEY! : "not-a-real-key",
+      AUDIT_DATABASE_URL: realSupabase ? process.env.AUDIT_DATABASE_URL! : "postgres://nobody@127.0.0.1:9/none",
+      AUDIT_HMAC_KEYS: realSupabase
+        ? process.env.AUDIT_HMAC_KEYS!
+        : `{"1":"${Buffer.alloc(32, 7).toString("base64")}"}`,
+      AUDIT_HMAC_ACTIVE_KEY: "1",
     },
   },
 });

@@ -5,6 +5,9 @@ const schema = z.object({
   APP_URL: z.url(),
   SUPABASE_URL: z.url(),
   SUPABASE_ANON_KEY: z.string().min(1),
+  AUDIT_DATABASE_URL: z.url(),
+  AUDIT_HMAC_KEYS: z.string().min(1),
+  AUDIT_HMAC_ACTIVE_KEY: z.string().min(1),
 });
 
 /** Fails closed: a missing or ambiguous environment identity stops the request. */

@@ -254,3 +254,13 @@ This is treated as authorization to implement **M1 Foundation only** (OD-08), in
 | `user_permission_overrides` has no scope column, but TDOC-03 refers to scoped grants. | Overrides are global; scope is checked per record by the caller. |
 | Staff RLS policies (TDOC-02 §16.5) are not written. | Staff have no direct table access. |
 | MFA enrolment screens are not built. | Owner and Admin staff permissions are denied without `aal2`. |
+
+
+## 11. Audit chain approval — 2026-12-24
+
+**Recorded by:** Claude, from the Owner's instruction "Proceed with the HMAC-SHA-256 hash-chain audit writer."
+
+The TDOC-02 §15.3 design is approved for M1 implementation in local and CI environments. Still open: the
+managed key service and custody roles, the independent checkpoint anchor, retention duration and security
+review. No production deployment is authorized. The §10.2 audit-chain gap is closed for account activation;
+limits are recorded in `M1_AUDIT_WRITER_IMPLEMENTATION.md`.
