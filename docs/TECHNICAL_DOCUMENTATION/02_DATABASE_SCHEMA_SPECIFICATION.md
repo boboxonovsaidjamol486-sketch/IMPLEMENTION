@@ -790,3 +790,27 @@ TDOC-03 is authoritative for permission semantics. TDOC-02 only provides the rel
 - [ ] TDOC-03 and TDOC-13 cross-references are reconciled; no contradictory authorization contract remains.
 
 **Gate note:** completing this documentation section does not pass G2. Provider capability checks, operational CI evidence, executed critical security tests, external dependency validation and explicit G2 authorization remain separate requirements.
+
+
+## 13. Owner-approved privileged factor approval entity — 2026-12-26
+
+**Status:** OWNER-APPROVED logical Foundation entity; physical implementation exists on the M1 working branch. This section supersedes the 12-entity count in §§3 and 10. It does not pass G2 or authorize production migration/deployment.
+
+The Owner approved adding `privileged_factor_approvals` as the 13th logical M1 Foundation entity, in addition to the 12 entities listed in §3. The approval resolves the scope question recorded in the M1 governance/MFA implementation note and decision register.
+
+| Entity | Purpose | Key relationships and constraints |
+|---|---|---|
+| `privileged_factor_approvals` | Records which exact verified TOTP factor has been independently approved for privileged Owner/Admin authorization. | `user_id` references `profiles.id` with delete restricted; `factor_id` identifies the Supabase Auth factor; nullable `approved_by` references `profiles.id` (NULL denotes operator approval); `approved_at`, nullable `revoked_at`, and mandatory `reason`; at most one unrevoked approval per user. |
+
+Security contract:
+- This is a metadata/approval record, not a second MFA credential store. TOTP secrets, recovery codes, passwords and session tokens remain exclusively under Supabase Auth control.
+- A privileged session is trusted only when the live Supabase session belongs to the user, is at AAL2, and was opened using the exact still-verified TOTP factor referenced by an active approval.
+- Admin factor approval is performed by the Owner; initial/replacement Owner factor approval is performed by a trusted operator procedure. A newly assigned Admin starts pending until the exact factor is approved.
+- Revoking the Admin role revokes the active factor approval. Approval/revocation mutations must be paired with the append-only audit mechanism; direct browser access is denied and RLS remains enabled.
+- The database implementation currently reads Supabase Auth internal session/factor/AMR tables. This dependency is explicitly documented as a compatibility risk and must remain in the security review; it is not a public Auth API contract.
+
+Implementation reference: `supabase/migrations/20261224000003_mfa_approval.sql` and `docs/TECHNICAL_READINESS/M1_GOVERNANCE_MFA_IMPLEMENTATION.md`.
+
+**Revised Phase-1 logical entity count: 13.** Field-level physical review, constraints/indexes, RLS/security review, migration verification and G2 evidence remain required. This Owner decision approves the logical entity's inclusion only; it does not waive those checks.
+
+**END — OWNER-APPROVED 13TH FOUNDATION ENTITY**
