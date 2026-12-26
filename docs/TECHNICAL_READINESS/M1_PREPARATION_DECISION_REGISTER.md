@@ -272,3 +272,18 @@ The Owner instructed implementation of audited Owner bootstrap, audited role ass
 ## 13. Owner instruction: MFA and governance security fixes (2026-12-24)
 
 The Owner instructed fixes to privileged MFA enrollment, recovery-code audit consistency and database-level governance checks. Implemented as described in `M1_GOVERNANCE_MFA_IMPLEMENTATION.md`. It adds the table `privileged_factor_approvals`, which is outside the approved 12-table model and awaits Owner review. This entry does not approve any open item and does not pass G2.
+
+
+## 14. O-02 — privileged factor approval entity (2026-12-26)
+
+**Status:** OWNER-APPROVED
+
+The Owner approved adding `privileged_factor_approvals` as the 13th logical M1 Foundation entity, in addition to the 12 entities approved under O-01.
+
+Purpose: bind privileged Owner/Admin authorization to the exact verified TOTP factor independently approved for that account. Admin factors are approved by the Owner; initial/replacement Owner factors are approved through the trusted operator procedure. A new Admin assignment begins pending; revoking the Admin role revokes its active factor approval.
+
+The entity is defined in TDOC-02 §13 and implemented in `supabase/migrations/20261224000003_mfa_approval.sql`. It stores factor-reference and approval metadata only; Supabase Auth remains the credential/session authority.
+
+This approval changes the logical Foundation inventory from 12 to 13 entities. It does not approve unrelated scope changes, pass G2, authorize production migration execution, merge to `main`, or authorize deployment. Physical-schema review, Auth-internal-table compatibility review, RLS/security review and G2 evidence remain open.
+
+**END — O-02 OWNER APPROVAL**
