@@ -38,15 +38,21 @@ export async function currentAccount(): Promise<Account | null> {
   const { data: token } = await supabase.auth.getClaims();
   // Factors come from the Auth server, so a token that outlived a removed factor no longer counts as aal2.
   const verified = (auth.user.factors ?? []).filter((f) => f.status === "verified");
+  // A session keeps every method it has used, so only the latest second factor describes it now.
+  const usedAt = (method: string) =>
+    Math.max(
+      0,
+      ...(level?.currentAuthenticationMethods ?? []).map((m) =>
+        typeof m !== "string" && m.method === method ? m.timestamp : 0,
+      ),
+    );
   return {
     context: context.data,
     aal: verified.length > 0 && level?.currentLevel === "aal2" ? "aal2" : "aal1",
     hasVerifiedFactor: verified.length > 0,
     totpFactorId: verified.find((f) => f.factor_type === "totp")?.id ?? null,
     sessionId: token?.claims.session_id ?? null,
-    viaRecoveryCode:
-      level?.currentAuthenticationMethods?.some((m) => typeof m !== "string" && m.method === "mfa/recovery_code") ??
-      false,
+    viaRecoveryCode: usedAt("mfa/recovery_code") > usedAt("totp"),
   };
 }
 

@@ -34,6 +34,7 @@ vi.mock("@/lib/supabase/server", () => ({
 
 const factor = { id: "11111111-1111-4111-8111-111111111111", factor_type: "totp", status: "verified" };
 
+/** `methods` are listed oldest first. */
 function session(role: "REGISTERED_USER" | "ADMIN", aal: "aal1" | "aal2", factors = [factor], methods: string[] = []) {
   getUser.mockResolvedValue({
     data: { user: { id: "00000000-0000-4000-8000-000000000001", email_confirmed_at: "2026-01-01", factors } },
@@ -50,7 +51,10 @@ function session(role: "REGISTERED_USER" | "ADMIN", aal: "aal1" | "aal2", factor
     },
   });
   level.mockResolvedValue({
-    data: { currentLevel: aal, currentAuthenticationMethods: methods.map((method) => ({ method, timestamp: 1 })) },
+    data: {
+      currentLevel: aal,
+      currentAuthenticationMethods: methods.map((method, i) => ({ method, timestamp: i + 1 })),
+    },
   });
 }
 const form = (values: Record<string, string>) => {
@@ -82,6 +86,15 @@ describe("session state", () => {
   it("recognises a session opened with a recovery code", async () => {
     session("ADMIN", "aal2", [factor], ["password", "mfa/recovery_code"]);
     expect((await currentAccount()) as Account).toMatchObject({ viaRecoveryCode: true });
+  });
+});
+
+describe("after replacing a lost authenticator", () => {
+  it("stops treating the session as a recovery session once a new code is verified", async () => {
+    session("ADMIN", "aal2", [factor], ["password", "mfa/recovery_code", "totp"]);
+    expect(await currentAccount()).toMatchObject({ viaRecoveryCode: false });
+    expect((await securityAction({}, form({ op: "start" }))).error).toBeDefined();
+    expect(mfa.enroll).not.toHaveBeenCalled();
   });
 });
 
