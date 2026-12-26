@@ -14,7 +14,7 @@ An Admin is approved by the Owner; the Owner by an operator. The approver types 
 
 A new Admin assignment always starts pending. Removing the Admin role revokes the approval. An ALLOW override beyond what Moderator, Content Editor or Registered User roles hold can only be set for an Admin, and takes effect only with approved MFA. DENY always applies. MFA stays optional for non-privileged accounts.
 
-`privileged_factor_approvals` is an addition to the 12 approved tables and needs Owner review against the data model.
+`privileged_factor_approvals` is Owner-approved as the 13th logical M1 Foundation entity (2026-12-26); TDOC-02 §13 and M1 Preparation Decision Register §14 record the decision. Physical-schema/security review and G2 evidence remain open.
 
 ## Operator procedures
 
