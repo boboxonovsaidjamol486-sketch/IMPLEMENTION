@@ -18,20 +18,22 @@ type Target = {
   status: string;
   roles: string[];
   overrides: { id: string; permission: string; effect: string }[];
+  mfaApproved: boolean;
 };
 const words = (code: string) => code.toLowerCase().replaceAll("_", " ");
 const select = "rounded-sm border border-strong bg-elevated px-3 py-2.5";
 
 export default async function Access({ searchParams }: { searchParams: Promise<{ account?: string }> }) {
   const account = await requireAccount();
-  if (isPrivileged(account) && !account.totpFactorId) redirect("/account/security");
+  if (isPrivileged(account) && !account.context.trustedMfa) redirect("/account/security");
   // Anyone without the permission, including an Owner who has not completed MFA, sees no such page.
   if (!authorize(account.context, "roles.view", { aal: account.aal }).allowed) notFound();
 
   const id = z.uuid().safeParse((await searchParams).account);
   let target: Target | null = null;
   if (id.success) {
-    const [row] = await trusted().sql`select governance_account(${account.context.userId}, ${id.data}) as a`;
+    const [row] = await trusted()
+      .sql`select governance_account(${account.context.userId}, ${account.sessionId}, ${id.data}) as a`;
     target = (row?.a as Target) ?? null;
   }
 
@@ -50,6 +52,26 @@ export default async function Access({ searchParams }: { searchParams: Promise<{
               Status {words(target.status)}. Roles: {target.roles.map(words).join(", ") || "none"}.
             </p>
           </div>
+          {target.roles.includes("ADMIN") && (
+            <div className="grid gap-3">
+              <p data-testid="approval-state">
+                {target.mfaApproved
+                  ? "An authenticator is approved for staff permissions."
+                  : "Pending: no staff permissions until you approve their authenticator."}
+              </p>
+              <ChangeForm
+                title="Approve authenticator"
+                submit="Approve"
+                hidden={{ kind: "mfa.approve", targetId: target.id }}
+              >
+                <p>
+                  Ask them for the code on their security page. Confirm it is really them, in person or on a number you
+                  already know.
+                </p>
+                <Field label="Their confirmation code" name="confirmation" id="confirmation" required maxLength={10} />
+              </ChangeForm>
+            </div>
+          )}
           <ChangeForm title="Assign a role" submit="Assign role" hidden={{ kind: "role.assign", targetId: target.id }}>
             <label className="grid gap-1.5 font-medium">
               Role

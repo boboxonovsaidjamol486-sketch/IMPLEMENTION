@@ -21,6 +21,7 @@ export default defineConfig({
         ? process.env.AUDIT_HMAC_KEYS!
         : `{"1":"${Buffer.alloc(32, 7).toString("base64")}"}`,
       AUDIT_HMAC_ACTIVE_KEY: "1",
+      MFA_RECOVERY_CODES: realSupabase ? "enabled" : "disabled",
     },
   },
 });

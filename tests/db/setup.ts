@@ -45,3 +45,19 @@ export async function insertAuthUser(sql: Sql | TransactionSql, { confirmed = tr
     returning id`;
   return row!.id as string;
 }
+
+export async function addFactor(sql: Sql, userId: string, status: "verified" | "unverified" = "verified") {
+  const [row] = await sql`insert into auth.mfa_factors (user_id, status) values (${userId}, ${status}) returning id`;
+  return row!.id as string;
+}
+
+/** A session as Supabase Auth leaves it after a factor was verified `ago` seconds earlier. */
+export async function addSession(sql: Sql, userId: string, factorId: string | null, ago = 0) {
+  const [row] = await sql`insert into auth.sessions (user_id, factor_id, aal)
+    values (${userId}, ${factorId}, ${factorId ? "aal2" : "aal1"}) returning id`;
+  if (factorId) {
+    await sql`insert into auth.mfa_amr_claims (session_id, authentication_method, updated_at)
+      values (${row!.id}, 'totp', now() - make_interval(secs => ${ago}))`;
+  }
+  return row!.id as string;
+}

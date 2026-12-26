@@ -21,6 +21,17 @@ enable_confirmations = true
 subject = "Confirm your WHAT IF LAB email"
 content_path = "./supabase/templates/confirmation.html"
 
+# Security notices. On a hosted project, enable the same two in the dashboard.
+[auth.email.notification.mfa_factor_enrolled]
+enabled = true
+subject = "A verification method was added to your WHAT IF LAB account"
+content_path = "./supabase/templates/mfa_factor_enrolled.html"
+
+[auth.email.notification.mfa_factor_unenrolled]
+enabled = true
+subject = "A verification method was removed from your WHAT IF LAB account"
+content_path = "./supabase/templates/mfa_factor_unenrolled.html"
+
 [auth.mfa.totp]
 enroll_enabled = true
 verify_enabled = true
@@ -33,6 +44,8 @@ verify_enabled = true
 # Local and CI only; hosted projects have their own limits.
 [auth.rate_limit]
 email_sent = 100
+sign_in_sign_ups = 100
+token_verifications = 100
 
 [local_smtp]
 enabled = true

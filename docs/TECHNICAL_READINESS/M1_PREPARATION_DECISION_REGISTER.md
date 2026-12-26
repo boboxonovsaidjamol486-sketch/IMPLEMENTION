@@ -268,3 +268,7 @@ limits are recorded in `M1_AUDIT_WRITER_IMPLEMENTATION.md`.
 ## 12. Owner implementation instruction: bootstrap, role assignment and MFA (2026-12-24)
 
 The Owner instructed implementation of audited Owner bootstrap, audited role assignment and mandatory MFA screens on `docs/ar-01-schema-union`, without changing `main` or deploying. The implementation and its limitations are recorded in `M1_GOVERNANCE_MFA_IMPLEMENTATION.md`. This entry does not approve any open item and does not pass G2.
+
+## 13. Owner instruction: MFA and governance security fixes (2026-12-24)
+
+The Owner instructed fixes to privileged MFA enrollment, recovery-code audit consistency and database-level governance checks. Implemented as described in `M1_GOVERNANCE_MFA_IMPLEMENTATION.md`. It adds the table `privileged_factor_approvals`, which is outside the approved 12-table model and awaits Owner review. This entry does not approve any open item and does not pass G2.

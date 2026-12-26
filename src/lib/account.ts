@@ -10,6 +10,7 @@ export type Account = {
   /** A verified factor exists, so this session must reach aal2 before it is treated as fully signed in. */
   hasVerifiedFactor: boolean;
   totpFactorId: string | null;
+  sessionId: string | null;
   viaRecoveryCode: boolean;
 };
 
@@ -34,6 +35,7 @@ export async function currentAccount(): Promise<Account | null> {
   }
   if (!context.success || context.data.userId !== auth.user.id) return null;
   const { data: level } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
+  const { data: token } = await supabase.auth.getClaims();
   // Factors come from the Auth server, so a token that outlived a removed factor no longer counts as aal2.
   const verified = (auth.user.factors ?? []).filter((f) => f.status === "verified");
   return {
@@ -41,6 +43,7 @@ export async function currentAccount(): Promise<Account | null> {
     aal: verified.length > 0 && level?.currentLevel === "aal2" ? "aal2" : "aal1",
     hasVerifiedFactor: verified.length > 0,
     totpFactorId: verified.find((f) => f.factor_type === "totp")?.id ?? null,
+    sessionId: token?.claims.session_id ?? null,
     viaRecoveryCode:
       level?.currentAuthenticationMethods?.some((m) => typeof m !== "string" && m.method === "mfa/recovery_code") ??
       false,

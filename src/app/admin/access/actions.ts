@@ -19,6 +19,9 @@ const MESSAGES: Record<string, string> = {
   not_assigned: "There is nothing to remove.",
   owner_only: "Only the Owner can do that.",
   bad_expiry: "The end date must be in the future.",
+  mfa_not_trusted: "This session's authenticator is not approved.",
+  code_mismatch: "That confirmation code does not match their authenticator.",
+  admin_role_required: "That permission can only be allowed for an Admin.",
 };
 
 export async function findAccount(_: FormState, form: FormData): Promise<FormState> {
@@ -45,6 +48,7 @@ export async function changeAccess(_: FormState, form: FormData): Promise<FormSt
     ...(kind === "role.assign" && { expiresAt: expires }),
     ...(kind === "override.set" && { permission: text("permission"), effect: text("effect"), expiresAt: expires }),
     ...(kind === "override.revoke" && { overrideId: text("overrideId") }),
+    ...(kind === "mfa.approve" && { code: text("confirmation") }),
   });
   if (!input.success) return { error: "Check the form and try again." };
 
@@ -59,7 +63,13 @@ export async function changeAccess(_: FormState, form: FormData): Promise<FormSt
 
   try {
     const { sql, keys } = trusted();
-    const actor = { context: account.context, aal: account.aal, recentAuth, reason: text("reason") };
+    const actor = {
+      context: account.context,
+      sessionId: account.sessionId,
+      aal: account.aal,
+      recentAuth,
+      reason: text("reason"),
+    };
     const outcome = await applyChange(sql, keys, actor, input.data);
     if (!outcome.ok) return { error: MESSAGES[outcome.because] ?? "Not permitted." };
   } catch (cause) {

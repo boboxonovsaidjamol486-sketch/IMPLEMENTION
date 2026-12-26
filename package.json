@@ -19,7 +19,8 @@
     "test:integration": "vitest run tests/integration",
     "test:e2e": "playwright test",
     "audit:verify": "tsx scripts/audit-verify.ts",
-    "owner:bootstrap": "tsx scripts/owner-bootstrap.ts"
+    "owner:bootstrap": "tsx scripts/owner-bootstrap.ts",
+    "owner:approve-mfa": "tsx scripts/owner-bootstrap.ts --approve-mfa"
   },
   "dependencies": {
     "@fontsource/ibm-plex-mono": "^5.3.2",

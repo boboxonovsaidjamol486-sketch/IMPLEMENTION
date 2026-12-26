@@ -6,6 +6,7 @@ import { AuthForm } from "@/components/auth-form";
 import { Button } from "@/components/ui/button";
 import { Field } from "@/components/ui/field";
 import { currentAccount } from "@/lib/account";
+import { recoveryCodesEnabled } from "@/lib/mfa";
 
 export const metadata = { title: "Two-step verification" };
 
@@ -29,7 +30,11 @@ export default async function Challenge() {
         />
       </AuthForm>
       <p className="my-6">
-        <Link href="/mfa/recover">Use a recovery code instead</Link>
+        {recoveryCodesEnabled() ? (
+          <Link href="/mfa/recover">Use a recovery code instead</Link>
+        ) : (
+          "Lost your authenticator? Contact the site Owner."
+        )}
       </p>
       <form action={signOut}>
         <Button variant="secondary">Sign out</Button>

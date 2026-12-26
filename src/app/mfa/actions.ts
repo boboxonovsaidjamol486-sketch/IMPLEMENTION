@@ -7,6 +7,8 @@ import { currentAccount, isPrivileged, requireAccount, type Account } from "@/li
 import type { AuditEvent } from "@/lib/audit/events";
 import { recordAudit } from "@/lib/audit/server";
 import type { FormState } from "@/lib/forms";
+import { recoveryCodesEnabled } from "@/lib/mfa";
+import { securityAlert } from "@/lib/security-alert";
 import { supabaseServer } from "@/lib/supabase/server";
 
 const totp = z
@@ -23,9 +25,15 @@ export type SecurityState = {
   codes?: string[];
 };
 
-type MfaAction = Extract<AuditEvent["action"], `mfa.${string}`>;
+type MfaAction = Exclude<Extract<AuditEvent["action"], `mfa.${string}`>, "mfa.factor_approved">;
 
-function record(account: Account, action: MfaAction, reason: string, outcome: "SUCCESS" | "DENIED" = "SUCCESS") {
+function record(
+  account: Account,
+  action: MfaAction,
+  reason: string,
+  outcome: "SUCCESS" | "DENIED" = "SUCCESS",
+  requestId: string = randomUUID(),
+) {
   const id = account.context.userId;
   return recordAudit({
     action,
@@ -33,7 +41,7 @@ function record(account: Account, action: MfaAction, reason: string, outcome: "S
     actorUserId: id,
     targetType: "profile",
     targetId: id,
-    requestId: randomUUID(),
+    requestId,
     reason,
     previousValue: null,
     newValue: null,
@@ -52,29 +60,68 @@ export async function verifyChallenge(_: FormState, form: FormData): Promise<For
   redirect("/account");
 }
 
-/** The attempt is recorded before the code is sent, so a code can never be used here without a trace. */
+async function retried(write: () => Promise<void>) {
+  for (let attempt = 1; ; attempt++) {
+    try {
+      return await write();
+    } catch (cause) {
+      if (attempt === 3) throw cause;
+    }
+  }
+}
+
+/**
+ * The attempt is recorded before the code is sent. The result is recorded after, with the same request id. A code
+ * is spent the moment Supabase Auth accepts it, so a failure after that ends every session and raises an alert.
+ */
 export async function redeemRecoveryCode(_: FormState, form: FormData): Promise<FormState> {
   const account = await currentAccount();
   if (!account) redirect("/sign-in");
+  if (!recoveryCodesEnabled()) return { error: "Recovery codes are not available." };
   const code = z.string().trim().min(10).max(80).safeParse(form.get("code"));
   if (!code.success) return { error: "Enter one of your recovery codes." };
+  const userId = account.context.userId;
+  const requestId = randomUUID();
   try {
-    await record(account, "mfa.recovery_attempted", "recovery code submitted");
+    await record(account, "mfa.recovery_attempted", "recovery code submitted", "SUCCESS", requestId);
   } catch {
     return { error: NOT_RECORDED };
   }
+
   const supabase = await supabaseServer();
-  const { error } = await supabase.auth.mfa.recoveryCodes.verify({ code: code.data });
-  await record(
-    account,
-    error ? "mfa.recovery_denied" : "mfa.recovery_used",
-    "recovery code checked",
-    error ? "DENIED" : "SUCCESS",
-  );
-  if (error) {
+  let failure: { status?: number } | null;
+  try {
+    failure = (await supabase.auth.mfa.recoveryCodes.verify({ code: code.data })).error;
+  } catch {
+    failure = {};
+  }
+
+  if (failure) {
+    // Only a 4xx answer shows that nothing was consumed.
+    if (!failure.status || failure.status >= 500) {
+      securityAlert("recovery_outcome_unknown", userId);
+      return { error: "We could not tell whether that code was used. Treat it as used and try a different one." };
+    }
+    try {
+      await record(account, "mfa.recovery_denied", "recovery code refused", "DENIED", requestId);
+    } catch {
+      securityAlert("recovery_denial_not_recorded", userId);
+    }
     return {
-      error: error.status === 429 ? "Too many attempts. Wait 15 minutes and try again." : "That code did not work.",
+      error: failure.status === 429 ? "Too many attempts. Wait 15 minutes and try again." : "That code did not work.",
     };
+  }
+
+  try {
+    await retried(() => record(account, "mfa.recovery_used", "recovery code accepted", "SUCCESS", requestId));
+  } catch {
+    securityAlert("recovery_used_not_recorded", userId);
+    const { error } = await supabase.auth.signOut({ scope: "global" });
+    if (error) {
+      securityAlert("recovery_session_not_revoked", userId);
+      await supabase.auth.signOut({ scope: "local" });
+    }
+    redirect(`/sign-in?notice=${error ? "recovery-unrecorded-sessions" : "recovery-unrecorded"}`);
   }
   redirect("/account/security?recovered=1");
 }
@@ -89,13 +136,14 @@ async function stepUp(account: Account, form: FormData) {
 }
 
 async function issueCodes(account: Account): Promise<SecurityState> {
+  if (!recoveryCodesEnabled()) return {};
   await record(account, "mfa.recovery_codes_requested", "new recovery codes");
   const supabase = await supabaseServer();
   const status = await supabase.auth.mfa.recoveryCodes.getStatus();
   const issued = status.data
     ? await supabase.auth.mfa.recoveryCodes.regenerate()
     : await supabase.auth.mfa.recoveryCodes.generate();
-  if (issued.error) return { error: "Recovery codes could not be created. Try again." };
+  if (issued.error) return { error: "Recovery codes could not be created. Do not rely on having any." };
   return { codes: issued.data.codes };
 }
 

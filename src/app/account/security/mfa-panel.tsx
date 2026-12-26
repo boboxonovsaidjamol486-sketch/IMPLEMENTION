@@ -14,10 +14,12 @@ export function MfaPanel({
   enrolled,
   privileged,
   recovered,
+  recoveryCodes,
 }: {
   enrolled: boolean;
   privileged: boolean;
   recovered: boolean;
+  recoveryCodes: boolean;
 }) {
   const [state, action, pending] = useActionState<SecurityState, FormData>(securityAction, {});
   const { setup, codes } = state;
@@ -75,14 +77,16 @@ export function MfaPanel({
         </form>
       )}
 
-      {enrolled && (
+      {enrolled && (recoveryCodes || !privileged) && (
         <form action={action} className="grid gap-4 border-t border-strong pt-6">
-          <p>Enter a current code to make either change.</p>
+          <p>Enter a current code to make a change.</p>
           {code("change-code", "Authenticator code")}
           <div className="flex flex-wrap gap-3">
-            <Button variant="secondary" name="op" value="codes" disabled={pending}>
-              Create new recovery codes
-            </Button>
+            {recoveryCodes && (
+              <Button variant="secondary" name="op" value="codes" disabled={pending}>
+                Create new recovery codes
+              </Button>
+            )}
             {!privileged && (
               <Button variant="secondary" name="op" value="disable" disabled={pending}>
                 Turn off

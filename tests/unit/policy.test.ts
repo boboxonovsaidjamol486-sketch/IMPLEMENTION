@@ -8,6 +8,7 @@ const actor = (roles: Role[], grants: [Role, string][] = [], extra: Partial<Auth
   userId: "00000000-0000-4000-8000-000000000001",
   displayName: "Test",
   status: "ACTIVE" as const,
+  trustedMfa: true,
   roles,
   roleGrants: grants.map(([role, permission]) => ({ role, permission })),
   overrides: [],
@@ -80,5 +81,13 @@ describe("authorize", () => {
       "verification_required",
     );
     expect(why(authorize(owner, "roles.assign", verified))).toBe("allowed");
+  });
+});
+
+describe("untrusted authenticator", () => {
+  it("removes privileged grants even at aal2", () => {
+    const owner = actor(["OWNER"], [["OWNER", "roles.view"]], { trustedMfa: false });
+    expect(why(authorize(owner, "roles.view", verified))).not.toBe("allowed");
+    expect(why(authorize({ ...owner, trustedMfa: true }, "roles.view", verified))).toBe("allowed");
   });
 });

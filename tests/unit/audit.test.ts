@@ -1,3 +1,4 @@
+import { unresolvedRecoveryAttempts } from "@/lib/audit/reconcile";
 import { describe, expect, it } from "vitest";
 import { canonicalize } from "@/lib/audit/canonical";
 import { auditEvent } from "@/lib/audit/events";
@@ -60,5 +61,19 @@ describe("event allowlist", () => {
     };
     expect(auditEvent.safeParse(event).success).toBe(true);
     expect(auditEvent.safeParse({ ...event, newValue: { ...event.newValue, password: "x" } }).success).toBe(false);
+  });
+});
+
+describe("unresolved recovery attempts", () => {
+  it("lists attempts that have no recorded result", () => {
+    const row = (action: string, request_id: string) => ({ action, request_id });
+    const rows = [
+      row("mfa.recovery_attempted", "a"),
+      row("mfa.recovery_used", "a"),
+      row("mfa.recovery_attempted", "b"),
+      row("mfa.recovery_denied", "b"),
+      row("mfa.recovery_attempted", "c"),
+    ];
+    expect(unresolvedRecoveryAttempts(rows)).toEqual([row("mfa.recovery_attempted", "c")]);
   });
 });

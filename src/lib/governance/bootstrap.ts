@@ -3,25 +3,30 @@ import type { Sql } from "postgres";
 import type { Keyring } from "@/lib/audit/keyring";
 import { appendAudit } from "@/lib/audit/writer";
 
-export type BootstrapResult = "ok" | "unknown_account" | "mfa_required" | "owner_exists" | "target_not_eligible";
+export type OperatorResult =
+  "ok" | "unknown_account" | "mfa_required" | "code_mismatch" | "owner_exists" | "not_owner" | "target_not_eligible";
 
-/**
- * One-time creation of the first Owner. `sql` must be the wil_owner_bootstrap connection, which the web
- * application never holds. `hasVerifiedMfa` asks the Auth server.
- */
-export async function bootstrapOwner(
+type Input = { email: string; reason: string; code: string };
+
+/** `sql` must be the wil_owner_bootstrap connection, which the web application never holds. */
+async function operatorAction(
   sql: Sql,
   keys: Keyring,
-  input: { email: string; reason: string; hasVerifiedMfa: (userId: string) => Promise<boolean> },
-): Promise<BootstrapResult> {
+  input: Input,
+  kind: "bootstrap" | "approve",
+): Promise<OperatorResult> {
   const reason = input.reason.trim();
   if (!reason) throw new Error("A reason is required");
   const [found] = await sql`select find_account_id(${input.email}) as id`;
   const target = found?.id as string | null;
   if (!target) return "unknown_account";
-  const mfa = await input.hasVerifiedMfa(target);
 
-  return sql.begin("isolation level read committed", async (tx): Promise<BootstrapResult> => {
+  return sql.begin("isolation level read committed", async (tx): Promise<OperatorResult> => {
+    const [row] =
+      kind === "bootstrap"
+        ? await tx`select bootstrap_owner(${target}, ${input.code}) as r`
+        : await tx`select approve_owner_factor(${target}, ${input.code}) as r`;
+    const done = row!.r as { result: OperatorResult; before?: string[]; after?: string[] };
     const about = {
       actorType: "SYSTEM" as const,
       actorUserId: null,
@@ -30,14 +35,15 @@ export async function bootstrapOwner(
       reason: reason.slice(0, 500),
       requestId: randomUUID(),
     };
-    const done = mfa
-      ? ((await tx`select bootstrap_owner(${target}) as r`)[0]!.r as {
-          result: string;
-          before?: string[];
-          after?: string[];
-        })
-      : { result: "mfa_required" };
-    if (done.result === "ok") {
+    if (done.result !== "ok") {
+      await appendAudit(tx, keys, {
+        ...about,
+        action: kind === "bootstrap" ? "owner.bootstrap_denied" : "owner.mfa_approval_denied",
+        previousValue: null,
+        newValue: { because: done.result },
+        outcome: "DENIED",
+      });
+    } else if (kind === "bootstrap") {
       await appendAudit(tx, keys, {
         ...about,
         action: "owner.bootstrapped",
@@ -48,12 +54,19 @@ export async function bootstrapOwner(
     } else {
       await appendAudit(tx, keys, {
         ...about,
-        action: "owner.bootstrap_denied",
+        action: "owner.mfa_approved",
         previousValue: null,
-        newValue: { because: done.result },
-        outcome: "DENIED",
+        newValue: null,
+        outcome: "SUCCESS",
       });
     }
-    return done.result as BootstrapResult;
-  }) as Promise<BootstrapResult>;
+    return done.result;
+  }) as Promise<OperatorResult>;
 }
+
+/** One-time creation of the first Owner, approving the authenticator identified by `code`. */
+export const bootstrapOwner = (sql: Sql, keys: Keyring, input: Input) => operatorAction(sql, keys, input, "bootstrap");
+
+/** Re-approves the Owner after a lost or replaced authenticator. */
+export const approveOwnerFactor = (sql: Sql, keys: Keyring, input: Input) =>
+  operatorAction(sql, keys, input, "approve");

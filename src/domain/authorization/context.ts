@@ -17,6 +17,8 @@ export const authorizationContext = z.object({
   userId: z.uuid(),
   displayName: z.string(),
   status: z.enum(ACCOUNT_STATUSES),
+  /** This session was opened with an independently approved authenticator. */
+  trustedMfa: z.boolean(),
   roles: z.array(ROLE),
   roleGrants: z.array(z.object({ role: ROLE, permission: z.string() })),
   overrides: z.array(z.object({ permission: z.string(), effect: z.enum(["ALLOW", "DENY"]) })),

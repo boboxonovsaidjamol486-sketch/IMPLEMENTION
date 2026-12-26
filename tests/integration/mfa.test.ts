@@ -2,8 +2,10 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { redeemRecoveryCode, securityAction, verifyChallenge } from "@/app/mfa/actions";
 import { currentAccount, type Account } from "@/lib/account";
 
-const { audit, mfa, getUser, rpc, level } = vi.hoisted(() => ({
+const { audit, mfa, getUser, rpc, level, signOut, claims } = vi.hoisted(() => ({
   audit: vi.fn(),
+  signOut: vi.fn(),
+  claims: vi.fn(),
   getUser: vi.fn(),
   rpc: vi.fn(),
   level: vi.fn(),
@@ -24,7 +26,10 @@ vi.mock("next/navigation", () => ({
 }));
 vi.mock("@/lib/audit/server", () => ({ recordAudit: audit, activateVerifiedAccount: vi.fn() }));
 vi.mock("@/lib/supabase/server", () => ({
-  supabaseServer: async () => ({ auth: { getUser, mfa: { ...mfa, getAuthenticatorAssuranceLevel: level } }, rpc }),
+  supabaseServer: async () => ({
+    auth: { getUser, getClaims: claims, signOut, mfa: { ...mfa, getAuthenticatorAssuranceLevel: level } },
+    rpc,
+  }),
 }));
 
 const factor = { id: "11111111-1111-4111-8111-111111111111", factor_type: "totp", status: "verified" };
@@ -38,6 +43,7 @@ function session(role: "REGISTERED_USER" | "ADMIN", aal: "aal1" | "aal2", factor
       userId: "00000000-0000-4000-8000-000000000001",
       displayName: "T",
       status: "ACTIVE",
+      trustedMfa: false,
       roles: [role],
       roleGrants: [],
       overrides: [],
@@ -55,8 +61,12 @@ const form = (values: Record<string, string>) => {
 
 beforeEach(() => {
   vi.clearAllMocks();
+  audit.mockReset();
   mfa.challengeAndVerify.mockResolvedValue({ error: null });
   mfa.recoveryCodes.verify.mockResolvedValue({ error: null });
+  signOut.mockResolvedValue({ error: null });
+  claims.mockResolvedValue({ data: { claims: { session_id: "22222222-2222-4222-8222-222222222222" } } });
+  vi.stubEnv("MFA_RECOVERY_CODES", "enabled");
 });
 
 describe("session state", () => {
@@ -87,16 +97,67 @@ describe("challenge and recovery", () => {
     expect((await redeemRecoveryCode({}, form({ code: "abcdefgh-ijklmnop" }))).error).toContain("nothing was changed");
     expect(mfa.recoveryCodes.verify).not.toHaveBeenCalled();
   });
+  const redeem = () => redeemRecoveryCode({}, form({ code: "abcdefgh-ijklmnop" }));
+  const actions = () => audit.mock.calls.map((c) => c[0].action);
+  /** The first write (the attempt) succeeds and every later one fails. */
+  const failAfterAttempt = () => audit.mockResolvedValueOnce(undefined).mockRejectedValue(new Error("down"));
+  const alerts = () => vi.spyOn(console, "error").mockImplementation(() => {});
+
+  it("records the attempt, then the successful use, under one request id", async () => {
+    session("ADMIN", "aal1");
+    await expect(redeem()).rejects.toThrow("redirect:/account/security?recovered=1");
+    expect(actions()).toEqual(["mfa.recovery_attempted", "mfa.recovery_used"]);
+    expect(audit.mock.calls[0]![0].requestId).toBe(audit.mock.calls[1]![0].requestId);
+    expect(signOut).not.toHaveBeenCalled();
+  });
   it("records a refused code as denied", async () => {
     session("ADMIN", "aal1");
     mfa.recoveryCodes.verify.mockResolvedValue({ error: { status: 422 } });
-    await redeemRecoveryCode({}, form({ code: "abcdefgh-ijklmnop" }));
+    expect((await redeem()).error).toBe("That code did not work.");
     expect(audit.mock.calls.at(-1)![0]).toMatchObject({ action: "mfa.recovery_denied", outcome: "DENIED" });
   });
-  it("records the attempt, then the use", async () => {
+  it("still answers and alerts when a refusal cannot be recorded", async () => {
     session("ADMIN", "aal1");
-    await expect(redeemRecoveryCode({}, form({ code: "abcdefgh-ijklmnop" }))).rejects.toThrow("recovered=1");
-    expect(audit.mock.calls.map((c) => c[0].action)).toEqual(["mfa.recovery_attempted", "mfa.recovery_used"]);
+    const log = alerts();
+    failAfterAttempt();
+    mfa.recoveryCodes.verify.mockResolvedValue({ error: { status: 422 } });
+    expect((await redeem()).error).toBe("That code did not work.");
+    expect(log.mock.calls[0]![0]).toContain("recovery_denial_not_recorded");
+    log.mockRestore();
+  });
+  it("retries, signs out everywhere and alerts when an accepted code cannot be recorded", async () => {
+    session("ADMIN", "aal1");
+    const log = alerts();
+    failAfterAttempt();
+    await expect(redeem()).rejects.toThrow("redirect:/sign-in?notice=recovery-unrecorded");
+    expect(audit).toHaveBeenCalledTimes(4);
+    expect(signOut).toHaveBeenCalledWith({ scope: "global" });
+    expect(log.mock.calls[0]![0]).toContain("recovery_used_not_recorded");
+    expect(log.mock.calls[0]![0]).not.toContain("abcdefgh");
+    log.mockRestore();
+  });
+  it("says so when other sessions could not be signed out", async () => {
+    session("ADMIN", "aal1");
+    const log = alerts();
+    failAfterAttempt();
+    signOut.mockResolvedValueOnce({ error: { status: 500 } });
+    await expect(redeem()).rejects.toThrow("notice=recovery-unrecorded-sessions");
+    expect(signOut).toHaveBeenLastCalledWith({ scope: "local" });
+    log.mockRestore();
+  });
+  it("does not claim a code is unused when the outcome is unknown", async () => {
+    session("ADMIN", "aal1");
+    const log = alerts();
+    mfa.recoveryCodes.verify.mockRejectedValue(new Error("network"));
+    expect((await redeem()).error).toContain("Treat it as used");
+    expect(actions()).toEqual(["mfa.recovery_attempted"]);
+    log.mockRestore();
+  });
+  it("sends nothing to the Auth server when recovery codes are not enabled", async () => {
+    session("ADMIN", "aal1");
+    vi.stubEnv("MFA_RECOVERY_CODES", "disabled");
+    expect((await redeem()).error).toContain("not available");
+    expect(mfa.recoveryCodes.verify).not.toHaveBeenCalled();
   });
 });
 

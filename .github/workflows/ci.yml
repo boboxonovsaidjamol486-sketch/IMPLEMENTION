@@ -47,9 +47,8 @@ jobs:
           eval "$(supabase status -o env)"
           echo "SUPABASE_URL=$API_URL" >> "$GITHUB_ENV"
           echo "SUPABASE_ANON_KEY=$ANON_KEY" >> "$GITHUB_ENV"
-          echo "::add-mask::$SERVICE_ROLE_KEY"
-          # Read only by the operator bootstrap command that the browser test runs.
-          echo "SUPABASE_SERVICE_ROLE_KEY=$SERVICE_ROLE_KEY" >> "$GITHUB_ENV"
+          # Recovery codes are switched on in supabase/config.toml for this local stack only.
+          echo "MFA_RECOVERY_CODES=enabled" >> "$GITHUB_ENV"
       - name: Enable CI-only audit logins and generate a throwaway key
         run: |
           eval "$(supabase status -o env)"
@@ -71,7 +70,7 @@ jobs:
         run: |
           key="${AUDIT_HMAC_KEYS#*:\"}"
           if grep -rqF -e "${key%\"\}}" -e AUDIT_HMAC -e AUDIT_DATABASE_URL \
-            -e "$SUPABASE_SERVICE_ROLE_KEY" -e SUPABASE_SERVICE_ROLE_KEY -e BOOTSTRAP_DATABASE_URL .next/static; then
+            -e SUPABASE_SERVICE_ROLE_KEY -e BOOTSTRAP_DATABASE_URL .next/static; then
             echo "audit secret material found in client bundle"; exit 1
           fi
       - run: npx playwright install --with-deps chromium

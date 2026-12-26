@@ -21,6 +21,7 @@ export const change = z.discriminatedUnion("kind", [
     expiresAt,
   }),
   z.strictObject({ kind: z.literal("override.revoke"), targetId: z.uuid(), overrideId: z.uuid() }),
+  z.strictObject({ kind: z.literal("mfa.approve"), targetId: z.uuid(), code: z.string().regex(/^[0-9A-Fa-f]{10}$/) }),
 ]);
 export type Change = z.infer<typeof change>;
 
@@ -29,22 +30,45 @@ const REQUIRED = {
   "role.revoke": "roles.revoke",
   "override.set": "permissions.grant",
   "override.revoke": "permissions.revoke",
+  "mfa.approve": "roles.assign",
 } as const;
 
-export type Actor = { context: AuthorizationContext; aal: "aal1" | "aal2"; recentAuth: boolean; reason: string };
+export type Actor = {
+  context: AuthorizationContext;
+  /** From the verified access token. The database checks the live session behind it. */
+  sessionId: string | null;
+  aal: "aal1" | "aal2";
+  recentAuth: boolean;
+  reason: string;
+};
 export type Outcome = { ok: true } | { ok: false; because: string };
 
-type DbResult = { result: string; before?: string[]; after?: string[]; permission?: string; effect?: "ALLOW" | "DENY" };
+type DbResult = {
+  result: string;
+  before?: string[];
+  after?: string[];
+  permission?: string;
+  effect?: "ALLOW" | "DENY";
+  factorId?: string;
+};
 
-async function run(tx: TransactionSql, actor: string, c: Change, why: string): Promise<DbResult> {
+async function run(
+  tx: TransactionSql,
+  actor: string,
+  session: string | null,
+  c: Change,
+  why: string,
+): Promise<DbResult> {
   const [row] =
     c.kind === "role.assign"
-      ? await tx`select assign_role(${actor}, ${c.targetId}, ${c.role}, ${c.expiresAt}, ${why}) as r`
+      ? await tx`select assign_role(${actor}, ${session}, ${c.targetId}, ${c.role}, ${c.expiresAt}, ${why}) as r`
       : c.kind === "role.revoke"
-        ? await tx`select revoke_role(${actor}, ${c.targetId}, ${c.role}) as r`
+        ? await tx`select revoke_role(${actor}, ${session}, ${c.targetId}, ${c.role}) as r`
         : c.kind === "override.set"
-          ? await tx`select set_override(${actor}, ${c.targetId}, ${c.permission}, ${c.effect}, ${c.expiresAt}, ${why}) as r`
-          : await tx`select revoke_override(${actor}, ${c.targetId}, ${c.overrideId}) as r`;
+          ? await tx`select set_override(${actor}, ${session}, ${c.targetId}, ${c.permission}, ${c.effect}, ${c.expiresAt}, ${why}) as r`
+          : c.kind === "override.revoke"
+            ? await tx`select revoke_override(${actor}, ${session}, ${c.targetId}, ${c.overrideId}) as r`
+            : await tx`select approve_factor(${actor}, ${session}, ${c.targetId}, ${c.code}, ${why}) as r`;
   return row!.r as DbResult;
 }
 
@@ -77,7 +101,7 @@ export async function applyChange(sql: Sql, keys: Keyring, actor: Actor, input: 
 
   return sql.begin("isolation level read committed", async (tx): Promise<Outcome> => {
     const because = decision.allowed ? null : decision.because;
-    const done = because ? { result: because } : await run(tx, by.actorUserId, c, reason);
+    const done = because ? { result: because } : await run(tx, by.actorUserId, actor.sessionId, c, reason);
     if (done.result !== "ok") {
       await denied(tx, done.result);
       return { ok: false, because: done.result };
@@ -96,6 +120,13 @@ export async function applyChange(sql: Sql, keys: Keyring, actor: Actor, input: 
         action: "permission.override_set",
         previousValue: null,
         newValue: { permission: c.permission, effect: c.effect, expiresAt: c.expiresAt },
+      });
+    } else if (c.kind === "mfa.approve") {
+      await appendAudit(tx, keys, {
+        ...base,
+        action: "mfa.factor_approved",
+        previousValue: null,
+        newValue: { factorId: done.factorId! },
       });
     } else {
       await appendAudit(tx, keys, {

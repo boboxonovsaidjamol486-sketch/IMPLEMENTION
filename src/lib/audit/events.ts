@@ -41,7 +41,7 @@ export const auditEvent = z.discriminatedUnion("action", [
     outcome: z.literal("SUCCESS"),
   }),
   z.strictObject({
-    action: z.literal("owner.bootstrap_denied"),
+    action: z.enum(["owner.bootstrap_denied", "owner.mfa_approval_denied"]),
     actorType: z.literal("SYSTEM"),
     actorUserId: z.null(),
     ...about,
@@ -49,6 +49,24 @@ export const auditEvent = z.discriminatedUnion("action", [
     previousValue: z.null(),
     newValue: z.strictObject({ because: z.string().max(40) }),
     outcome: z.literal("DENIED"),
+  }),
+  z.strictObject({
+    action: z.literal("owner.mfa_approved"),
+    actorType: z.literal("SYSTEM"),
+    actorUserId: z.null(),
+    ...about,
+    reason,
+    previousValue: z.null(),
+    newValue: z.null(),
+    outcome: z.literal("SUCCESS"),
+  }),
+  z.strictObject({
+    action: z.literal("mfa.factor_approved"),
+    ...byUser,
+    reason,
+    previousValue: z.null(),
+    newValue: z.strictObject({ factorId: uuid }),
+    outcome: z.literal("SUCCESS"),
   }),
   z.strictObject({
     action: z.enum(["role.assigned", "role.revoked"]),

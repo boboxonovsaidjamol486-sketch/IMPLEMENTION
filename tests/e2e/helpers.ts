@@ -1,7 +1,7 @@
 import { createHmac } from "node:crypto";
 import { expect, type APIRequestContext, type Page } from "@playwright/test";
 
-const MAIL = process.env.MAILPIT_URL ?? "http://127.0.0.1:54324";
+export const MAIL = process.env.MAILPIT_URL ?? "http://127.0.0.1:54324";
 export const PASSWORD = "correct-horse-battery";
 
 /** RFC 6238 code for a base32 secret, as an authenticator app would compute it. */

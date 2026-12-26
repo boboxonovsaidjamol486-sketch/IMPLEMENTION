@@ -20,9 +20,11 @@ export default async function AccountPage() {
         <dt className="text-secondary">Roles</dt>
         <dd>{context.roles.map(words).join(", ") || "none yet"}</dd>
       </dl>
-      {isPrivileged(account) && !account.totpFactorId && (
+      {isPrivileged(account) && !context.trustedMfa && (
         <p role="alert" className="mb-6 border-l-4 border-danger pl-4">
-          Your role requires two-step verification. Staff permissions are locked until you set it up.
+          {account.totpFactorId
+            ? "Staff permissions are locked until your authenticator is approved. See two-step verification."
+            : "Your role requires two-step verification. Staff permissions are locked until you set it up."}
         </p>
       )}
       <ul className="mb-8 grid gap-2">

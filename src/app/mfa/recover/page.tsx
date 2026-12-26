@@ -1,13 +1,15 @@
 import Link from "next/link";
-import { redirect } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { redeemRecoveryCode } from "@/app/mfa/actions";
 import { AuthForm } from "@/components/auth-form";
 import { Field } from "@/components/ui/field";
 import { currentAccount } from "@/lib/account";
+import { recoveryCodesEnabled } from "@/lib/mfa";
 
 export const metadata = { title: "Use a recovery code" };
 
 export default async function Recover() {
+  if (!recoveryCodesEnabled()) notFound();
   const account = await currentAccount();
   if (!account) redirect("/sign-in");
   if (!account.hasVerifiedFactor || account.aal === "aal2") redirect("/account");

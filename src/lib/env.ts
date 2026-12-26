@@ -8,6 +8,7 @@ const schema = z.object({
   AUDIT_DATABASE_URL: z.url(),
   AUDIT_HMAC_KEYS: z.string().min(1),
   AUDIT_HMAC_ACTIVE_KEY: z.string().min(1),
+  MFA_RECOVERY_CODES: z.enum(["enabled", "disabled"]).default("disabled"),
 });
 
 /** Fails closed: a missing or ambiguous environment identity stops the request. */

@@ -39,8 +39,10 @@ export function authorize(actor: AuthorizationContext | null, permission: string
     return request.isOwnResource ? { allowed: true } : deny("not_own_resource");
   }
 
-  // Owner and Admin must have completed MFA (D1). Without it their staff grants do not exist.
-  const mfaMissing = request.aal !== "aal2" && actor.roles.some((r) => r === "OWNER" || r === "ADMIN");
+  // Owner and Admin must have completed MFA (D1) with an approved authenticator. Otherwise their staff grants
+  // do not exist.
+  const mfaMissing =
+    !(request.aal === "aal2" && actor.trustedMfa) && actor.roles.some((r) => r === "OWNER" || r === "ADMIN");
   const grants = actor.roleGrants.filter((g) => !(mfaMissing && (g.role === "OWNER" || g.role === "ADMIN")));
   const overrides = actor.overrides.filter((o) => o.permission === permission);
   const isOwner = actor.roles.includes("OWNER") && !mfaMissing;

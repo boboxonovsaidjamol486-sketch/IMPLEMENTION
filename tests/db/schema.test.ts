@@ -65,10 +65,10 @@ const context = async (user: string) => {
 };
 
 describe("catalog", () => {
-  it("has the 12 approved tables, all with RLS", async () => {
+  it("has the 12 approved tables and the MFA approval table, all with RLS", async () => {
     const rows = await sql`select relname, relrowsecurity from pg_class
       where relnamespace = 'public'::regnamespace and relkind = 'r'`;
-    expect(rows).toHaveLength(12);
+    expect(rows).toHaveLength(13);
     expect(rows.every((r) => r.relrowsecurity)).toBe(true);
   });
   it("matches the permission list in code", async () => {
