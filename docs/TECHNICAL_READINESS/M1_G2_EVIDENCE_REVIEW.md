@@ -1,8 +1,8 @@
 # M1 Foundation: G2 technical evidence review
 
-**Date:** 2026-12-26
-**Reviewed commit:** `b778dea` (`docs/ar-01-schema-union`)
-**CI:** https://github.com/boboxonovsaidjamol486-sketch/IMPLEMENTION/actions/runs/51932679174 (successful)
+**Date:** 2026-12-27 (first version 2026-12-26)
+**Reviewed code:** `75ffee2` (`docs/ar-01-schema-union`)
+**CI:** https://github.com/boboxonovsaidjamol486-sketch/IMPLEMENTION/actions/runs/52088144366 (successful)
 **Conclusion:** there is not yet enough basis to grant G2. **G2 has not passed.**
 
 This review was done by Claude, which also wrote the code. It does not replace an independent security review.
@@ -20,13 +20,13 @@ This review was done by Claude, which also wrote the code. It does not replace a
 | 7 | External dependencies affecting M1 validated | **Not met** | Hosted Supabase is untested. See section 4. |
 | 8 | Explicit Owner G2 authorization recorded | **Not recorded** | Follows 1–7. |
 
-## 2. Existing evidence (CI on `b778dea`)
+## 2. Existing evidence (CI on `75ffee2`)
 
 | Suite | Result |
 |---|---|
 | Unit: policy 11, audit 6, forms 3 | 20 passed |
 | Integration: MFA actions (Auth and audit mocked) | 16 passed |
-| Database: governance 18, audit 38, schema/RLS 16 | 72 passed |
+| Database: governance 18, audit 38, schema/RLS 22 | 78 passed |
 | Browser, local Supabase | 6 passed |
 | Audit chain verification | 23 records verified |
 | Dependency audit | 0 vulnerabilities |
@@ -37,6 +37,27 @@ This review was done by Claude, which also wrote the code. It does not replace a
 | Auth | Sign-up, email confirmation, sign-in, httpOnly cookies | Password reset and change, Google OAuth, rate-limit tests, session list |
 | MFA | No Owner/Admin permissions without an approved authenticator; direct Auth API attempts; recovery | Recovery codes appear unavailable on hosted projects (supabase/auth#2979) |
 | Audit | HMAC chain, tamper detection, change rolled back if it cannot be recorded | No managed key storage or external checkpoint |
+
+### 2.1 Cross-checks run on 2026-12-27
+
+One-off script against the code, the seed migration and TDOC-03. It is not part of CI.
+
+| Check | Result |
+|---|---|
+| §11 catalogue against the code list (which a database test keeps equal to the seed) | 57 and 57, identical |
+| §25.1 crosswalk against §11 | No unknown code, no unmapped permission |
+| §12.2 default grants against the seed | Identical: Moderator 8, Content Editor 6, Registered User 13, Guest 3. No Admin grants; Owner receives all by query |
+| A.2 account states through `authorize()`, using an Owner with verified MFA | Active 57 allowed. Pending, suspended, banned: 3 public reads. Restricted and both deletion states: those 3 plus own-data export. Anonymized: none |
+
+Differences found. None is reachable today, because the features behind these permissions do not exist:
+
+1. §25.1 requires MFA or re-authentication for restricting, suspending and restoring accounts. `users.restrict`, `users.suspend`, `users.restore` and `moderation.restrict_user` are not marked sensitive in the code.
+2. §25.1 requires re-authentication for own-data export and deletion. `authorize()` does not require it.
+3. §25.1 requires an editorial scope for `content.create_lab`, `sources.manage` and `topic_library.manage`. The code does not check one.
+4. Row-level security lets pending, restricted, suspended, banned and deletion-state accounts read their own profile row. A.2 limits this data; whether the own profile row is allowed should be stated.
+5. The cancel-deletion, support and appeal routes that A.2 allows are not built.
+
+Not checked: operations in the other feature TDOCs against §25 (required by §25.4), and A.2 against a hosted project.
 
 ## 3. Security gaps
 
@@ -67,7 +88,8 @@ IP-002 (rule 4) and OD-07 say implementation does not begin before G2. In practi
 ## 6. Path to G2
 
 1. Owner reviews the seven draft documents and approves them or returns comments.
-2. Owner approves the CI list and protects the branches; the older TDOC-03 file is marked superseded.
-3. Owner provides a staging Supabase project and email provider; hosted tests follow.
+2. Owner approves the CI list and protects the branches (both still unprotected on 2026-12-27); the older TDOC-03 file is marked superseded.
+3. Owner provides a staging Supabase project and email provider; hosted tests follow. Alternatively the Owner explicitly accepts them as open dependencies (TDOC-03 §23). Running the hosted test first is recommended.
 4. Owner decides on recovery codes and names an independent reviewer.
-5. Evidence is updated, then the Owner decides on G2.
+5. Owner accepts the items left open in decision register §15.2 and decides on the differences in 2.1.
+6. Owner decides on G2.

@@ -1139,10 +1139,10 @@ The Owner approved the proposals in `M1_PREPARATION_DECISION_REGISTER.md` §15. 
 
 | TD03-OPEN | Decision | Implementation |
 |---|---|---|
-| 01 | The A.2 matrix applies. Own-data export stays available in `RESTRICTED`, `DELETION_REQUESTED` and `DELETION_SCHEDULED`, subject to legal review. | Export rule exists in code; full matrix not verified. |
+| 01 | The A.2 matrix applies. Own-data export stays available in `RESTRICTED`, `DELETION_REQUESTED` and `DELETION_SCHEDULED`, subject to legal review. | Checked against `authorize()` on 2026-12-27; differences in G2 evidence review 2.1. |
 | 02 | Banned and suspended accounts may request deletion. Cancellation returns only to the status held before the request. | Database rule: migration `20261227000001`. |
 | 04 | Sensitive admin actions require a TOTP claim no older than 2 minutes. Owner recovery is operator-only. | Database governance functions only; other sensitive actions do not exist yet. |
-| 08 | The permission seed is frozen for M1 after a cross-check against §25. | Cross-check not done. |
+| 08 | The permission seed is frozen for M1 after a cross-check against §25. | §11, §12.2 and §25.1 match the seed (2026-12-27). Other feature TDOCs not reconciled. |
 | 09 | In M1 only the Owner assigns roles and permissions. | Not separately verified for this decision. |
 | 12 | The A.8 design applies. | Hosted test and independent review outstanding. |
 | 13 | Minimum password length is 15 characters. | **Not implemented:** code and local configuration still enforce 10. |
