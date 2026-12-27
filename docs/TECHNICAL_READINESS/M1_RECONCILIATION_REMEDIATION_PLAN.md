@@ -24,4 +24,8 @@
 | 2 | Assign a canonical owner for GAP-01. Recommended: a privacy section in canonical TDOC-10, merged from the preserved draft, with legal items left open | Owner decision; no M1 scope expansion |
 | 3 | Decide where the GAP-02 material lives | Owner decision |
 | 4 | Reconcile PRD 01 and 04–10, CR-037 and the source drafts, and read the remaining canonical TDOCs | Documentation task |
-| 5 | IMP-02 to IMP-05 | Separate implementation task; not authorised here |
+| 5 | IMP-01, 02, 05, 06 (IMP-03 withdrawn) | Separate implementation task; not authorised here |
+
+## Task 02 status
+
+Done: IMP verification; CON-01 and CON-02 analysis; CR-037 and PRD 01. Remaining, one batch per task so each is actually read: (A) PRD 04-07; (B) PRD 08-10; (C) TDOC-01, 02, 03, 13, 14 and both supplementary documents end to end; (D) TDOC-04 to 12; (E) source drafts and IP documents. Recommended order: C first, because it covers M1.

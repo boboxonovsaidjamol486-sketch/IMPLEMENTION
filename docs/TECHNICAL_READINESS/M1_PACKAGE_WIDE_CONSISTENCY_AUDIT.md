@@ -20,3 +20,9 @@
 | Sensitive-action freshness | A.9 decides 2 minutes while §8.2 and §14 still read as open | COR-03 |
 | References to "TDOC-04" for account lifecycle | Stale in A.8 | COR-04 |
 | Retention and privacy ownership | Inconsistent | GAP-01 |
+
+## Task 02 update
+
+**Conclusion unchanged: NOT COMPLETE.** Added: CR-037 and PRD 01 read in full; IMP and CON items checked against code. CR-037 §2 approves all PRD sections, so stale draft headers are superseded, and CR-037 §4.2 supersedes PRD 01's four content types. "Explicit DENY over ALLOW" is consistent only subject to CON-01 and CON-02.
+
+Not yet read in full: PRD 04-10, IP documents, preserved source drafts, the 14 TDOCs end to end, `DESIGN_SYSTEM.md`, `CLAUDE_PROJECT_RULES.md`.

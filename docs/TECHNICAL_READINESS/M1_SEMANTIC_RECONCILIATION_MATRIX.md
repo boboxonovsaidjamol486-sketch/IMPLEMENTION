@@ -7,9 +7,9 @@
 
 ## Scope
 
-Examined against the text: PRD Sections 02, 03, 11 and 12, read in full. **Not examined:** PRD Sections 01 and 04–10, CR-037, IP documents, and the preserved source-draft TDOCs (the privacy draft was only searched). Canonical coverage was checked by reading selected TDOC-03 sections and by text search elsewhere, not by reading all 14 TDOCs. This is therefore a partial reconciliation.
+Examined against the text: PRD Sections 01, 02, 03, 11, 12 and CR-037, read in full (01 and CR-037 added by task 02). **Not examined:** PRD Sections 04–10, IP documents, and the preserved source-draft TDOCs (the privacy draft was only searched). Canonical coverage was checked by reading selected TDOC-03 sections and by text search elsewhere, not by reading all 14 TDOCs. This is therefore a partial reconciliation.
 
-Status describes **documentation preservation only**. It says nothing about implementation, which has its own column. Rows group closely related sentences; they are not one row per sentence. "Not found" means a search of `src/` found nothing.
+Status describes **documentation preservation only**. It says nothing about implementation, which has its own column. Rows group closely related sentences; they are not one row per sentence. Implementation claims about security headers and authentication were re-checked against the files in task 02; other "not found" entries rest on a search.
 
 ## PRD Section 02
 
@@ -23,14 +23,14 @@ Source: `docs/PRD/Section 02 — Authentication & User Accounts.md`
 | AUTH-002 | Remember Me (optional, "may") | no clause found by search | PARTIAL | No | None | Optional in source |
 | AUTH-003 | Google OAuth and safe linking | TDOC-03 §6 | FULL | No | None | Provider; edge cases open |
 | AUTH-004 | Single-use time-limited reset; change notice | TDOC-03 §7 | FULL | Not found in src | None | Email provider |
-| AUTH-005 | Change password, sign out all, suspicious activity, rate limits | TDOC-03 §7, §9, §16.3, §19.1 | FULL | Partial | Partial | Thresholds, hosted settings |
+| AUTH-005 | Change password, sign out all, suspicious activity, rate limits | TDOC-03 §7, §9, §16.3, §19.1 | FULL | Partial: sign-out-all only after MFA recovery (mfa/actions.ts:119) | Partial | Thresholds, hosted settings |
 | AUTH-006 | MFA optional for users, mandatory Owner and Admin, app and recovery codes | TDOC-03 §8 | FULL | Yes (recovery codes on local stack only) | integration/mfa, e2e | D1; hosted |
-| AUTH-007 | Session list, device, activity, location, per-session end | TDOC-03 §9.1 | FULL | No list found | None | Supabase capability |
+| AUTH-007 | Session list, device, activity, location, per-session end | TDOC-03 §9.1 | FULL | No (IMP-01) | None | Supabase capability |
 | AUTH-007 | Tokens never displayed or stored in plaintext | TDOC-03 §9.1 | FULL | Provider-held | None | Independent review |
-| AUTH-008 | Update account, export data, manage security | TDOC-03 §11.1, A.9 item 01 | FULL | Export not found | Policy only | Privacy review |
+| AUTH-008 | Update account, export data, manage security | TDOC-03 §11.1, A.9 item 01 | FULL | Export: permission only, no route | Policy only | Privacy review |
 | AUTH-009 | Deletion with confirmation, 30 days, reversal | TDOC-03 §18 | FULL | Return-state rule in database only | db | Legal |
 | AUTH-009 | Delete or anonymise; explain public contributions | TDOC-03 §18.4 routes to TDOC-10 privacy content | PARTIAL | No | None | No canonical owner (GAP-01) |
-| AUTH-010 | Security emails; cannot be disabled | TDOC-03 §17 | FULL | Not found (log line only) | None | Email provider |
+| AUTH-010 | Security emails; cannot be disabled | TDOC-03 §17 | FULL | Partial: MFA add/remove notices configured (config.toml:25-33) | None | Email provider |
 | S.5 | Email private; data minimisation | TDOC-03 §19.2 | FULL | Partial | db RLS | Privacy review |
 | S.5 | Age and parental consent after legal review; no bypass | TDOC-03 §5.1, §19.4 | FULL | No | None | Legal |
 | S.6 | Supabase Auth, server checks, secure cookies, audit, no client secrets | TDOC-01, TDOC-03 §15-16 | FULL | Yes | CI bundle check, db | Hosted |
@@ -78,7 +78,7 @@ Source: `docs/PRD/SECTION 11 — SECURITY, PRIVACY & LEGAL REQUIREMENTS.md`
 | 11.007 | Deletion across backups, caches, processors | TDOC-03 §18.4 routing | PARTIAL | No | None | GAP-01 |
 | 11.008 | TLS, encryption, secrets, environment separation, rotation, scanning | TDOC-14; supplementary reference | FULL | Partial; no secret scan in CI | Bundle check | Hosted |
 | 11.009 | Input, API, XSS, CSRF, SSRF, redirects | TDOC-01, TDOC-12, TDOC-13 | FULL | Partial | Partial | Independent review |
-| 11.009 | CSP, security headers, clickjacking protection | TDOC-01; TDOC-13 §9.5 | FULL | Not found in src or next.config | None | IMP-03 |
+| 11.009 | CSP, security headers, clickjacking protection | TDOC-01; TDOC-13 §9.5 | FULL | Yes: CSP with frame-ancestors (src/proxy.ts:9-20) | e2e/public.spec.ts:3-10 | IMP-06 |
 | 11.010 | Infrastructure, backups, DR, RPO and RTO | TDOC-14 | FULL | No | None | Providers |
 | 11.011 | Monitoring, incident lifecycle | TDOC-14; supplementary reference | FULL | Log alert only | None | Operational |
 | 11.011 | Owner Security Incidents module fields and statuses | Supplementary reference only | PARTIAL | No | None | GAP-02 |
@@ -122,15 +122,57 @@ Source: `docs/PRD/SECTION 12 — TECHNICAL ARCHITECTURE & ACCEPTANCE CRITERIA.md
 | TECH-019 | Monitoring, backup, recovery targets | TDOC-14 | FULL | No | None | Providers |
 | TECH-020 | Release roadmap, acceptance, definition of done | TDOC-13; IP documents | PARTIAL | No | None | IPs not read |
 
+## CR-037
+
+Source: `docs/CONSISTENCY_REVIEW/CR-037_FINAL_CROSS_CHECK_REPORT.md` (read in full; canonical side by section reference or search as marked)
+
+| Clause | Requirement | Canonical coverage | Status | Implementation | Tests | Dependency / note |
+|---|---|---|---|---|---|---|
+| CR §2 | All 12 PRD sections approved | OD-01; document headers | PARTIAL | - | - | PRD 01, 11, 12 headers still say draft or pending; superseded by this approval |
+| CR-002, 004 | Age by legal review; unified 30-day deletion | TDOC-03 §18, §19.4 | FULL | Partial | db | Legal |
+| CR-009, 014, 015, 028 | No auto-renewal; refund, payment and entitlement rules | TDOC-06 (not read) | NOT APPLICABLE | No | None | Later phase |
+| CR-013 | Vercel, Cloudflare, Supabase | TDOC-01, 14 | FULL | Not deployed | None | Provider accounts |
+| CR-016, 023 | RBAC, server and RLS together; temporary grants | TDOC-02, TDOC-03 §13, §15 | FULL | Yes | db, unit | - |
+| CR-021, 022 | One database; Auth separate from profile | TDOC-01, 02, 03 §3 | FULL | Yes | db | - |
+| CR-030, 035 | Outbox, job queue, leases, retries, DLQ | TDOC-02, 09 | FULL | Tables only; no worker found by search | db/schema | - |
+| CR-031 | Append-only tamper-evident audit | TDOC-02 §15 | FULL | Yes | db/audit, unit/audit | Independent review |
+| CR-033 | UTC timestamps and event ordering | TDOC-02 | FULL | Yes | db | - |
+| CR-036 | Backups, restore tests, targets | TDOC-14 | FULL | No | None | Providers |
+| CR §4.2 | Content type, origin and quality label | TDOC-02, 04, 08 (search hits) | FULL | No | None | Phase 2 |
+| CR §4.3 | Role, account status and tier independent; Pro gives no staff rights | TDOC-03 §13.2, §25.3 | FULL | Yes | unit | - |
+| CR §6 | External reviews outstanding | Readiness registers | FULL | - | - | External |
+| CR §7 | 14 specifications before implementation | TDOC-01 to 14 exist | PARTIAL | - | - | Existence checked, not approval or content |
+
+## PRD Section 01
+
+Source: `docs/PRD/01_PRODUCT_VISION_AND_SCOPE.md` (read in full; canonical side by section reference or search as marked)
+
+| Clause | Requirement | Canonical coverage | Status | Implementation | Tests | Dependency / note |
+|---|---|---|---|---|---|---|
+| §1 | Vision, mission, principles, audience | TDOC-01 (not traced clause by clause) | PARTIAL | - | - | Product context |
+| §3.2 | Five primary navigation sections | Not traced | PARTIAL | No | None | Later phase |
+| §4.1 | Initial category and subcategory list, Owner-managed | List not found in the 16 documents (text search) | MISSING | No | None | GAP-03; Phase 2 |
+| §4.2, §6.1 | Four content types | TDOC-02, 04: three types plus origin | NOT APPLICABLE | No | None | Superseded by CR-037 §4.2 and OD-02 |
+| §6.3-6.4 | Non-AI ranking; content actions | TDOC-08 (not read) | NOT APPLICABLE | No | None | Later phase |
+| §7 | English-only MVP | TDOC-01, 13 | FULL | Yes for existing pages | None | - |
+| §8.3 | No private messaging | TDOC-07 (search hits) | FULL | None built | None | Other exclusions not traced |
+| §9 | Facts separated from speculation; no invented sources | Not traced | PARTIAL | No | None | Phase 2 |
+| §10 | Tiers, price, no paywalled participation | TDOC-06 (not read) | NOT APPLICABLE | No | None | Later phase |
+| §12 | Owner final authority | CLAUDE_PROJECT_RULES (not re-read) | PARTIAL | - | - | - |
+
 ## Counts
 
-| Section | Rows | FULL | PARTIAL | MISSING | CONFLICTING | NOT APPLICABLE |
+Counts cover only the sources listed above, not the whole requirement set.
+
+| Source | Rows | FULL | PARTIAL | MISSING | CONFLICTING | NOT APPLICABLE |
 |---|---|---|---|---|---|---|
-| 02 | 18 | 16 | 2 | 0 | 0 | 0 |
-| 03 | 14 | 12 | 1 | 0 | 1 | 0 |
-| 11 | 27 | 14 | 13 | 0 | 0 | 0 |
-| 12 | 24 | 13 | 4 | 0 | 0 | 7 |
-| Total | 83 | 55 | 20 | 0 | 1 | 7 |
+| PRD Section 02 | 18 | 16 | 2 | 0 | 0 | 0 |
+| PRD Section 03 | 14 | 12 | 1 | 0 | 1 | 0 |
+| PRD Section 11 | 27 | 14 | 13 | 0 | 0 | 0 |
+| PRD Section 12 | 24 | 13 | 4 | 0 | 0 | 7 |
+| CR-037 | 14 | 11 | 2 | 0 | 0 | 1 |
+| PRD Section 01 | 10 | 2 | 4 | 1 | 0 | 3 |
+| Total | 107 | 68 | 26 | 1 | 1 | 11 |
 
 ## Evidence outside documentation
 
