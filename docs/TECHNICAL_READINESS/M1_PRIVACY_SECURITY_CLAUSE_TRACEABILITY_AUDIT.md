@@ -455,3 +455,19 @@ A second security semantic pass inspected the preserved security source requirem
 - SEC-14–SEC-18: semantic pass 4, PARTIAL (audit §28).
 
 **Overall:** 18/18 security issues have now received semantic inspection; 0 FULL, 18 PARTIAL, 0 GAP, 0 CLOSED. The 15 issues covered in §§26–28 have explicit control profiles in Security Configuration Register §9–23. PARTIAL means the requirements and evidence gaps are now explicit; it does not mean controls are implemented or approved. The historical security source remains preserved. No production configuration, SQL migration, security tooling, provider activation, incident rota, public contact channel, PR or merge was performed.
+
+## 30. Update — 2026-12-27
+
+All 38 issues remain **PARTIAL / OPEN**. None is closed by this update. Changes since 2026-12-21:
+
+| Issue | Documented | Implemented and tested (pre-G2 code) | Externally verified | Legal review |
+|---|---|---|---|---|
+| SEC-02 rate limits | Interim defaults | No | No | — |
+| SEC-03 MFA freshness | 2 minutes for sensitive admin actions (approved) | Governance functions only | No | — |
+| SEC-04, SEC-05 RLS and trusted context | Matrix and design (approved) | Partial; database tests | No hosted test, no independent review | — |
+| SEC-08 audit integrity | HMAC chain (approved) | Yes; database tests | No managed key store or external checkpoint | — |
+| SEC-11 CI scanning | Required set defined | Dependency audit only; no secret scan or SAST | — | — |
+| PRIV-02, PRIV-09 and retention items | Interim rules where safe | No | No | Outstanding |
+| Account deletion decisions | Banned/suspended rule approved | Database transition rule only | No | Outstanding |
+
+MFA is mandatory for Owner and every Admin. References in this file to "12" tables are superseded by 13.

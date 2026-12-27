@@ -1,5 +1,31 @@
 # M1 Foundation: G2 technical evidence review
 
+## 0. Current evidence review — 2026-12-27 (WIF-M1-READINESS-13)
+
+**Result: G2 is NOT PASSED and not currently authorized.** Written by Claude, which also wrote the code; not an independent review. Sections after this one are history.
+
+| Category | State | Evidence |
+|---|---|---|
+| Repository evidence | Verified | Branch at `6d1c320`; `main` at `1d077ad`; 14 canonical and 2 supplementary documents present; documentation checks in `M1_DOCUMENTATION_CONSISTENCY_CHECK.md` |
+| CI evidence, run result | Verified | [Run 52102858289](https://github.com/boboxonovsaidjamol486-sketch/IMPLEMENTION/actions/runs/52102858289) on `6d1c320`: success, jobs `checks` and `end-to-end` |
+| CI evidence, counts | Unit 32, integration 16, database 78 and 0 audit vulnerabilities reproduced locally. E2E 6, audit chain 23 records and PostgreSQL 17.12 are as reported by the Owner from the run logs | Logs need a sign-in |
+| Branch protection | Not verified | Owner reports rulesets return an empty list and the protection endpoint was inaccessible; neither enabled nor disabled is claimed |
+| Provider evidence | Unavailable | Hosted Supabase untested; no email, payment or edge account checked |
+| Legal and privacy review | Outstanding | Retention, age, consent, contributions, policy texts |
+| Security review | Outstanding | Independent review required before G3 |
+| Owner authorization | Required | `M1_G2_AUTHORIZATION_PACKAGE.md` §6 |
+
+| IP-007 G2 criterion | State |
+|---|---|
+| M1 specifications reviewed and approved | Not met: approved 2026-12-27, amended afterwards |
+| Acceptance criteria testable | Met in documentation (TDOC-13 §20.2) |
+| Database, RLS, authentication and security contracts consistent | Partial: textual checks only; full semantic audit remaining |
+| Test environment and synthetic-data strategy | Documented; hosted environments not provisioned |
+| Mandatory CI checks agreed | Set documented and two jobs pass; approval is part of §6; secret scan not yet in CI |
+| Critical security test coverage planned | Partial: gaps in §3 below |
+| External dependencies affecting M1 validated | Not met: needs hosted test or explicit acceptance |
+| Explicit Owner G2 authorization | Not given |
+
 **Date:** 2026-12-27 (first version 2026-12-26)
 **Reviewed code:** `75ffee2` (`docs/ar-01-schema-union`)
 **CI:** https://github.com/boboxonovsaidjamol486-sketch/IMPLEMENTION/actions/runs/52088144366 (successful)

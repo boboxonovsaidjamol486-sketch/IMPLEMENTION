@@ -1,8 +1,8 @@
 # M1: requirement-to-test traceability and mandatory CI checks (PROPOSED)
 
-Source: TDOC-03 v0.4 §21 (itself still a draft). Tests are those at `b778dea`, passing in CI. This is an unapproved proposal and does not pass G2.
+Source: TDOC-03 §21. Tests are those at `6d1c320`, passing in CI run 52102858289. This record does not pass G2.
 
-**53 requirements:** 20 proven, 18 partial, 15 missing. These are Claude's assessments, not an independent review.
+**53 requirements:** 21 proven, 18 partial, 14 missing. Assessed against the pre-G2 code; not an independent review. "Proven" means a test passes on that code, not hosted verification.
 
 ## 21.1 Identity and authentication
 
@@ -44,7 +44,7 @@ Source: TDOC-03 v0.4 §21 (itself still a draft). Tests are those at `b778dea`, 
 | RESTORED is an event, not a status | Proven | schema enum |
 | Every transition authorized and audited | Partial | audit: refuses a status change with no record. Admin transition flows not built |
 | Invalid transitions fail closed | Proven | schema: rejects undocumented status transitions |
-| Deletion rule for banned/suspended accounts approved before G2 | Missing | Needs Owner and legal decision (TD03-OPEN-02) |
+| Deletion rule for banned/suspended accounts approved before G2 | Proven | Owner-approved (TD03-OPEN-02, TDOC-03 A.9); database rule tested in schema tests. The request flow is not built |
 | Deletion needs explicit confirmation | Missing | Deletion flow not built |
 | 30-day deadline by server timestamp | Missing | Only field consistency is tested |
 | Cancellation only before the deadline | Missing | Not built |
@@ -79,20 +79,21 @@ Source: TDOC-03 v0.4 §21 (itself still a draft). Tests are those at `b778dea`, 
 | Grants, changes, expiry and revocation audited | Partial | Passive expiry writes no record |
 | Account and security events sanitized and append-only | Partial | Append-only tested; not all §16.3 events are recorded |
 | No secrets in logs or audit | Partial | Strict event schema; no log test |
-| Privacy, age and jurisdiction issues resolved before launch | Missing | Needs legal review |
+| Privacy, age and jurisdiction issues resolved before launch | Missing | Needs qualified legal review |
 | M1 implementation does not begin before G2 | Missing | Code was written on Owner instruction; record this in the G2 decision |
 
-## Mandatory CI checks (proposed)
+## Added 2026-12-27 (not part of the TDOC-03 §21 count)
 
-Already in CI, proposed to be approved as mandatory:
+| Requirement | State | Evidence or gap |
+|---|---|---|
+| Minimum password length 15 (TDOC-03 A.9) | Missing | Documented and approved; code and local configuration enforce 10 |
+| 13 Foundation entities (register §14) | Proven | Migrations create 13 tables; database tests pass |
+| Repository secret scan in CI (TEST13-03) | Missing | Only a browser-bundle check runs |
 
-1. `checks` job: dependency audit (high), format, lint, typecheck, unit, integration and database/RLS tests.
-2. `end-to-end` job: migrations, production build, bundle secret check, browser tests, audit chain verification.
+## Mandatory CI checks
 
-To enforce them, the Owner adds a protection rule on GitHub for `main` and the working branch: require `checks` and `end-to-end`, forbid force push. Neither branch is protected today.
+Run today: `checks` (dependency audit, format, lint, typecheck, unit, integration, database/RLS) and `end-to-end` (build, bundle secret check, browser tests, audit chain verification). Run 52102858289 on `6d1c320`: success.
 
-Not in CI yet, proposed additions (not done): repository secret scanning, static security analysis, automated accessibility checks.
+Branch protection: not verified. Not in CI: repository secret scan, static security analysis, automated accessibility checks.
 
-## Second TDOC-03 file (proposed)
-
-The canonical file is `03_AUTHENTICATION_AUTHORIZATION_SPECIFICATION.md` (v0.4). Proposed: mark the older `03_AUTHENTICATION_AND_AUTHORIZATION_SPECIFICATION.md` (v0.1) SUPERSEDED with a link to the canonical file, after checking against the merge map that no unique requirement is lost. The file is not deleted.
+The canonical TDOC-03 superseded the two older files on 2026-12-27.

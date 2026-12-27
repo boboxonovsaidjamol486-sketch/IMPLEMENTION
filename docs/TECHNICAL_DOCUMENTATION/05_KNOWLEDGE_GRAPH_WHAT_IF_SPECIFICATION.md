@@ -272,7 +272,7 @@ Classification and evidence level are separate. Evidence levels are assigned by 
 
 ### 7.3 Concept endpoints
 
-A Connection must reference at least two distinct concepts. Endpoints may reference Topic content IDs, knowledge-node IDs or both; final canonical endpoint model remains open. The model must prevent self-links and duplicate endpoints and preserve endpoint membership as part of the relevant version when the displayed concepts can change between revisions.
+A Connection must reference at least two distinct concepts. Endpoints reference knowledge nodes, one per Topic (C-03). The model must prevent self-links and duplicate endpoints and preserve endpoint membership as part of the relevant version when the displayed concepts can change between revisions.
 
 ## 8. What If scenario structure
 
@@ -390,7 +390,7 @@ Unexpected Connections is a curated Discover grouping of qualifying `CONNECTION`
 - requires appropriate editorial/quality review and transparent evidence/classification;
 - must not be assigned automatically by AI in the initial system.
 
-The final schema must choose one source of truth: a Connection qualification attribute or normalized discovery-group membership (e.g. group code `UNEXPECTED_CONNECTIONS`). It must be removable without changing underlying identity/type/origin. This storage choice remains open for TDOC-02/08 reconciliation.
+The final schema must choose one source of truth: a Connection qualification attribute or normalized discovery-group membership (e.g. group code `UNEXPECTED_CONNECTIONS`). It must be removable without changing underlying identity/type/origin. Default: a flag on the Connection, set by editors (C-05).
 
 ## 11. Taxonomy, labels and classification
 

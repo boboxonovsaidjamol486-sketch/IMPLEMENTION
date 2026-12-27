@@ -1639,3 +1639,16 @@ The following files remain preserved and are not canonical TDOC IDs:
 **Disposition:** canonical path inventory structurally reconciled; semantic reconciliation and final documentation integrity audit remain OPEN.
 
 **END — WIF-M1-READINESS-05 INVENTORY SNAPSHOT**
+
+## 66. Current status — 2026-12-27 (WIF-M1-READINESS-13)
+
+Earlier sections are point-in-time records.
+
+| Item | Status |
+|---|---|
+| Structural inventory: 14 canonical TDOCs and 2 supplementary documents | Complete |
+| Source preservation: 9 source drafts present, none renamed or deleted | Verified. Later edits to them are status lines, plus earlier M1 edits recorded in Git history |
+| Semantic source-to-canonical reconciliation (requirement by requirement) | Remaining work |
+| Package-wide semantic consistency audit | Remaining work |
+
+This inventory audit is **not** complete.

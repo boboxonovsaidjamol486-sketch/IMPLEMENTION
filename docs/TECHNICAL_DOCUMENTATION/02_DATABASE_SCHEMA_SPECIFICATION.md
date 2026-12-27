@@ -657,7 +657,7 @@ Section 13 defines two separate logical evidence models:
 - append-only, purpose-specific consent-choice events; and
 - policy/terms acknowledgement records tied to the exact policy version.
 
-Neither is the same as notification preferences or essential service processing. These logical models are not included in the 12-table Foundation set by default. Their physical table names, enum values, purpose catalogue, foreign keys, access rules, retention and migration phase remain OPEN. The privacy/consent schema decision must be made only after qualified jurisdictional review and the owning policy/retention design.
+Neither is the same as notification preferences or essential service processing. These logical models are not included in the 13-entity Foundation set. Their physical table names, enum values, purpose catalogue, foreign keys, access rules, retention and migration phase remain OPEN. The privacy/consent schema decision must be made only after qualified jurisdictional review and the owning policy/retention design.
 
 ### 15.3 Audit tamper-evidence — recommended design for review
 

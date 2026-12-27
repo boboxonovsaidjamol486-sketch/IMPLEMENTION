@@ -56,8 +56,8 @@ Follow TDOC-13 §20.1 (M1-SEQ-01 to 10) in order; each step is done when its exi
 | M1 documents approved as amended | Part of that authorization |
 | Acceptance criteria testable | Written: TDOC-13 §20.2 |
 | Test environment and synthetic-data rules | Written: TDOC-13 §5, TDOC-14 |
-| CI check set defined | Written: TDOC-13 §19 |
-| External dependencies validated or explicitly accepted | Hosted Supabase untested; acceptance requested in §6 |
+| CI check set defined | Written: TDOC-13 §19; run 52102858289 succeeded on `6d1c320` |
+| External dependencies validated or explicitly accepted | Hosted Supabase untested; branch protection not verified; acceptance requested in §6 |
 
 ## 8. Handoff decision record
 

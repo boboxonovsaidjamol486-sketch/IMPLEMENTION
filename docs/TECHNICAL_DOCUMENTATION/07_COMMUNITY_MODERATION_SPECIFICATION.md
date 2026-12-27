@@ -293,7 +293,7 @@ Proposed safe-default effects, pending Owner/UX confirmation:
 5. alternate interaction paths cannot circumvent the block;
 6. reporting, appeal, legal and moderation channels remain available.
 
-Whether existing public content is hidden, collapsed or still accessible by direct navigation remains open. Unblocking affects future interactions only; it does not recreate missed notifications, undo moderation actions or restore independently removed content.
+A block hides both users’ interactions from each other; others still see the thread (M07-10). Unblocking affects future interactions only; it does not recreate missed notifications, undo moderation actions or restore independently removed content.
 
 ### 7.3 Block/moderation precedence
 
@@ -355,7 +355,7 @@ Display labels may be localized. Category is a routing hint, not a finding.
 ### 9.3 Submission contract
 
 A valid report:
-1. authenticates reporter where account is required (guest reporting remains open);
+1. authenticates reporter where account is required (only signed-in users report in the product, M07-01);
 2. validates target type/ID;
 3. requires one canonical category;
 4. accepts optional explanation with length/abuse controls;

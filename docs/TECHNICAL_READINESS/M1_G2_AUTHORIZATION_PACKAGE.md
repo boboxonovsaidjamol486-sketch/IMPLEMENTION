@@ -56,7 +56,7 @@ The Owner authorizes by sending this sentence, with any changes:
 
 **Approves for M1 scope:** TDOC-01, 02, 03, 13, 14, the M1 interface in TDOC-12 §21, `DESIGN_SYSTEM.md`, `CLAUDE_PROJECT_RULES.md` and the supplementary security reference, as they stand at the commit the Owner names. TDOC-04–11 and the rest of TDOC-12 are not approved by this.
 
-**Accepts as open:** no hosted Supabase test (first task, M1-SEQ-03); no independent security review (before G3); the *Verify at build* and *External* rows that touch M1; branch protection not yet enabled.
+**Accepts as open:** no hosted Supabase test (first task, M1-SEQ-03); no independent security review (before G3); the *Verify at build* and *External* rows that touch M1; branch protection not verified; semantic source-to-canonical reconciliation and package-wide audit remaining; no repository secret scan in CI.
 
 **Starts:** M1 Foundation written from zero per TDOC-13 §20. Existing code is reference only.
 
@@ -65,3 +65,5 @@ The Owner authorizes by sending this sentence, with any changes:
 **Statement the Owner would send:**
 
 > I approve section 6 of M1_G2_AUTHORIZATION_PACKAGE.md at commit <SHA> and authorize G2 for M1 Foundation.
+
+**Evidence at 2026-12-27:** CI run 52102858289 succeeded on `6d1c320`. Current review: `M1_G2_EVIDENCE_REVIEW.md` §0. Name the commit you are approving, after its own CI run has passed.

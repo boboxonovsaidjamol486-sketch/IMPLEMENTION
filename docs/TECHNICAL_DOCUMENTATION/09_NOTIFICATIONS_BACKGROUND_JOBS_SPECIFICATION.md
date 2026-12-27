@@ -600,7 +600,7 @@ Account eligibility:
 - SUSPENDED/BANNED/DELETED_ANONYMIZED accounts do not receive ordinary Community engagement notifications unless an explicit essential/legal/security policy requires it.
 - Deletion follows TDOC-03 lifecycle and TDOC-10 retention.
 - Notification module creates no alternate account-status field.
-- Exact eligibility for deletion-pending/deleted accounts remains open.
+- Deletion-state accounts receive security and lifecycle messages only; deleted accounts receive none (N09-12).
 
 Marketing:
 - Consent purpose/source/status/withdrawal is separately recorded as required by legal policy.

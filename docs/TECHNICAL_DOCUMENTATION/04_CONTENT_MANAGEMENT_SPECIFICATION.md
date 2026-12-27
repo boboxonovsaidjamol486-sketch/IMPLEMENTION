@@ -106,7 +106,7 @@ The state applies to a workflow/content-version context. The physical representa
 | `ARCHIVED` | `DRAFT` | Authorized reopen creates a new draft version or workflow cycle; prior history remains. |
 | `PUBLISHED` | `DRAFT` | Correction/unpublish workflow creates a new draft version; prior published version remains intact. |
 
-No direct `DRAFT → PUBLISHED`, `SUBMITTED → PUBLISHED`, or `REVISION_REQUIRED → PUBLISHED` path is permitted. Rejection semantics for ordinary submissions are not silently invented: current normalized model returns work to `REVISION_REQUIRED`; whether a terminal rejected state is needed remains open.
+No direct `DRAFT → PUBLISHED`, `SUBMITTED → PUBLISHED`, or `REVISION_REQUIRED → PUBLISHED` path is permitted. Rejection semantics for ordinary submissions are not silently invented: current normalized model returns work to `REVISION_REQUIRED`; there is no terminal rejected state (E-05).
 
 ### 4.3 Transition invariants
 

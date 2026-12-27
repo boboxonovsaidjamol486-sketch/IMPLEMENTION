@@ -3,13 +3,13 @@
 **Task:** WIF-M1-READINESS-01  
 **Status:** DRAFT — Owner review required  
 **Baseline:** WIF-M1-READINESS-01 task start commit ddee3583a0092e5d0dd254647ec95f590048dc1e  
-**Updated:** 2026-12-22  
+**Updated:** 2026-12-27  
 **Decision basis:** Owner-approved D1–D5 are recorded in M1_PREPARATION_DECISION_REGISTER.md.
 
 **Basis:** R = destination text read for this clause. S = outline or keyword check only; confirm before closing.  
 **Limit:** Dispositions are per requirement ID, not per paragraph. PRD Sections 01 and 04–10 have no paragraph-level pass here.
 
-**Revised totals after applying D1–D5 and the current evidence pass:** FULL 31, PARTIAL 29, GAP 0, NOT_APPLICABLE 7 (67 requirement IDs total).
+**Totals (2026-12-27):** FULL 36, PARTIAL 25, GAP 0, NOT_APPLICABLE 6 — 67 rows: 60 requirement IDs and 7 design items. Dispositions measure documentation coverage only.
 
 ## 1. Canonical crosswalk (CR-037 §7, OD-04)
 
@@ -38,20 +38,19 @@ Supplementary controlled documents: docs/DESIGN_SYSTEM.md and docs/CLAUDE_PROJEC
 - PARTIAL means the destination is incomplete, conditional, conflicting, or only outline/keyword-checked; the stated dependency must be resolved before closure.
 - GAP means no adequate destination requirement was identified in this pass.
 - NOT_APPLICABLE means the requirement is explicitly outside M1 or is handled at a later gate/phase; it is not a claim that the requirement is unnecessary.
-- S entries are not eligible for closure without reading the destination text and verifying the source requirement.
 
 ## 3. Authentication (PRD 02)
 
 | Clause | Disposition | Basis | Destination | Evidence / gap | Unresolved dependency |
 |---|---|---|---|---|---|
-| AUTH-001 | FULL | R | TDOC-03 §§5.1–5.3 | Mandatory verification, pre-verification limits and safe failure behavior represented | Exact challenge format, expiry, resend cooldown and attempt limits remain open |
+| AUTH-001 | FULL | R | TDOC-03 §§5.1–5.3 | Mandatory verification and safe failure; 1-hour link and 60-second resend defaults | Verify on hosted Supabase |
 | AUTH-002 | FULL | R | TDOC-03 §§5.4, 9 | Secure provider-managed sessions represented; Remember Me is optional in PRD and not specified | None required for source coverage |
 | AUTH-003 | FULL | R | TDOC-03 §6 | Safe identity linking; no email-only account merge | Provider edge cases |
-| AUTH-004 | FULL | R | TDOC-03 §7.2 | Generic response; time-limited, single-use recovery link and notification | Exact password policy and provider settings |
+| AUTH-004 | FULL | R | TDOC-03 §7.2 | Single-use recovery link; password minimum 15 (approved) | Not built; hosted test |
 | AUTH-005 | FULL | R | TDOC-03 §§9, 16.3, 19.1 | Session changes, sign-out-all, events and rate-limit controls represented | Numeric limits and provider capability |
 | AUTH-006 | FULL | R | TDOC-03 §8 | D1 applied: MFA mandatory for Owner and every Admin | Supabase MFA capability and recovery configuration |
 | AUTH-007 | PARTIAL | R | TDOC-03 §9 | Session listing/termination is conditional on provider support | Supabase capability check |
-| AUTH-008 | PARTIAL | S | TDOC-03 §§3, 11, 20 | Self permissions exist; export categories not fully reconciled | SEC/PRIV export items |
+| AUTH-008 | FULL | R | TDOC-03 §§7–12; TDOC-10 §9.1; TDOC-12 §13 | Account update, own export and security management represented | Export categories tracked under 11.007 |
 | AUTH-009 | PARTIAL | R | TDOC-03 §18 | 30-day UTC rule represented; contribution treatment remains open | Legal review and retention |
 | AUTH-010 | PARTIAL | R | TDOC-03 §17 | Suspicious-attempt email is limited to actionable events | Threshold definition |
 
@@ -76,15 +75,15 @@ Supplementary controlled documents: docs/DESIGN_SYSTEM.md and docs/CLAUDE_PROJEC
 
 | Clause | Disposition | Basis | Destination | Evidence / gap | Unresolved dependency |
 |---|---|---|---|---|---|
-| 11.001 | PARTIAL | S | TDOC-01 §12; TDOC-13 §9 | Per-feature threat assessment not operational | Security risk register |
+| 11.001 | PARTIAL | R | TDOC-01 §12; TDOC-13 §9 | No per-feature threat assessment rule in a canonical specification | Security risk register |
 | 11.002 | PARTIAL | R | TDOC-03 §§5–9, 14 | Authentication/MFA/session requirements represented but provider-dependent details remain | D1 applied; provider verification |
 | 11.003 | PARTIAL | R | TDOC-03 §§12–15 | RLS principles only; no policy matrix | SEC-04, SEC-05 |
-| 11.004 | PARTIAL | S | TDOC-02 §14; TDOC-01 §12.3 | Privacy-default matrix missing | PRIV-10 |
-| 11.005 | PARTIAL | S | Privacy retention register | Inventory rows open | PRIV-03 and legal review |
-| 11.006 | PARTIAL | S | TDOC-03 §19.2 | No approved age/consent rule | Legal review |
-| 11.007 | PARTIAL | S | TDOC-03 §18; TDOC-10 | Retention durations open | PRIV-04–15 |
-| 11.008 | PARTIAL | S | TDOC-01 §12; TDOC-14 §8.3 | Secret manager and rotation details open | SEC-07 |
-| 11.009 | PARTIAL | S | TDOC-01 §§12, 12.5; TDOC-12 | Header values and deployed configuration open | SEC-06 |
+| 11.004 | PARTIAL | R | TDOC-02 §14; TDOC-01 §12.3 | Privacy-default matrix missing | PRIV-10 |
+| 11.005 | PARTIAL | R | Privacy retention register | Register fields exist; entries open | PRIV-03, legal review |
+| 11.006 | PARTIAL | R | TDOC-03 §19.2 | Safeguard duties present; no approved age or consent rule | Legal review |
+| 11.007 | PARTIAL | R | TDOC-03 §18; TDOC-10 | Deletion and export handling present; retention periods open | PRIV-04–15, legal |
+| 11.008 | FULL | R | TDOC-01 §12; TDOC-13 §9; TDOC-14 §8 | Encryption, secrets, separation, rotation duty and secret scanning represented | Secret scan not yet in CI; hosted verification |
+| 11.009 | PARTIAL | R | TDOC-01 §12; TDOC-12 §14 | SSRF and open-redirect rules present; header and CORS values verified at build | SEC-06 |
 | 11.010 | FULL | R | TDOC-10; TDOC-14 §§9–12 | Backup, storage-security and restore requirements are represented; restore execution evidence is a later test gate | Provider capability and restore testing |
 | 11.011 | FULL | R | TDOC-01 §13; TDOC-11 §16; TDOC-14 §11 | Monitoring, incident lifecycle, Owner incident workflow and recovery linkage are represented | Response targets and named on-call assignments remain open |
 | 11.012 | PARTIAL | R | Privacy retention register §2.1 | No verified provider entries | PRIV-14 |
@@ -101,24 +100,24 @@ Supplementary controlled documents: docs/DESIGN_SYSTEM.md and docs/CLAUDE_PROJEC
 |---|---|---|---|---|---|
 | TECH-001 | FULL | R | TDOC-01 §§2.2, 5, 6 | Modular monolith, layers and 15 modules represented | None for source coverage |
 | TECH-002 | FULL | R | TDOC-01 §4 | Stack and engineering standards represented | None for source coverage |
-| TECH-003 | PARTIAL | R | TDOC-01 §5.1 | Project structure and main route list absent | Add before implementation |
+| TECH-003 | FULL | R | TDOC-01 §5.1 | Structure, routes and state separation present | None for source coverage |
 | TECH-004 | PARTIAL | R | TDOC-01 §§5.2–5.4, 8 | Rolling 72-hour quota not found in technical documents | M2 content specification |
-| TECH-005 | FULL | R | TDOC-01 §7; TDOC-02 §3; Owner Decision Register §9 | 12-table M1 Foundation logical subset approved; migration remains gated by G2 | G2 implementation gate |
+| TECH-005 | FULL | R | TDOC-02 §§3, 17, 18 | 13 Foundation entities approved (register §§9, 14) | New G2 |
 | TECH-006 | FULL | R | TDOC-03 §§3, 13, 15 | Canonical account statuses supersede older PRD state list under OD-03 | None for source coverage |
 | TECH-007 | PARTIAL | R | TDOC-01 §8; TDOC-12 | API standards and endpoint-inventory governance are represented; concrete endpoint inventory remains open | Endpoint inventory and per-domain ownership |
-| TECH-008 | NOT_APPLICABLE | S | TDOC-04, TDOC-05, TDOC-08 | Later phase; type list superseded by OD-02 | M2 |
-| TECH-009 | NOT_APPLICABLE | S | TDOC-05 | Later phase | M2 |
-| TECH-010 | NOT_APPLICABLE | S | TDOC-06 | Later phase | M5 |
-| TECH-011 | PARTIAL | S | TDOC-01 §9; TDOC-02 §12.5 | Only queue foundation is M1; operational values are later-phase detail | TDOC-09 values |
-| TECH-012 | PARTIAL | S | TDOC-01 §7.6; TDOC-10 | M1 security contract only; storage detail remains elsewhere | TDOC-10 |
-| TECH-013 | NOT_APPLICABLE | S | TDOC-08 | Later phase | M4 |
-| TECH-014 | NOT_APPLICABLE | S | TDOC-11 | Later phase | M5 |
+| TECH-008 | NOT_APPLICABLE | R | TDOC-04, TDOC-05, TDOC-08 | Later phase under PRD 12.20 phase order | IP-003 M2 |
+| TECH-009 | NOT_APPLICABLE | R | TDOC-05 | Later phase under PRD 12.20 phase order | IP-003 M2 |
+| TECH-010 | NOT_APPLICABLE | R | TDOC-06 | Later phase under PRD 12.20 phase order | IP-003 M4 |
+| TECH-011 | PARTIAL | R | TDOC-01 §9; TDOC-02 §12.5 | Queue foundation is M1; values verified at build | TDOC-02 O-09 |
+| TECH-012 | PARTIAL | R | TDOC-01 §7.6; TDOC-10 | M1 security contract present; storage is later | TDOC-10 |
+| TECH-013 | NOT_APPLICABLE | R | TDOC-08 | Later phase under PRD 12.20 phase order | IP-003 M4 |
+| TECH-014 | NOT_APPLICABLE | R | TDOC-11 | Later phase under PRD 12.20 phase order | IP-003 M4 |
 | TECH-015 | PARTIAL | R | TDOC-01 §12 | Depends on open security requirements | SEC items |
 | TECH-016 | FULL | R | TDOC-13 §§3–9, 13–16 | Testing levels, toolchain, critical business/security coverage, CI and D4 defect exception boundary represented | Test execution and evidence are later gates |
 | TECH-017 | FULL | R | TDOC-01 §15; TDOC-13 §§10–12 | Performance, Core Web Vitals, responsive design, WCAG, SEO and internationalization requirements represented | Measurement, accessibility audit and OD-06 baseline/budgets |
 | TECH-018 | FULL | R | TDOC-14 §§3–8 | Environment separation, Git workflow, CI/CD, migrations, release controls and secret handling represented | Verify actual provider plans/settings before production |
 | TECH-019 | FULL | R | TDOC-14 §§9–12 | Monitoring, backup, restore lifecycle, RPO/RTO and restore-test requirements represented | Actual restore test and provider capability evidence |
-| TECH-020 | NOT_APPLICABLE | R | TDOC-13/14 | Release criteria are later phase | M6–M7 |
+| TECH-020 | PARTIAL | R | PRD 12.20; IP-007; TDOC-13 §20.3 | PRD 12.20 Phase 1 lists the same five areas as OD-08 and applies to M1; its Definition of Done applies to M1; release approval is later | Definition of Done evidence; release gate |
 
 ## 7. Design System
 
@@ -153,9 +152,9 @@ Supplementary controlled documents: docs/DESIGN_SYSTEM.md and docs/CLAUDE_PROJEC
 
 ### Requires Owner review or approval
 - Review and approval of TDOC-01, TDOC-02, TDOC-03, DESIGN_SYSTEM and the M1-relevant portions of TDOC-10, TDOC-12, TDOC-13 and TDOC-14.
-- O-01 is closed: all 12 TDOC-02 §3 foundation entities are approved for the M1 logical schema scope; consent-choice and policy-acknowledgement physical schema remains separate and subject to privacy/legal review.
+- O-01 is closed: 13 Foundation entities are approved for the M1 logical schema scope (register §§9, 14).
 - Assign an accountable owner for the privacy retention register (PDR-01).
-- Review this clause reconciliation and its S-basis rows.
+- Review this clause reconciliation.
 - Explicit G2 authorization after all G2 conditions are evidenced.
 
 ### Requires external, legal or operational evidence
@@ -175,12 +174,82 @@ Supplementary controlled documents: docs/DESIGN_SYSTEM.md and docs/CLAUDE_PROJEC
 ## 10. Limitations and next work
 
 1. This is requirement-ID-level reconciliation, not exhaustive paragraph-by-paragraph verification of all PRD sections.
-2. Every remaining S row remains provisional until destination text is read and source wording is checked. In this pass, PRD 11.012 and 11.014 source clauses and their destination requirements were read; both remain PARTIAL because provider/legal evidence and jurisdiction-dependent implementation details remain open.
+2. No S-basis rows remain. R means the source and destination text for that row were read, not a full audit of each specification.
 3. The FULL disposition indicates text coverage only; it does not indicate implementation readiness, provider support, test success or legal compliance.
 4. PRD 11.013 remains PARTIAL, not GAP: the required policy set is tracked in LEGAL_POLICY_READINESS_REGISTER.md, but the policy texts and qualified legal approvals are not complete. D3 determines document placement, not legal content or legal approval.
 5. G2 is NOT PASSED. No implementation authorization is granted by this document.
 
 **END — M1 SOURCE-CLAUSE RECONCILIATION — DRAFT / OWNER REVIEW REQUIRED**
+
+## 10A. Evidence state by requirement — 2026-12-27
+
+Documentation coverage is in the tables above. This table keeps the other states separate. *Implemented* and *Tested* refer to the pre-G2 code at `6d1c320`, which is reference only (register §17); they are Claude's assessment from `M1_REQUIREMENT_TEST_TRACEABILITY.md` and the test suites, not an independent review. *Externally verified* means on a hosted provider or by an independent reviewer. *Legally reviewed* is shown only where review is relevant.
+
+| Requirement | Implemented | Tested | Externally verified | Legally reviewed |
+|---|---|---|---|---|
+| AUTH-001 | Partial | Partial | No | — |
+| AUTH-002 | Partial | Partial | No | — |
+| AUTH-003 | No | No | No | — |
+| AUTH-004 | No | No | No | — |
+| AUTH-005 | No | No | No | — |
+| AUTH-006 | Yes | Partial | No | — |
+| AUTH-007 | No | No | No | — |
+| AUTH-008 | No | No | No | No |
+| AUTH-009 | No | No | No | No |
+| AUTH-010 | Partial | Partial | No | — |
+| ROLE-001 | Yes | Yes | No | — |
+| ROLE-002 | Yes | Yes | No | — |
+| ROLE-003 | Partial | Partial | No | — |
+| ROLE-004 | Partial | Partial | No | — |
+| ROLE-005 | Partial | Partial | No | — |
+| ROLE-006 | Partial | Partial | No | — |
+| ROLE-007 | No | No | No | — |
+| ROLE-008 | Partial | Partial | No | — |
+| ROLE-009 | Yes | Yes | No | — |
+| ROLE-010 | Partial | Partial | No | — |
+| ROLE-011 | Yes | Yes | No | — |
+| ROLE-012 | Yes | Yes | No | — |
+| 11.001 | No | No | No | No |
+| 11.002 | Partial | Partial | No | — |
+| 11.003 | Partial | Partial | No | — |
+| 11.004 | No | No | No | No |
+| 11.005 | No | No | No | No |
+| 11.006 | No | No | No | No |
+| 11.007 | No | No | No | No |
+| 11.008 | Partial | Partial | No | — |
+| 11.009 | Partial | Partial | No | — |
+| 11.010 | No | No | No | — |
+| 11.011 | No | No | No | No |
+| 11.012 | No | No | No | No |
+| 11.013 | No | No | No | No |
+| 11.014 | No | No | No | No |
+| 11.015 | No | No | No | No |
+| 11.016 | No | No | No | No |
+| 11.017 | Partial | Partial | No | — |
+| 11.018 | — | — | — | — |
+| TECH-001 | Partial | Partial | No | — |
+| TECH-002 | Partial | Partial | No | — |
+| TECH-003 | Partial | Partial | No | — |
+| TECH-004 | Partial | Partial | No | — |
+| TECH-005 | Partial | Partial | No | — |
+| TECH-006 | Partial | Partial | No | — |
+| TECH-007 | Partial | Partial | No | — |
+| TECH-008 | — | — | — | — |
+| TECH-009 | — | — | — | — |
+| TECH-010 | — | — | — | — |
+| TECH-011 | Partial | Partial | No | — |
+| TECH-012 | Partial | Partial | No | — |
+| TECH-013 | — | — | — | — |
+| TECH-014 | — | — | — | — |
+| TECH-015 | Partial | Partial | No | — |
+| TECH-016 | Partial | Partial | No | — |
+| TECH-017 | Partial | Partial | No | — |
+| TECH-018 | Partial | Partial | No | — |
+| TECH-019 | No | No | No | — |
+| TECH-020 | Partial | Partial | No | — |
+
+**History:** the sections from §11 onward are point-in-time records from 2026-12-22. Their statements about CI, workflows, entity counts and approvals are superseded.
+
 ## 11. WIF-M1-READINESS-02 — consolidated evidence disposition
 
 **Recorded:** 2026-12-22  

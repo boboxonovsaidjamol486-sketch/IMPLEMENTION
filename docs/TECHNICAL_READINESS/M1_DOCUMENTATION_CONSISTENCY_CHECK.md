@@ -1,7 +1,7 @@
 # M1 documentation consistency check — 2026-12-27
 
 **Run by:** Claude, which also wrote the changes. This is not an independent review.
-**Base commit:** `4c5577a` plus the documentation completion changes.
+**Base commit:** `6d1c320` plus the WIF-M1-READINESS-13 reconciliation changes.
 
 ## Scripted checks
 
@@ -20,20 +20,23 @@
 | PASS | no duplicate section numbers | - |
 | PASS | relative links resolve | - |
 | PASS | existing code has 13 tables (information: spec 13) | - |
+| PASS | no requirement ID defined twice in one document | - |
+| INFO | IDs tabled in more than one document | 13: AZ-01, AZ-02, AZ-03, AZ-04, AZ-05, AZ-06, RLS-01, RLS-02, RLS-03, RLS-04, RLS-05, RLS-06, RLS-07 |
+| PASS | every canonical TDOC has an acceptance section | - |
+| PASS | no stale 12-entity, not-run-CI or unresolved-transition wording | - |
 
-## Repository checks (local, Node v22.24.0)
+The 13 IDs tabled twice are the AZ and RLS test cases, listed in TDOC-03 A.5 and TDOC-13 §19 as the same cases.
 
-| Command | Result |
+## CI and tests
+
+| Evidence | Result |
 |---|---|
-| `npm ci`, `format:check`, `lint`, `typecheck`, `build` | Passed |
-| `npm audit --audit-level=high` | 0 vulnerabilities |
-| `npm test` | 32 passed |
-| `npm run test:integration` | 16 passed |
-| `npm run test:db` (PostgreSQL 16; CI uses 17) | 78 passed |
-| `npm run test:e2e` | NOT RUN: needs a local Supabase stack |
-| GitHub Actions on these changes | NOT RUN: not pushed |
+| GitHub Actions run 52102858289 on `6d1c320` | Success; jobs `checks` and `end-to-end` |
+| Reproduced locally (Node 22, PostgreSQL 16) | Format, lint, typecheck, build pass; unit 32, integration 16, database 78; 0 audit vulnerabilities |
+| From the run logs, reported by the Owner | E2E 6 passed; audit chain 23 records verified; PostgreSQL 17.12 |
+| GitHub Actions on the reconciliation changes | Not run until pushed |
 
-The code tested is the pre-G2 code, unchanged.
+Successful CI is not branch protection (not verified) or hosted Supabase verification (not verified).
 
 ## Limits
 

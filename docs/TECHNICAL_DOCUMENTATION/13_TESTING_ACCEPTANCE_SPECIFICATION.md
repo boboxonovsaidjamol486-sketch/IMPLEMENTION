@@ -667,7 +667,7 @@ Production release requires critical functionality complete, critical security i
 |---|---|---|---|---|---|
 | TEST13-01 | Exact unit/integration/E2E coverage thresholds by module. | Default adopted | No percentage target; every acceptance criterion, permission and denial has a test. | — | Closed |
 | TEST13-02 | Test database/project topology and reset strategy. | Default adopted | Disposable local database rebuilt from migrations; Staging holds synthetic data only. | — | Closed |
-| TEST13-03 | SAST/DAST/dependency/secret scanning tools. | Default adopted | CI runs dependency audit and secret scan; a failing High or Critical finding blocks. | — | Closed |
+| TEST13-03 | SAST/DAST/dependency/secret scanning tools. | Verify at build | CI must run a dependency audit and a secret scan; a failing High or Critical finding blocks. Today only the dependency audit and a browser-bundle secret check run. | Development agent | Repository secret scan runs in CI |
 | TEST13-04 | Exact severity definitions and defect SLA. | Default adopted | Critical: data exposure, auth bypass or loss. High: privilege or core flow broken. Both fixed before release; security ones cannot be waived. | — | Closed |
 | TEST13-05 | Performance workload profiles and load-test tooling. | Verify at build | Profiles for 500 concurrent readers and 50 writers. | Development agent | Load report before release |
 | TEST13-06 | Real-user monitoring provider and privacy settings. | Default adopted | No real-user monitoring until privacy review. | — | Closed |
@@ -707,6 +707,8 @@ Additional sources:
 
 **Execution status:** All cases below are PLANNED / NOT RUN. This section is a test plan, not evidence of a passing implementation.
 
+> **Status column note (2026-12-27):** "NOT RUN" records the state on 2026-12-22. Some of these cases are now exercised by tests of the pre-G2 code (reference only). Case-by-case mapping has not been done, so the column is not re-marked.
+
 | ID | Area | Test | Expected result | Status |
 |---|---|---|---|---|
 | AZ-01 | Authorization | Broad DENY and narrower ALLOW both match | DENY | NOT RUN |
@@ -745,7 +747,7 @@ Additional sources:
 
 The agreed required check set is: dependency install from lockfile; type check; lint; unit tests; integration tests; production build; E2E tests in the appropriate isolated environment; dependency and security checks. A mandatory failed check blocks merge.
 
-**Repository evidence status (2026-12-27):** `.github/workflows/ci.yml` runs these checks and the run for `9440e2d` succeeded. Branch protection was recorded as not enabled on 2026-12-27.
+**Repository evidence status (2026-12-27):** run 52102858289 on `6d1c320` succeeded (`checks`, `end-to-end`). Not yet in CI: repository secret scan, static security analysis, documentation integrity, accessibility and migration rollback checks. Successful CI, branch protection (not verified) and hosted Supabase (not verified) are separate matters.
 
 **END — TDOC-13 WORKING DRAFT 0.3 (BASE SPECIFICATION + M1 READINESS ADDENDUM)**
 

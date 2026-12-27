@@ -29,11 +29,11 @@ This is a logical design specification. It does not create database objects, con
 
 ### 1.1 Source consolidation
 
-This canonical document supersedes neither source draft at this stage. The following source files remain preserved and unchanged:
+This canonical document supersedes both source drafts as authority (both are marked SUPERSEDED, 2026-12-27). They are preserved for history; only their status line has changed. The following files are not to be used as requirements:
 - `03_AUTHENTICATION_AND_AUTHORIZATION_SPECIFICATION.md` (former working TDOC-03);
 - `04_ACCOUNT_LIFECYCLE_AND_AUTHENTICATION_FLOWS.md` (former working TDOC-04).
 
-The requirement-level consolidation plan is `M1_TDOC03_AUTH_ACCOUNT_LIFECYCLE_MERGE_MAP.md`. The canonical document is a new Draft; source-file retirement and global ID normalization remain package-level tasks.
+The requirement-level consolidation plan is `M1_TDOC03_AUTH_ACCOUNT_LIFECYCLE_MERGE_MAP.md`. Requirement-by-requirement proof that nothing unique in the two sources was lost is still open (`M1_TDOC_INVENTORY_RECONCILIATION.md` §66). Global ID normalization is also open.
 
 ### 1.2 Normative language
 
@@ -166,19 +166,23 @@ Roles, subscription tiers, entitlements, email verification, MFA, moderation cas
 | `ACTIVE` / `RESTRICTED` / `SUSPENDED` | `BANNED` | Authorized permanent ban | High-impact permission, additional verification, reason and appeal handling. |
 | `BANNED` | `ACTIVE` | Authorized appeal/reversal only | Elevated review, explicit authority and complete audit; never ordinary self-service. |
 | `ACTIVE` / `RESTRICTED` / `SUSPENDED` / `BANNED` | `DELETION_REQUESTED` | User request or legally required workflow | Verify ownership and identify applicable legal holds; do not erase immediately. |
-| `DELETION_REQUESTED` | Prior eligible state / `ACTIVE` | User cancels before scheduling or request fails secure confirmation | Verify identity; preserve prior state in transition history. |
+| `DELETION_REQUESTED` | The status held before the request | User cancels before scheduling, or secure confirmation fails | Verify identity; restore only the previous status (A.9, item 02). |
 | `DELETION_REQUESTED` | `DELETION_SCHEDULED` | Secure confirmation completed | Record exact confirmation timestamp and cancellation deadline. |
-| `DELETION_SCHEDULED` | Prior eligible state | User cancels within 30-day period | Strong verification; restore prior eligible state only after checking current moderation/security restrictions. |
+| `DELETION_SCHEDULED` | The status held before the request | User cancels within the 30-day period | Strong verification; restore only the previous status; active restrictions still apply (A.9, item 02). |
 | `DELETION_SCHEDULED` | `DELETED_ANONYMIZED` | Cancellation deadline passed and required deletion job succeeds | Apply data map and legal holds; verify dependent systems before completion. |
 
-**Unresolved transition cases:** the precise handling of deletion requests by banned/suspended accounts, legal holds, expired unverified accounts and restoration after overlapping restrictions remains open. These cases must be resolved with TDOC-07, TDOC-10 and qualified legal review before G2; do not infer a blanket allow/deny rule.
+**Transition cases (2026-12-27):**
+- Banned and suspended accounts may request deletion; cancellation returns them to that same status (Owner-approved, A.9 item 02).
+- Restrictions are not removed by a cancelled deletion; the most restrictive active restriction applies (default, TDOC-07 M07-05).
+- Unverified accounts are not deleted automatically until a retention period is approved (TD03-OPEN-03).
+- **External:** legal holds, retention and public-contribution treatment need qualified legal review (TD03-OPEN-10). No rule is claimed until then.
 
 ### 4.4 Account-state access policy
 
-The following is a conservative baseline, not a substitute for the unresolved per-action matrix:
+The Appendix A.2 matrix is the per-action rule (Owner-approved, A.9 item 01). Summary:
 - `PENDING_VERIFICATION`: may complete verification, request a resend within controls, sign out and use applicable privacy/support routes; no ordinary community writes, private-data access, billing privileges, staff actions or publishing.
 - `ACTIVE`: evaluated through role, permission, resource and entitlement policies.
-- `RESTRICTED`: denied only the explicitly scoped capabilities plus any separately prohibited operations; exact matrix is open.
+- `RESTRICTED`: denied the capabilities named by the active restriction; an unknown restriction scope fails closed (A.2).
 - `SUSPENDED` and `BANNED`: ordinary product actions denied; support, security and legally required handling remain separately controlled.
 - `DELETION_REQUESTED`: only confirmation, cancellation, export/support and required security/legal actions as explicitly allowed.
 - `DELETION_SCHEDULED`: ordinary access denied by default; secure cancellation and required export/support routes only.
@@ -918,7 +922,7 @@ Stage gates:
 
 Under OD-07, later-phase TDOCs must be approved before the implementation phase that depends on them. This is the Owner-approved phase-gated interpretation of CR-037; it does not waive G2 or permit coding against unapproved M1 specifications.
 
-This document remains **DRAFT — NOT APPROVED FOR IMPLEMENTATION**. No schema migration, Supabase configuration change, application code, production integration or deployment is authorized by its creation.
+The status in the header applies. No schema migration, Supabase configuration change, application code, production integration or deployment is authorized until a new G2 (register §17).
 
 ---
 
@@ -976,7 +980,7 @@ The two source drafts remain unchanged. The inventory reconciliation register mu
 
 ## Appendix A — WIF-M1-READINESS-02: proposed decision tables and M1 contracts
 
-**Status:** Proposed clarification for Owner review; not approved for implementation. This addendum makes the existing fail-closed requirements testable without resolving legal or provider-specific questions by assumption.
+**Status:** Parts of this appendix are Owner-approved through A.9 and register §§9 and 15. Where an older sentence below says "proposed", "blocked" or "recommendation", A.9 and §22 govern. It grants no implementation authority.
 
 ### A.1 Explicit override precedence — conservative proposal
 
@@ -1012,7 +1016,7 @@ Account status is evaluated before role/permission grants. The table describes t
 | DELETION_SCHEDULED | Public visitor access only; authenticated ordinary access DENIED by default | Only secure cancellation, approved export/support and required legal/security handling | DENY | DENY | Cancel strictly before the stored UTC deadline; support/security routes |
 | DELETED_ANONYMIZED | Public content remains governed by content visibility and ownership rules, not the deleted identity | DENY access through the deleted identity | DENY | DENY | Restricted lawful-retention and audit handling by authorized system operators only; no account login |
 
-**Still blocked:** exact export eligibility during deletion states; handling of banned/suspended deletion requests; legal holds; public-contribution ownership; restoration with overlapping restrictions; and expired unverified-account cleanup timing. These require TDOC-07/TDOC-10 and qualified legal/privacy review. Do not infer a universal rule.
+**Status of the earlier blocked cases:** export during deletion states is kept, subject to legal review (A.9 item 01). Deletion by banned or suspended accounts is decided (item 02). Restoration returns to the previous status with restrictions intact. Unverified-account cleanup is not automatic (§22). **External:** legal holds and public-contribution ownership.
 
 ### A.3 Phase-1 foundation RLS and operation matrix — logical design only
 
@@ -1052,6 +1056,8 @@ This matrix is a policy contract, not SQL. Table grants and RLS policies must bo
 - Any transaction-local custom context must be set only by a trusted server transaction and must not be client-settable. The exact helper-function and context implementation remains subject to TDOC-12, Supabase project verification and security review.
 
 ### A.5 M1 authorization and RLS test cases — NOT RUN
+
+> **Status column note (2026-12-27):** "NOT RUN" records the state on 2026-12-22. Some of these cases are now exercised by tests of the pre-G2 code (reference only). Case-by-case mapping has not been done, so the column is not re-marked.
 
 | ID | Test | Expected result | Status |
 |---|---|---|---|
@@ -1137,7 +1143,7 @@ These approvals resolve specification-level design defaults only. They do not pa
 
 ### A.9 Owner-approved open-item decisions — 2026-12-27
 
-The Owner approved the proposals in `M1_PREPARATION_DECISION_REGISTER.md` §15. They take precedence over the matching "open" statements in §§4–22 and A.1–A.8. The document as a whole remains a Draft and G2 is not passed.
+The Owner approved the proposals in `M1_PREPARATION_DECISION_REGISTER.md` §15. They take precedence over the matching "open" statements in §§4–22 and A.1–A.8. G2 authorization for further Development is not currently given (register §17).
 
 | TD03-OPEN | Decision | Implementation |
 |---|---|---|
@@ -1149,7 +1155,7 @@ The Owner approved the proposals in `M1_PREPARATION_DECISION_REGISTER.md` §15. 
 | 12 | The A.8 design applies. | Hosted test and independent review outstanding. |
 | 13 | Minimum password length is 15 characters. | **Not implemented:** code and local configuration still enforce 10. |
 
-Items 03, 05, 06, 07, 10, 11 and 14 stay open, to be accepted explicitly at G2 as listed in register §15.2.
+Items 03, 05, 06, 07, 10, 11 and 14 were not part of this approval. Their current rules are in §22: 03 and 06 have adopted defaults; 05, 07 and 11 are verified at build; 10 and 14 are external legal dependencies. The new G2 request asks for them to be accepted.
 
 ---
 
