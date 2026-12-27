@@ -287,3 +287,35 @@ The entity is defined in TDOC-02 §13 and implemented in `supabase/migrations/20
 This approval changes the logical Foundation inventory from 12 to 13 entities. It does not approve unrelated scope changes, pass G2, authorize production migration execution, merge to `main`, or authorize deployment. Physical-schema review, Auth-internal-table compatibility review, RLS/security review and G2 evidence remain open.
 
 **END — O-02 OWNER APPROVAL**
+
+## 15. TDOC-03 open items — proposals awaiting Owner decision (2026-12-27)
+
+**Status:** PROPOSED — NOT APPROVED. Nothing in this section changes TDOC-03, the code or the database, and it does not pass G2.
+
+### 15.1 Proposed to decide before G2
+
+| TD03-OPEN | Subject | Proposal |
+|---|---|---|
+| 01 | Actions for restricted and deletion-state accounts | Adopt the Appendix A.2 matrix. Keep own-data export for `RESTRICTED`, `DELETION_REQUESTED` and `DELETION_SCHEDULED`, as the code does now; legal review to confirm. |
+| 02 | Deletion requests from banned or suspended accounts | Allow the request; cancellation returns only to the previous state. See 15.3. |
+| 04 | MFA freshness and recovery escalation | Require a TOTP claim no older than 2 minutes for all sensitive admin actions (database governance functions already do). Owner recovery only through the operator procedure. |
+| 08 | Permission seed catalogue | Freeze the current seed for M1 after cross-checking it against TDOC-03 §25. |
+| 09 | Admin delegation | In M1 only the Owner assigns roles and permissions. DENY precedence is already approved in Appendix A.8. |
+| 12 | RLS and trusted identity context | Design is approved in Appendix A.8; hosted test and independent review remain. |
+| 13 | Password policy | Raise the minimum from 10 (provisional) to 15 characters, following NIST SP 800-63B-4 for single-factor passwords; MFA is optional for ordinary users. |
+
+### 15.2 Proposed to carry as open, explicitly accepted at G2
+
+| TD03-OPEN | Subject | Proposal |
+|---|---|---|
+| 03 | Unverified-account cleanup | No automatic deletion until the retention policy is approved. |
+| 05 | Session listing | Decide after hosted testing; promise no session list in M1. |
+| 06 | Google OAuth | Enable only after separate design and tests. |
+| 07 | Verification message expiry and limits | Verify on the staging project. |
+| 10 | Public contributions and retention | Qualified legal review. |
+| 11 | Email provider and retry policy | Select the provider before staging. |
+| 14 | Age safeguards | Qualified legal review before launch. |
+
+### 15.3 Gap found while preparing these proposals
+
+`enforce_account_transition` (migration `20261223000003_security.sql`) checks only the old and new status of one update. It therefore accepts `BANNED → DELETION_REQUESTED → ACTIVE`, and the same path from `SUSPENDED`, which TDOC-03 §4.2 forbids. Found by reading the code; not reproduced by a test. No account-deletion feature exists and clients cannot write `account_status`. A fix is a code change and is not authorized by this section.
