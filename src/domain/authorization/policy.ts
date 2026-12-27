@@ -1,5 +1,13 @@
 import type { AuthorizationContext } from "./context";
-import { GUEST_PERMISSIONS, isPermission, OWN_RESOURCE, OWNER_ONLY, SCOPED, SENSITIVE } from "./permissions";
+import {
+  GUEST_PERMISSIONS,
+  isPermission,
+  OWN_RESOURCE,
+  REAUTH_SELF,
+  OWNER_ONLY,
+  SCOPED,
+  SENSITIVE,
+} from "./permissions";
 
 export type Request = {
   /** Authenticator assurance level from Supabase. aal2 means MFA was completed. */
@@ -36,7 +44,8 @@ export function authorize(actor: AuthorizationContext | null, permission: string
     if (GUEST_PERMISSIONS.has(permission)) return { allowed: true };
     const canExport = ["RESTRICTED", "DELETION_REQUESTED", "DELETION_SCHEDULED"].includes(actor.status);
     if (!(canExport && permission === "profile.export_self")) return deny("account_status");
-    return request.isOwnResource ? { allowed: true } : deny("not_own_resource");
+    if (!request.isOwnResource) return deny("not_own_resource");
+    return request.recentAuth === true ? { allowed: true } : deny("verification_required");
   }
 
   // Owner and Admin must have completed MFA (D1) with an approved authenticator. Otherwise their staff grants
@@ -58,5 +67,6 @@ export function authorize(actor: AuthorizationContext | null, permission: string
   if (SENSITIVE.has(permission) && !(request.recentAuth === true && request.reason?.trim())) {
     return deny("verification_required");
   }
+  if (REAUTH_SELF.has(permission) && request.recentAuth !== true) return deny("verification_required");
   return { allowed: true };
 }

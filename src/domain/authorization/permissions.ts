@@ -92,6 +92,9 @@ export const SCOPED: Set_ = new Set([
   "content.read_restricted",
   "content.edit_any",
   "content.review",
+  "content.create_lab",
+  "sources.manage",
+  "topic_library.manage",
   "reports.view",
   "reports.manage",
   "moderation.hide_content",
@@ -103,6 +106,10 @@ export const SCOPED: Set_ = new Set([
 /** Needs recent re-authentication and a recorded reason (TDOC-03 §14). */
 export const SENSITIVE: Set_ = new Set([
   ...OWNER_ONLY,
+  "users.restrict",
+  "users.suspend",
+  "users.restore",
+  "moderation.restrict_user",
   "users.ban",
   "users.export",
   "users.delete",
@@ -113,5 +120,8 @@ export const SENSITIVE: Set_ = new Set([
   "refunds.manage",
   "integrations.manage",
 ]);
+
+/** Needs recent re-authentication; the user is not asked for a reason (TDOC-03 §25.1). */
+export const REAUTH_SELF: Set_ = new Set(["profile.export_self", "profile.delete_self"]);
 
 export const isPermission = (value: string): value is Permission => (PERMISSIONS as readonly string[]).includes(value);

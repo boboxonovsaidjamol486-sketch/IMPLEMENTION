@@ -84,6 +84,49 @@ describe("authorize", () => {
   });
 });
 
+describe("verification and scope from the §25.1 crosswalk", () => {
+  const holding = (role: Role, permission: string, extra: Partial<AuthorizationContext> = {}) =>
+    actor([role], [[role, permission]], extra);
+
+  it.each(["users.restrict", "users.suspend", "users.restore", "moderation.restrict_user"])(
+    "treats %s as sensitive",
+    (permission) => {
+      const owner = holding("OWNER", permission);
+      expect(why(authorize(owner, permission, { aal: "aal2" }))).toBe("verification_required");
+      expect(why(authorize(owner, permission, { aal: "aal2", recentAuth: true }))).toBe("verification_required");
+      expect(why(authorize(owner, permission, verified))).toBe("allowed");
+    },
+  );
+
+  it.each(["profile.export_self", "profile.delete_self"])(
+    "requires re-authentication but no reason for %s",
+    (permission) => {
+      const a = holding("REGISTERED_USER", permission);
+      expect(why(authorize(a, permission, { isOwnResource: true }))).toBe("verification_required");
+      expect(why(authorize(a, permission, { isOwnResource: true, recentAuth: true }))).toBe("allowed");
+    },
+  );
+
+  it.each(["RESTRICTED", "DELETION_REQUESTED", "DELETION_SCHEDULED"] as const)(
+    "requires re-authentication for own-data export while %s",
+    (status) => {
+      const a = holding("REGISTERED_USER", "profile.export_self", { status });
+      expect(why(authorize(a, "profile.export_self", { isOwnResource: true }))).toBe("verification_required");
+      expect(why(authorize(a, "profile.export_self", { isOwnResource: true, recentAuth: true }))).toBe("allowed");
+    },
+  );
+
+  it.each(["content.create_lab", "sources.manage", "topic_library.manage"])(
+    "limits %s to the assigned editorial scope",
+    (permission) => {
+      const editor = holding("CONTENT_EDITOR", permission);
+      expect(why(authorize(editor, permission))).toBe("out_of_scope");
+      expect(why(authorize(editor, permission, { inScope: true }))).toBe("allowed");
+      expect(why(authorize(holding("OWNER", permission), permission, { aal: "aal2" }))).toBe("allowed");
+    },
+  );
+});
+
 describe("untrusted authenticator", () => {
   it("removes privileged grants even at aal2", () => {
     const owner = actor(["OWNER"], [["OWNER", "roles.view"]], { trustedMfa: false });

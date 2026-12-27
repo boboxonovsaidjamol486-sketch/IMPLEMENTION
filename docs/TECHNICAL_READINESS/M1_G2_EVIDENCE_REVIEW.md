@@ -57,6 +57,8 @@ Differences found. None is reachable today, because the features behind these pe
 4. Row-level security lets pending, restricted, suspended, banned and deletion-state accounts read their own profile row. A.2 limits this data; whether the own profile row is allowed should be stated.
 5. The cancel-deletion, support and appeal routes that A.2 allows are not built.
 
+Update, 2026-12-27: the Owner approved fixing differences 1–3, and they are now enforced in `authorize()` with unit tests. The features that would supply re-authentication and scope do not exist yet, so callers have still to be written. Differences 4 and 5 are open. Section 2 counts and the reviewed commit above predate this change.
+
 Not checked: operations in the other feature TDOCs against §25 (required by §25.4), and A.2 against a hosted project.
 
 ## 3. Security gaps
