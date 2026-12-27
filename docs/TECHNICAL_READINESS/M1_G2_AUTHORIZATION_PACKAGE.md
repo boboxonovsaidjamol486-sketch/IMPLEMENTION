@@ -1,0 +1,51 @@
+# M1 G2 authorization package (short route)
+
+**Date:** 2026-12-27
+**Status:** NOT SIGNED. G2 has not passed. This document has no effect until the Owner authorizes it in writing.
+**Prepared by:** Claude, which also wrote the code. This is not an independent review.
+**Evidence:** `M1_G2_EVIDENCE_REVIEW.md` and `M1_REQUIREMENT_TEST_TRACEABILITY.md`. Code reviewed: `10c187b`.
+
+## 1. What the Owner approves
+
+For **M1 Foundation scope only** (OD-08). Later-phase content in these files is not approved.
+
+- `01_TECHNICAL_ARCHITECTURE_SPECIFICATION.md`
+- `02_DATABASE_SCHEMA_SPECIFICATION.md` (13 entities)
+- `03_AUTHENTICATION_AUTHORIZATION_SPECIFICATION.md`
+- `11_SECURITY_ARCHITECTURE_THREAT_MODEL_AND_SECURITY_CONTROLS_SPECIFICATION.md`
+- `13_TESTING_ACCEPTANCE_SPECIFICATION.md`, including the CI check set in §19.2
+- `14_DEPLOYMENT_BACKUP_RECOVERY_SPECIFICATION.md` (no deployment is authorized)
+- `DESIGN_SYSTEM.md`, including the candidate palette in §3.3, which the code already uses
+
+`03_AUTHENTICATION_AND_AUTHORIZATION_SPECIFICATION.md` and `04_ACCOUNT_LIFECYCLE_AND_AUTHENTICATION_FLOWS.md` are marked superseded by TDOC-03. References to "TDOC-04" for account lifecycle mean TDOC-03.
+
+## 2. What the Owner accepts as still open
+
+These are exceptions. IP-007 asks for external dependencies to be validated; TDOC-03 §23 also allows them to be explicitly accepted.
+
+| Open item | Risk | Must be closed |
+|---|---|---|
+| Hosted Supabase is untested | Auth and MFA may behave differently; work may have to be redone | First Development task, before further auth work |
+| No independent security review | Flaws the author cannot see | Before G3 |
+| Recovery codes off in M1 | A lost authenticator needs the manual recovery procedure | Revisit when Supabase supports them |
+| TD03-OPEN 03, 05, 06, 07, 10, 11, 14 | See decision register §15.2 | Before the feature that needs each one; 10 and 14 before launch |
+| Evidence review differences 4 and 5 | Restricted accounts read their own profile row; cancel, support and appeal routes missing | Before G3. The own-row read is proposed as allowed |
+| Gaps in evidence review §3 | Listed there | Disposition before G3 |
+| Pre-G2 items in TDOC-02: ERD, migration ordering record, audit retention, FK action sign-off | Design record incomplete | Before G3 |
+| Feature TDOCs not reconciled with TDOC-03 §25 | A later feature may need a new permission | Before that feature |
+| 15-character password minimum not implemented | Code enforces 10 | With the password work, first Development phase |
+| M1 code written before G2 on Owner instruction | Departs from IP-002 rule 4 and OD-07 | Recorded and accepted by this authorization |
+
+## 3. One action outside this document
+
+TDOC-14 expects branch protection that requires the `checks` and `end-to-end` jobs. Neither `main` nor the working branch was protected on 2026-12-27. The Owner can enable it in the GitHub repository settings, or state that it is accepted as open until the first merge to `main`.
+
+## 4. What G2 does not authorize
+
+Merging to `main`, production deployment, production migrations, or work beyond M1 Foundation.
+
+## 5. Authorization statement
+
+The Owner authorizes by sending this sentence, with any changes:
+
+> I approve sections 1 and 2 of M1_G2_AUTHORIZATION_PACKAGE.md and authorize G2 for M1 Foundation.
