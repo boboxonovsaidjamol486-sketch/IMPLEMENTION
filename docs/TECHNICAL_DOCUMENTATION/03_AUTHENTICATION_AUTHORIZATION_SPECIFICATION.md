@@ -264,7 +264,7 @@ Provider-specific edge cases, duplicate-account handling and unlink behavior rem
 ### 7.1 Authenticated password change
 
 1. Require a valid session and recent re-authentication.
-2. Require MFA for Owner and every Admin accounts.
+2. Require MFA for Owner and every Admin account.
 3. Validate the new password against the approved password policy.
 4. Update credentials through Supabase Auth.
 5. Revoke other sessions where supported and required by the security policy; high-risk changes must invoke the approved sign-out-all behavior.
@@ -313,6 +313,8 @@ MFA enrollment state is separate from `account_status`, role membership and subs
 - Recovery escalation, factor rotation and any grace period require threat-model-backed policy; no grace period is invented here.
 
 The exact MFA/re-authentication freshness window must be action-risk-based and remains OPEN.
+
+> Update (2026-12-27): see A.9 item 04. Sensitive admin actions require a TOTP claim no older than 2 minutes.
 
 ---
 
@@ -373,6 +375,8 @@ Identity-to-role assignments must be performed by the Owner through a secured ad
 ## 11. Granular permission catalog
 
 Permission codes are stable identifiers. Every protected backend operation must map to one or more explicit permission codes. Permissions are not inferred from frontend routes or UI visibility.
+
+> The permission names listed as examples in PRD Section 12 (TECH-006), such as `users.manage`, `moderation.manage`, `platform.settings.manage` and `security.audit.view`, are not catalogue codes unless they appear below. They must not be seeded or treated as grants.
 
 ### 11.1 User and profile permissions
 
@@ -537,6 +541,8 @@ For every protected request, the server must:
 10. Execute multi-record state changes transactionally or through a safe idempotent workflow.
 11. Write append-only audit events for privileged or sensitive operations.
 
+Clarification (2026-12-27): the §13.3 Owner-protection invariants take precedence over step 6. An ordinary explicit DENY cannot lock the Owner out.
+
 A missing permission, unknown permission code, unresolved conflict, stale authorization context or failed policy dependency must fail closed.
 
 ### 13.2 Multiple roles
@@ -593,6 +599,8 @@ The following require additional verification and an audit reason:
 The verification method may include recent password confirmation, an MFA challenge or both, according to action risk. The freshness window and exact method must be defined by the authentication threat model and implementation specification. Do not invent a universal timeout.
 
 ---
+
+> Update (2026-12-27): see A.9 item 04. Sensitive admin actions require a TOTP claim no older than 2 minutes.
 
 ## 15. Server-side enforcement and PostgreSQL RLS
 
@@ -1121,6 +1129,8 @@ Under the Owner's standing instruction to auto-approve routine and conservative 
 This precedence is intentionally deny-first. No role grant or scoped ALLOW bypasses account restrictions, resource ownership/visibility, mandatory MFA, protected Owner invariants or separation-of-duty controls. This resolves the M1 design ambiguity; it does not create or grant any real permission.
 
 **B. Account-state baseline**
+
+> Note (2026-12-27): "TDOC-04" below means TDOC-03, which superseded it for account lifecycle.
 
 Use the canonical eight statuses and transitions in TDOC-04. Apply the conservative default access postures already defined there. In particular:
 - `SUSPENDED` and `BANNED` deny ordinary product actions; only separately authorized support, security, appeal and legally required handling may remain available.

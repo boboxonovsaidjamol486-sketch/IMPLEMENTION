@@ -1,0 +1,27 @@
+# M1 reconciliation remediation plan
+
+**Task:** WIF-M1-SEMANTIC-RECONCILIATION-01\
+**Date:** 2026-12-27\
+**Base commit:** `6265d1a44ecde3f7d6384cbdc98e60a0103a97a6`\
+**Author:** Claude, which also wrote earlier code and documents. Not an independent review. G2 is **NOT PASSED**.
+
+## Done in this task
+
+| ID | Correction | File |
+|---|---|---|
+| COR-01 | Grammar: "every Admin accounts" | TDOC-03 §7.1 |
+| COR-02 | State that Owner invariants take precedence over an ordinary DENY, as §13.3 already requires | TDOC-03 §13.1 |
+| COR-03 | Point §8.2 and §14 to the A.9 freshness decision | TDOC-03 |
+| COR-04 | Note that "TDOC-04" in A.8 means TDOC-03 | TDOC-03 A.8 |
+| COR-05 | Note that PRD 12 permission names are examples, not catalogue codes | TDOC-03 §11 |
+| COR-06 | Record that canonical TDOC-10 does not itself cover the general privacy requirements | TDOC-10 |
+
+## Remaining, in order
+
+| # | Action | Needs |
+|---|---|---|
+| 1 | Resolve CON-01. Recommended: an unresolvable scope on any applicable override denies the request (A.1); amend A.8 row 6 | Owner decision: it changes an approved security rule |
+| 2 | Assign a canonical owner for GAP-01. Recommended: a privacy section in canonical TDOC-10, merged from the preserved draft, with legal items left open | Owner decision; no M1 scope expansion |
+| 3 | Decide where the GAP-02 material lives | Owner decision |
+| 4 | Reconcile PRD 01 and 04–10, CR-037 and the source drafts, and read the remaining canonical TDOCs | Documentation task |
+| 5 | IMP-02 to IMP-05 | Separate implementation task; not authorised here |

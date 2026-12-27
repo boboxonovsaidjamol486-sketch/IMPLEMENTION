@@ -9,6 +9,8 @@
 
 ---
 
+> **Coverage note (2026-12-27):** this document does not cover the general data-processing registry, retention schedule or account import of PRD 11.005 and 11.007. The privacy register holds parts of this but is not one of the 14 TDOCs or 2 supplementary documents; see `../TECHNICAL_READINESS/M1_SEMANTIC_GAP_REGISTER.md` GAP-01.
+
 ## 1. Purpose and canonical scope
 
 This specification defines the secure storage and media architecture for WHAT IF LAB. It covers object storage, media assets, storage metadata, access control, file validation, media processing, private artifacts, cache/CDN behavior, storage lifecycle, deletion propagation and storage-specific security verification.
