@@ -321,3 +321,15 @@ This approval changes the logical Foundation inventory from 12 to 13 entities. I
 `enforce_account_transition` (migration `20261223000003_security.sql`) checks only the old and new status of one update. It therefore accepts `BANNED → DELETION_REQUESTED → ACTIVE`, and the same path from `SUSPENDED`, which TDOC-03 §4.2 forbids. Found by reading the code; not reproduced by a test. No account-deletion feature exists and clients cannot write `account_status`.
 
 Fix, permitted by the Owner on 2026-12-27: migration `20261227000001_deletion_return_state.sql`. The gap was then reproduced by tests in `tests/db/schema.test.ts` before the migration was applied.
+
+## 16. G2 authorization for M1 Foundation — 2026-12-27
+
+**Status:** OWNER-AUTHORIZED
+
+The Owner's words, in reply to the question whether to grant G2 for M1 Foundation: "Albatta G2 ga ruxsat beraman" (certainly, I authorize G2). The question stated that this approves the seven documents for M1 scope, accepts the open items and their risks, including no hosted Supabase test and no independent security review, accepts the M1 code written before G2, and starts M1 Foundation development.
+
+Terms: `M1_G2_AUTHORIZATION_PACKAGE.md`. Code reviewed: `10c187b`.
+
+- The hosted Supabase test is the first development task, before further authentication work.
+- Branch protection is not enabled. The Owner has not yet said whether to enable it or accept it as open.
+- Not authorized: merge to `main`, production deployment, production migrations, work outside M1 Foundation.

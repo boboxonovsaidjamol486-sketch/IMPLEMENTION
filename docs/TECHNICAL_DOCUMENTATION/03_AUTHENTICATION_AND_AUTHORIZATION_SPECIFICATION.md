@@ -3,7 +3,7 @@
 **Project:** WHAT IF LAB  
 **Document ID:** TDOC-03  
 **Version:** Working Draft 0.1  
-**Status:** DRAFT — NOT APPROVED FOR IMPLEMENTATION  
+**Status:** SUPERSEDED by `03_AUTHENTICATION_AUTHORIZATION_SPECIFICATION.md` — 2026-12-27. Kept for history.  
 **Workstream:** AR-02 — Permission Catalog  
 **Branch:** `docs/ar-01-schema-union`  
 **Authority:** CR-037; approved PRD Sections 02, 03 and 11; Owner Decisions OD-01–OD-08

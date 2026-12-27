@@ -3,7 +3,7 @@
 **Project:** WHAT IF LAB  
 **Document ID:** TDOC-03  
 **Version:** Working Draft 0.4  
-**Status:** DRAFT — NOT APPROVED FOR IMPLEMENTATION  
+**Status:** APPROVED FOR M1 FOUNDATION SCOPE ONLY — Owner G2 authorization, 2026-12-27 (decision register §16). Later-phase content remains draft. Where the text below still says Draft or "not approved", this line governs for M1.  
 **Workstream:** Authentication, Authorization & Account Lifecycle  
 **Branch:** `docs/ar-01-schema-union`  
 **Authority:** CR-037; approved PRD Sections 02, 03 and 11; OD-01–OD-08  

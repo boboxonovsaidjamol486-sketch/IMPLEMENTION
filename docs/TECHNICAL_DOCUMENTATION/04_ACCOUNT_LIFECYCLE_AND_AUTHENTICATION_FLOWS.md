@@ -3,7 +3,7 @@
 **Project:** WHAT IF LAB  
 **Document ID:** TDOC-04  
 **Version:** Working Draft 0.1  
-**Status:** DRAFT — NOT APPROVED FOR IMPLEMENTATION  
+**Status:** SUPERSEDED by `03_AUTHENTICATION_AUTHORIZATION_SPECIFICATION.md` — 2026-12-27. Kept for history.  
 **Workstream:** AR-03 — Account Lifecycle & Authentication Flows  
 **Branch:** `docs/ar-01-schema-union`  
 **Authority:** CR-037; PRD Section 02; PRD Section 11; TDOC-02; TDOC-03; Owner Decisions OD-01–OD-08

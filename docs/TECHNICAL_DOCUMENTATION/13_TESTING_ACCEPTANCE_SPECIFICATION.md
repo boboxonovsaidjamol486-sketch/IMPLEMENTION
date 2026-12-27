@@ -3,7 +3,7 @@
 **Project:** WHAT IF LAB  
 **Document ID:** TDOC-13  
 **Version:** Working Draft 0.3  
-**Status:** DRAFT — NOT APPROVED FOR IMPLEMENTATION  
+**Status:** APPROVED FOR M1 FOUNDATION SCOPE ONLY — Owner G2 authorization, 2026-12-27 (decision register §16). Later-phase content remains draft. Where the text below still says Draft or "not approved", this line governs for M1.  
 **Canonical subject:** Quality strategy, verification levels, test architecture, security/performance/accessibility testing, acceptance evidence and release quality gates  
 **Authority:** CR-037; PRD Section 12 TECH-016/017/020; PRD Section 11 SECURITY-001–018; TDOC-01 through TDOC-12/14; OD-06/OD-07/OD-08.
 

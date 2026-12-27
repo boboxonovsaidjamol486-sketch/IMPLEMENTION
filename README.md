@@ -94,11 +94,11 @@ The M1 Owner Decision Register records OD-01–OD-08, D1–D5, O-01 and the stan
 
 The current feature-to-permission crosswalk is in [TDOC-03 §25](TECHNICAL_DOCUMENTATION/03_AUTHENTICATION_AUTHORIZATION_SPECIFICATION.md). Missing permission identifiers are explicitly marked; unknown or unmapped operations fail closed.
 
-**Current gate:** G2 NOT PASSED; M1 implementation NOT AUTHORIZED. The presence of canonical documents and approved specification-level decisions does not mean runtime controls, CI, provider configuration, tests or legal/privacy reviews have been completed.
+**Current gate:** G2 AUTHORIZED by the Owner on 2026-12-27 for M1 Foundation only, with recorded exceptions ([authorization package](docs/TECHNICAL_READINESS/M1_G2_AUTHORIZATION_PACKAGE.md)). G3 NOT PASSED. The presence of canonical documents and approved specification-level decisions does not mean runtime controls, CI, provider configuration, tests or legal/privacy reviews have been completed.
 
 ## Application (M1 Foundation)
 
-Implementation started on this branch on the Owner's instruction of 2026-12-23 (see the M1 Owner Decision Register §10). This supersedes the "implementation NOT AUTHORIZED" statement above for M1 Foundation work only. It does not mean G2 evidence is complete, and earlier text is kept as history.
+Implementation started on this branch on the Owner's instruction of 2026-12-23 (see the M1 Owner Decision Register §10). That code predates G2, which the Owner authorized on 2026-12-27.
 
     nvm use && npm ci
     npx supabase start          # needs Docker

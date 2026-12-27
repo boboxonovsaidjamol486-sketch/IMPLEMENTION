@@ -1,7 +1,7 @@
 # M1 G2 authorization package (short route)
 
 **Date:** 2026-12-27
-**Status:** NOT SIGNED. G2 has not passed. This document has no effect until the Owner authorizes it in writing.
+**Status:** AUTHORIZED by the Owner on 2026-12-27. Recorded in decision register §16.
 **Prepared by:** Claude, which also wrote the code. This is not an independent review.
 **Evidence:** `M1_G2_EVIDENCE_REVIEW.md` and `M1_REQUIREMENT_TEST_TRACEABILITY.md`. Code reviewed: `10c187b`.
 

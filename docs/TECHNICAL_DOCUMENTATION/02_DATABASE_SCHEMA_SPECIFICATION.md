@@ -3,7 +3,7 @@
 **Project:** WHAT IF LAB  
 **Document ID:** TDOC-02  
 **Version:** 0.4 — Working Draft  
-**Status:** DRAFT — NOT APPROVED  
+**Status:** APPROVED FOR M1 FOUNDATION SCOPE ONLY — Owner G2 authorization, 2026-12-27 (decision register §16). Later-phase content remains draft. Where the text below still says Draft or "not approved", this line governs for M1.  
 **Work item:** AR-01 — Schema Union  
 **Target branch:** `docs/ar-01-schema-union`  
 **Baseline:** `main` @ `1d077ad67cc2c45bfa30992b4e45218e8767e665`  

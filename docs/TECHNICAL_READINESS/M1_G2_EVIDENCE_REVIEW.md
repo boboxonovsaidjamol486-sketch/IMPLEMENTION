@@ -3,7 +3,8 @@
 **Date:** 2026-12-27 (first version 2026-12-26)
 **Reviewed code:** `75ffee2` (`docs/ar-01-schema-union`)
 **CI:** https://github.com/boboxonovsaidjamol486-sketch/IMPLEMENTION/actions/runs/52088144366 (successful)
-**Conclusion:** there is not yet enough basis to grant G2. **G2 has not passed.**
+**Outcome, 2026-12-27:** the Owner authorized G2 with the exceptions in `M1_G2_AUTHORIZATION_PACKAGE.md`. The text below is the review as it stood before that decision.
+**Conclusion at review time:** there is not yet enough basis to grant G2. **G2 has not passed.**
 
 This review was done by Claude, which also wrote the code. It does not replace an independent security review.
 

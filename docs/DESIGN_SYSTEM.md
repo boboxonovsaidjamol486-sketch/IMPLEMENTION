@@ -2,7 +2,7 @@
 
 **Document type:** Supplementary design specification  
 **Version:** Working Draft 0.2  
-**Status:** DRAFT — NOT APPROVED FOR IMPLEMENTATION  
+**Status:** APPROVED FOR M1 FOUNDATION SCOPE ONLY — Owner G2 authorization, 2026-12-27 (decision register §16). Later-phase content remains draft. Where the text below still says Draft or "not approved", this line governs for M1.  
 **Scope:** Brand direction, visual tokens, typography, layout, component behavior, accessibility and responsive design  
 **Authority:** OD-04/OD-05; PRD Sections 10 and 12; CR-037; canonical TDOC-01/11/13.
 
