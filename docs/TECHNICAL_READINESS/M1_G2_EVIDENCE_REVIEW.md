@@ -1,5 +1,29 @@
 # M1 Foundation: G2 technical evidence review
 
+## Current evidence update — 2026-12-27 (WIF-M1-READINESS-14)
+
+This update replaces the commit and CI references in §0 below, which stays as written. G2 remains **NOT PASSED**.
+
+| Item | State | Basis |
+|---|---|---|
+| Commit | `7632ff7aed6082e03c028cd998a2f3e21ff5430f` | Checked in a Git bundle of `docs/ar-01-schema-union`; the remote was not reachable |
+| [run 52104537026](https://github.com/boboxonovsaidjamol486-sketch/IMPLEMENTION/actions/runs/52104537026): `checks` | SUCCESS | Reported by the Owner; not verified by Claude |
+| [run 52104537026](https://github.com/boboxonovsaidjamol486-sketch/IMPLEMENTION/actions/runs/52104537026): `end-to-end` | SUCCESS | Reported by the Owner; not verified by Claude |
+| Test counts, audit chain length, PostgreSQL version | **Not verified** | Logs not retrieved; tests not run locally (no network). Counts from earlier runs are not carried over |
+| Code change since `6d1c320` | None outside `docs/` | `git diff 6d1c320 7632ff7` |
+
+Each of these stays open:
+
+| Item | State |
+|---|---|
+| Hosted Supabase verification | Not done |
+| Independent security review | Not done |
+| GitHub branch protection | Not verified |
+| External legal and privacy review | Outstanding |
+| Semantic source-to-canonical reconciliation | Remaining |
+| Package-wide consistency audit | Remaining |
+| Explicit Owner G2 authorization | Not given |
+
 ## 0. Current evidence review — 2026-12-27 (WIF-M1-READINESS-13)
 
 **Result: G2 is NOT PASSED and not currently authorized.** Written by Claude, which also wrote the code; not an independent review. Sections after this one are history.

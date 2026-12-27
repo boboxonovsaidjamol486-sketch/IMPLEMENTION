@@ -716,6 +716,8 @@ No provider/account capability, environment, CI run, backup, restore, security t
 
 > **Historical.** Superseded on 2026-12-27: a CI workflow exists and run 52102858289 on `6d1c320` succeeded. Branch protection is not verified either way (rulesets returned an empty list, reported by the Owner; the protection endpoint was inaccessible). Hosted Supabase remains unverified. §§18.2 and 18.4 are likewise as of 2026-12-22.
 
+**Current evidence, 2026-12-27 (WIF-M1-READINESS-14):** commit `7632ff7aed6082e03c028cd998a2f3e21ff5430f`, [run 52104537026](https://github.com/boboxonovsaidjamol486-sketch/IMPLEMENTION/actions/runs/52104537026): `checks` SUCCESS, `end-to-end` SUCCESS, as reported by the Owner. Logs not retrieved; test counts for this run are not verified. Earlier run and commit references are history. G2 remains **NOT PASSED**.
+
 The repository was queried at working branch `docs/ar-01-schema-union`, HEAD `26266b1049c6ebcff9ad344e6522250452714292`.
 
 - The recursive repository tree contained 68 entries and no `.github/` directory.

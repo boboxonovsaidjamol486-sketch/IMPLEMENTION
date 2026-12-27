@@ -2,6 +2,8 @@
 
 Source: TDOC-03 §21. Tests are those at `6d1c320`, passing in CI run 52102858289. This record does not pass G2.
 
+**Current evidence, 2026-12-27 (WIF-M1-READINESS-14):** commit `7632ff7aed6082e03c028cd998a2f3e21ff5430f`, [run 52104537026](https://github.com/boboxonovsaidjamol486-sketch/IMPLEMENTION/actions/runs/52104537026): `checks` SUCCESS, `end-to-end` SUCCESS, as reported by the Owner. Logs not retrieved; test counts for this run are not verified. Earlier run and commit references are history. G2 remains **NOT PASSED**. Test files are unchanged since `6d1c320`.
+
 **53 requirements:** 21 proven, 18 partial, 14 missing. Assessed against the pre-G2 code; not an independent review. "Proven" means a test passes on that code, not hosted verification.
 
 ## 21.1 Identity and authentication
