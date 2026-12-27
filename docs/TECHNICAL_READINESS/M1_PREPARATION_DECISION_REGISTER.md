@@ -290,7 +290,7 @@ This approval changes the logical Foundation inventory from 12 to 13 entities. I
 
 ## 15. TDOC-03 open items — proposals awaiting Owner decision (2026-12-27)
 
-**Status:** PROPOSED — NOT APPROVED. Nothing in this section changes TDOC-03, the code or the database, and it does not pass G2.
+**Status:** OWNER-APPROVED (2026-12-27). The Owner answered "ha daqvom et" (yes, continue) to two questions: approve these proposals, and permit a fix for 15.3. Recorded in TDOC-03 A.9. This does not pass G2 and does not authorize other code changes; in particular the 15-character password minimum (13) is not yet implemented.
 
 ### 15.1 Proposed to decide before G2
 
@@ -318,4 +318,6 @@ This approval changes the logical Foundation inventory from 12 to 13 entities. I
 
 ### 15.3 Gap found while preparing these proposals
 
-`enforce_account_transition` (migration `20261223000003_security.sql`) checks only the old and new status of one update. It therefore accepts `BANNED → DELETION_REQUESTED → ACTIVE`, and the same path from `SUSPENDED`, which TDOC-03 §4.2 forbids. Found by reading the code; not reproduced by a test. No account-deletion feature exists and clients cannot write `account_status`. A fix is a code change and is not authorized by this section.
+`enforce_account_transition` (migration `20261223000003_security.sql`) checks only the old and new status of one update. It therefore accepts `BANNED → DELETION_REQUESTED → ACTIVE`, and the same path from `SUSPENDED`, which TDOC-03 §4.2 forbids. Found by reading the code; not reproduced by a test. No account-deletion feature exists and clients cannot write `account_status`.
+
+Fix, permitted by the Owner on 2026-12-27: migration `20261227000001_deletion_return_state.sql`. The gap was then reproduced by tests in `tests/db/schema.test.ts` before the migration was applied.

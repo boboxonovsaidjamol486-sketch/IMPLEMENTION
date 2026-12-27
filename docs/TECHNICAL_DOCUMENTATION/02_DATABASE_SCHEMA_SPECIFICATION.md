@@ -380,6 +380,7 @@ This section advances the Phase-1 foundation entities from a table inventory to 
 | `account_status` | enum | OD-03 values only; default for newly created accounts must follow verification flow. |
 | `created_at` | `timestamptz` | UTC instant; set by database. |
 | `updated_at` | `timestamptz` | UTC instant; maintained consistently. |
+| `status_before_deletion` | enum null | Status held when deletion was requested; set only by the database. Cancellation returns to exactly this status (TDOC-03 A.9). |
 | `deletion_requested_at` | `timestamptz null` | Set when deletion is requested. |
 | `deletion_scheduled_at` | `timestamptz null` | Set when the 30-day cancellation period has been calculated. |
 | `anonymized_at` | `timestamptz null` | Set when anonymization is completed, not merely requested. |

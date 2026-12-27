@@ -1133,6 +1133,24 @@ These approvals resolve specification-level design defaults only. They do not pa
 
 ---
 
+### A.9 Owner-approved open-item decisions — 2026-12-27
+
+The Owner approved the proposals in `M1_PREPARATION_DECISION_REGISTER.md` §15. They take precedence over the matching "open" statements in §§4–22 and A.1–A.8. The document as a whole remains a Draft and G2 is not passed.
+
+| TD03-OPEN | Decision | Implementation |
+|---|---|---|
+| 01 | The A.2 matrix applies. Own-data export stays available in `RESTRICTED`, `DELETION_REQUESTED` and `DELETION_SCHEDULED`, subject to legal review. | Export rule exists in code; full matrix not verified. |
+| 02 | Banned and suspended accounts may request deletion. Cancellation returns only to the status held before the request. | Database rule: migration `20261227000001`. |
+| 04 | Sensitive admin actions require a TOTP claim no older than 2 minutes. Owner recovery is operator-only. | Database governance functions only; other sensitive actions do not exist yet. |
+| 08 | The permission seed is frozen for M1 after a cross-check against §25. | Cross-check not done. |
+| 09 | In M1 only the Owner assigns roles and permissions. | Not separately verified for this decision. |
+| 12 | The A.8 design applies. | Hosted test and independent review outstanding. |
+| 13 | Minimum password length is 15 characters. | **Not implemented:** code and local configuration still enforce 10. |
+
+Items 03, 05, 06, 07, 10, 11 and 14 stay open, to be accepted explicitly at G2 as listed in register §15.2.
+
+---
+
 ## 25. WIF-M1-READINESS-04 — canonical feature-to-permission crosswalk
 
 **Status:** Owner-approved M1 documentation baseline under the standing automatic-approval instruction. This is a logical authorization crosswalk, not a database seed, migration or grant assignment.  

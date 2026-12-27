@@ -196,6 +196,49 @@ describe("grants and lifecycle", () => {
       "check constraint",
     );
   });
+  const move = (user: string, status: string) =>
+    audited(
+      user,
+      (tx) => tx`update profiles set account_status = ${status},
+        deletion_requested_at = coalesce(deletion_requested_at, now()),
+        deletion_scheduled_at = case when ${status} = 'DELETION_SCHEDULED' then now() else deletion_scheduled_at end
+        where id = ${user}`,
+    );
+  const stored = async (user: string) =>
+    (await sql`select account_status, status_before_deletion from profiles where id = ${user}`)[0]!;
+
+  it.each(["BANNED", "SUSPENDED", "RESTRICTED"])("cannot shed %s through a deletion request", async (held) => {
+    for (const scheduled of [false, true]) {
+      const user = await newUser();
+      await move(user, held);
+      await move(user, "DELETION_REQUESTED");
+      if (scheduled) await move(user, "DELETION_SCHEDULED");
+      await expect(move(user, "ACTIVE")).rejects.toThrow("previous account status");
+      await move(user, held);
+      expect(await stored(user)).toMatchObject({ account_status: held, status_before_deletion: null });
+    }
+  });
+  it("returns an active account to active after a cancelled deletion", async () => {
+    const user = await newUser();
+    await move(user, "DELETION_REQUESTED");
+    await expect(move(user, "BANNED")).rejects.toThrow("previous account status");
+    await move(user, "ACTIVE");
+    expect((await stored(user)).account_status).toBe("ACTIVE");
+  });
+  it("ignores a supplied value for the remembered status", async () => {
+    const user = await newUser();
+    await move(user, "BANNED");
+    await move(user, "DELETION_REQUESTED");
+    await sql`update profiles set status_before_deletion = 'ACTIVE' where id = ${user}`;
+    expect((await stored(user)).status_before_deletion).toBe("BANNED");
+  });
+  it("fails closed when a deletion-state account has no remembered status", async () => {
+    const id = await insertAuthUser(sql, {});
+    await sql`delete from profiles where id = ${id}`;
+    await sql`insert into profiles (id, display_name, account_status, deletion_requested_at, status_before_deletion)
+      values (${id}, 'x', 'DELETION_REQUESTED', now(), 'ACTIVE')`;
+    await expect(move(id, "ACTIVE")).rejects.toThrow("previous account status");
+  });
   it("keeps job idempotency keys unique", async () => {
     const add = () => sql`insert into background_jobs (job_type, payload, idempotency_key, max_attempts)
       values ('t', ${sql.json({})}, 'k', 1)`;
