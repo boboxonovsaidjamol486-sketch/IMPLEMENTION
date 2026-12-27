@@ -3,7 +3,7 @@
 **Project:** WHAT IF LAB  
 **Document ID:** TDOC-12  
 **Version:** Working Draft 0.1  
-**Status:** DRAFT — NOT APPROVED FOR IMPLEMENTATION  
+**Status:** DOCUMENTATION BASELINE — open items dispositioned (register §18); not yet approved by the Owner; no implementation authority.  
 **Canonical subject:** REST API conventions, endpoint inventory governance, request/response contracts, validation, authorization integration, external provider interfaces and API reliability  
 **Authority:** CR-037; PRD Section 12 TECH-004/006/007/010/011/015/018; PRD Sections 09/11; CR-015/019/030/035; TDOC-01/02/03/04/05/06/07/08/09/10/11.
 
@@ -384,6 +384,8 @@ An object path or signed URL supplied by the client is not sufficient authorizat
 - CORS allowlist and credential policy.
 - Request-size limits.
 - Rate limiting.
+- SSRF protection: allowlist outbound destinations; never fetch an unvalidated user-supplied URL (PRD 11.009).
+- Open-redirect protection: validate every redirect destination against an allowlist (PRD 11.009).
 - Safe error handling.
 - Secret management and rotation.
 - Dependency/security checks.
@@ -470,22 +472,24 @@ The API specification must be generated or maintained in a reviewable format and
 
 ## 19. Open decisions and dependencies
 
-| ID | Open item | Required resolution |
-|---|---|---|
-| API12-01 | Full endpoint inventory by domain and release phase. | Derive from all canonical TDOCs and Owner-approved scope. |
-| API12-02 | Exact success/error envelope details and field-level validation format. | API implementation design and client contract review. |
-| API12-03 | Final error-code catalog and domain-to-HTTP mapping. | Cross-domain API review. |
-| API12-04 | Idempotency header/key format, scope, retention and replay semantics. | Security/reliability design and TDOC-06/09. |
-| API12-05 | Pagination defaults/maxima and cursor encoding. | Query profiling and capacity tests. |
-| API12-06 | Rate-limit thresholds/windows by operation. | Threat model, abuse tests and load testing. |
-| API12-07 | CORS/CSRF policy for deployed domains and auth cookie/session model. | Actual Vercel/Cloudflare/Supabase configuration review. |
-| API12-08 | API schema publication format and contract-test tooling. | Engineering workflow and CI design. |
-| API12-09 | Webhook acknowledgement/retry contract per provider. | Final provider selection and provider documentation. |
-| API12-10 | Request/body size limits and upload initiation flow. | Domain UX, storage design and measured capacity. |
-| API12-11 | API version deprecation and support policy. | Release governance. |
-| API12-12 | Trusted database execution context for API requests. | TDOC-02/03 and Supabase capability validation. |
-| API12-13 | Public-resource 404/403 anti-enumeration policy. | Security threat model and UX review. |
-| API12-14 | API telemetry/log retention and sensitive-field redaction. | Privacy/security review and TDOC-14. |
+**Dispositions (2026-12-27, register §18).** This table replaces the earlier open wording. Where body text above still calls a listed item open or undecided, this table governs. *Default adopted* and the interim rules were set by Claude under the Owner’s delegation, not individually approved; the Owner can change them. *Verify at build* and *External* rows are not complete: the stated rule applies until the closing condition is met.
+
+| ID | Item | Status | Rule | Closure owner | Closes when |
+|---|---|---|---|---|---|
+| API12-01 | Full endpoint inventory by domain and release phase. | Default adopted | M1 inventory is §21; each later feature adds its endpoints before it is built. | — | Closed |
+| API12-02 | Exact success/error envelope details and field-level validation format. | Default adopted | Envelope in §7 with field errors keyed by field name. | — | Closed |
+| API12-03 | Final error-code catalog and domain-to-HTTP mapping. | Default adopted | Stable upper-case codes mapped by §8. | — | Closed |
+| API12-04 | Idempotency header/key format, scope, retention and replay semantics. | Default adopted | Idempotency-Key header, scoped to actor and operation, kept 24 hours; key reuse with a different body is rejected. | — | Closed |
+| API12-05 | Pagination defaults/maxima and cursor encoding. | Default adopted | Cursor pagination; default 20, maximum 50. | — | Closed |
+| API12-06 | Rate-limit thresholds/windows by operation. | Verify at build | Start with provider limits plus 60 writes per minute per account. | Development agent | Abuse tests pass on Staging |
+| API12-07 | CORS/CSRF policy for deployed domains and auth cookie/session model. | Verify at build | Same-origin only; no cross-origin access; CSRF protection on state changes; secure cookies. | Development agent | Verified on the deployed domain |
+| API12-08 | API schema publication format and contract-test tooling. | Default adopted | Zod schemas are the source; contract tests run in Vitest. | — | Closed |
+| API12-09 | Webhook acknowledgement/retry contract per provider. | External | No webhook endpoint exists. | Development agent | Provider selected and contract documented |
+| API12-10 | Request/body size limits and upload initiation flow. | Verify at build | 1 MB request body; uploads per ST10-03. | Development agent | Limit tests pass |
+| API12-11 | API version deprecation and support policy. | Default adopted | A replaced version stays for 90 days once external clients exist. | — | Closed |
+| API12-12 | Trusted database execution context for API requests. | Default adopted | As TDOC-03 A.8. | — | Closed |
+| API12-13 | Public-resource 404/403 anti-enumeration policy. | Default adopted | Return 404 for resources the caller may not know about. | — | Closed |
+| API12-14 | API telemetry/log retention and sensitive-field redaction. | Default adopted | Redact secrets, tokens and personal fields; keep application logs 30 days where the platform allows. | — | Closed |
 
 ## 20. Source traceability
 
@@ -510,7 +514,7 @@ Additional sources:
 
 ---
 
-**Document status:** Working Draft 0.1 — NOT APPROVED FOR IMPLEMENTATION.  
+**Document status:** DOCUMENTATION BASELINE — open items dispositioned (register §18); not yet approved by the Owner; no implementation authority.  
 **Implementation authorization:** None. No API routes, provider webhooks, rate limits, secrets, deployment configuration or production integration have been created by this document.
 
 **END — TDOC-12 WORKING DRAFT 0.1**

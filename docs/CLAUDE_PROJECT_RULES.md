@@ -2,7 +2,7 @@
 
 **Document type:** Supplementary project operating rules  
 **Version:** Working Draft 0.2  
-**Status:** DRAFT — NOT APPROVED FOR IMPLEMENTATION  
+**Status:** DOCUMENTATION BASELINE — open items dispositioned (register §18); not yet approved by the Owner; no implementation authority.  
 **Applies to:** Claude-assisted analysis, documentation, coding, testing and repository operations for WHAT IF LAB  
 **Authority:** Product Owner decisions, CR-037, M1 Owner Decision Register, canonical TDOC-01–TDOC-14 and repository governance.
 
@@ -33,6 +33,13 @@ Use the following precedence:
 7. Assistant recommendations, clearly labelled as proposals.
 
 A lower-precedence draft must not silently override an approved higher-precedence requirement. If two authoritative sources conflict, document the conflict and seek resolution rather than choosing arbitrarily.
+
+## 1A. Current phase (2026-12-27)
+
+- Documentation completion only. Development needs a new G2 (register §17; G2 package §6).
+- After G2, application code is written from zero against the specification (TDOC-13 §20). Existing code is reference, not specification.
+- M1 has 13 Foundation entities, including `privileged_factor_approvals`.
+- Open items follow the disposition tables in each TDOC (register §18).
 
 ## 2. Project baseline
 

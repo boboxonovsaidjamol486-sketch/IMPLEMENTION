@@ -3,7 +3,7 @@
 **Project:** WHAT IF LAB  
 **Document ID:** TDOC-11  
 **Version:** Working Draft 0.1  
-**Status:** DRAFT — NOT APPROVED FOR IMPLEMENTATION  
+**Status:** DOCUMENTATION BASELINE — open items dispositioned (register §18); not yet approved by the Owner; no implementation authority.  
 **Canonical subject:** Owner Control Center, role-specific dashboards, team operations, analytics and administrative interfaces  
 **Authority:** CR-037; PRD Section 10 (OWN-001–OWN-018); PRD Sections 03, 06, 08, 09, 11 and 12; TDOC-02/03/04/05/06/07/08/09/10; OD-07 and OD-08.
 
@@ -634,7 +634,7 @@ Audit records are append-only and protected by shared architecture in TDOC-02/03
 
 ### 17.4 Administrative safety
 
-- MFA for Owner and privileged Admin.
+- MFA for Owner and every Admin.
 - Re-authentication for sensitive actions.
 - Server-side permission checks.
 - No public administrative registration.
@@ -727,26 +727,28 @@ Private notes are visible only to their owner unless explicitly shared. Workspac
 
 ## 21. Open issues before implementation
 
-| ID | Open issue | Required resolution |
-|---|---|---|
-| ADM-01 | Exact dashboard module navigation and default layouts. | UX/design system review. |
-| ADM-02 | Exact Owner/Moderator/Content Editor permission matrix for each widget and action. | TDOC-03 and Owner governance. |
-| ADM-03 | Administrative global search scope and sensitive-field display policy. | TDOC-03/08/12 privacy review. |
-| ADM-04 | Definitions and aggregation windows for Owner overview metrics. | Analytics metric registry and TDOC-06/08/09. |
-| ADM-05 | Financial metric definitions, payout and expense categorization. | TDOC-06 and accounting/legal review. |
-| ADM-06 | Bulk-operation size, partial failure and rollback behavior. | TDOC-12/13. |
-| ADM-07 | Owner Inbox attachment policy and supported file types. | TDOC-09/10 and product policy. |
-| ADM-08 | Offer/gift UI scope and entitlement scheduling behavior. | TDOC-06. |
-| ADM-09 | Community Events/challenges lifecycle and reward workflow. | Dedicated event specification and TDOC-06/09. |
-| ADM-10 | Support ticket priority/SLA and escalation policy. | Owner operations policy. |
-| ADM-11 | Feature-flag rollout, rollback and audit policy. | TDOC-01/14. |
-| ADM-12 | Dashboard export scopes, row limits and approval requirements. | TDOC-03/10/12 and legal review. |
-| ADM-13 | Task time-spent measurement and performance evaluation safeguards. | Owner/team policy; avoid invasive tracking. |
-| ADM-14 | Incident severity mapping and dashboard alert thresholds. | TDOC-01/13/14. |
-| ADM-15 | Audit search/export permission and retention display. | TDOC-03/10/14. |
-| ADM-16 | Workspace private-note sharing and retention. | Privacy policy and TDOC-03/10. |
-| ADM-17 | Exact dashboard mobile navigation and responsive widget behavior. | Design System and usability testing. |
-| ADM-18 | Which Owner configuration changes require dual review or delayed activation. | Security/governance policy. |
+**Dispositions (2026-12-27, register §18).** This table replaces the earlier open wording. Where body text above still calls a listed item open or undecided, this table governs. *Default adopted* and the interim rules were set by Claude under the Owner’s delegation, not individually approved; the Owner can change them. *Verify at build* and *External* rows are not complete: the stated rule applies until the closing condition is met.
+
+| ID | Item | Status | Rule | Closure owner | Closes when |
+|---|---|---|---|---|---|
+| ADM-01 | Exact dashboard module navigation and default layouts. | Default adopted | One navigation list grouped by domain; no custom layouts. | — | Closed |
+| ADM-02 | Exact Owner/Moderator/Content Editor permission matrix for each widget and action. | Default adopted | Widgets and actions follow TDOC-03 permissions; default deny. | — | Closed |
+| ADM-03 | Administrative global search scope and sensitive-field display policy. | Default adopted | No global admin search in the first release. | — | Closed |
+| ADM-04 | Definitions and aggregation windows for Owner overview metrics. | Default adopted | Each metric ships with a written definition; UTC day windows. | — | Closed |
+| ADM-05 | Financial metric definitions, payout and expense categorization. | External | No financial metrics while billing is disabled. | Qualified tax/accounting adviser (engaged by Owner) | Definitions reviewed |
+| ADM-06 | Bulk-operation size, partial failure and rollback behavior. | Default adopted | At most 50 items, per-item result, no hidden partial success. | — | Closed |
+| ADM-07 | Owner Inbox attachment policy and supported file types. | Default adopted | No attachments. | — | Closed |
+| ADM-08 | Offer/gift UI scope and entitlement scheduling behavior. | Default adopted | No offer or gift screens while billing is disabled. | — | Closed |
+| ADM-09 | Community Events/challenges lifecycle and reward workflow. | Default adopted | Not built (M07-20). | — | Closed |
+| ADM-10 | Support ticket priority/SLA and escalation policy. | Default adopted | Manual priority: safety, legal, account, other; no promised time. | — | Closed |
+| ADM-11 | Feature-flag rollout, rollback and audit policy. | Default adopted | Flags default off; Owner-only changes; audited. | — | Closed |
+| ADM-12 | Dashboard export scopes, row limits and approval requirements. | Default adopted | Exports are Owner-only, at most 10,000 rows, audited. | — | Closed |
+| ADM-13 | Task time-spent measurement and performance evaluation safeguards. | Default adopted | No time tracking or performance scoring. | — | Closed |
+| ADM-14 | Incident severity mapping and dashboard alert thresholds. | Default adopted | Severity as TDOC-13 §14; Critical and High alert the Owner. | — | Closed |
+| ADM-15 | Audit search/export permission and retention display. | Default adopted | Audit view needs audit_logs.view; no audit export. | — | Closed |
+| ADM-16 | Workspace private-note sharing and retention. | Default adopted | Notes are private to their author; no sharing. | — | Closed |
+| ADM-17 | Exact dashboard mobile navigation and responsive widget behavior. | Default adopted | Single column on small screens, following DESIGN_SYSTEM.md. | — | Closed |
+| ADM-18 | Which Owner configuration changes require dual review or delayed activation. | Default adopted | Role, MFA approval and security setting changes require a fresh MFA code and a reason; no delayed activation. | — | Closed |
 
 ## 22. Dependencies and phase boundary
 
@@ -804,7 +806,7 @@ This document defines dashboard/UI integration and does not replace domain-speci
 
 ---
 
-**Document status:** Working Draft 0.1 — NOT APPROVED FOR IMPLEMENTATION.  
+**Document status:** DOCUMENTATION BASELINE — open items dispositioned (register §18); not yet approved by the Owner; no implementation authority.  
 **Implementation authorization:** None. No dashboards, APIs, schema migrations, permissions, provider integrations, production analytics or deployments are included.
 
 **END — TDOC-11 WORKING DRAFT 0.1**

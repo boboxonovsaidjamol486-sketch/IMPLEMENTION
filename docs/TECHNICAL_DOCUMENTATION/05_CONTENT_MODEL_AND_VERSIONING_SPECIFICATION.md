@@ -3,7 +3,7 @@
 **Project:** WHAT IF LAB  
 **Document ID:** TDOC-05  
 **Version:** Working Draft 0.1  
-**Status:** DRAFT — NOT APPROVED FOR IMPLEMENTATION  
+**Status:** SOURCE DRAFT — NOT AUTHORITATIVE. Kept for history; use canonical TDOC-04 and 05.  
 **Workstream:** AR-04 — Content Model, Provenance & Immutable Versioning  
 **Branch:** `docs/ar-01-schema-union`  
 **Authority:** CR-037; PRD Sections 04, 05, 08 and 12; TDOC-02; TDOC-03; Owner Decisions OD-01–OD-08

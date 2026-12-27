@@ -3,7 +3,7 @@
 **Project:** WHAT IF LAB  
 **Document ID:** TDOC-04  
 **Version:** Working Draft 0.1  
-**Status:** DRAFT — NOT APPROVED FOR IMPLEMENTATION  
+**Status:** DOCUMENTATION BASELINE — open items dispositioned (register §18); not yet approved by the Owner; no implementation authority.  
 **Canonical subject:** Editorial lifecycle, review, approval, publication and content administration  
 **Authority:** CR-037 approved PRD baseline; PRD Sections 04, 05, 06, 10 and 11; TDOC-02, TDOC-03 and TDOC-05; OD-02, OD-07 and OD-08.
 
@@ -390,21 +390,23 @@ Do not store all independent concepts in one overloaded status column. Review re
 
 ## 16. Open issues
 
-| ID | Open item | Required resolution |
-|---|---|---|
-| E-01 | Final role-to-permission mapping for review, approval, publish, archive and schedule. | Reconcile TDOC-03 with Owner delegation policy. |
-| E-02 | Whether Community submissions may be published by delegated editors or require Owner publication. | Owner policy; no direct bypass meanwhile. |
-| E-03 | Detailed review checklist templates by type. | Editorial quality rubric. |
-| E-04 | Review SLA, priority and escalation. | Operational policy; no invented deadline. |
-| E-05 | Terminal rejection vs return-for-revision. | Align PRD-04/05; current normalized flow uses REVISION_REQUIRED. |
-| E-06 | Scheduled publication cancellation/retry escalation. | Owner Control Center and job-runner design. |
-| E-07 | Temporary hiding thresholds and authorized roles. | TDOC-07. |
-| E-08 | Moderation case and appeal state machines. | TDOC-07. |
-| E-09 | Exact quality-label assignment/revocation authority and rubric. | CR-037/Owner governance reconciliation. |
-| E-10 | Correction notice threshold and display duration. | Editorial policy. |
-| E-11 | Retention of rejected drafts, review notes and reports. | TDOC-10/legal review. |
-| E-12 | Bulk operation transaction size and partial-failure UX. | TDOC-12/API and operations design. |
-| E-13 | Conflict-of-interest exception process. | Owner governance rule. |
+**Dispositions (2026-12-27, register §18).** This table replaces the earlier open wording. Where body text above still calls a listed item open or undecided, this table governs. *Default adopted* and the interim rules were set by Claude under the Owner’s delegation, not individually approved; the Owner can change them. *Verify at build* and *External* rows are not complete: the stated rule applies until the closing condition is met.
+
+| ID | Item | Status | Rule | Closure owner | Closes when |
+|---|---|---|---|---|---|
+| E-01 | Final role-to-permission mapping for review, approval, publish, archive and schedule. | Default adopted | Only the Owner publishes, unpublishes, schedules and archives. Review needs an explicit content.review grant. | — | Closed |
+| E-02 | Whether Community submissions may be published by delegated editors or require Owner publication. | Default adopted | Only the Owner publishes Community submissions. | — | Closed |
+| E-03 | Detailed review checklist templates by type. | Default adopted | One checklist for all types: accuracy, sources, clarity, origin label, safety, copyright. | — | Closed |
+| E-04 | Review SLA, priority and escalation. | Default adopted | No promised review time; queue is oldest first, with safety and legal reports ahead. | — | Closed |
+| E-05 | Terminal rejection vs return-for-revision. | Default adopted | REVISION_REQUIRED is the only rejection outcome; withdrawn work is archived. | — | Closed |
+| E-06 | Scheduled publication cancellation/retry escalation. | Default adopted | The Owner may cancel before publication time; a failed scheduled publication is not retried into public view without checking state, and alerts the Owner. | — | Closed |
+| E-07 | Temporary hiding thresholds and authorized roles. | Default adopted | No automatic hiding by count; a Moderator may hide with a reason and audit event. | — | Closed |
+| E-08 | Moderation case and appeal state machines. | Default adopted | States as defined in TDOC-07. | — | Closed |
+| E-09 | Exact quality-label assignment/revocation authority and rubric. | Default adopted | Only the Owner assigns or removes quality labels. | — | Closed |
+| E-10 | Correction notice threshold and display duration. | Default adopted | Every material correction shows a dated notice that stays on the content. | — | Closed |
+| E-11 | Retention of rejected drafts, review notes and reports. | External | Retained with restricted access; no automatic purge. | Qualified legal reviewer (engaged by Owner) | Retention period approved |
+| E-12 | Bulk operation transaction size and partial-failure UX. | Default adopted | Bulk operations take at most 50 items and report each result. | — | Closed |
+| E-13 | Conflict-of-interest exception process. | Default adopted | Nobody reviews their own submission; the Owner is the exception only when no other reviewer exists, with an audit note. | — | Closed |
 
 ## 17. Dependencies and phase boundary
 

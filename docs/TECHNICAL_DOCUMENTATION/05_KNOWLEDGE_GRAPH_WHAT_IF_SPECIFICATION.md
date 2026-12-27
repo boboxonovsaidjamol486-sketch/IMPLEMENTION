@@ -3,7 +3,7 @@
 **Project:** WHAT IF LAB  
 **Document ID:** TDOC-05  
 **Version:** Working Draft 0.1  
-**Status:** DRAFT — NOT APPROVED FOR IMPLEMENTATION  
+**Status:** DOCUMENTATION BASELINE — open items dispositioned (register §18); not yet approved by the Owner; no implementation authority.  
 **Canonical subject:** Unified content identity, typed content, provenance, immutable versions, graph relationships and What If scenario structure  
 **Authority:** CR-037 approved PRD baseline; PRD Sections 04, 05, 08 and 12; TDOC-02, TDOC-03 and TDOC-04; OD-02, OD-07 and OD-08.
 
@@ -481,20 +481,22 @@ Untrusted user text, links, formulas, diagrams and metadata must be validated an
 
 ## 15. Open issues before implementation
 
-| ID | Open item | Required resolution |
-|---|---|---|
-| C-01 | JSONB snapshot vs fully normalized version-owned fields. | TDOC-02 physical schema decision; choose one source of truth. |
-| C-02 | Final version-kind catalog and canonical serialization/hash algorithm. | Schema/integrity design. |
-| C-03 | Connection endpoints reference Topic IDs, Knowledge Node IDs or both. | Knowledge Graph/schema design. |
-| C-04 | Whether relationships are current-state or version-scoped. | Graph/version consistency design. |
-| C-05 | Unexpected Connections flag vs normalized grouping membership. | TDOC-02/08 source-of-truth decision. |
-| C-06 | Category/tag taxonomy, hierarchy, normalization and localization. | Taxonomy specification. |
-| C-07 | Exact quality-label catalog and assignment authority. | Reconcile CR-037 and TDOC-04. |
-| C-08 | Source credibility rubric and claim-level provenance requirements. | Editorial quality policy. |
-| C-09 | Autosave checkpoint retention and concurrent editing strategy. | Content Studio/API design. |
-| C-10 | Exact MVP Knowledge Map node coverage and path traversal limits. | Product scope/performance baseline. |
-| C-11 | Retention/anonymization of versions, authorship, sources and public contributions. | TDOC-10 and qualified legal review. |
-| C-12 | Additional-than-two Connection endpoints and typed concept model. | Product/schema design. |
+**Dispositions (2026-12-27, register §18).** This table replaces the earlier open wording. Where body text above still calls a listed item open or undecided, this table governs. *Default adopted* and the interim rules were set by Claude under the Owner’s delegation, not individually approved; the Owner can change them. *Verify at build* and *External* rows are not complete: the stated rule applies until the closing condition is met.
+
+| ID | Item | Status | Rule | Closure owner | Closes when |
+|---|---|---|---|---|---|
+| C-01 | JSONB snapshot vs fully normalized version-owned fields. | Default adopted | Normalized version-owned fields; no parallel JSONB source of truth. | — | Closed |
+| C-02 | Final version-kind catalog and canonical serialization/hash algorithm. | Default adopted | Version kinds draft and published; published versions immutable; SHA-256 over canonical serialization. | — | Closed |
+| C-03 | Connection endpoints reference Topic IDs, Knowledge Node IDs or both. | Default adopted | Connection endpoints reference knowledge nodes; each Topic has one node (matches `connection_nodes` in TDOC-02 §4). | — | Closed |
+| C-04 | Whether relationships are current-state or version-scoped. | Default adopted | Relationships are version-scoped. | — | Closed |
+| C-05 | Unexpected Connections flag vs normalized grouping membership. | Default adopted | A flag on the Connection, set by editors. | — | Closed |
+| C-06 | Category/tag taxonomy, hierarchy, normalization and localization. | Default adopted | Flat English categories and normalized lowercase tags managed by editors; no hierarchy in MVP. | — | Closed |
+| C-07 | Exact quality-label catalog and assignment authority. | Default adopted | No public quality label until the Owner names the catalog. | — | Closed |
+| C-08 | Source credibility rubric and claim-level provenance requirements. | Default adopted | Every factual claim set lists at least one source with title, locator and access date. | — | Closed |
+| C-09 | Autosave checkpoint retention and concurrent editing strategy. | Default adopted | Autosave overwrites the current draft; a stale version number is rejected, never merged silently. | — | Closed |
+| C-10 | Exact MVP Knowledge Map node coverage and path traversal limits. | Verify at build | Map shows direct neighbours only, at most 30 nodes. | Development agent | Performance test on seeded data |
+| C-11 | Retention/anonymization of versions, authorship, sources and public contributions. | External | Published content stays with authorship anonymized on account deletion, pending advice. | Qualified legal reviewer (engaged by Owner) | Written decision on contributions |
+| C-12 | Additional-than-two Connection endpoints and typed concept model. | Default adopted | Two endpoints in the MVP; the link table allows more later. | — | Closed |
 
 ## 16. Dependencies and phase boundary
 

@@ -3,7 +3,7 @@
 **Project:** WHAT IF LAB  
 **Document ID:** TDOC-08  
 **Version:** Working Draft 0.1  
-**Status:** DRAFT — NOT APPROVED FOR IMPLEMENTATION  
+**Status:** SOURCE DRAFT — NOT AUTHORITATIVE. Kept for history; use canonical TDOC-07.  
 **Workstream:** AR-07 — Community Interaction & Discussion System  
 **Branch:** `docs/ar-01-schema-union`  
 **Authority:** CR-037; PRD Section 06 (COMM-001–COMM-015); PRD Section 08; TDOC-02; TDOC-03; TDOC-04; TDOC-05; TDOC-06; TDOC-07; Owner Decisions OD-01–OD-08

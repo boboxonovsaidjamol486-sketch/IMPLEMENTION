@@ -3,7 +3,7 @@
 **Project:** WHAT IF LAB  
 **Document ID:** TDOC-09  
 **Version:** Working Draft 0.1  
-**Status:** DRAFT — NOT APPROVED FOR IMPLEMENTATION  
+**Status:** SOURCE DRAFT — NOT AUTHORITATIVE. Kept for history; use canonical TDOC-09.  
 **Workstream:** AR-08 — Notification System  
 **Branch:** `docs/ar-01-schema-union`  
 **Authority:** CR-037; approved PRD Sections 02, 03, 06, 08, 09, 10, 11 and 12; CR-019, CR-030, CR-031, CR-033, CR-035; Owner Decisions OD-01–OD-08; TDOC-02, TDOC-03, TDOC-04, TDOC-07 and TDOC-08

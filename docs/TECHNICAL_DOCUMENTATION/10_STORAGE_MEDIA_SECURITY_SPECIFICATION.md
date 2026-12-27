@@ -3,7 +3,7 @@
 **Project:** WHAT IF LAB  
 **Document ID:** TDOC-10  
 **Version:** Working Draft 0.1  
-**Status:** DRAFT — NOT APPROVED FOR IMPLEMENTATION  
+**Status:** DOCUMENTATION BASELINE — open items dispositioned (register §18); not yet approved by the Owner; no implementation authority.  
 **Canonical subject:** Object storage, media assets, file handling, secure access, lifecycle and storage-specific privacy/security  
 **Authority:** CR-037; PRD Sections 04, 05, 11 and 12; CR-032 and CR-036; TDOC-02/03/04/07/09/13/14; OD-07 and OD-08.
 
@@ -503,24 +503,26 @@ Object metadata and database references must be committed consistently. If objec
 
 ## 17. Open decisions and dependencies
 
-| ID | Open item | Required resolution |
-|---|---|---|
-| ST10-01 | Final bucket names/count and prefix policy. | TDOC-02/architecture design; minimize policy complexity. |
-| ST10-02 | Exact supported media formats and SVG/rasterization policy. | Content Studio and security review. |
-| ST10-03 | File size, dimensions, page-count and processing limits. | UX/capacity tests and Owner approval. |
-| ST10-04 | Malware/content scanning provider and quarantine workflow. | Provider/security review. |
-| ST10-05 | Exact staff roles/permissions allowed to ingest/replace assets. | TDOC-03 and Owner governance. |
-| ST10-06 | Signed URL expiry and revocation strategy. | Provider capability and risk-based UX review. |
-| ST10-07 | Public cache headers, versioned URL and invalidation objective. | Deployment/performance testing. |
-| ST10-08 | Object versioning and digest/hash algorithm. | TDOC-02 and provider capability. |
-| ST10-09 | Storage region, processor/subprocessor and international-transfer terms. | Legal/provider due diligence. |
-| ST10-10 | Retention duration for original media and derivatives. | TDOC-10/14 and legal review. |
-| ST10-11 | Export/import temporary artifact expiry and download-link lifetime. | Privacy/API policy and measured operations. |
-| ST10-12 | Moderation evidence object-storage need and classification details. | TDOC-07, privacy and legal review. |
-| ST10-13 | Legal-hold authority, scope and review interval. | Qualified legal review. |
-| ST10-14 | Backup object-version retention and deletion reconciliation. | TDOC-14 and CR-036. |
-| ST10-15 | Exact metadata required for public content media licensing and attribution. | Editorial/copyright policy. |
-| ST10-16 | Whether additional trusted content partners may ingest assets. | Provider and Owner approval. |
+**Dispositions (2026-12-27, register §18).** This table replaces the earlier open wording. Where body text above still calls a listed item open or undecided, this table governs. *Default adopted* and the interim rules were set by Claude under the Owner’s delegation, not individually approved; the Owner can change them. *Verify at build* and *External* rows are not complete: the stated rule applies until the closing condition is met.
+
+| ID | Item | Status | Rule | Closure owner | Closes when |
+|---|---|---|---|---|---|
+| ST10-01 | Final bucket names/count and prefix policy. | Default adopted | Two buckets: public-media and private-files. | — | Closed |
+| ST10-02 | Exact supported media formats and SVG/rasterization policy. | Default adopted | No user uploads; team uploads PNG, JPEG or WebP; no SVG. | — | Closed |
+| ST10-03 | File size, dimensions, page-count and processing limits. | Verify at build | 5 MB and 4096x4096 pixels. | Development agent | Processing tests pass |
+| ST10-04 | Malware/content scanning provider and quarantine workflow. | Verify at build | Only trusted team uploads are accepted, with type and content checks and image re-encoding. | Independent security reviewer (engaged by Owner) | Scanning need assessed before any wider upload |
+| ST10-05 | Exact staff roles/permissions allowed to ingest/replace assets. | Default adopted | Owner, and Content Editor with an explicit grant. | — | Closed |
+| ST10-06 | Signed URL expiry and revocation strategy. | Verify at build | Signed URLs expire in 5 minutes. | Development agent | Expiry test passes |
+| ST10-07 | Public cache headers, versioned URL and invalidation objective. | Default adopted | Versioned public URLs, cached for one year; a replacement gets a new URL. | — | Closed |
+| ST10-08 | Object versioning and digest/hash algorithm. | Default adopted | Immutable objects with SHA-256 digest. | — | Closed |
+| ST10-09 | Storage region, processor/subprocessor and international-transfer terms. | External | Region recorded when projects are created; no transfer claim made. | Qualified legal reviewer (engaged by Owner) | Processor and transfer terms reviewed |
+| ST10-10 | Retention duration for original media and derivatives. | External | Keep while referenced. | Qualified legal reviewer (engaged by Owner) | Retention period approved |
+| ST10-11 | Export/import temporary artifact expiry and download-link lifetime. | Default adopted | Export files and links expire after 24 hours. | — | Closed |
+| ST10-12 | Moderation evidence object-storage need and classification details. | Default adopted | No evidence object storage; store references to reported items. | — | Closed |
+| ST10-13 | Legal-hold authority, scope and review interval. | External | Only the Owner may record a hold. | Qualified legal reviewer (engaged by Owner) | Authority and review interval advised |
+| ST10-14 | Backup object-version retention and deletion reconciliation. | External | Deletions are re-applied after any restore. | Qualified legal reviewer (engaged by Owner) | Backup retention approved |
+| ST10-15 | Exact metadata required for public content media licensing and attribution. | Default adopted | Creator, source, licence and attribution text are required. | — | Closed |
+| ST10-16 | Whether additional trusted content partners may ingest assets. | Default adopted | No external partners. | — | Closed |
 
 ## 18. Cross-document requirement routing and source traceability
 
@@ -563,7 +565,7 @@ The two source drafts remain unchanged and are retained as controlled source mat
 
 ---
 
-**Document status:** Working Draft 0.1 — NOT APPROVED FOR IMPLEMENTATION.  
+**Document status:** DOCUMENTATION BASELINE — open items dispositioned (register §18); not yet approved by the Owner; no implementation authority.  
 **Implementation authorization:** None. No storage buckets, policies, migrations, scanning providers, retention schedules, production secrets or infrastructure have been configured.
 
 **END — TDOC-10 WORKING DRAFT 0.1**

@@ -3,7 +3,7 @@
 **Project:** WHAT IF LAB  
 **Document ID:** TDOC-01  
 **Version:** Working Draft 0.1  
-**Status:** APPROVED FOR M1 FOUNDATION SCOPE ONLY — Owner G2 authorization, 2026-12-27 (decision register §16). Later-phase content remains draft. Where the text below still says Draft or "not approved", this line governs for M1.  
+**Status:** M1 FOUNDATION BASELINE — approved 2026-12-27 (register §16) and amended afterwards. The amendments are not yet approved, and Development waits for a new G2 (§17). Later-phase content is draft.  
 **Canonical subject:** System architecture, application structure, domain boundaries, technology stack, integration patterns and infrastructure topology  
 **Authority:** CR-037; PRD Section 12 TECH-001–TECH-020; PRD Section 11; CR-021–CR-036; OD-07/OD-08.
 
@@ -201,6 +201,8 @@ Next.js App Router and React render public and administrative interfaces.
 - Loading, empty, error, retry, not-found and permission-denied states are required.
 - Public and private route layouts must be separated appropriately.
 - No service-role key, provider secret or privileged credential is included in browser code, source maps or client-visible configuration.
+
+**Project structure and main routes (PRD Section 12.3, TECH-003).** Folders: `app/`, `components/`, `features/`, `hooks/`, `lib/`, `services/`, `types/`, `styles/` (under `src/` if the toolchain uses it). Routes: `/discover`, `/connections`, `/what-if`, `/community`, `/create`, `/topics/[slug]`, `/connections/[slug]`, `/what-if/[slug]`, `/profile/[username]`, `/collections/[id]`, `/settings`, `/owner`. URL, component, server and persisted-preference state stay separate. M1 does not build later-phase features behind these routes.
 
 ### 5.2 Application/API layer
 
@@ -629,24 +631,26 @@ This Draft does not authorize code, schema migration, infrastructure configurati
 
 ## 18. Architecture risks and open decisions
 
-| ID | Open item | Required resolution |
-|---|---|---|
-| ARC01-01 | Confirm exact deployment topology and Vercel/Cloudflare origin configuration. | Verify current provider capabilities and security requirements before production. |
-| ARC01-02 | Confirm Supabase connection strategy, pooling and server runtime constraints. | Provider documentation, load tests and TDOC-02/14. |
-| ARC01-03 | Define exact module/folder ownership and import boundaries. | Repository architecture plan and code review rules. |
-| ARC01-04 | Define background worker hosting/runtime and deployment model. | TDOC-09/14 and measured workload. |
-| ARC01-05 | Confirm final payment provider and legal/seller eligibility. | TDOC-06 external provider review. |
-| ARC01-06 | Confirm transactional email provider, sender domain and Supabase Auth integration. | TDOC-09 and provider verification. |
-| ARC01-07 | Confirm exact Development/Staging/Production resource topology. | Environment/security design and cost review. |
-| ARC01-08 | Define observability provider, alert routing and retention. | Security/privacy review and operations design. |
-| ARC01-09 | Confirm actual capacity against planning and load-test assumptions. | Repeatable workload model, provider limits and measured load tests. |
-| ARC01-10 | Define cache invalidation and freshness objectives per public domain. | Domain contracts and measured performance baseline. |
-| ARC01-11 | Define API versioning/deprecation policy and exact error envelope. | TDOC-12. |
-| ARC01-12 | Confirm Outbox/job/DLQ Phase-1 schema and worker responsibilities. | TDOC-02/09 and G2 design review. |
-| ARC01-13 | Define audit integrity mechanism, key management and verification. | TDOC-02/03 and independent security review. |
-| ARC01-14 | Validate backup and recovery targets against actual provider capabilities. | TDOC-14 restore testing. |
-| ARC01-15 | Confirm final accessibility and design token/component contracts. | Supplementary DESIGN_SYSTEM and accessibility review. |
-| ARC01-16 | Define architecture decision record format and change approval process. | Owner governance and repository readiness process. |
+**Dispositions (2026-12-27, register §18).** This table replaces the earlier open wording. Where body text above still calls a listed item open or undecided, this table governs. *Default adopted* and the interim rules were set by Claude under the Owner’s delegation, not individually approved; the Owner can change them. *Verify at build* and *External* rows are not complete: the stated rule applies until the closing condition is met.
+
+| ID | Item | Status | Rule | Closure owner | Closes when |
+|---|---|---|---|---|---|
+| ARC01-01 | Confirm exact deployment topology and Vercel/Cloudflare origin configuration. | Verify at build | Vercel hosts the app; Cloudflare provides DNS and edge security; HTTPS only; no origin bypass of server authorization. | Development agent | Topology verified in Staging before production |
+| ARC01-02 | Confirm Supabase connection strategy, pooling and server runtime constraints. | Verify at build | Server-side Supabase clients; transaction pooling for serverless connections; no session state carried between requests. | Development agent | Pooled-connection isolation test passes on Staging |
+| ARC01-03 | Define exact module/folder ownership and import boundaries. | Default adopted | Folders as in §5.1. UI calls application services; domain code imports no framework or provider SDK; adapters implement domain interfaces. | — | Closed |
+| ARC01-04 | Define background worker hosting/runtime and deployment model. | Default adopted | M1 jobs live in PostgreSQL and run through a protected scheduled server route; a separate worker needs measured need and Owner approval. | — | Closed |
+| ARC01-05 | Confirm final payment provider and legal/seller eligibility. | External | No payment provider is connected; billing stays disabled. | Owner with Qualified legal reviewer (engaged by Owner) | Seller and payout eligibility confirmed in writing and provider approved by Owner |
+| ARC01-06 | Confirm transactional email provider, sender domain and Supabase Auth integration. | External | Supabase built-in mail for test projects only; custom SMTP required before real users. | Owner | Provider chosen, sender domain verified, delivery test passed |
+| ARC01-07 | Confirm exact Development/Staging/Production resource topology. | Default adopted | Three isolated environments (Development, Staging, Production) with separate Supabase projects and secrets; synthetic data outside Production. | — | Closed |
+| ARC01-08 | Define observability provider, alert routing and retention. | Verify at build | Structured, redacted server logs with platform logging; no third-party telemetry until privacy review. | Development agent with Owner | Alert route tested and retention recorded before production |
+| ARC01-09 | Confirm actual capacity against planning and load-test assumptions. | Verify at build | 10,000 users and 500 concurrent are test targets, not guarantees. | Development agent | Load test report against Staging |
+| ARC01-10 | Define cache invalidation and freshness objectives per public domain. | Default adopted | Private and permission-dependent responses are never cached publicly; public content revalidates within 60 seconds. | — | Closed |
+| ARC01-11 | Define API versioning/deprecation policy and exact error envelope. | Default adopted | Path version /api/v1 and the envelope in TDOC-12 §7; breaking changes need a new version. | — | Closed |
+| ARC01-12 | Confirm Outbox/job/DLQ Phase-1 schema and worker responsibilities. | Default adopted | Tables as in TDOC-02 §12 and §18; delivery is at-least-once with idempotent handlers. | — | Closed |
+| ARC01-13 | Define audit integrity mechanism, key management and verification. | Default adopted | HMAC-SHA-256 hash chain as in TDOC-02 §15.3 (approved, register §11). | — | Closed |
+| ARC01-14 | Validate backup and recovery targets against actual provider capabilities. | Verify at build | RPO 24 h and RTO 8 h are targets. | Development agent | Timed restore drill meets them on the selected plan |
+| ARC01-15 | Confirm final accessibility and design token/component contracts. | Default adopted | DESIGN_SYSTEM.md, including its candidate palette, is the M1 contract. | — | Closed |
+| ARC01-16 | Define architecture decision record format and change approval process. | Default adopted | Decisions are recorded in M1_PREPARATION_DECISION_REGISTER.md with date, source and effect. | — | Closed |
 
 ## 19. Source traceability
 

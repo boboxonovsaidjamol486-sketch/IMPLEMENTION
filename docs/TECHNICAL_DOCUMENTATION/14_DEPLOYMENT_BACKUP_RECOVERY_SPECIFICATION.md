@@ -3,7 +3,7 @@
 **Project:** WHAT IF LAB  
 **Document ID:** TDOC-14  
 **Version:** Working Draft 0.2  
-**Status:** APPROVED FOR M1 FOUNDATION SCOPE ONLY — Owner G2 authorization, 2026-12-27 (decision register §16). Later-phase content remains draft. Where the text below still says Draft or "not approved", this line governs for M1.  
+**Status:** M1 FOUNDATION BASELINE — approved 2026-12-27 (register §16) and amended afterwards. The amendments are not yet approved, and Development waits for a new G2 (§17). Later-phase content is draft.  
 **Canonical subject:** Environments, CI/CD, release management, production deployment, database/storage backups, restore, disaster recovery and operational readiness  
 **Authority:** CR-037; PRD Section 12 TECH-018/019/020; PRD Section 11 SECURITY-008/010/011/018; CR-013/021/030/031/035/036; OD-07/OD-08.
 
@@ -324,11 +324,6 @@ Examples:
 
 Exact secret manager product, key rotation interval and break-glass procedure remain open.
 
-### 8.3 Configuration changes
-
-Production configuration changes require authorization, review where risky, audit history and rollback where possible. Feature flags do not replace authorization. Do not place private credentials in Owner dashboard configuration fields.
-
-
 ### 8.3 Secret inventory and lifecycle record
 
 Maintain a metadata-only inventory for every secret/credential used by an environment. The inventory must identify:
@@ -348,6 +343,10 @@ At minimum, cover Supabase service-role/database credentials, OAuth client secre
 Never commit or expose secret values in Git, browser bundles, source maps, logs, analytics, issue comments or screenshots. Do not print a secret to test whether it exists. Access and rotation/revocation events must be audited. Production secrets must not be reused in Development or Staging. Exposed credentials must be revoked/rotated and investigated under the incident process.
 
 The metadata schema and checklist are maintained in the Technical Readiness Security Configuration Register. The secret manager product, exact rotation intervals, key ownership, break-glass procedure and recovery design remain OPEN pending provider/security review. The inventory must not become a second secret store.
+
+### 8.4 Configuration changes
+
+Production configuration changes require authorization, review where risky, audit history and rollback where possible. Feature flags do not replace authorization. Do not place private credentials in Owner dashboard configuration fields.
 
 ## 9. Backup architecture
 
@@ -600,24 +599,26 @@ Authorized Owner operations may schedule maintenance, enable maintenance mode, n
 
 ## 16. Open decisions and dependencies
 
-| ID | Open item | Required resolution |
-|---|---|---|
-| DEP14-01 | Exact Vercel/Cloudflare DNS, proxy, TLS and origin protection topology. | Verify actual provider capabilities/configuration and security review. |
-| DEP14-02 | Supabase project/plan backup and PITR capability. | Confirm selected plan, retention, region and tested restore behavior. |
-| DEP14-03 | Storage backup/replication method and recovery point. | Verify Supabase Storage export/backup capabilities and select a tested approach. |
-| DEP14-04 | Backup retention periods and geographic separation. | Legal/privacy review, provider capability and cost analysis. |
-| DEP14-05 | Secret manager and key rotation policy. | Security architecture and operations decision. |
-| DEP14-06 | Exact GitHub branch protection and reviewer requirements. | Owner/repository governance. |
-| DEP14-07 | Exact production deployment approval workflow. | Vercel/GitHub Actions capability and Owner governance. |
-| DEP14-08 | Migration lock/downtime policy and forward-fix conventions. | TDOC-02/13 and operational rehearsal. |
-| DEP14-09 | RPO 24h/RTO 8h feasibility and measured evidence. | Actual backup/restore drills and provider-plan review. |
-| DEP14-10 | Quarterly restore-test scope, owner and evidence location. | Owner-approved operational calendar and TDOC-13/10. |
-| DEP14-11 | Provider reconciliation procedure after point-in-time restore. | TDOC-06 provider API capability and finance controls. |
-| DEP14-12 | Outbox/job replay and duplicate-side-effect controls after restore. | TDOC-02/09/12 and restore rehearsal. |
-| DEP14-13 | Recovery region and cross-region failover strategy. | Provider availability, cost and risk assessment. |
-| DEP14-14 | Monitoring/alerting provider and escalation routing. | Security/operations design and TDOC-09. |
-| DEP14-15 | Emergency deployment and break-glass access procedure. | Security review, least privilege and Owner approval. |
-| DEP14-16 | Exact maintenance mode behavior and user communication. | Product/UX and TDOC-09/11. |
+**Dispositions (2026-12-27, register §18).** This table replaces the earlier open wording. Where body text above still calls a listed item open or undecided, this table governs. *Default adopted* and the interim rules were set by Claude under the Owner’s delegation, not individually approved; the Owner can change them. *Verify at build* and *External* rows are not complete: the stated rule applies until the closing condition is met.
+
+| ID | Item | Status | Rule | Closure owner | Closes when |
+|---|---|---|---|---|---|
+| DEP14-01 | Exact Vercel/Cloudflare DNS, proxy, TLS and origin protection topology. | Verify at build | As ARC01-01. | Development agent | Verified in Staging |
+| DEP14-02 | Supabase project/plan backup and PITR capability. | External | No backup capability is assumed. | Owner | Plan selected and restore tested |
+| DEP14-03 | Storage backup/replication method and recovery point. | Verify at build | Export storage objects on a schedule separate from database backup. | Development agent | Restore of both verified |
+| DEP14-04 | Backup retention periods and geographic separation. | External | Daily backups for at least 7 days as a floor where the plan provides it. | Qualified legal reviewer (engaged by Owner) and Owner | Periods and locations approved |
+| DEP14-05 | Secret manager and key rotation policy. | Default adopted | Platform secret stores only; rotate on exposure or staff change and review every 90 days. | — | Closed |
+| DEP14-06 | Exact GitHub branch protection and reviewer requirements. | External | Pull request and passing required checks before merge to main. | Owner | Setting enabled in GitHub |
+| DEP14-07 | Exact production deployment approval workflow. | Default adopted | Only the Owner approves a production deployment. | — | Closed |
+| DEP14-08 | Migration lock/downtime policy and forward-fix conventions. | Default adopted | Forward-only migrations; rehearse on Staging; no destructive step in the same release as its replacement. | — | Closed |
+| DEP14-09 | RPO 24h/RTO 8h feasibility and measured evidence. | Verify at build | As ARC01-14. | Development agent | Restore drill evidence |
+| DEP14-10 | Quarterly restore-test scope, owner and evidence location. | Default adopted | Quarterly restore of database and storage; owner is the Owner; record kept in docs/TECHNICAL_READINESS. | — | Closed |
+| DEP14-11 | Provider reconciliation procedure after point-in-time restore. | Verify at build | After restore, keep side effects paused until reconciled with providers. | Development agent | Rehearsal passes |
+| DEP14-12 | Outbox/job replay and duplicate-side-effect controls after restore. | Default adopted | Idempotent handlers; dispatch stays paused after restore until reviewed. | — | Closed |
+| DEP14-13 | Recovery region and cross-region failover strategy. | Default adopted | Single region; no automated failover in MVP. | — | Closed |
+| DEP14-14 | Monitoring/alerting provider and escalation routing. | Verify at build | As ARC01-08. | Development agent | Test alert received |
+| DEP14-15 | Emergency deployment and break-glass access procedure. | Default adopted | Break-glass is Owner-only, time-limited, audited and reviewed afterwards. | — | Closed |
+| DEP14-16 | Exact maintenance mode behavior and user communication. | Default adopted | A static maintenance page; state-changing requests are refused while active. | — | Closed |
 
 ## 17. Source traceability
 

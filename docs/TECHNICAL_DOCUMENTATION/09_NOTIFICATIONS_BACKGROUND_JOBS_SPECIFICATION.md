@@ -3,7 +3,7 @@
 **Project:** WHAT IF LAB  
 **Document ID:** TDOC-09  
 **Version:** Working Draft 0.1  
-**Status:** DRAFT — NOT APPROVED FOR IMPLEMENTATION  
+**Status:** DOCUMENTATION BASELINE — open items dispositioned (register §18); not yet approved by the Owner; no implementation authority.  
 **Canonical subject:** Notification Center, email delivery, preferences, templates, event processing and background jobs  
 **Authority:** CR-037; PRD Sections 02, 03, 06, 08, 09, 10, 11 and 12; CR-019, CR-030, CR-031, CR-033 and CR-035; TDOC-02/03/04/07/08; OD-07 and OD-08.
 
@@ -771,26 +771,28 @@ No numeric throughput, latency SLO, retention, retry count, backoff, lease durat
 
 ## 21. Open issues before implementation
 
-| ID | Open issue | Required resolution |
-|---|---|---|
-| N09-01 | Exact event catalog, priority and recipient rule for each event. | Cross-module event registry and Owner approval. |
-| N09-02 | Which Important events require mandatory email, in-app or both. | Event-specific product/legal policy. |
-| N09-03 | Dismiss/delete policy for Critical and Important in-app notifications. | Owner/privacy decision. |
-| N09-04 | Default Daily/Weekly Digest time and weekly day. | Product decision in recipient timezone. |
-| N09-05 | Default Quiet Hours and missing/invalid timezone fallback. | UX/privacy decision. |
-| N09-06 | Final email provider and sender-domain setup. | Eligibility, security, privacy and deliverability review. |
-| N09-07 | Retry count, backoff, max delivery age, queue concurrency and lease duration. | Load/failure tests and Owner approval. |
-| N09-08 | Delivery confirmation, bounce and complaint semantics. | Selected provider contract. |
-| N09-09 | Template approval workflow and second-person review for sensitive templates. | Owner/security policy. |
-| N09-10 | Safe fallback when mandatory template is unavailable. | Security-reviewed design. |
-| N09-11 | Retention for notifications, attempts, webhooks and digest ledgers. | TDOC-10/legal schedule. |
-| N09-12 | Notification eligibility for deletion-requested/scheduled/deleted accounts. | TDOC-03 and TDOC-10. |
-| N09-13 | Marketing consent model and Pro Offer email categories. | Legal review and marketing policy. |
-| N09-14 | Permission mapping for templates, test sends, overrides and DLQ. | TDOC-03/11. |
-| N09-15 | Need and lifetime of notification content snapshots. | Data-minimization review. |
-| N09-16 | Weekly Discovery edition schedule and editorial ownership. | TDOC-04/08/11. |
-| N09-17 | User-visible notification grouping rules. | UX and pagination design. |
-| N09-18 | Exact event ordering requirements for account/security and billing events. | Source-domain contracts and tests. |
+**Dispositions (2026-12-27, register §18).** This table replaces the earlier open wording. Where body text above still calls a listed item open or undecided, this table governs. *Default adopted* and the interim rules were set by Claude under the Owner’s delegation, not individually approved; the Owner can change them. *Verify at build* and *External* rows are not complete: the stated rule applies until the closing condition is met.
+
+| ID | Item | Status | Rule | Closure owner | Closes when |
+|---|---|---|---|---|---|
+| N09-01 | Exact event catalog, priority and recipient rule for each event. | Default adopted | M1 sends authentication and security messages only; later events are added with their feature. | — | Closed |
+| N09-02 | Which Important events require mandatory email, in-app or both. | Default adopted | Security and account events: email, plus in-app once it exists. | — | Closed |
+| N09-03 | Dismiss/delete policy for Critical and Important in-app notifications. | Default adopted | Critical notices cannot be dismissed until read; none are deleted automatically. | — | Closed |
+| N09-04 | Default Daily/Weekly Digest time and weekly day. | Default adopted | Digests off by default; if enabled, Monday 09:00 local. | — | Closed |
+| N09-05 | Default Quiet Hours and missing/invalid timezone fallback. | Default adopted | Quiet hours 22:00-08:00 local; unknown time zone uses UTC; security messages ignore quiet hours. | — | Closed |
+| N09-06 | Final email provider and sender-domain setup. | External | As ARC01-06. | Owner | Provider chosen and sender domain verified |
+| N09-07 | Retry count, backoff, max delivery age, queue concurrency and lease duration. | Verify at build | 5 attempts, backoff from 1 minute to 1 hour, maximum age 24 hours. | Development agent | Failure tests pass |
+| N09-08 | Delivery confirmation, bounce and complaint semantics. | Verify at build | Provider acceptance is recorded as sent, never as delivered. | Development agent | Provider contract reviewed |
+| N09-09 | Template approval workflow and second-person review for sensitive templates. | Default adopted | Only the Owner approves templates. | — | Closed |
+| N09-10 | Safe fallback when mandatory template is unavailable. | Default adopted | A fixed plain-text security message is the fallback; otherwise do not send and alert. | — | Closed |
+| N09-11 | Retention for notifications, attempts, webhooks and digest ledgers. | External | No automatic purge. | Qualified legal reviewer (engaged by Owner) | Retention schedule approved |
+| N09-12 | Notification eligibility for deletion-requested/scheduled/deleted accounts. | Default adopted | Deletion-state accounts get security and lifecycle messages only; deleted accounts get none. | — | Closed |
+| N09-13 | Marketing consent model and Pro Offer email categories. | External | No marketing email. | Qualified legal reviewer (engaged by Owner) | Consent model approved |
+| N09-14 | Permission mapping for templates, test sends, overrides and DLQ. | Default adopted | Templates, test sends, overrides and dead letters are Owner-only. | — | Closed |
+| N09-15 | Need and lifetime of notification content snapshots. | Default adopted | Store template version and minimal parameters, not rendered bodies. | — | Closed |
+| N09-16 | Weekly Discovery edition schedule and editorial ownership. | Default adopted | As S08-13. | — | Closed |
+| N09-17 | User-visible notification grouping rules. | Default adopted | No grouping in the first release. | — | Closed |
+| N09-18 | Exact event ordering requirements for account/security and billing events. | Default adopted | Order by source event time and sequence; handlers tolerate duplicates and reordering. | — | Closed |
 
 ## 22. Dependencies and phase boundary
 
@@ -826,7 +828,7 @@ The canonical document consolidates Notification Center, email, preferences, dig
 
 ---
 
-**Document status:** Working Draft 0.1 — NOT APPROVED FOR IMPLEMENTATION.  
+**Document status:** DOCUMENTATION BASELINE — open items dispositioned (register §18); not yet approved by the Owner; no implementation authority.  
 **Implementation authorization:** None. No migrations, provider setup, RLS deployment, production templates, workers, application code or deployment are included.
 
 **END — TDOC-09 WORKING DRAFT 0.1**

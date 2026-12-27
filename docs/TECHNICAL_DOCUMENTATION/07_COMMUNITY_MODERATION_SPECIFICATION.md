@@ -3,7 +3,7 @@
 **Project:** WHAT IF LAB  
 **Document ID:** TDOC-07  
 **Version:** Working Draft 0.2  
-**Status:** DRAFT — NOT APPROVED FOR IMPLEMENTATION  
+**Status:** DOCUMENTATION BASELINE — open items dispositioned (register §18); not yet approved by the Owner; no implementation authority.  
 **Canonical scope:** Community interaction, discussion, reporting, moderation, restrictions and appeals  
 **Authority:** CR-037; PRD Section 06 (COMM-001–COMM-015); relevant PRD Sections 02, 03, 04, 05, 07, 08, 10 and 11; TDOC-02 through TDOC-06; OD-02, OD-03, OD-07 and OD-08.
 
@@ -758,35 +758,37 @@ No numeric latency SLO, throughput, rate limit, retention period or cache invali
 
 ## 21. Open issues and dependencies
 
-| ID | Open issue | Required resolution |
-|---|---|---|
-| M07-01 | Guest reporting allowed or authenticated users only? | Product/abuse policy. |
-| M07-02 | Reopen policy after CLOSED report. | Moderation governance; preserve history. |
-| M07-03 | Exact case workflow states and escalation thresholds. | Owner approval; proposed states are not approved. |
-| M07-04 | Triage priority, response SLAs and escalation times. | Owner operational policy. |
-| M07-05 | Restriction overlap/precedence and persistence. | TDOC-02/03 and moderation policy. |
-| M07-06 | Who may apply each restriction and when Owner approval is mandatory. | TDOC-03 permission map and Owner governance. |
-| M07-07 | Appeal deadlines, temporary stays and repeated-appeal eligibility. | Owner/legal policy. |
-| M07-08 | Reporter privacy exceptions for legal/safety requests. | Qualified legal/privacy review. |
-| M07-09 | Retention of reports, evidence, notes, appeals, deleted comments and revisions. | TDOC-10/legal review. |
-| M07-10 | Block effects on existing public threads and third-party visibility. | Product UX/policy. |
-| M07-11 | Blocked-user mention behavior: reject or visible without notification. | Product UX/policy. |
-| M07-12 | Comment edit window, edit-count cap and post-report restrictions. | Owner policy. |
-| M07-13 | Comment tombstone display and descendant behavior. | UX/privacy review. |
-| M07-14 | Three-level depth interpretation and hidden-parent reply rules. | Confirm final UX semantics. |
-| M07-15 | MOST_RELEVANT scoring and anti-manipulation inputs. | Canonical TDOC-08 Search & Recommendations. |
-| M07-16 | Copyright notice, takedown and counter-notice details, including jurisdiction-specific fields, deadlines and restoration rules. | D3 sets workflow placement in TDOC-07; complete LEGAL_POLICY_READINESS_REGISTER.md and obtain qualified legal review. |
-| M07-16B | Numeric spam/duplicate/link thresholds and false-positive path. | Security/abuse testing. |
-| M07-17 | Permission mapping for own-comment edit/delete, mentions, blocks and moderation actions. | TDOC-03. |
-| M07-18 | Notification triggers/preferences/deduplication identifiers. | TDOC-09. |
-| M07-19 | Reputation/badges/awards scoring and display. | Recognition/profile specification; fairness constraints remain. |
-| M07-20 | Challenges/events lifecycle, timezone and rewards. | Dedicated event spec, TDOC-09 and TDOC-11. |
-| M07-21 | Moderation Center exact UI and metrics. | TDOC-11; metrics from real records. |
-| M07-22 | Minor-safety escalation and jurisdiction requirements. | TDOC-10 and qualified legal review. |
-| M07-23 | API contracts and typed target payloads. | TDOC-12. |
-| M07-24 | Physical FK/delete behavior, unique constraints and RLS matrix. | TDOC-02/03; test plan TDOC-13. |
-| M07-25 | COMM-009 reputation/recognition policy boundaries. | Separate reputation/recognition specification; no raw activity scoring. |
-| M07-26 | COMM-011 event/challenge feature ownership and MVP scope details. | Dedicated feature specification and Owner review. |
+**Dispositions (2026-12-27, register §18).** This table replaces the earlier open wording. Where body text above still calls a listed item open or undecided, this table governs. *Default adopted* and the interim rules were set by Claude under the Owner’s delegation, not individually approved; the Owner can change them. *Verify at build* and *External* rows are not complete: the stated rule applies until the closing condition is met.
+
+| ID | Item | Status | Rule | Closure owner | Closes when |
+|---|---|---|---|---|---|
+| M07-01 | Guest reporting allowed or authenticated users only? | Default adopted | Only signed-in users report in the product. Copyright and legal notices from anyone use a published contact address. | — | Closed |
+| M07-02 | Reopen policy after CLOSED report. | Default adopted | A closed report is never reopened; a new linked report is created. | — | Closed |
+| M07-03 | Exact case workflow states and escalation thresholds. | Default adopted | OPEN, IN_REVIEW, ESCALATED, CLOSED; transitions audited. | — | Closed |
+| M07-04 | Triage priority, response SLAs and escalation times. | Default adopted | No promised response time; safety and legal reports first. | — | Closed |
+| M07-05 | Restriction overlap/precedence and persistence. | Default adopted | The most restrictive active restriction applies until it expires or is lifted. | — | Closed |
+| M07-06 | Who may apply each restriction and when Owner approval is mandatory. | Default adopted | Moderator may warn or pause up to one month; longer suspension and ban need the Owner. | — | Closed |
+| M07-07 | Appeal deadlines, temporary stays and repeated-appeal eligibility. | Default adopted | One appeal per decision within 30 days; no automatic stay. | — | Closed |
+| M07-08 | Reporter privacy exceptions for legal/safety requests. | External | Reporter identity is never shown to the reported user. | Qualified legal reviewer (engaged by Owner) | Disclosure exceptions advised |
+| M07-09 | Retention of reports, evidence, notes, appeals, deleted comments and revisions. | External | Restricted retention; no automatic purge. | Qualified legal reviewer (engaged by Owner) | Retention period approved |
+| M07-10 | Block effects on existing public threads and third-party visibility. | Default adopted | A block hides both users' interactions from each other; others still see the thread. | — | Closed |
+| M07-11 | Blocked-user mention behavior: reject or visible without notification. | Default adopted | A blocked mention shows as text and sends no notification. | — | Closed |
+| M07-12 | Comment edit window, edit-count cap and post-report restrictions. | Default adopted | Edit within 15 minutes, at most 5 edits; no edit after a report. | — | Closed |
+| M07-13 | Comment tombstone display and descendant behavior. | Default adopted | Deleted comments leave a tombstone; replies stay. | — | Closed |
+| M07-14 | Three-level depth interpretation and hidden-parent reply rules. | Default adopted | Three levels in total; replies to level three attach at level three; no new reply under a hidden parent. | — | Closed |
+| M07-15 | MOST_RELEVANT scoring and anti-manipulation inputs. | Default adopted | Sort by newest and oldest only until TDOC-08 ranking is evaluated. | — | Closed |
+| M07-16 | Copyright notice, takedown and counter-notice details, including jurisdiction-specific fields, deadlines and restoration rules. | External | Takedown requests are received and handled manually with audit. | Qualified legal reviewer (engaged by Owner) | Notice and counter-notice procedure approved |
+| M07-16B | Numeric spam/duplicate/link thresholds and false-positive path. | Verify at build | At most 5 comments per minute and 2 links per comment; rejected items get a clear message. | Development agent | Abuse and false-positive tests pass |
+| M07-17 | Permission mapping for own-comment edit/delete, mentions, blocks and moderation actions. | Default adopted | Users edit and delete only their own comments and blocks; moderation needs its TDOC-03 permission. | — | Closed |
+| M07-18 | Notification triggers/preferences/deduplication identifiers. | Default adopted | Triggers and keys as in TDOC-09. | — | Closed |
+| M07-19 | Reputation/badges/awards scoring and display. | Default adopted | No reputation, badges or awards scoring in the first release. | — | Closed |
+| M07-20 | Challenges/events lifecycle, timezone and rewards. | Default adopted | Events and challenges are not built until a specification is approved. | — | Closed |
+| M07-21 | Moderation Center exact UI and metrics. | Default adopted | A queue with status, age and reason; counts only from real records. | — | Closed |
+| M07-22 | Minor-safety escalation and jurisdiction requirements. | External | Suspected risk to a minor is escalated to the Owner at once and content hidden. | Qualified legal reviewer (engaged by Owner) | Jurisdiction duties advised |
+| M07-23 | API contracts and typed target payloads. | Default adopted | Contracts follow TDOC-12 and are written with the feature. | — | Closed |
+| M07-24 | Physical FK/delete behavior, unique constraints and RLS matrix. | Default adopted | Restrict deletes that would orphan reports; RLS rows and tests ship with each table. | — | Closed |
+| M07-25 | COMM-009 reputation/recognition policy boundaries. | Default adopted | Raw activity counts never rank or reward users. | — | Closed |
+| M07-26 | COMM-011 event/challenge feature ownership and MVP scope details. | Default adopted | Outside current build until an Owner-approved feature specification exists. | — | Closed |
 
 ## 22. Phase boundary and source traceability
 

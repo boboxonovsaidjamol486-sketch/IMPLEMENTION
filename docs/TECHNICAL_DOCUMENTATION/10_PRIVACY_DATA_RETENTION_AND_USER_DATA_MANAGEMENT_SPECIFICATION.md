@@ -3,7 +3,7 @@
 **Project:** WHAT IF LAB  
 **Document ID:** TDOC-10  
 **Version:** Working Draft 0.1  
-**Status:** DRAFT — NOT APPROVED FOR IMPLEMENTATION  
+**Status:** SOURCE DRAFT — NOT AUTHORITATIVE. Kept for history; use canonical TDOC-03 and 10.  
 **Workstream:** AR-09 — Privacy, Retention & User Data Management  
 **Branch:** `docs/ar-01-schema-union`  
 **Authority:** CR-037; approved PRD Section 11 and related sections; CR-002, CR-004, CR-011, CR-018, CR-021, CR-022, CR-031, CR-032, CR-036; Owner Decisions OD-01–OD-08; TDOC-02, TDOC-03, TDOC-04, TDOC-07 and TDOC-09

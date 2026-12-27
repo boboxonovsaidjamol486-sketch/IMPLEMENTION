@@ -3,7 +3,7 @@
 **Project:** WHAT IF LAB  
 **Document ID:** TDOC-13  
 **Version:** Working Draft 0.3  
-**Status:** APPROVED FOR M1 FOUNDATION SCOPE ONLY — Owner G2 authorization, 2026-12-27 (decision register §16). Later-phase content remains draft. Where the text below still says Draft or "not approved", this line governs for M1.  
+**Status:** M1 FOUNDATION BASELINE — approved 2026-12-27 (register §16) and amended afterwards. The amendments are not yet approved, and Development waits for a new G2 (§17). Later-phase content is draft.  
 **Canonical subject:** Quality strategy, verification levels, test architecture, security/performance/accessibility testing, acceptance evidence and release quality gates  
 **Authority:** CR-037; PRD Section 12 TECH-016/017/020; PRD Section 11 SECURITY-001–018; TDOC-01 through TDOC-12/14; OD-06/OD-07/OD-08.
 
@@ -661,21 +661,23 @@ Production release requires critical functionality complete, critical security i
 
 ## 17. Open decisions and dependencies
 
-| ID | Open item | Required resolution |
-|---|---|---|
-| TEST13-01 | Exact unit/integration/E2E coverage thresholds by module. | Module owners and risk-based test plan; no blanket 100% coverage requirement. |
-| TEST13-02 | Test database/project topology and reset strategy. | TDOC-02/14 and environment plan. |
-| TEST13-03 | SAST/DAST/dependency/secret scanning tools. | Security review and CI design. |
-| TEST13-04 | Exact severity definitions and defect SLA. | PRD Section 11 security governance and Owner approval. |
-| TEST13-05 | Performance workload profiles and load-test tooling. | Capacity model and provider constraints. |
-| TEST13-06 | Real-user monitoring provider and privacy settings. | TDOC-01/14 and privacy review. |
-| TEST13-07 | Accessibility audit tooling and manual review process. | Design System and accessibility review. |
-| TEST13-08 | Test evidence storage and retention. | TDOC-10/14 and privacy policy. |
-| TEST13-09 | Provider sandbox accounts and test credentials. | Selected provider onboarding and adult/legal eligibility. |
-| TEST13-10 | Exact acceptance owner/reviewer for each requirement group. | Governance/ownership matrix. |
-| TEST13-11 | Navigation measurement methodology and Owner budget approval record. | Baseline measurement under OD-06. |
-| TEST13-12 | CI branch protection and mandatory check configuration. | Repository settings and TDOC-14. |
-| TEST13-13 | Test-data anonymization policy for any approved production-derived dataset. | Privacy/security/legal review. |
+**Dispositions (2026-12-27, register §18).** This table replaces the earlier open wording. Where body text above still calls a listed item open or undecided, this table governs. *Default adopted* and the interim rules were set by Claude under the Owner’s delegation, not individually approved; the Owner can change them. *Verify at build* and *External* rows are not complete: the stated rule applies until the closing condition is met.
+
+| ID | Item | Status | Rule | Closure owner | Closes when |
+|---|---|---|---|---|---|
+| TEST13-01 | Exact unit/integration/E2E coverage thresholds by module. | Default adopted | No percentage target; every acceptance criterion, permission and denial has a test. | — | Closed |
+| TEST13-02 | Test database/project topology and reset strategy. | Default adopted | Disposable local database rebuilt from migrations; Staging holds synthetic data only. | — | Closed |
+| TEST13-03 | SAST/DAST/dependency/secret scanning tools. | Default adopted | CI runs dependency audit and secret scan; a failing High or Critical finding blocks. | — | Closed |
+| TEST13-04 | Exact severity definitions and defect SLA. | Default adopted | Critical: data exposure, auth bypass or loss. High: privilege or core flow broken. Both fixed before release; security ones cannot be waived. | — | Closed |
+| TEST13-05 | Performance workload profiles and load-test tooling. | Verify at build | Profiles for 500 concurrent readers and 50 writers. | Development agent | Load report before release |
+| TEST13-06 | Real-user monitoring provider and privacy settings. | Default adopted | No real-user monitoring until privacy review. | — | Closed |
+| TEST13-07 | Accessibility audit tooling and manual review process. | Default adopted | Automated checks plus manual keyboard, contrast and screen-reader pass. | — | Closed |
+| TEST13-08 | Test evidence storage and retention. | External | Keep evidence in CI artifacts and the repository without personal data. | Qualified legal reviewer (engaged by Owner) | Retention period confirmed |
+| TEST13-09 | Provider sandbox accounts and test credentials. | External | Synthetic accounts only. | Owner | Eligible provider accounts exist |
+| TEST13-10 | Exact acceptance owner/reviewer for each requirement group. | Default adopted | The Owner accepts every requirement group. | — | Closed |
+| TEST13-11 | Navigation measurement methodology and Owner budget approval record. | Verify at build | Median and 75th percentile navigation timing on Staging (OD-06). | Development agent then Owner | Budget approved before G3 |
+| TEST13-12 | CI branch protection and mandatory check configuration. | External | Required checks are checks and end-to-end. | Owner | Branch protection enabled, or explicitly accepted as open |
+| TEST13-13 | Test-data anonymization policy for any approved production-derived dataset. | Default adopted | Production data is never copied to test environments. | — | Closed |
 
 ## 18. Source traceability
 
@@ -760,7 +762,7 @@ This phase starts only after the Owner gives a new G2 authorization (decision re
 | M1-SEQ-03 | Hosted Supabase compatibility probe (M1-DEP-01) | Results recorded; blockers decided by Owner |
 | M1-SEQ-04 | Schema, seed, RLS, triggers (TDOC-02 §18) | M1-AC-01, 02, 03 |
 | M1-SEQ-05 | Audit writer and verifier (TDOC-02 §15.3) | M1-AC-04 |
-| M1-SEQ-06 | Authorization policy (TDOC-03 §§11–13, 25) | M1-AC-05 |
+| M1-SEQ-06 | Authorization policy (TDOC-03 §§11–13, 25) | M1-AC-05, 11 |
 | M1-SEQ-07 | Sign-up, verification, sign-in (TDOC-12 §21) | M1-AC-06 |
 | M1-SEQ-08 | MFA, factor approval, Owner bootstrap, governance | M1-AC-07, 08 |
 | M1-SEQ-09 | Design system screens and accessibility (DESIGN_SYSTEM §17) | M1-AC-09 |
@@ -780,6 +782,7 @@ This phase starts only after the Owner gives a new G2 authorization (decision re
 | M1-AC-08 | Bootstrap succeeds once; each refusal code in TDOC-02 §18.6 has a test |
 | M1-AC-09 | All M1 pages work by keyboard with visible focus, have no serious automated accessibility violation, and pass a recorded manual WCAG 2.2 AA review |
 | M1-AC-10 | All TDOC-13 §19.2 checks pass on the reviewed commit; no unresolved security defect |
+| M1-AC-11 | `CONTENT_EDITOR` holds neither `content.review` nor `content.publish` without an explicit scoped grant (D2) |
 
 ### 20.3 Definition of Done
 

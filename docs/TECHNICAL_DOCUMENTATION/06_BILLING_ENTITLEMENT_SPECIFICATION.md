@@ -3,7 +3,7 @@
 **Project:** WHAT IF LAB  
 **Document ID:** TDOC-06  
 **Version:** Working Draft 0.1  
-**Status:** DRAFT — NOT APPROVED FOR IMPLEMENTATION  
+**Status:** DOCUMENTATION BASELINE — open items dispositioned (register §18); not yet approved by the Owner; no implementation authority.  
 **Canonical subject:** Plans, manual Pro purchases, payment processing, entitlements, discounts, gifts, refunds, billing security and financial records  
 **Authority:** CR-037; PRD Section 09 BILL-001–BILL-015; PRD Sections 10–12; CR-003/007/009/014/015/028/033 and OD-07/OD-08.
 
@@ -579,23 +579,25 @@ Clients cannot set payment success, entitlement state, refund success, price, cu
 
 ## 19. Open decisions and external dependencies
 
-| ID | Open item | Required resolution |
-|---|---|---|
-| BILL06-01 | Final payment provider selection. | Legal/seller eligibility, payouts, fees, contract, provider capabilities and Owner approval. |
-| BILL06-02 | Supported seller country/business structure and eligible adult onboarding. | Provider and qualified legal review. |
-| BILL06-03 | Supported currencies, FX display and settlement accounting. | Provider capabilities and financial policy. |
-| BILL06-04 | Tax/VAT collection, display, invoicing and reporting. | Provider review and qualified tax/legal advice. |
-| BILL06-05 | Exact calendar-month end-of-month arithmetic. | Deterministic date/time policy and boundary tests. |
-| BILL06-06 | Refund rounding rule and minor-unit handling for each currency. | Currency/provider/legal review and Owner approval. |
-| BILL06-07 | Refund eligibility windows and mandatory legal exceptions. | Applicable consumer law and provider terms. |
-| BILL06-08 | Partial refund/dispute/chargeback interaction with entitlements. | Provider capabilities, legal review and explicit state-transition policy. |
-| BILL06-09 | Payment reconciliation timeout and manual-review workflow. | Provider behavior, risk model and operations design. |
-| BILL06-10 | Discount stacking exceptions, maximum percentage and redemption limits. | Owner product decision; default remains no stacking. |
-| BILL06-11 | Award Pro duration and revocation policy. | Awards/community policy and Owner approval. |
-| BILL06-12 | Gift acceptance expiry and active-gift revocation conditions. | Product workflow and TDOC-09/11 contracts. |
-| BILL06-13 | Exact payment/refund provider event retention. | TDOC-02/10 and privacy/legal review. |
-| BILL06-14 | Financial reporting/accounting treatment for fees, taxes, refunds and profit. | Qualified accounting/tax review. |
-| BILL06-15 | Provider test/sandbox and production credential management. | Selected provider onboarding and TDOC-14. |
+**Dispositions (2026-12-27, register §18).** This table replaces the earlier open wording. Where body text above still calls a listed item open or undecided, this table governs. *Default adopted* and the interim rules were set by Claude under the Owner’s delegation, not individually approved; the Owner can change them. *Verify at build* and *External* rows are not complete: the stated rule applies until the closing condition is met.
+
+| ID | Item | Status | Rule | Closure owner | Closes when |
+|---|---|---|---|---|---|
+| BILL06-01 | Final payment provider selection. | External | Billing disabled; no checkout exists. | Owner with Qualified legal reviewer (engaged by Owner) | Provider approved after eligibility check |
+| BILL06-02 | Supported seller country/business structure and eligible adult onboarding. | External | Not assumed eligible. | Owner with Qualified legal reviewer (engaged by Owner) | Eligible business structure confirmed |
+| BILL06-03 | Supported currencies, FX display and settlement accounting. | Default adopted | USD only; integer minor units. | — | Closed |
+| BILL06-04 | Tax/VAT collection, display, invoicing and reporting. | External | No sale without tax treatment. | Qualified tax/accounting adviser (engaged by Owner) | Written tax advice recorded |
+| BILL06-05 | Exact calendar-month end-of-month arithmetic. | Default adopted | Same day next month; if missing, the last day of that month, at the same UTC time. | — | Closed |
+| BILL06-06 | Refund rounding rule and minor-unit handling for each currency. | External | Proposed: round the refund to the cent in the buyer's favour. | Qualified legal reviewer (engaged by Owner) | Confirmed against provider and law |
+| BILL06-07 | Refund eligibility windows and mandatory legal exceptions. | External | No refund window is published yet; mandatory legal rights always apply. | Qualified legal reviewer (engaged by Owner) | Written refund policy approved by Owner |
+| BILL06-08 | Partial refund/dispute/chargeback interaction with entitlements. | Default adopted | A dispute or chargeback suspends the paid entitlement until resolved. | — | Closed |
+| BILL06-09 | Payment reconciliation timeout and manual-review workflow. | Default adopted | An unconfirmed payment never grants access; after 24 hours it goes to manual review. | — | Closed |
+| BILL06-10 | Discount stacking exceptions, maximum percentage and redemption limits. | Default adopted | No discount stacking; one redemption per account per code. | — | Closed |
+| BILL06-11 | Award Pro duration and revocation policy. | Default adopted | Award Pro only by Owner action with a fixed end date; revocable with reason and audit. | — | Closed |
+| BILL06-12 | Gift acceptance expiry and active-gift revocation conditions. | Default adopted | Unaccepted gifts expire after 30 days; an active gift is revoked only for fraud, chargeback or abuse, with audit. | — | Closed |
+| BILL06-13 | Exact payment/refund provider event retention. | External | Events kept restricted; no purge. | Qualified tax/accounting adviser (engaged by Owner) and Qualified legal reviewer (engaged by Owner) | Retention period approved |
+| BILL06-14 | Financial reporting/accounting treatment for fees, taxes, refunds and profit. | External | No profit figure is shown from unreviewed rules. | Qualified tax/accounting adviser (engaged by Owner) | Accounting treatment recorded |
+| BILL06-15 | Provider test/sandbox and production credential management. | Verify at build | Sandbox and production credentials are separate secrets. | Development agent | Provider onboarding done (BILL06-01) |
 
 ## 20. Source traceability
 
@@ -626,7 +628,7 @@ Additional sources:
 
 ---
 
-**Document status:** Working Draft 0.1 — NOT APPROVED FOR IMPLEMENTATION.  
+**Document status:** DOCUMENTATION BASELINE — open items dispositioned (register §18); not yet approved by the Owner; no implementation authority.  
 **Implementation authorization:** None. No payment provider has been selected or activated; no checkout, webhook, entitlement migration, refund operation, financial account or production credential has been configured by this document.
 
 **END — TDOC-06 WORKING DRAFT 0.1**

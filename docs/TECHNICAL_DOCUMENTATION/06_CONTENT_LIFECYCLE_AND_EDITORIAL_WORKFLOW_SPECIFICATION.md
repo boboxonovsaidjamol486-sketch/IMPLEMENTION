@@ -3,7 +3,7 @@
 **Project:** WHAT IF LAB  
 **Document ID:** TDOC-06  
 **Version:** Working Draft 0.1  
-**Status:** DRAFT — NOT APPROVED FOR IMPLEMENTATION  
+**Status:** SOURCE DRAFT — NOT AUTHORITATIVE. Kept for history; use canonical TDOC-04.  
 **Workstream:** AR-05 — Content Lifecycle, Editorial Review & Publishing  
 **Branch:** `docs/ar-01-schema-union`  
 **Authority:** CR-037; PRD Sections 04, 05, 06, 10 and 11; TDOC-02; TDOC-03; TDOC-04; TDOC-05; Owner Decisions OD-01–OD-08

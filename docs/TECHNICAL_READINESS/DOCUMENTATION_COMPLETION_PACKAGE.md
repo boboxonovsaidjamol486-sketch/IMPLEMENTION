@@ -1,7 +1,7 @@
 # Documentation completion package (short route)
 
 **Date:** 2026-12-27
-**Status:** NOT APPROVED. No effect until the Owner approves it in writing.
+**Status:** SUPERSEDED by register §18 (2026-12-27). Never approved; kept for history. Its payment proposal was not adopted.
 **Basis:** the open-issue tables of the nine remaining canonical TDOCs. The full documents were not re-reviewed, and this is not a legal review.
 
 ## 1. Approval

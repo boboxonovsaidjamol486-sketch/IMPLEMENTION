@@ -3,7 +3,7 @@
 **Project:** WHAT IF LAB  
 **Document ID:** TDOC-02  
 **Version:** 0.4 — Working Draft  
-**Status:** APPROVED FOR M1 FOUNDATION SCOPE ONLY — Owner G2 authorization, 2026-12-27 (decision register §16). Later-phase content remains draft. Where the text below still says Draft or "not approved", this line governs for M1.  
+**Status:** M1 FOUNDATION BASELINE — approved 2026-12-27 (register §16) and amended afterwards. The amendments are not yet approved, and Development waits for a new G2 (§17). Later-phase content is draft.  
 **Work item:** AR-01 — Schema Union  
 **Target branch:** `docs/ar-01-schema-union`  
 **Baseline:** `main` @ `1d077ad67cc2c45bfa30992b4e45218e8767e665`  
@@ -319,17 +319,19 @@ Their entities remain inventoried in Section 4 so later TDOCs can extend the mod
 
 ## 9. Open items and dependencies
 
-| ID | Item | Owner / output needed |
-|---|---|---|
-| O-01 | CLOSED — Owner approved all 12 entities as the M1 logical Foundation scope. | M1 Preparation Decision Register §9. Physical schema, DDL and migration sequencing remain subject to G2 and implementation authorization. |
-| O-02 | Finalize role and permission seed catalog, including aliases and deny semantics. | AR-02 / TDOC-03. |
-| O-03 | Define exact audit hash mechanism, key management, retention and verification. | TDOC-03 security design. |
-| O-04 | Define content subtype constraints and version foreign-key strategy. | TDOC-04 / TDOC-05. |
-| O-05 | Define lifecycle/status enums for content, moderation, notifications, payment and refund. | DD-01, DD-02 and later TDOCs. |
-| O-06 | Resolve provider-neutral payment fields after provider eligibility and DD-01. | EXT-01 / TDOC-06. |
-| O-07 | Define exact RLS policy matrix and automated policy tests. | TDOC-03 / TDOC-13. |
-| O-08 | Define retention, deletion and anonymization behavior per entity. | TDOC-03 / TDOC-10 with legal review. |
-| O-09 | Define job lease, retry/backoff and DLQ operational values from load and failure testing. | TDOC-09 / TDOC-14. |
+**Dispositions (2026-12-27, register §18).** This table replaces the earlier open wording. Where body text above still calls a listed item open or undecided, this table governs. *Default adopted* and the interim rules were set by Claude under the Owner’s delegation, not individually approved; the Owner can change them. *Verify at build* and *External* rows are not complete: the stated rule applies until the closing condition is met.
+
+| ID | Item | Status | Rule | Closure owner | Closes when |
+|---|---|---|---|---|---|
+| O-01 | M1 Foundation entity scope. | Owner-approved | Closed: 13 M1 Foundation entities (register §§9 and 14). | — | Closed |
+| O-02 | Finalize role and permission seed catalog, including aliases and deny semantics. | Owner-approved | M1 permission seed frozen (TDOC-03 A.9, item 08); any matching DENY wins. | — | Closed |
+| O-03 | Define exact audit hash mechanism, key management, retention and verification. | Default adopted | HMAC-SHA-256 chain per §15.3; audit rows are kept with no automatic deletion until Legal sets a period. | — | Closed |
+| O-04 | Define content subtype constraints and version foreign-key strategy. | Default adopted | Each content type has a subtype table keyed to an immutable version row (normalized, one source of truth). | — | Closed |
+| O-05 | Define lifecycle/status enums for content, moderation, notifications, payment and refund. | Default adopted | Content and moderation states follow TDOC-04 and TDOC-07; payment states are defined in TDOC-06 before billing is built. Unknown states are rejected. | — | Closed |
+| O-06 | Resolve provider-neutral payment fields after provider eligibility and DD-01. | External | No provider-specific payment columns until a provider is approved. | Owner with Qualified legal reviewer (engaged by Owner) | Provider approved (ARC01-05) |
+| O-07 | Define exact RLS policy matrix and automated policy tests. | Default adopted | The M1 matrix is TDOC-03 A.3 and A.8 with TDOC-02 §18; every later table adds its rows and tests in the same change. | — | Closed |
+| O-08 | Define retention, deletion and anonymization behavior per entity. | External | Delete or anonymize personal data on account deletion; keep audit evidence; no automatic purge of other records without an approved period. | Qualified legal reviewer (engaged by Owner) | Retention schedule approved per entity in PRIVACY_DATA_RETENTION_REGISTER.md |
+| O-09 | Define job lease, retry/backoff and DLQ operational values from load and failure testing. | Verify at build | Lease 5 minutes; 5 attempts; exponential backoff from 1 minute, capped at 1 hour; then dead letter. | Development agent | Failure and duplicate-delivery tests pass |
 
 No numeric queue, performance, retention, or retry values are approved by this draft unless explicitly specified in a governing source.
 
@@ -630,7 +632,7 @@ No duration is inferred by this schema draft. Until a category has an approved r
 
 ### 15.1 Phase-1 table set — Owner-approved logical scope
 
-The M1 logical Foundation scope includes all 12 entities in §3 (and the 13th in §17), as approved in M1_PREPARATION_DECISION_REGISTER.md §9:
+The M1 logical Foundation scope includes all 13 entities (12 in §3 and `privileged_factor_approvals` in §17), as approved in M1_PREPARATION_DECISION_REGISTER.md §9:
 
 1. profiles
 2. roles
@@ -647,7 +649,7 @@ The M1 logical Foundation scope includes all 12 entities in §3 (and the 13th in
 
 The first eight support identity/profile, RBAC, audit and controlled settings. The final four establish the approved CR-030/CR-035 reliable-processing foundation. This does not authorize notification delivery, billing, content, or other later-phase business workflows.
 
-**O-01: CLOSED — OWNER-APPROVED.** All 12 entities are accepted in the M1 logical schema scope (a 13th was added later, §17). This decision approves the documentation-level scope only; physical schema details, SQL, migration design and execution remain subject to the G2 gate and subsequent implementation authorization.
+**O-01: CLOSED — OWNER-APPROVED.** All 13 entities are accepted in the M1 logical schema scope (12 in §3, the 13th in §17). This decision approves the documentation-level scope only; physical schema details, SQL, migration design and execution remain subject to the G2 gate and subsequent implementation authorization.
 
 ### 15.2 Consent and policy-acknowledgement entity boundary
 

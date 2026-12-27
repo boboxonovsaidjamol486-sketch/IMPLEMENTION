@@ -3,7 +3,7 @@
 **Project:** WHAT IF LAB  
 **Document ID:** TDOC-03  
 **Version:** Working Draft 0.4  
-**Status:** APPROVED FOR M1 FOUNDATION SCOPE ONLY — Owner G2 authorization, 2026-12-27 (decision register §16). Later-phase content remains draft. Where the text below still says Draft or "not approved", this line governs for M1.  
+**Status:** M1 FOUNDATION BASELINE — approved 2026-12-27 (register §16) and amended afterwards. The amendments are not yet approved, and Development waits for a new G2 (§17). Later-phase content is draft.  
 **Workstream:** Authentication, Authorization & Account Lifecycle  
 **Branch:** `docs/ar-01-schema-union`  
 **Authority:** CR-037; approved PRD Sections 02, 03 and 11; OD-01–OD-08  
@@ -879,22 +879,24 @@ Policy/terms acknowledgement is a separate record from optional consent. It must
 
 These items are deliberately unresolved. A Draft must not turn them into silent implementation decisions.
 
-| ID | Open issue | Required resolution / owner |
-|---|---|---|
-| TD03-OPEN-01 | Exact allowed actions for `RESTRICTED`, `DELETION_REQUESTED` and `DELETION_SCHEDULED` accounts. | Account-state matrix, moderation rules and product UX before G2. |
-| TD03-OPEN-02 | Banned/suspended deletion requests and restoration interactions. | TDOC-07, TDOC-10 and qualified legal review. |
-| TD03-OPEN-03 | Expired unverified-account cleanup timing. | TDOC-10 retention policy; no arbitrary default. |
-| TD03-OPEN-04 | MFA/re-authentication freshness and recovery escalation. | Threat-model-backed action-risk policy. |
-| TD03-OPEN-05 | Supabase session listing, individual revocation and metadata projection. | Verify current provider capabilities and test actual configuration. |
-| TD03-OPEN-06 | Google OAuth account-linking edge cases and provider unlink behavior. | Provider-specific design and duplicate-account tests. |
-| TD03-OPEN-07 | Verification challenge format, expiry, resend cooldown and attempt limits. | Verify Supabase Auth/custom SMTP capabilities; numeric proposals are not approved. |
-| TD03-OPEN-08 | Final permission seed catalog and feature-specific operation mapping. | Cross-check all canonical feature TDOCs before G2. |
-| TD03-OPEN-09 | Admin delegation scopes and multiple-override conflict handling. | Owner policy and authorization decision table; conservative no-self-elevation baseline remains. |
-| TD03-OPEN-10 | Public contributions, legal holds, financial retention and backup deletion. | TDOC-10 and qualified legal review. |
-| TD03-OPEN-11 | Security email delivery failure/retry policy and final provider. | TDOC-09 and selected transactional email provider. |
-| TD03-OPEN-12 | RLS helper functions, trusted claims/context and revocation/cache invalidation. | TDOC-02, TDOC-12 and implementation security review. |
-| TD03-OPEN-13 | Exact password policy and provider-supported recovery/session settings. | Threat model and verified Supabase configuration. |
-| TD03-OPEN-14 | Age/minor safeguards by target jurisdiction. | Qualified legal review before launch in each jurisdiction. |
+**Dispositions (2026-12-27, register §18).** This table replaces the earlier open wording. Where body text above still calls a listed item open or undecided, this table governs. *Default adopted* and the interim rules were set by Claude under the Owner’s delegation, not individually approved; the Owner can change them. *Verify at build* and *External* rows are not complete: the stated rule applies until the closing condition is met.
+
+| ID | Item | Status | Rule | Closure owner | Closes when |
+|---|---|---|---|---|---|
+| TD03-OPEN-01 | Exact allowed actions for `RESTRICTED`, `DELETION_REQUESTED` and `DELETION_SCHEDULED` accounts. | Owner-approved | Account-state matrix A.2 applies (A.9). | — | Closed |
+| TD03-OPEN-02 | Banned/suspended deletion requests and restoration interactions. | Owner-approved | Banned or suspended users may request deletion; cancellation restores only the earlier status (A.9). | — | Closed |
+| TD03-OPEN-03 | Expired unverified-account cleanup timing. | Default adopted | No automatic deletion of unverified accounts until a retention period is approved. | — | Closed |
+| TD03-OPEN-04 | MFA/re-authentication freshness and recovery escalation. | Owner-approved | TOTP claim no older than 2 minutes for sensitive admin actions; Owner recovery is operator-only (A.9). | — | Closed |
+| TD03-OPEN-05 | Supabase session listing, individual revocation and metadata projection. | Verify at build | No session list in M1; offer sign-out and sign-out of other sessions only where the provider supports it. | Development agent | Hosted Supabase test records the capability |
+| TD03-OPEN-06 | Google OAuth account-linking edge cases and provider unlink behavior. | Default adopted | Google OAuth stays disabled until linking and duplicate-account tests are designed and pass. | — | Closed |
+| TD03-OPEN-07 | Verification challenge format, expiry, resend cooldown and attempt limits. | Verify at build | Verification and recovery links expire within 1 hour; resend at most once per 60 seconds; provider limits stay enabled. | Development agent | Actual settings recorded and tested on Staging |
+| TD03-OPEN-08 | Final permission seed catalog and feature-specific operation mapping. | Owner-approved | M1 seed frozen (A.9); an unmapped operation is denied. | — | Closed |
+| TD03-OPEN-09 | Admin delegation scopes and multiple-override conflict handling. | Owner-approved | In M1 only the Owner assigns roles and permissions (A.9). | — | Closed |
+| TD03-OPEN-10 | Public contributions, legal holds, financial retention and backup deletion. | External | Keep data required for security and audit; no legal hold or backup purge rule is claimed. | Qualified legal reviewer (engaged by Owner) | Written retention and deletion advice recorded |
+| TD03-OPEN-11 | Security email delivery failure/retry policy and final provider. | Verify at build | Email failure never blocks or reverses a security action; retry with backoff, then record the failure. | Development agent | Provider chosen (ARC01-06) and failure test passes |
+| TD03-OPEN-12 | RLS helper functions, trusted claims/context and revocation/cache invalidation. | Owner-approved | The A.8 design applies (A.9); hosted test and independent review remain (register §15.1). | — | Closed |
+| TD03-OPEN-13 | Exact password policy and provider-supported recovery/session settings. | Owner-approved | Minimum password length 15, maximum 72; composition rules are not used. | — | Closed |
+| TD03-OPEN-14 | Age/minor safeguards by target jurisdiction. | External | No service is directed at children; no public launch in a jurisdiction without advice on age rules. | Qualified legal reviewer (engaged by Owner) | Written age-safeguard advice for each launch jurisdiction |
 
 ---
 

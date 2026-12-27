@@ -3,7 +3,7 @@
 **Project:** WHAT IF LAB  
 **Document ID:** TDOC-11  
 **Version:** Working Draft 0.1  
-**Status:** APPROVED FOR M1 FOUNDATION SCOPE ONLY — Owner G2 authorization, 2026-12-27 (decision register §16). Later-phase content remains draft. Where the text below still says Draft or "not approved", this line governs for M1.  
+**Status:** SUPPLEMENTARY M1 SECURITY REFERENCE — not canonical TDOC-11 (that is the Admin and Team Dashboard). Where it differs from TDOC-01, 02 or 03, the TDOC governs.  
 **Workstream:** AR-10 — Security Architecture & Threat Model  
 **Branch:** `docs/ar-01-schema-union`  
 **Authority:** CR-037; approved PRD Sections 02, 03 and 11; CR-015, CR-016, CR-031, CR-036; Owner Decisions OD-01–OD-08; TDOC-02, TDOC-03, TDOC-04, TDOC-07, TDOC-09 and TDOC-10

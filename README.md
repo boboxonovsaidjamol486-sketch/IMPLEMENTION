@@ -129,3 +129,7 @@ See [the governance and MFA record](docs/TECHNICAL_READINESS/M1_GOVERNANCE_MFA_I
 M1 documentation is being finalized. New Development is **not authorized** until the Owner gives a new G2 (decision register §17). This supersedes earlier gate statements above, which are kept as history.
 
 M1 build references: TDOC-02 §18 (schema), TDOC-12 §21 (interfaces), TDOC-13 §20 (sequence and acceptance), TDOC-14 §19 (configuration), DESIGN_SYSTEM §17 (tokens).
+
+## Current status (2026-12-27)
+
+The documentation baseline is complete with external and build-time items listed in each document. New Development is not authorized; see `docs/IMPLEMENTATION_PLANNING/IP-008_DEVELOPMENT_HANDOFF_PACKAGE.md`.

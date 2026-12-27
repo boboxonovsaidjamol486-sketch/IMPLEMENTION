@@ -341,3 +341,13 @@ Terms: `M1_G2_AUTHORIZATION_PACKAGE.md`. Code reviewed: `10c187b`.
 The Owner instructed: finish the M1 documentation; do not start new Development, merge into `main`, deploy or expand scope; then stop and wait for explicit G2 authorization. Development will then begin from zero with the finalized documentation as the single authoritative specification.
 
 Effect: §16 stays as history, but it does not authorize further Development. New work waits for a new G2 authorization. Earlier product and technical decisions, including the 13 entities and §15, are unchanged.
+
+## 18. Documentation completion dispositions — 2026-12-27
+
+**Recorded by:** Claude. **Owner instruction:** finish all documentation; do not ask approval for routine technical or documentation decisions; use conservative defaults and document assumptions.
+
+- Every open item in the 14 canonical TDOCs has a disposition in that document's open-items table: *Owner-approved*, *Default adopted*, *Verify at build* or *External*.
+- *Default adopted* rows, and the interim rules on the other two kinds, were chosen under this delegation. The Owner did not approve them one by one and can change any of them.
+- Product choices among them keep the approved scope. Billing stays in MVP scope but disabled until a provider is approved. These are the ones most worth checking: E-01, E-02 (only the Owner publishes), M07-01 (signed-in reporting), M07-12 (comment edits), BILL06-03 (USD only).
+- The `11_SECURITY_…` draft is a supplementary M1 security reference, not canonical TDOC-11. This corrects the list in the G2 package §1.
+- Legal, tax, provider and independent-review items remain unresolved. Nothing here is legal advice or test evidence.

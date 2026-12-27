@@ -3,7 +3,7 @@
 **Project:** WHAT IF LAB  
 **Document ID:** TDOC-08  
 **Version:** Working Draft 0.1  
-**Status:** DRAFT — NOT APPROVED FOR IMPLEMENTATION  
+**Status:** DOCUMENTATION BASELINE — open items dispositioned (register §18); not yet approved by the Owner; no implementation authority.  
 **Canonical subject:** Global search, discovery recommendations, personalization, exploration history and personal interest graph  
 **Authority:** CR-037 approved PRD baseline; PRD Section 08 (08.001–08.015); PRD Sections 04, 05, 07, 10, 11 and 12; TDOC-02 through TDOC-07; OD-02, OD-06, OD-07 and OD-08.
 
@@ -496,24 +496,26 @@ These are logical concepts, not approved table names or migrations. Prefer reuse
 
 ## 18. Open issues before implementation
 
-| ID | Open issue | Required resolution |
-|---|---|---|
-| S08-01 | Exact PostgreSQL FTS configuration, language dictionary, stemming and prefix behavior. | Search engineering design and query evaluation. |
-| S08-02 | Native FTS vs denormalized search projection and update strategy. | TDOC-02/implementation architecture. |
-| S08-03 | Typo tolerance and related-term algorithm. | Evaluate non-AI methods and quality. |
-| S08-04 | Exact ranking weights, normalization and tie-break rules. | Offline evaluation, fairness review and Owner approval. |
-| S08-05 | Definition of content quality/credibility signals consumed by ranking. | Align TDOC-04/05 and CR-037 labels; do not invent scores. |
-| S08-06 | Final 60/25/15 diversity allocation tuning and minimum exposure policy. | Configurable baseline and measured evaluation. |
-| S08-07 | Recommendation feedback retention and undo semantics. | Privacy/UX policy and TDOC-10. |
-| S08-08 | Search history retention, aggregation threshold and query privacy. | TDOC-10/legal/privacy review. |
-| S08-09 | Exact Pro advanced-filter/saved-search entitlement matrix. | TDOC-06 billing/entitlement policy. |
-| S08-10 | Interest-level scale vs PRIMARY/SECONDARY/EXPLORING priority. | Product model decision. |
-| S08-11 | Public profile interest visibility controls and default. | PRD-07/profile privacy policy. |
-| S08-12 | Continue Exploring treatment of deleted/hidden/archived content. | Align TDOC-04/07/10. |
-| S08-13 | Weekly Discovery edition data model and editorial schedule semantics. | TDOC-04/11 and TDOC-09. |
-| S08-14 | Search-index/cache invalidation objective after hide/remove/delete. | Measured operational objective and tests. |
-| S08-15 | Popular/recent search aggregation privacy thresholds. | Privacy review; prevent individual inference. |
-| S08-16 | Search/Discover performance budgets. | Baseline measurement then Owner approval under OD-06. |
+**Dispositions (2026-12-27, register §18).** This table replaces the earlier open wording. Where body text above still calls a listed item open or undecided, this table governs. *Default adopted* and the interim rules were set by Claude under the Owner’s delegation, not individually approved; the Owner can change them. *Verify at build* and *External* rows are not complete: the stated rule applies until the closing condition is met.
+
+| ID | Item | Status | Rule | Closure owner | Closes when |
+|---|---|---|---|---|---|
+| S08-01 | Exact PostgreSQL FTS configuration, language dictionary, stemming and prefix behavior. | Default adopted | English configuration with standard stemming; prefix match for the last term. | — | Closed |
+| S08-02 | Native FTS vs denormalized search projection and update strategy. | Default adopted | Native PostgreSQL full-text search with a generated search column. | — | Closed |
+| S08-03 | Typo tolerance and related-term algorithm. | Default adopted | No typo tolerance in the first release. | — | Closed |
+| S08-04 | Exact ranking weights, normalization and tie-break rules. | Verify at build | Text relevance first, then newer publication, then ID. | Development agent | Query evaluation set reviewed by Owner |
+| S08-05 | Definition of content quality/credibility signals consumed by ranking. | Default adopted | Ranking uses no quality score; only publication state and origin. | — | Closed |
+| S08-06 | Final 60/25/15 diversity allocation tuning and minimum exposure policy. | Default adopted | 60/25/15 as a configurable starting mix. | — | Closed |
+| S08-07 | Recommendation feedback retention and undo semantics. | Default adopted | Feedback is kept until the user resets it; reset deletes it. | — | Closed |
+| S08-08 | Search history retention, aggregation threshold and query privacy. | External | Personal search history is off. | Qualified legal reviewer (engaged by Owner) | Retention advice recorded |
+| S08-09 | Exact Pro advanced-filter/saved-search entitlement matrix. | Default adopted | Basic search is free; no Pro-only filters until billing exists. | — | Closed |
+| S08-10 | Interest-level scale vs PRIMARY/SECONDARY/EXPLORING priority. | Default adopted | PRIMARY, SECONDARY, EXPLORING. | — | Closed |
+| S08-11 | Public profile interest visibility controls and default. | Default adopted | Interests are private by default. | — | Closed |
+| S08-12 | Continue Exploring treatment of deleted/hidden/archived content. | Default adopted | Deleted, hidden and archived items never appear. | — | Closed |
+| S08-13 | Weekly Discovery edition data model and editorial schedule semantics. | Default adopted | An edition is a manually ordered list published by the Owner each week. | — | Closed |
+| S08-14 | Search-index/cache invalidation objective after hide/remove/delete. | Verify at build | Hidden or removed content leaves results within 60 seconds. | Development agent | Timed test passes |
+| S08-15 | Popular/recent search aggregation privacy thresholds. | External | No popular-search display. | Qualified legal reviewer (engaged by Owner) | Aggregation threshold advised |
+| S08-16 | Search/Discover performance budgets. | Verify at build | No numeric budget yet (OD-06). | Development agent then Owner | Baseline measured and budget approved |
 
 ## 19. Dependencies and phase boundary
 
@@ -559,7 +561,7 @@ Requirement routing:
 
 Notification requirements are explicitly routed to canonical TDOC-09, not omitted. The current interaction source draft formerly numbered TDOC-08 has been consolidated into canonical TDOC-07 and is not a source for this document.
 
-**Status:** Working Draft 0.1 — NOT APPROVED FOR IMPLEMENTATION.  
+**Status:** DOCUMENTATION BASELINE — open items dispositioned (register §18); not yet approved by the Owner; no implementation authority.  
 **Implementation authorization:** None. No migrations, search indexes, application code, external search service or production configuration are included.
 
 ---
