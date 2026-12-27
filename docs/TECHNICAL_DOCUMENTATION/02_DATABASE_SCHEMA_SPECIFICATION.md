@@ -358,7 +358,7 @@ No numeric queue, performance, retention, or retry values are approved by this d
 - `docs/PRD/SECTION 09 — SUBSCRIPTION, BILLING & REFUNDS.md` — BILL-015 and centralized entitlement rules.
 - `docs/PRD/Section 02 — Authentication & User Accounts.md` — Supabase Auth and account lifecycle.
 - `docs/PRD/SECTION 03 — USER ROLES & PERMISSIONS.md` — RBAC, multiple roles, temporary roles and deny-overrides.
-- `docs/PRD/Section: 07 — User Profiles & Collections.md` — profile and Collection entities.
+- `docs/PRD/Section 07 — User Profiles & Collections.md` — profile and Collection entities.
 - `docs/PRD/SECTION 10 — OWNER CONTROL CENTER & ANALYTICS.md` — administrative audit requirements.
 - `docs/PRD/SECTION 11 — SECURITY, PRIVACY & LEGAL REQUIREMENTS.md` — RLS, data minimization, audit and security requirements.
 - `docs/CONSISTENCY_REVIEW/CR-037_FINAL_CROSS_CHECK_REPORT.md` — CR-021–CR-036 and consolidated architecture.
