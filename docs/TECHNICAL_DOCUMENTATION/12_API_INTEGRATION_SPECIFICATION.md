@@ -514,3 +514,56 @@ Additional sources:
 **Implementation authorization:** None. No API routes, provider webhooks, rate limits, secrets, deployment configuration or production integration have been created by this document.
 
 **END — TDOC-12 WORKING DRAFT 0.1**
+
+## 21. M1 Foundation interface contract (2026-12-27)
+
+This section is the complete M1 surface. Later-phase sections above remain draft. Source: `src/` at `9440e2d`.
+
+### 21.1 HTTP endpoints
+
+Every JSON response sends `cache-control: no-store` and `x-request-id` (UUID). Success is `{"data": …}`; failure is `{"error": {"code", "message", "requestId"}}`.
+
+| ID | Endpoint | Access | Success | Failures |
+|---|---|---|---|---|
+| M1-API-01 | `GET /api/v1/health` | Public | 200 `{status: "up"}`; liveness only, no dependency check | — |
+| M1-API-02 | `GET /api/v1/me` | Signed in | 200 `{userId, displayName, status, roles}` | 401 `unauthenticated`; 403 `mfa_required` when a verified factor exists and the session is not `aal2` |
+
+### 21.2 Pages
+
+| Route | Access | Purpose |
+|---|---|---|
+| `/` | Public | Landing |
+| `/sign-up`, `/sign-in` | Public | Registration and sign-in |
+| `/auth/confirm?token_hash=…` | Public | Email confirmation on button press; referrer suppressed |
+| `/mfa`, `/mfa/recover` | Signed in | Second factor and recovery code |
+| `/account` | Signed in, `aal2` if enrolled | Own account |
+| `/account/security` | Signed in, `aal2` if enrolled | Enroll, replace or disable TOTP |
+| `/admin/access` | `roles.view`; changes need the Owner | Role, override and factor-approval governance |
+
+### 21.3 Server actions
+
+| ID | Action | Input rules | Behavior |
+|---|---|---|---|
+| M1-ACT-01 | `signUp` | email; display name 1–50 trimmed; password per TDOC-03 A.9 (minimum 15, maximum 72) | Same “check your email” result for a registered address |
+| M1-ACT-02 | `signIn` | email; password 1–72 | One message for wrong credentials and unconfirmed email |
+| M1-ACT-03 | `confirmEmail` | token hash 10–200 characters | One message for invalid or expired |
+| M1-ACT-04 | `signOut` | none | Ends the current session only |
+| M1-ACT-05 | `verifyChallenge` | 6 digits | Raises the session to `aal2` |
+| M1-ACT-06 | `securityAction` | `start`, `confirm`, `codes`, `disable` | `ACTIVE` accounts only; a current code is required to replace (except after recovery) or disable; Owner and Admin cannot disable |
+| M1-ACT-07 | `redeemRecoveryCode` | 10–80 characters | Off unless `MFA_RECOVERY_CODES=enabled`; attempt audited first; if use cannot be recorded, sessions are ended |
+| M1-ACT-08 | `findAccount` | email | Requires `roles.view` |
+| M1-ACT-09 | `changeAccess` | `role.assign`, `role.revoke`, `override.set`, `override.revoke`, `mfa.approve`; target UUID; reason (cut to 500); 6-digit code | Refusals are audited as `access.change_denied`; change and audit commit together |
+
+Auth provider rate limiting returns a “wait and try again” message. An unreachable provider returns a generic unavailability message.
+
+### 21.4 Audit events
+
+Only these actions may be written, each with a strict schema (`src/lib/audit/events.ts`): `account.activated`, `owner.bootstrapped`, `owner.bootstrap_denied`, `owner.mfa_approved`, `owner.mfa_approval_denied`, `mfa.factor_approved`, `role.assigned`, `role.revoked`, `permission.override_set`, `permission.override_revoked`, `access.change_denied`, `mfa.enrolled`, `mfa.disable_authorized`, `mfa.recovery_codes_requested`, `mfa.recovery_attempted`, `mfa.recovery_used`, `mfa.recovery_denied`, `audit.key_rotated`.
+
+### 21.5 Background processing
+
+M1 creates `outbox_events`, `background_jobs`, `job_attempts` and `dead_letter_jobs` only. No producer, worker or scheduler is in M1 scope. Retry, lease and concurrency values stay open (TDOC-09) and must be set before the first producer ships.
+
+### 21.6 Not in M1
+
+Password reset and change, Google OAuth, session list, profile editing screen, account restriction, suspension, ban, export and deletion, and all content, community, search, notification and billing interfaces.

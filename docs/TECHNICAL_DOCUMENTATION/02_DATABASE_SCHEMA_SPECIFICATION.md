@@ -626,11 +626,11 @@ No duration is inferred by this schema draft. Until a category has an approved r
 
 ## 15. WIF-M1-READINESS-02 — Phase-1 scope, audit and consent disposition
 
-**Status:** Owner-approved M1 logical-scope clarification; TDOC-02 remains DRAFT — NOT APPROVED FOR IMPLEMENTATION. No physical schema or migration is authorized.
+**Count:** M1 has 13 Foundation entities: the 12 in §3 plus `privileged_factor_approvals` (§17). The build reference is §18.
 
 ### 15.1 Phase-1 table set — Owner-approved logical scope
 
-The M1 logical Foundation scope includes all 12 entities in §3, as approved in M1_PREPARATION_DECISION_REGISTER.md §9:
+The M1 logical Foundation scope includes all 12 entities in §3 (and the 13th in §17), as approved in M1_PREPARATION_DECISION_REGISTER.md §9:
 
 1. profiles
 2. roles
@@ -647,7 +647,7 @@ The M1 logical Foundation scope includes all 12 entities in §3, as approved in 
 
 The first eight support identity/profile, RBAC, audit and controlled settings. The final four establish the approved CR-030/CR-035 reliable-processing foundation. This does not authorize notification delivery, billing, content, or other later-phase business workflows.
 
-**O-01: CLOSED — OWNER-APPROVED.** All 12 entities are accepted in the M1 logical schema scope. This decision approves the documentation-level scope only; physical schema details, SQL, migration design and execution remain subject to the G2 gate and subsequent implementation authorization.
+**O-01: CLOSED — OWNER-APPROVED.** All 12 entities are accepted in the M1 logical schema scope (a 13th was added later, §17). This decision approves the documentation-level scope only; physical schema details, SQL, migration design and execution remain subject to the G2 gate and subsequent implementation authorization.
 
 ### 15.2 Consent and policy-acknowledgement entity boundary
 
@@ -780,7 +780,7 @@ TDOC-03 is authoritative for permission semantics. TDOC-02 only provides the rel
 
 ### 16.7 M1 data-integrity acceptance checklist
 
-- [ ] Every one of the 12 Owner-approved logical entities has a reviewed physical field list and key strategy.
+- [ ] Every one of the 13 Owner-approved logical entities has a reviewed physical field list and key strategy.
 - [ ] All FK delete/update actions are explicit and tested against anonymization and audit retention.
 - [ ] Unique/check constraints are mapped to migrations and negative tests.
 - [ ] Indexes are justified by representative access paths and query-plan evidence.
@@ -793,7 +793,7 @@ TDOC-03 is authoritative for permission semantics. TDOC-02 only provides the rel
 **Gate note:** completing this documentation section does not pass G2. Provider capability checks, operational CI evidence, executed critical security tests, external dependency validation and explicit G2 authorization remain separate requirements.
 
 
-## 13. Owner-approved privileged factor approval entity — 2026-12-26
+## 17. Owner-approved privileged factor approval entity — 2026-12-26
 
 **Status:** OWNER-APPROVED logical Foundation entity; physical implementation exists on the M1 working branch. This section supersedes the 12-entity count in §§3 and 10. It does not pass G2 or authorize production migration/deployment.
 
@@ -815,3 +815,489 @@ Implementation reference: `supabase/migrations/20261224000003_mfa_approval.sql` 
 **Revised Phase-1 logical entity count: 13.** Field-level physical review, constraints/indexes, RLS/security review, migration verification and G2 evidence remain required. This Owner decision approves the logical entity's inclusion only; it does not waive those checks.
 
 **END — OWNER-APPROVED 13TH FOUNDATION ENTITY**
+
+## 18. M1 physical schema — build reference (2026-12-27)
+
+Generated from the PostgreSQL catalog after applying all seven files in `supabase/migrations/` (code at `9440e2d`) on PostgreSQL 16 with `tests/db/supabase-shim.sql` standing in for Supabase Auth. CI uses PostgreSQL 17. This section is the M1 target for a rebuild. Where §§3, 12 or 16 differ from it, this section governs for M1. It has not been checked on a hosted Supabase project.
+
+### 18.1 Entity relationships
+
+```mermaid
+erDiagram
+  auth_users ||--|| profiles : identifies
+  profiles ||--o{ audit_logs : actor_user_id
+  background_jobs ||--o{ dead_letter_jobs : job_id
+  profiles ||--o{ dead_letter_jobs : reviewed_by
+  background_jobs ||--o{ job_attempts : job_id
+  profiles ||--o{ platform_settings : updated_by
+  profiles ||--o{ privileged_factor_approvals : approved_by
+  profiles ||--o{ privileged_factor_approvals : user_id
+  permissions ||--o{ role_permissions : permission_id
+  roles ||--o{ role_permissions : role_id
+  profiles ||--o{ user_permission_overrides : granted_by
+  permissions ||--o{ user_permission_overrides : permission_id
+  profiles ||--o{ user_permission_overrides : user_id
+  profiles ||--o{ user_roles : granted_by
+  profiles ||--o{ user_roles : revoked_by
+  roles ||--o{ user_roles : role_id
+  profiles ||--o{ user_roles : user_id
+```
+
+`platform_settings` and `outbox_events` have no child tables; `outbox_events` has no foreign key. `privileged_factor_approvals.factor_id` refers to a Supabase Auth factor without a foreign key.
+
+### 18.2 Enumerated types
+
+- `account_status`: ACTIVE, PENDING_VERIFICATION, RESTRICTED, SUSPENDED, BANNED, DELETION_REQUESTED, DELETION_SCHEDULED, DELETED_ANONYMIZED
+- `override_effect`: ALLOW, DENY
+
+### 18.3 Tables
+
+#### `audit_logs`
+
+| Column | Type | Null | Default |
+|---|---|---|---|
+| `id` | uuid | no | `gen_random_uuid()` |
+| `actor_user_id` | uuid | yes | — |
+| `actor_type` | text | no | — |
+| `action` | text | no | — |
+| `target_type` | text | no | — |
+| `target_id` | text | yes | — |
+| `occurred_at` | timestamp with time zone | no | `now()` |
+| `reason` | text | yes | — |
+| `previous_value` | jsonb | yes | — |
+| `new_value` | jsonb | yes | — |
+| `outcome` | text | no | — |
+| `request_id` | text | yes | — |
+| `metadata` | jsonb | no | `'{}'::jsonb` |
+| `previous_hash` | text | yes | — |
+| `record_hash` | text | no | — |
+| `stream_id` | text | no | — |
+| `sequence_no` | bigint | no | — |
+| `algorithm` | text | no | — |
+| `key_version` | integer | no | — |
+| `db_txid` | xid8 | no | — |
+
+Constraints:
+
+- `audit_logs_stream_sequence`: `UNIQUE (stream_id, sequence_no)`
+- `audit_logs_pkey`: `PRIMARY KEY (id)`
+- `audit_logs_actor_user_id_fkey`: `FOREIGN KEY (actor_user_id) REFERENCES profiles(id) ON DELETE RESTRICT`
+- `audit_logs_actor_type_check`: `CHECK ((actor_type = ANY (ARRAY['USER'::text, 'SYSTEM'::text, 'WORKER'::text])))`
+- `audit_logs_algorithm_check`: `CHECK ((algorithm = 'HMAC-SHA-256'::text))`
+- `audit_logs_hash_format`: `CHECK ((record_hash ~ '^[0-9a-f]{64}$'::text))`
+- `audit_logs_key_version_check`: `CHECK ((key_version >= 1))`
+- `audit_logs_ms_precision`: `CHECK ((occurred_at = date_trunc('milliseconds'::text, occurred_at)))`
+- `audit_logs_outcome_check`: `CHECK ((outcome = ANY (ARRAY['SUCCESS'::text, 'DENIED'::text, 'FAILED'::text])))`
+- `audit_logs_sequence_no_check`: `CHECK ((sequence_no >= 1))`
+- `audit_logs_single_stream`: `CHECK ((stream_id = 'platform'::text))`
+
+Indexes:
+
+- `audit_logs_actor_idx`: `btree (actor_user_id, occurred_at DESC)`
+- `audit_logs_time_idx`: `btree (occurred_at DESC, id)`
+- `audit_logs_txid_idx`: `btree (db_txid)`
+
+#### `background_jobs`
+
+| Column | Type | Null | Default |
+|---|---|---|---|
+| `id` | uuid | no | `gen_random_uuid()` |
+| `job_type` | text | no | — |
+| `payload` | jsonb | no | — |
+| `idempotency_key` | text | no | — |
+| `status` | text | no | `'queued'::text` |
+| `scheduled_at` | timestamp with time zone | no | `now()` |
+| `attempt_count` | integer | no | `0` |
+| `max_attempts` | integer | no | — |
+| `lease_owner` | text | yes | — |
+| `lease_expires_at` | timestamp with time zone | yes | — |
+| `last_error_code` | text | yes | — |
+| `created_at` | timestamp with time zone | no | `now()` |
+| `updated_at` | timestamp with time zone | no | `now()` |
+
+Constraints:
+
+- `background_jobs_job_type_idempotency_key_key`: `UNIQUE (job_type, idempotency_key)`
+- `background_jobs_pkey`: `PRIMARY KEY (id)`
+- `background_jobs_attempt_count_check`: `CHECK ((attempt_count >= 0))`
+- `background_jobs_check`: `CHECK (((lease_owner IS NULL) = (lease_expires_at IS NULL)))`
+- `background_jobs_max_attempts_check`: `CHECK ((max_attempts > 0))`
+- `background_jobs_status_check`: `CHECK ((status = ANY (ARRAY['queued'::text, 'leased'::text, 'succeeded'::text, 'dead'::text])))`
+
+Indexes:
+
+- `jobs_lease_idx`: `btree (lease_expires_at) WHERE (status = 'leased'::text)`
+- `jobs_queued_idx`: `btree (scheduled_at, id) WHERE (status = 'queued'::text)`
+
+#### `dead_letter_jobs`
+
+| Column | Type | Null | Default |
+|---|---|---|---|
+| `id` | uuid | no | `gen_random_uuid()` |
+| `job_id` | uuid | no | — |
+| `dead_lettered_at` | timestamp with time zone | no | `now()` |
+| `reason_code` | text | no | — |
+| `reviewed_by` | uuid | yes | — |
+| `reviewed_at` | timestamp with time zone | yes | — |
+| `resolution` | text | yes | — |
+
+Constraints:
+
+- `dead_letter_jobs_job_id_key`: `UNIQUE (job_id)`
+- `dead_letter_jobs_pkey`: `PRIMARY KEY (id)`
+- `dead_letter_jobs_job_id_fkey`: `FOREIGN KEY (job_id) REFERENCES background_jobs(id) ON DELETE RESTRICT`
+- `dead_letter_jobs_reviewed_by_fkey`: `FOREIGN KEY (reviewed_by) REFERENCES profiles(id) ON DELETE RESTRICT`
+- `dead_letter_jobs_check`: `CHECK (((reviewed_at IS NULL) OR (reviewed_by IS NOT NULL)))`
+
+Indexes:
+
+- `dead_letter_review_idx`: `btree (reviewed_at, dead_lettered_at)`
+
+#### `job_attempts`
+
+| Column | Type | Null | Default |
+|---|---|---|---|
+| `id` | uuid | no | `gen_random_uuid()` |
+| `job_id` | uuid | no | — |
+| `attempt_number` | integer | no | — |
+| `started_at` | timestamp with time zone | no | `now()` |
+| `finished_at` | timestamp with time zone | yes | — |
+| `outcome` | text | no | — |
+| `error_code` | text | yes | — |
+| `diagnostic_metadata` | jsonb | no | `'{}'::jsonb` |
+
+Constraints:
+
+- `job_attempts_job_id_attempt_number_key`: `UNIQUE (job_id, attempt_number)`
+- `job_attempts_pkey`: `PRIMARY KEY (id)`
+- `job_attempts_job_id_fkey`: `FOREIGN KEY (job_id) REFERENCES background_jobs(id) ON DELETE RESTRICT`
+- `job_attempts_attempt_number_check`: `CHECK ((attempt_number > 0))`
+- `job_attempts_check`: `CHECK ((finished_at >= started_at))`
+- `job_attempts_outcome_check`: `CHECK ((outcome = ANY (ARRAY['running'::text, 'succeeded'::text, 'failed'::text, 'lease_expired'::text])))`
+
+#### `outbox_events`
+
+| Column | Type | Null | Default |
+|---|---|---|---|
+| `id` | uuid | no | `gen_random_uuid()` |
+| `aggregate_type` | text | no | — |
+| `aggregate_id` | text | no | — |
+| `event_type` | text | no | — |
+| `idempotency_key` | text | no | — |
+| `payload` | jsonb | no | — |
+| `occurred_at` | timestamp with time zone | no | `now()` |
+| `created_at` | timestamp with time zone | no | `now()` |
+| `published_at` | timestamp with time zone | yes | — |
+| `status` | text | no | `'pending'::text` |
+| `attempt_count` | integer | no | `0` |
+| `next_attempt_at` | timestamp with time zone | yes | — |
+| `last_error_code` | text | yes | — |
+
+Constraints:
+
+- `outbox_events_aggregate_type_idempotency_key_key`: `UNIQUE (aggregate_type, idempotency_key)`
+- `outbox_events_pkey`: `PRIMARY KEY (id)`
+- `outbox_events_attempt_count_check`: `CHECK ((attempt_count >= 0))`
+- `outbox_events_check`: `CHECK (((published_at IS NULL) OR (status = 'published'::text)))`
+- `outbox_events_status_check`: `CHECK ((status = ANY (ARRAY['pending'::text, 'published'::text, 'failed'::text])))`
+
+Indexes:
+
+- `outbox_pending_idx`: `btree (next_attempt_at, created_at) WHERE (status <> 'published'::text)`
+
+#### `permissions`
+
+| Column | Type | Null | Default |
+|---|---|---|---|
+| `id` | uuid | no | `gen_random_uuid()` |
+| `code` | text | no | — |
+| `description` | text | no | — |
+| `created_at` | timestamp with time zone | no | `now()` |
+
+Constraints:
+
+- `permissions_code_key`: `UNIQUE (code)`
+- `permissions_pkey`: `PRIMARY KEY (id)`
+- `permissions_code_check`: `CHECK ((code ~ '^[a-z_]+(\.[a-z_]+)+$'::text))`
+- `permissions_description_check`: `CHECK ((btrim(description) <> ''::text))`
+
+#### `platform_settings`
+
+| Column | Type | Null | Default |
+|---|---|---|---|
+| `key` | text | no | — |
+| `value` | jsonb | no | — |
+| `version` | integer | no | `1` |
+| `updated_by` | uuid | yes | — |
+| `updated_at` | timestamp with time zone | no | `now()` |
+
+Constraints:
+
+- `platform_settings_pkey`: `PRIMARY KEY (key)`
+- `platform_settings_updated_by_fkey`: `FOREIGN KEY (updated_by) REFERENCES profiles(id) ON DELETE RESTRICT`
+- `platform_settings_key_check`: `CHECK ((btrim(key) <> ''::text))`
+- `platform_settings_version_check`: `CHECK ((version >= 1))`
+
+#### `privileged_factor_approvals`
+
+| Column | Type | Null | Default |
+|---|---|---|---|
+| `id` | uuid | no | `gen_random_uuid()` |
+| `user_id` | uuid | no | — |
+| `factor_id` | uuid | no | — |
+| `approved_by` | uuid | yes | — |
+| `approved_at` | timestamp with time zone | no | `now()` |
+| `revoked_at` | timestamp with time zone | yes | — |
+| `reason` | text | no | — |
+
+Constraints:
+
+- `privileged_factor_approvals_pkey`: `PRIMARY KEY (id)`
+- `privileged_factor_approvals_approved_by_fkey`: `FOREIGN KEY (approved_by) REFERENCES profiles(id) ON DELETE RESTRICT`
+- `privileged_factor_approvals_user_id_fkey`: `FOREIGN KEY (user_id) REFERENCES profiles(id) ON DELETE RESTRICT`
+
+Indexes:
+
+- `privileged_factor_approvals_active`: `UNIQUE btree (user_id) WHERE (revoked_at IS NULL)`
+
+#### `profiles`
+
+| Column | Type | Null | Default |
+|---|---|---|---|
+| `id` | uuid | no | — |
+| `username` | text | yes | — |
+| `display_name` | text | no | — |
+| `account_status` | account_status | no | `'PENDING_VERIFICATION'::account_status` |
+| `created_at` | timestamp with time zone | no | `now()` |
+| `updated_at` | timestamp with time zone | no | `now()` |
+| `deletion_requested_at` | timestamp with time zone | yes | — |
+| `deletion_scheduled_at` | timestamp with time zone | yes | — |
+| `anonymized_at` | timestamp with time zone | yes | — |
+| `status_before_deletion` | account_status | yes | — |
+
+Constraints:
+
+- `profiles_username_key`: `UNIQUE (username)`
+- `profiles_pkey`: `PRIMARY KEY (id)`
+- `profiles_id_fkey`: `FOREIGN KEY (id) REFERENCES auth.users(id) ON DELETE RESTRICT`
+- `profiles_check`: `CHECK (((deletion_scheduled_at IS NULL) OR ((deletion_requested_at IS NOT NULL) AND (deletion_scheduled_at >= deletion_requested_at))))`
+- `profiles_check1`: `CHECK (((account_status <> ALL (ARRAY['DELETION_REQUESTED'::account_status, 'DELETION_SCHEDULED'::account_status])) OR (deletion_requested_at IS NOT NULL)))`
+- `profiles_check2`: `CHECK (((account_status <> 'DELETION_SCHEDULED'::account_status) OR (deletion_scheduled_at IS NOT NULL)))`
+- `profiles_check3`: `CHECK (((account_status <> 'DELETED_ANONYMIZED'::account_status) OR (anonymized_at IS NOT NULL)))`
+- `profiles_display_name_check`: `CHECK (((char_length(btrim(display_name)) >= 1) AND (char_length(btrim(display_name)) <= 50)))`
+- `profiles_username_check`: `CHECK ((username ~ '^[a-z0-9_]{3,30}$'::text))`
+
+#### `role_permissions`
+
+| Column | Type | Null | Default |
+|---|---|---|---|
+| `role_id` | uuid | no | — |
+| `permission_id` | uuid | no | — |
+| `created_at` | timestamp with time zone | no | `now()` |
+
+Constraints:
+
+- `role_permissions_pkey`: `PRIMARY KEY (role_id, permission_id)`
+- `role_permissions_permission_id_fkey`: `FOREIGN KEY (permission_id) REFERENCES permissions(id) ON DELETE RESTRICT`
+- `role_permissions_role_id_fkey`: `FOREIGN KEY (role_id) REFERENCES roles(id) ON DELETE RESTRICT`
+
+Indexes:
+
+- `role_permissions_reverse_idx`: `btree (permission_id, role_id)`
+
+#### `roles`
+
+| Column | Type | Null | Default |
+|---|---|---|---|
+| `id` | uuid | no | `gen_random_uuid()` |
+| `code` | text | no | — |
+| `name` | text | no | — |
+| `description` | text | no | — |
+| `is_system_role` | boolean | no | `true` |
+| `created_at` | timestamp with time zone | no | `now()` |
+
+Constraints:
+
+- `roles_code_key`: `UNIQUE (code)`
+- `roles_pkey`: `PRIMARY KEY (id)`
+- `roles_code_check`: `CHECK ((code = ANY (ARRAY['OWNER'::text, 'ADMIN'::text, 'MODERATOR'::text, 'CONTENT_EDITOR'::text, 'REGISTERED_USER'::text, 'GUEST'::text])))`
+
+#### `user_permission_overrides`
+
+| Column | Type | Null | Default |
+|---|---|---|---|
+| `id` | uuid | no | `gen_random_uuid()` |
+| `user_id` | uuid | no | — |
+| `permission_id` | uuid | no | — |
+| `effect` | override_effect | no | — |
+| `granted_by` | uuid | no | — |
+| `created_at` | timestamp with time zone | no | `now()` |
+| `expires_at` | timestamp with time zone | yes | — |
+| `revoked_at` | timestamp with time zone | yes | — |
+| `reason` | text | no | — |
+
+Constraints:
+
+- `user_permission_overrides_pkey`: `PRIMARY KEY (id)`
+- `user_permission_overrides_granted_by_fkey`: `FOREIGN KEY (granted_by) REFERENCES profiles(id) ON DELETE RESTRICT`
+- `user_permission_overrides_permission_id_fkey`: `FOREIGN KEY (permission_id) REFERENCES permissions(id) ON DELETE RESTRICT`
+- `user_permission_overrides_user_id_fkey`: `FOREIGN KEY (user_id) REFERENCES profiles(id) ON DELETE RESTRICT`
+- `user_permission_overrides_check`: `CHECK ((expires_at > created_at))`
+- `user_permission_overrides_check1`: `CHECK ((revoked_at >= created_at))`
+- `user_permission_overrides_reason_check`: `CHECK ((btrim(reason) <> ''::text))`
+
+Indexes:
+
+- `overrides_active_idx`: `btree (user_id, permission_id) WHERE (revoked_at IS NULL)`
+- `overrides_expiry_idx`: `btree (expires_at) WHERE ((revoked_at IS NULL) AND (expires_at IS NOT NULL))`
+
+#### `user_roles`
+
+| Column | Type | Null | Default |
+|---|---|---|---|
+| `id` | uuid | no | `gen_random_uuid()` |
+| `user_id` | uuid | no | — |
+| `role_id` | uuid | no | — |
+| `granted_by` | uuid | yes | — |
+| `granted_at` | timestamp with time zone | no | `now()` |
+| `expires_at` | timestamp with time zone | yes | — |
+| `revoked_at` | timestamp with time zone | yes | — |
+| `revoked_by` | uuid | yes | — |
+| `reason` | text | yes | — |
+
+Constraints:
+
+- `user_roles_pkey`: `PRIMARY KEY (id)`
+- `user_roles_granted_by_fkey`: `FOREIGN KEY (granted_by) REFERENCES profiles(id) ON DELETE RESTRICT`
+- `user_roles_revoked_by_fkey`: `FOREIGN KEY (revoked_by) REFERENCES profiles(id) ON DELETE RESTRICT`
+- `user_roles_role_id_fkey`: `FOREIGN KEY (role_id) REFERENCES roles(id) ON DELETE RESTRICT`
+- `user_roles_user_id_fkey`: `FOREIGN KEY (user_id) REFERENCES profiles(id) ON DELETE RESTRICT`
+- `user_roles_check`: `CHECK ((expires_at > granted_at))`
+- `user_roles_check1`: `CHECK ((revoked_at >= granted_at))`
+
+Indexes:
+
+- `user_roles_active_idx`: `UNIQUE btree (user_id, role_id) WHERE (revoked_at IS NULL)`
+- `user_roles_expiry_idx`: `btree (expires_at) WHERE ((revoked_at IS NULL) AND (expires_at IS NOT NULL))`
+
+Foreign keys use the default `NO ACTION` unless a constraint above states otherwise. Owner sign-off of foreign-key actions is still open.
+
+### 18.4 Row-level security and grants
+
+RLS is enabled, not forced, on all 13 tables. A table with no policy for a role is closed to that role unless the role bypasses RLS. There are no staff RLS policies in M1: staff changes go through the functions in §18.6.
+
+| Table | Policy | Command | Role | USING | WITH CHECK |
+|---|---|---|---|---|---|
+| `audit_logs` | `audit_bootstrap_append` | INSERT | `wil_owner_bootstrap` | — | `true` |
+| `audit_logs` | `audit_bootstrap_read` | SELECT | `wil_owner_bootstrap` | `true` | — |
+| `audit_logs` | `audit_verifier_read` | SELECT | `wil_audit_verifier` | `true` | — |
+| `audit_logs` | `audit_writer_append` | INSERT | `wil_audit_writer` | — | `true` |
+| `audit_logs` | `audit_writer_read` | SELECT | `wil_audit_writer` | `true` | — |
+| `profiles` | `profiles_select_own` | SELECT | `authenticated` | `((id = ( SELECT auth.uid() AS uid)) AND (account_status <> 'DELETED_ANONYMIZED'::account_status))` | — |
+| `profiles` | `profiles_update_own` | UPDATE | `authenticated` | `((id = ( SELECT auth.uid() AS uid)) AND (account_status = 'ACTIVE'::account_status))` | `((id = ( SELECT auth.uid() AS uid)) AND (account_status = 'ACTIVE'::account_status))` |
+
+| Role | Table access |
+|---|---|
+| `anon` | None |
+| `authenticated` | `SELECT` on `profiles`; `UPDATE` of `username` and `display_name` only; both limited by the policies above |
+| `service_role` (bypasses RLS; not used by the application) | All privileges on the foundation tables except `audit_logs` (`SELECT` only) and `privileged_factor_approvals` (none) |
+| `wil_audit_writer` | `SELECT`, `INSERT` on `audit_logs`; execute on governance and activation functions |
+| `wil_audit_verifier` | `SELECT` on `audit_logs` |
+| `wil_owner_bootstrap` | `SELECT`, `INSERT` on `audit_logs`; execute on operator functions |
+
+The three `wil_*` roles are created `NOLOGIN`. Each environment enables login separately; disable the bootstrap login after use.
+
+### 18.5 Triggers
+
+- `CREATE CONSTRAINT TRIGGER approvals_audited AFTER INSERT OR UPDATE ON public.privileged_factor_approvals DEFERRABLE INITIALLY DEFERRED FOR EACH ROW EXECUTE FUNCTION require_audit_record()`
+- `CREATE CONSTRAINT TRIGGER overrides_audited AFTER INSERT OR UPDATE ON public.user_permission_overrides DEFERRABLE INITIALLY DEFERRED FOR EACH ROW EXECUTE FUNCTION require_audit_record()`
+- `CREATE CONSTRAINT TRIGGER profiles_status_audited AFTER UPDATE OF account_status ON public.profiles DEFERRABLE INITIALLY DEFERRED FOR EACH ROW WHEN ((old.account_status IS DISTINCT FROM new.account_status)) EXECUTE FUNCTION require_audit_record()`
+- `CREATE CONSTRAINT TRIGGER user_roles_audited AFTER INSERT OR UPDATE ON public.user_roles DEFERRABLE INITIALLY DEFERRED FOR EACH ROW EXECUTE FUNCTION require_audit_record()`
+- `CREATE TRIGGER audit_chain BEFORE INSERT ON public.audit_logs FOR EACH ROW EXECUTE FUNCTION enforce_audit_chain()`
+- `CREATE TRIGGER audit_no_change BEFORE DELETE OR UPDATE ON public.audit_logs FOR EACH ROW EXECUTE FUNCTION reject_change()`
+- `CREATE TRIGGER audit_no_truncate BEFORE TRUNCATE ON public.audit_logs FOR EACH STATEMENT EXECUTE FUNCTION reject_change()`
+- `CREATE TRIGGER jobs_touch BEFORE UPDATE ON public.background_jobs FOR EACH ROW EXECUTE FUNCTION touch_updated_at()`
+- `CREATE TRIGGER on_auth_user_created AFTER INSERT ON auth.users FOR EACH ROW EXECUTE FUNCTION handle_auth_user()`
+- `CREATE TRIGGER overrides_protect_owner BEFORE INSERT OR UPDATE ON public.user_permission_overrides FOR EACH ROW EXECUTE FUNCTION protect_owner_override()`
+- `CREATE TRIGGER profiles_deletion_return BEFORE INSERT OR UPDATE ON public.profiles FOR EACH ROW EXECUTE FUNCTION enforce_deletion_return()`
+- `CREATE TRIGGER profiles_touch BEFORE UPDATE ON public.profiles FOR EACH ROW EXECUTE FUNCTION touch_updated_at()`
+- `CREATE TRIGGER profiles_transition BEFORE UPDATE ON public.profiles FOR EACH ROW EXECUTE FUNCTION enforce_account_transition()`
+- `CREATE TRIGGER user_roles_protect_owner BEFORE DELETE OR UPDATE ON public.user_roles FOR EACH ROW EXECUTE FUNCTION protect_owner_role()`
+- `CREATE TRIGGER user_roles_single_owner BEFORE INSERT ON public.user_roles FOR EACH ROW EXECUTE FUNCTION single_owner()`
+
+### 18.6 Functions
+
+All functions set an empty `search_path`. `definer` means `SECURITY DEFINER`.
+
+| Function | Definer | Application or operator role with EXECUTE |
+|---|---|---|
+| `activate_account(uuid)` | yes | `wil_audit_writer` |
+| `active_role_codes(uuid)` | no | none (internal) |
+| `approve_factor(uuid,uuid,uuid,text,text)` | yes | `wil_audit_writer` |
+| `approve_owner_factor(uuid,text)` | yes | `wil_owner_bootstrap` |
+| `assign_role(uuid,uuid,uuid,text,timestamp with time zone,text)` | yes | `wil_audit_writer` |
+| `bootstrap_owner(uuid,text)` | yes | `wil_owner_bootstrap` |
+| `factor_code(uuid)` | no | none (internal) |
+| `find_account_id(text)` | yes | `wil_owner_bootstrap`, `wil_audit_writer` |
+| `governance_account(uuid,uuid,uuid)` | yes | `wil_audit_writer` |
+| `governance_refusal(uuid,uuid,uuid)` | yes | none (internal) |
+| `has_fresh_code(uuid)` | yes | none (internal) |
+| `has_trusted_mfa(uuid,uuid)` | yes | none (internal) |
+| `is_active_owner(uuid)` | yes | none (internal) |
+| `is_elevated(text)` | no | none (internal) |
+| `matching_factor(uuid,text)` | yes | none (internal) |
+| `my_authorization_context()` | yes | `authenticated` |
+| `revoke_approvals(uuid)` | yes | none (internal) |
+| `revoke_override(uuid,uuid,uuid,uuid)` | yes | `wil_audit_writer` |
+| `revoke_role(uuid,uuid,uuid,text)` | yes | `wil_audit_writer` |
+| `set_override(uuid,uuid,uuid,text,text,timestamp with time zone,text)` | yes | `wil_audit_writer` |
+
+Behavior contract:
+
+- Sign-up: the `auth.users` insert trigger creates a `PENDING_VERIFICATION` profile. The display name is the trimmed user value cut to 50 characters, or `Member`. No role comes from user metadata.
+- `activate_account(target)`: only a pending profile with a confirmed email becomes `ACTIVE` and receives `REGISTERED_USER`. It returns true only when it activated; the caller appends the audit record before commit.
+- `my_authorization_context()`: returns the caller’s own status, roles, grants and overrides, with expiry evaluated at request time. Owner and Admin grants are omitted unless the MFA is trusted. `DENY` overrides always apply. An elevated `ALLOW` needs an Owner or Admin role and trusted MFA.
+- Trusted MFA: a live `aal2` session of that user, opened with the exact verified TOTP factor that has an unrevoked approval.
+- Role and override changes check, in order: `not_owner`, `mfa_not_trusted`, `verification_required` (no TOTP claim in the last 2 minutes), `self_change`, `target_not_eligible`, `target_is_owner`. Each returns `{"result": code}`; success returns `ok`.
+- Assignable roles are `ADMIN`, `MODERATOR` and `CONTENT_EDITOR` (`role_not_assignable` otherwise). The target must be `ACTIVE`. Other results: `bad_expiry`, `already_assigned`, `not_assigned`. Assigning or revoking `ADMIN` revokes factor approvals, so a new Admin starts pending.
+- Overrides: `ALLOW` of role or permission governance codes returns `owner_only`; `ALLOW` of an elevated code to a non-Admin returns `admin_role_required`; an unknown code returns `unknown_permission`. A new override replaces only an earlier one with the same effect.
+- `approve_factor`: the Owner approves an `ACTIVE` Admin using the factor confirmation code (first 10 hex characters of SHA-256 of the factor ID, upper case); a wrong code returns `code_mismatch`.
+- `bootstrap_owner`: once only (`owner_exists`), for an `ACTIVE`, email-confirmed account (`target_not_eligible`) with a verified TOTP factor (`mfa_required`) whose code matches. `approve_owner_factor` re-approves the Owner after a lost authenticator.
+- A status change, role row or override row, and a factor approval, cannot commit without an audit record in the same transaction. `audit_logs` rejects update, delete and truncate, and enforces sequence, previous-hash and non-decreasing key version per stream. The hashing contract is in §15.3 and `M1_AUDIT_WRITER_IMPLEMENTATION.md`.
+- A cancelled deletion returns only to `status_before_deletion`.
+
+### 18.7 Seed data
+
+| Role | Seeded grants |
+|---|---|
+| `OWNER` | 57 |
+| `REGISTERED_USER` | 13 |
+| `MODERATOR` | 8 |
+| `CONTENT_EDITOR` | 6 |
+| `GUEST` | 3 |
+| `ADMIN` | 0 |
+
+The catalog holds 57 permissions. Codes and defaults are defined in TDOC-03 §§11–12.
+
+### 18.8 Migration order
+
+1. `20261223000001_foundation_schema.sql`
+2. `20261223000002_rbac_seed.sql`
+3. `20261223000003_security.sql`
+4. `20261224000001_audit_chain.sql`
+5. `20261224000002_governance.sql`
+6. `20261224000003_mfa_approval.sql`
+7. `20261227000001_deletion_return_state.sql`
+
+Migrations are forward-only. A rebuild may consolidate them only if the resulting catalog matches this section.
+
+### 18.9 Personal data held in M1
+
+| Data | Location | Retention |
+|---|---|---|
+| Email, password hash, sessions, MFA factors | Supabase Auth | Not decided |
+| Username, display name, account status, lifecycle times | `profiles` | Not decided |
+| Actor and target IDs, reasons, change values | `audit_logs` | Not decided; append-only |
+| Role, override and factor-approval history | RBAC tables | Not decided; history preserved |
+
+No retention job and no account deletion or anonymization workflow exists in M1. Retention periods need qualified privacy review (TDOC-10) and must be set before real user data is collected.

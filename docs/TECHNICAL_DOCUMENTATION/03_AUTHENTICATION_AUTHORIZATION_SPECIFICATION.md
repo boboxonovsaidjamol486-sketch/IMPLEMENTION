@@ -1059,7 +1059,7 @@ This matrix is a policy contract, not SQL. Table grants and RLS policies must bo
 | AZ-04 | Admin performs a sensitive action without required MFA | DENY | NOT RUN |
 | AZ-05 | Same-scope ALLOW and DENY both match | DENY | NOT RUN |
 | AZ-06 | Expired or revoked override is the only grant | DENY | NOT RUN |
-| RLS-01 | anon reads any of the 12 foundation tables | No rows / no privilege | NOT RUN |
+| RLS-01 | anon reads any of the 13 foundation tables | No rows / no privilege | NOT RUN |
 | RLS-02 | Permanent user reads another user's profile row | No row | NOT RUN |
 | RLS-03 | User attempts to update own account_status | Rejected | NOT RUN |
 | RLS-04 | Auth anonymous user calls a registered-user-only path | Rejected | NOT RUN |
@@ -1081,7 +1081,7 @@ These are planned cases, not test evidence. TDOC-13 owns execution records and e
 | Consent and policy acknowledgement | Purpose-specific optional choice event is separate from policy acknowledgement and notification preferences; withdrawal emits an idempotent downstream task | Logical consent and acknowledgement contract in TDOC-02 §13; physical names, purpose catalogue, lawful basis and retention remain blocked |
 | Deletion | Secure request/confirmation → exact 30-day UTC deadline → cancellation or TDOC-10 deletion/anonymization workflow → audit/outbox | M1 defines auth/state contract only; detailed deletion execution is later scope |
 
-Do not add notification-delivery or consent-purpose tables to the 12 foundation tables by implication. Their physical schema and implementation scope remain separate decisions.
+Do not add notification-delivery or consent-purpose tables to the 13 foundation tables by implication. Their physical schema and implementation scope remain separate decisions.
 
 ### A.7 External references checked
 

@@ -743,6 +743,44 @@ Additional sources:
 
 The agreed required check set is: dependency install from lockfile; type check; lint; unit tests; integration tests; production build; E2E tests in the appropriate isolated environment; dependency and security checks. A mandatory failed check blocks merge.
 
-**Repository evidence status:** the required check set is specified by the PRD and this document. Actual GitHub Actions workflow files, branch-protection required-check settings and successful CI runs have not been verified in this readiness pass. They remain operational evidence items, not assumed complete.
+**Repository evidence status (2026-12-27):** `.github/workflows/ci.yml` runs these checks and the run for `9440e2d` succeeded. Branch protection was recorded as not enabled on 2026-12-27.
 
 **END — TDOC-13 WORKING DRAFT 0.3 (BASE SPECIFICATION + M1 READINESS ADDENDUM)**
+
+## 20. M1 fresh Development phase (2026-12-27)
+
+This phase starts only after the Owner gives a new G2 authorization (decision register §17). Application code is written from zero against the specification; existing code is kept in history as reference and is not copied forward.
+
+### 20.1 Sequence
+
+| Step | Work | Exit check |
+|---|---|---|
+| M1-SEQ-01 | New branch from the final documentation commit with application code, migrations and tests removed | Only documentation remains; `main` untouched |
+| M1-SEQ-02 | Toolchain, configuration validation, CI skeleton (TDOC-14 §19) | Both CI jobs run |
+| M1-SEQ-03 | Hosted Supabase compatibility probe (M1-DEP-01) | Results recorded; blockers decided by Owner |
+| M1-SEQ-04 | Schema, seed, RLS, triggers (TDOC-02 §18) | M1-AC-01, 02, 03 |
+| M1-SEQ-05 | Audit writer and verifier (TDOC-02 §15.3) | M1-AC-04 |
+| M1-SEQ-06 | Authorization policy (TDOC-03 §§11–13, 25) | M1-AC-05 |
+| M1-SEQ-07 | Sign-up, verification, sign-in (TDOC-12 §21) | M1-AC-06 |
+| M1-SEQ-08 | MFA, factor approval, Owner bootstrap, governance | M1-AC-07, 08 |
+| M1-SEQ-09 | Design system screens and accessibility (DESIGN_SYSTEM §17) | M1-AC-09 |
+| M1-SEQ-10 | Evidence, independent review, G3 request | M1-AC-10 |
+
+### 20.2 Acceptance criteria
+
+| ID | Criterion (all verified by automated test unless stated) |
+|---|---|
+| M1-AC-01 | Catalog has exactly the 13 tables, columns, constraints and indexes of TDOC-02 §18; 57 permissions and the §18.7 grant counts |
+| M1-AC-02 | RLS is enabled on 13 of 13 tables; `anon` reads 0 of them; `authenticated` reads only its own profile and updates only `username` and `display_name` |
+| M1-AC-03 | Every transition not listed in the account-transition rule fails, including cancelled deletion to a different status |
+| M1-AC-04 | Update, delete and truncate of audit records fail; a tampered record is detected; an audited change rolls back if its record cannot be written |
+| M1-AC-05 | Every permission is tested through the single policy path for each of the 8 account statuses; unknown codes deny |
+| M1-AC-06 | Sign-up, confirmation and sign-in pass end to end; responses do not reveal registration; a 14-character password is refused and 15 is accepted |
+| M1-AC-07 | Owner and Admin have no staff permission without an approved factor on the current `aal2` session |
+| M1-AC-08 | Bootstrap succeeds once; each refusal code in TDOC-02 §18.6 has a test |
+| M1-AC-09 | All M1 pages work by keyboard with visible focus, have no serious automated accessibility violation, and pass a recorded manual WCAG 2.2 AA review |
+| M1-AC-10 | All TDOC-13 §19.2 checks pass on the reviewed commit; no unresolved security defect |
+
+### 20.3 Definition of Done
+
+A step is done when its exit check passes in CI, its requirement IDs are traced to tests, any departure from the specification is recorded in the decision register and the affected document, and no secret is committed. M1 is done when M1-AC-01 to 10 pass and the Owner accepts G3. Merge and deployment need separate authorization.

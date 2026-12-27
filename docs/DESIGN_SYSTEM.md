@@ -500,3 +500,28 @@ Before design acceptance, verify every semantic token pair and actual component 
 The calculated values above are reproducible palette evidence only. Automated contrast checks and manual keyboard/screen-reader review have not been run.
 
 **END — DESIGN_SYSTEM WORKING DRAFT 0.2 (BASE SPECIFICATION + M1 READINESS ADDENDUM)**
+
+## 17. M1 implemented token baseline (2026-12-27)
+
+The light-theme values approved for M1 at G2 (§3.3 candidates), as used in `src/app/globals.css`. Ratios are computed with the WCAG 2.x relative-luminance formula. Dark and Sepia are not defined.
+
+| Token | Value | On `surface` | On `elevated` |
+|---|---|---|---|
+| `white` | `#ffffff` | 1.05:1 | 1.00:1 |
+| `surface` | `#fff9ee` | 1.00:1 | 1.05:1 |
+| `elevated` | `#ffffff` | 1.05:1 | 1.00:1 |
+| `ink` | `#252018` | 15.43:1 | 16.17:1 |
+| `secondary` | `#5e554a` | 6.97:1 | 7.31:1 |
+| `strong` | `#756a5a` | 5.05:1 | 5.30:1 |
+| `brand` | `#8a5a00` | 5.66:1 | 5.93:1 |
+| `brand-hover` | `#6b4600` | 8.01:1 | 8.40:1 |
+| `danger` | `#a12a24` | 6.98:1 | 7.31:1 |
+
+| Font token | Stack |
+|---|---|
+| `display` | "Playfair Display", Georgia, serif |
+| `sans` | "Roboto", system-ui, sans-serif |
+| `accent` | "Roboto Slab", Georgia, serif |
+| `mono` | "IBM Plex Mono", ui-monospace, monospace |
+
+Rules: body text uses `sans` on `surface`; `h1` and `h2` use `display` with line height 1.15; links use `brand` and are underlined; focus is a 3 px `brand-hover` outline offset 2 px. Fonts are self-hosted. M1 components are Button, Field (label, control, error) and the auth form; other components in §7 are later-phase.

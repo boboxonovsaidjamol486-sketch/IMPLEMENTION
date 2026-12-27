@@ -333,3 +333,11 @@ Terms: `M1_G2_AUTHORIZATION_PACKAGE.md`. Code reviewed: `10c187b`.
 - The hosted Supabase test is the first development task, before further authentication work.
 - Branch protection is not enabled. The Owner has not yet said whether to enable it or accept it as open.
 - Not authorized: merge to `main`, production deployment, production migrations, work outside M1 Foundation.
+
+## 17. Documentation completion first; fresh Development needs a new G2 — 2026-12-27
+
+**Recorded by:** Claude, from the Owner's instruction in conversation. The Owner may correct or withdraw this record.
+
+The Owner instructed: finish the M1 documentation; do not start new Development, merge into `main`, deploy or expand scope; then stop and wait for explicit G2 authorization. Development will then begin from zero with the finalized documentation as the single authoritative specification.
+
+Effect: §16 stays as history, but it does not authorize further Development. New work waits for a new G2 authorization. Earlier product and technical decisions, including the 13 entities and §15, are unchanged.

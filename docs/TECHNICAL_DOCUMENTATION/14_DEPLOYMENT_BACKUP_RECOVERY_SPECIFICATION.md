@@ -724,3 +724,42 @@ The repository was queried at working branch `docs/ar-01-schema-union`, HEAD `26
 This evidence confirms that GitHub Actions CI and main-branch required-check protection are not configured/evidenced at the inspected revision. It does not rule out external CI services. No workflow, branch protection, ruleset or repository setting was changed.
 
 **Required before implementation handoff:** add and validate the agreed M1 CI workflow, configure required checks and branch protection for the chosen protected integration branch, and re-query the settings and successful runs. Keep the work on the controlled development branch; do not merge or deploy as part of G2 preparation.
+
+## 19. M1 configuration and prerequisites (2026-12-27)
+
+### 19.1 Environment variables
+
+The server fails closed when a required value is missing or invalid; errors name variables, never values.
+
+| Variable | Required | Secret | Rule |
+|---|---|---|---|
+| `APP_ENV` | yes | no | `local`, `ci`, `staging` or `production`; cookies are `Secure` in the last two |
+| `APP_URL` | yes | no | URL |
+| `SUPABASE_URL`, `SUPABASE_ANON_KEY` | yes | anon key is publishable | No service-role key is used |
+| `AUDIT_DATABASE_URL` | yes | yes | `wil_audit_writer` login |
+| `AUDIT_HMAC_KEYS` | yes | yes | JSON version → base64 key, each at least 32 bytes, all different; keep retired keys |
+| `AUDIT_HMAC_ACTIVE_KEY` | yes | no | Names a listed version |
+| `MFA_RECOVERY_CODES` | no | no | Default `disabled` |
+| `BOOTSTRAP_DATABASE_URL` | operator machine only | yes | Never on the web server |
+| `AUDIT_VERIFY_DATABASE_URL` | verification only | yes | `wil_audit_verifier` login |
+
+### 19.2 Toolchain and CI
+
+Node 22 (`.nvmrc`), lockfile install, Supabase CLI 3.8.0 in CI, PostgreSQL 17 in CI. `ci.yml` runs on pull requests and pushes to the working branch. Job `checks`: dependency audit (high), format, lint, typecheck, unit, integration and database tests. Job `end-to-end`: local Supabase, throwaway audit logins and key, production build, scan of browser bundles for audit secrets, Playwright, audit-chain verification.
+
+### 19.3 HTTP security baseline
+
+Per-request nonce CSP (`default-src 'self'`, `script-src` with nonce and `strict-dynamic`, `object-src 'none'`, `frame-ancestors 'none'`, `form-action 'self'`, `base-uri 'self'`), `nosniff`, `strict-origin-when-cross-origin`, camera, microphone and geolocation disabled. Auth cookies are `HttpOnly`, `SameSite=Lax`. HSTS waits for domain readiness.
+
+### 19.4 External prerequisites
+
+| ID | Needed | From | Before |
+|---|---|---|---|
+| M1-DEP-01 | Separate non-production hosted Supabase project; verify migrations, read access to `auth.sessions`, `auth.mfa_factors`, `auth.mfa_amr_claims`, MFA flows, 15–72 character passwords, rate limits | Owner | First development task |
+| M1-DEP-02 | Email (SMTP) provider and the confirmation and MFA notice templates | Owner | Hosted test |
+| M1-DEP-03 | Branch protection requiring `checks` and `end-to-end`, or recorded acceptance | Owner | First merge |
+| M1-DEP-04 | Independent security reviewer | Owner | G3 |
+| M1-DEP-05 | HMAC key custody, external audit checkpoint, alert monitoring | Owner | Production |
+| M1-DEP-06 | Privacy and legal review of retention and age safeguards | Qualified counsel | Real users |
+
+No hosted project, provider setting or deployment is verified or authorized by this section.

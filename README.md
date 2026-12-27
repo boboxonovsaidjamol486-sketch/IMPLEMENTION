@@ -92,7 +92,7 @@ The 14 canonical TDOC paths are listed in [M1 TDOC Inventory and Numbering Recon
 
 The M1 Owner Decision Register records OD-01–OD-08, D1–D5, O-01 and the standing Owner authorization. Routine/recommended decisions within the approved M1 Foundation scope may proceed without repeated per-item confirmation. This does not waive technical gate evidence or authorize production deployment, spending, legal commitments, publishing, real-user data deletion, merging to `main`, production provider/account setting changes or implementation outside M1.
 
-The current feature-to-permission crosswalk is in [TDOC-03 §25](TECHNICAL_DOCUMENTATION/03_AUTHENTICATION_AUTHORIZATION_SPECIFICATION.md). Missing permission identifiers are explicitly marked; unknown or unmapped operations fail closed.
+The current feature-to-permission crosswalk is in [TDOC-03 §25](docs/TECHNICAL_DOCUMENTATION/03_AUTHENTICATION_AUTHORIZATION_SPECIFICATION.md). Missing permission identifiers are explicitly marked; unknown or unmapped operations fail closed.
 
 **Current gate:** G2 AUTHORIZED by the Owner on 2026-12-27 for M1 Foundation only, with recorded exceptions ([authorization package](docs/TECHNICAL_READINESS/M1_G2_AUTHORIZATION_PACKAGE.md)). G3 NOT PASSED. The presence of canonical documents and approved specification-level decisions does not mean runtime controls, CI, provider configuration, tests or legal/privacy reviews have been completed.
 
@@ -123,3 +123,9 @@ Set the three `AUDIT_*` variables from `.env.example`, then enable the writer lo
 ### Owner, roles and two-step verification
 
 See [the governance and MFA record](docs/TECHNICAL_READINESS/M1_GOVERNANCE_MFA_IMPLEMENTATION.md) for the bootstrap procedure, the rules and the limitations. Local Supabase needs CLI 3.8.0 or later.
+
+## Current gate (2026-12-27)
+
+M1 documentation is being finalized. New Development is **not authorized** until the Owner gives a new G2 (decision register §17). This supersedes earlier gate statements above, which are kept as history.
+
+M1 build references: TDOC-02 §18 (schema), TDOC-12 §21 (interfaces), TDOC-13 §20 (sequence and acceptance), TDOC-14 §19 (configuration), DESIGN_SYSTEM §17 (tokens).

@@ -1,7 +1,7 @@
 # M1 G2 authorization package (short route)
 
 **Date:** 2026-12-27
-**Status:** AUTHORIZED by the Owner on 2026-12-27. Recorded in decision register §16.
+**Status:** AUTHORIZED by the Owner on 2026-12-27 (register §16). Later the same day new Development was put on hold pending a new G2 (register §17).
 **Prepared by:** Claude, which also wrote the code. This is not an independent review.
 **Evidence:** `M1_G2_EVIDENCE_REVIEW.md` and `M1_REQUIREMENT_TEST_TRACEABILITY.md`. Code reviewed: `10c187b`.
 
