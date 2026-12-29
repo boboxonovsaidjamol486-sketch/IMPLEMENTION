@@ -150,7 +150,7 @@ The system must support Community Guidelines covering:
 
 Scientific discussion must distinguish established facts, evidence-based inference, hypotheses and speculation. Respectful disagreement and criticism of ideas/evidence must remain possible. Basic and Pro users are subject to the same rules.
 
-COMM-001 supports content-centered discussions around Topics, Connections, What If scenarios and supported Community content. Direct messages/private chat, live rooms, voice/video presence and real-time social chat are outside MVP scope. Challenges/events are asynchronous product features routed to a dedicated event/challenge specification and Owner tools, not folded into moderation state machines.
+COMM-001 supports content-centered discussions around Topics, Connections, What If scenarios and supported Community content. Direct messages/private chat, live rooms, voice/video presence and real-time social chat are outside MVP scope. Challenges/events are asynchronous product features specified in §23 and managed with Owner tools, not folded into moderation state machines.
 
 ## 5. Comments and threaded discussions
 
@@ -387,6 +387,8 @@ Allowed transitions:
 - NO_VIOLATION_FOUND → CLOSED after outcome recorded.
 
 Reopening must not overwrite history. If permitted, create a linked follow-up review/case with reason. A duplicate report may be linked to an existing case while retaining its own Report ID and confidential reporter record. Report status describes handling, not guilt or full case state.
+
+**Owner decision (register §21):** these five statuses, from PRD-06, are the only report statuses. PRD-10 wording for report workflow (`New → Under Review → Action Required → Resolved`) is not used for reports. Any transition not listed above is refused; there is no direct path from `SUBMITTED` to `CLOSED`, and `CLOSED` is terminal. "Resolved Reports" in dashboard wording is a metric label, not a status.
 
 ## 11. Moderation cases, triage and evidence
 
@@ -661,7 +663,7 @@ A domain event contains only necessary IDs/type, actor/recipient references, par
 
 Domain write and outbox record commit atomically. Delivery is asynchronous, idempotent and retryable. Notification failure does not roll back the domain action. Notification destination and visibility are revalidated when opened. Avoid sensitive detail in email subjects or lock-screen previews.
 
-COMM-011 challenges/events and their lifecycle, timezone scheduling and reward integration require a dedicated event/challenge specification, TDOC-09 notification integration and TDOC-11 Owner tools. Do not silently omit this requirement or create an event state machine inside moderation.
+COMM-011 challenges/events and their lifecycle, timezone scheduling and reward integration are specified in §23 and use TDOC-09 notification integration and TDOC-11 Owner tools. Do not silently omit this requirement or create an event state machine inside moderation.
 
 ## 18. Logical data requirements and API/transaction boundaries
 
@@ -781,14 +783,14 @@ No numeric latency SLO, throughput, rate limit, retention period or cache invali
 | M07-16B | Numeric spam/duplicate/link thresholds and false-positive path. | Verify at build | At most 5 comments per minute and 2 links per comment; rejected items get a clear message. | Development agent | Abuse and false-positive tests pass |
 | M07-17 | Permission mapping for own-comment edit/delete, mentions, blocks and moderation actions. | Default adopted | Users edit and delete only their own comments and blocks; moderation needs its TDOC-03 permission. | — | Closed |
 | M07-18 | Notification triggers/preferences/deduplication identifiers. | Default adopted | Triggers and keys as in TDOC-09. | — | Closed |
-| M07-19 | Reputation/badges/awards scoring and display. | Open | PRD-06 COMM-009 and PRD-05 CONNECTION-009, 009A, 015 put reputation, recognition and awards in MVP. No canonical specification exists. | Product Owner | Specification approved, or PRD scope changed by the Owner |
-| M07-20 | Challenges/events lifecycle, timezone and rewards. | Open | PRD-06 COMM-011 and PRD-05 CONNECTION-008 put challenges and events in MVP. No canonical specification exists. | Product Owner | Specification approved, or PRD scope changed by the Owner |
+| M07-19 | Reputation/badges/awards scoring and display. | Owner-approved | In MVP scope and specified in §23. Scoring method and voting rules are designed before the phase. | Product Owner | Scoring design approved |
+| M07-20 | Challenges/events lifecycle, timezone and rewards. | Owner-approved | In MVP scope and specified in §23. Event lifecycle states are designed before the phase. | Product Owner | Lifecycle design approved |
 | M07-21 | Moderation Center exact UI and metrics. | Default adopted | A queue with status, age and reason; counts only from real records. | — | Closed |
 | M07-22 | Minor-safety escalation and jurisdiction requirements. | External | Suspected risk to a minor is escalated to the Owner at once and content hidden. | Qualified legal reviewer (engaged by Owner) | Jurisdiction duties advised |
 | M07-23 | API contracts and typed target payloads. | Default adopted | Contracts follow TDOC-12 and are written with the feature. | — | Closed |
 | M07-24 | Physical FK/delete behavior, unique constraints and RLS matrix. | Default adopted | Restrict deletes that would orphan reports; RLS rows and tests ship with each table. | — | Closed |
 | M07-25 | COMM-009 reputation/recognition policy boundaries. | Default adopted | Raw activity counts never rank or reward users. | — | Closed |
-| M07-26 | COMM-011 event/challenge feature ownership and MVP scope details. | Default adopted | Outside current build until an Owner-approved feature specification exists. | — | Closed |
+| M07-26 | COMM-011 event/challenge feature ownership and MVP scope details. | Owner-approved | Owned by §23; in MVP (register §21). | — | Closed |
 
 ## 22. Phase boundary and source traceability
 
@@ -805,7 +807,7 @@ Community interaction/moderation are later product-domain modules and do not exp
 - TDOC-13 owns test strategy and acceptance evidence.
 
 Requirement traceability:
-- COMM-001 → §§4–5 and dedicated event/challenge dependency.
+- COMM-001 → §§4–5 and §23.
 - COMM-002 → §5.
 - COMM-003 → §6.
 - COMM-004 → §4.
@@ -813,9 +815,9 @@ Requirement traceability:
 - COMM-006 → §§11, 14.
 - COMM-007 → §12.
 - COMM-008 → §13.
-- COMM-009 → §§6, 15, 21 (reputation implementation routed to separate recognition specification).
+- COMM-009 → §§6, 15, 23.
 - COMM-010 → §§7, 15.
-- COMM-011 → §17 (dedicated event/challenge specification).
+- COMM-011 → §23.
 - COMM-012 → §17 and TDOC-09.
 - COMM-013 → §14 and TDOC-11.
 - COMM-014 → §§7–8, 16, TDOC-03/10.
@@ -841,3 +843,40 @@ This document is a new Draft. It does not authorize implementation, migrations, 
 **Authorization (register §19, §20; normative text in TDOC-03 A.8).** If a permission or resource scope cannot be determined or validated, the request is denied; no scope is inferred, widened or substituted. An ordinary DENY override does not lock out an Owner who is authenticated on a valid session with an independently approved MFA factor; that exception grants nothing else.
 
 Also required by PRD-06 and not yet specified: Owner-editable Community Guidelines (COMM-013); comment preview, links and formulas (COMM-002); notification deletion and category preferences (COMM-012, TDOC-09).
+
+---
+
+## 23. Reputation, awards, challenges and events
+
+Canonical home for PRD-06 COMM-009 and COMM-011 and PRD-05 CONNECTION-008, 009, 009A and 015 (register §21). All of this section is MVP scope (register §21) and outside M1 (OD-08). Data shapes are logical; table names, columns and endpoints are designed before the owning phase. An operation without a permission code in TDOC-03 is denied. This section supersedes earlier statements here that a separate specification is needed.
+
+### 23.1 Reputation and recognition
+
+- Reflects constructive contributions, helpful answers, accepted corrections, sources, challenge participation and conduct. Raw reaction or comment counts never decide it; Pro gives no advantage; manipulation is monitored.
+- Badges include those named by PRD-06 and PRD-05. Editorial quality scoring (accuracy, logic, originality, clarity, evidence, relevance) is separate from popularity, and a major scientific error is not offset by the total.
+- Public profiles may show badges, accepted and featured contributions, awards and participation history, never moderation notes. Users can dispute significant quality decisions.
+
+### 23.2 Awards
+
+Monthly, yearly and Owner-created categories; record: name, recipient, description, date, period, category. Owner's Choice is shown separately from community votes. Evaluation criteria are published; decisions are audited; invalid awards can be corrected or revoked; past winners are public. Rewards that grant Pro or discounts go through TDOC-06 and require explicit activation; winners get an Inbox notice (TDOC-09).
+
+### 23.3 Challenges and events
+
+- Daily, weekly, monthly creative, special and community-discussion events; asynchronous in the MVP. Users view, take part, submit, explore, react, comment and see their history. User-suggested prompts are moderated.
+- Owner creates, configures, publishes, edits, cancels and announces results. Submissions follow the same moderation and quota rules as other content.
+- Times are stored in UTC and shown in the user's local time zone with IANA identifiers and daylight saving.
+- Participation is optional; anti-spam and rate limits apply; no Pro advantage.
+
+### 23.4 Acceptance criteria
+
+- [ ] No score or award can be produced by raw counts or bought with Pro.
+- [ ] Award decisions and revocations are audited and published criteria exist.
+- [ ] Event times display correctly across time zones; cancelled events accept no submissions.
+
+Still to design: scoring method, voting rules, lifecycle states of events and awards, and permission codes.
+
+---
+
+## 24. Guideline scope (COMM-004)
+
+Community Guidelines apply to Topics, Connections, What If scenarios, profiles, comments and contributions, equally for Basic and Pro. The Owner can edit them (COMM-013); each published version is recorded.

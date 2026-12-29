@@ -1306,3 +1306,15 @@ Migrations are forward-only. A rebuild may consolidate them only if the resultin
 | Role, override and factor-approval history | RBAC tables | Not decided; history preserved |
 
 No retention job and no account deletion or anonymization workflow exists in M1. Retention periods need qualified privacy review (TDOC-10) and must be set before real user data is collected.
+
+---
+
+## Logical data for the MVP features of register §21
+
+Later phases; candidates only, not approved tables, and outside the 13 M1 entities.
+
+- Profiles and Collections: `collections`, `collection_items` (§4.4), plus folders, templates, share links, activity history, avatar catalogue.
+- Community: events, event submissions, badges, awards, reputation records, reports and their history.
+- Analytics and sharing: aggregated view, share and referral counters without visitor identity.
+- Report status is one of `SUBMITTED`, `UNDER_REVIEW`, `ACTION_TAKEN`, `NO_VIOLATION_FOUND`, `CLOSED` (TDOC-07 §10).
+- Basic Collection limit (TDOC-04 §19.4): creation records need a server timestamp and must remain countable for the window even if the Collection is deleted, pending Q3. Store instants in UTC; the calendar-day time zone is undecided (Q1). Enforce transactionally with a per-user lock or equivalent.

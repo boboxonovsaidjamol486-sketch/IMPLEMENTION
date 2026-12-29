@@ -573,3 +573,22 @@ Notification requirements are explicitly routed to canonical TDOC-09, not omitte
 **Authorization (register §19, §20; normative text in TDOC-03 A.8).** If a permission or resource scope cannot be determined or validated, the request is denied; no scope is inferred, widened or substituted. An ordinary DENY override does not lock out an Owner who is authenticated on a valid session with an independently approved MFA factor; that exception grants nothing else.
 
 Also required by PRD-08: “Why am I seeing this?” and reset of recommendations (08.006); 30 days of history for Basic and full history for Pro (08.007, §10); the basic visual Interest Graph (08.014, §11.4); an archive of previous Weekly Discovery editions (08.011, TDOC-09 §9.3).
+
+---
+
+## 21. Sharing, embeds, SEO and Discover actions
+
+Canonical home for PRD-05 CONNECTION-018 and PRD-12 §12.17 SEO (register §21). All of this section is MVP scope (register §21) and outside M1 (OD-08). Data shapes are logical; table names, columns and endpoints are designed before the owning phase. An operation without a permission code in TDOC-03 is denied.
+
+- Stable public URL for Topics, Connections, What If, public Collections and creator profiles.
+- Copy link, app and native sharing, copy citation. Shared content keeps author, WHAT IF LAB source, original URL and publication or update date.
+- Social previews: title, short description, cover, branding, author, Open Graph metadata.
+- Embeds for Topics, Connections, What If and Knowledge Maps: public content only, attribution and link back, never private Collections; the Owner may disable; deleted or archived content shows its state. The frame policy must allow only the embed routes; all other pages keep `frame-ancestors 'none'`.
+- SEO: metadata, canonical URLs, XML sitemap, structured data, social images, de-indexing of deleted content. Private or restricted data never appears in any of them.
+- Creators see aggregated share and referral figures only (TDOC-11 §24); individual visitors are never exposed.
+- Discover sections (CONTENT-004): Featured Discovery, For You, Unexpected Connections, What If, Community Picks, Explore All. Item actions: open, save, share, hide, report, explore related.
+
+### 21.1 Acceptance criteria
+
+- [ ] No private or unpublished item is reachable through a preview, embed, sitemap or search engine metadata.
+- [ ] Removed content drops from the sitemap and shows a non-indexable state.

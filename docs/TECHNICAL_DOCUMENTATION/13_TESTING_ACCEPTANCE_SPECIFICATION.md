@@ -795,3 +795,9 @@ This phase starts only after the Owner gives a new G2 authorization (decision re
 ### 20.3 Definition of Done
 
 A step is done when its exit check passes in CI, its requirement IDs are traced to tests, any departure from the specification is recorded in the decision register and the affected document, and no secret is committed. M1 is done when M1-AC-01 to 13 pass and the Owner accepts G3. Merge and deployment need separate authorization.
+
+---
+
+## 21. Acceptance coverage for register §21 (later phases, not run)
+
+Feature criteria: TDOC-04 §19.5, TDOC-07 §23.4, TDOC-08 §21.1, TDOC-11 §24.1. Also: every report transition not in TDOC-07 §10 is refused; Collection limit tests cover the day boundary (after Q1), month and year ends, daylight saving, concurrency, retries, deletion (after Q3) and Pro expiry. Release evidence for each requirement includes status, criteria, results, security review, known limitations and Owner approval (COMM-015).

@@ -696,3 +696,17 @@ Additional sources:
 > Note (2026-12-27): the status and authorization lines above record the original draft. The header status and decision register §§16-17 govern. Development still waits for a new G2.
 
 **END — TDOC-01 WORKING DRAFT 0.1**
+
+---
+
+## Feature ownership (register §21)
+
+| Feature group | Owning specification | Domain modules |
+|---|---|---|
+| Profiles and Collections | TDOC-04 §19 | Users, Collections |
+| Challenges and events | TDOC-07 §23 | Community |
+| Reputation and awards | TDOC-07 §23 | Community |
+| Creator analytics | TDOC-11 §24 | Analytics |
+| Sharing and SEO | TDOC-08 §21 | Discover, Search |
+
+All are MVP and outside M1. The set of 14 canonical TDOCs is unchanged.

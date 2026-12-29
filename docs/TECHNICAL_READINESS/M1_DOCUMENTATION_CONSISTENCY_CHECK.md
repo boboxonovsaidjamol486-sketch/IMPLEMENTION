@@ -45,3 +45,31 @@ Successful CI is not branch protection (not verified) or hosted Supabase verific
 - The checks are textual. They do not prove that no two sentences contradict each other; the 14 specifications were not re-read end to end.
 - Body text calling an item open is left in place and governed by each document's disposition table.
 - Known difference between documents and existing code: minimum password length is 15 in the specification and 10 in the code and local configuration. The code is reference only (register §17).
+
+---
+
+## RECON-04 run — 2026-12-29
+
+Run by Claude, which also wrote the changes; textual checks, not an independent review. This run supersedes the earlier table where they differ.
+
+| Result | Check | Findings |
+|---|---|---|
+| PASS | 14 canonical TDOCs exist | - |
+| PASS | supplementary documents exist | - |
+| PASS | 217 disposition rows, expected 217 | - |
+| PASS | every External/Verify row has owner and closing condition | - |
+| PASS | no TBD/TODO in canonical or supplementary | - |
+| PASS | no privileged-Admin-only MFA wording | - |
+| PASS | D2 stated | - |
+| PASS | D5 IBM Plex Mono in design system | - |
+| PASS | 13th entity in TDOC-02 | - |
+| PASS | account statuses: 8 in TDOC-02 and TDOC-03 | - |
+| PASS | no duplicate section numbers | - |
+| PASS | relative links resolve | - |
+| PASS | existing code has 13 tables (information: spec 13) | - |
+| PASS | no requirement ID defined twice in one document | - |
+| INFO | IDs tabled in more than one document | 13: AZ-01, AZ-02, AZ-03, AZ-04, AZ-05, AZ-06, RLS-01, RLS-02, RLS-03, RLS-04, RLS-05, RLS-06, RLS-07 |
+| PASS | every canonical TDOC has an acceptance section | - |
+| PASS | no stale 12-entity, not-run-CI or unresolved-transition wording | - |
+
+Repository checks on the same tree: format, lint, typecheck, unit and integration tests passed. Database tests, E2E and GitHub Actions were not run for this change (documentation only).

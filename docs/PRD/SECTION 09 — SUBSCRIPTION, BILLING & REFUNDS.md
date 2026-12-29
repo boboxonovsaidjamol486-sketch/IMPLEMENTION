@@ -654,3 +654,9 @@ WHAT IF LAB billing must follow these principles:
 8. **Compliance:** Payment operations depend on verified legal and provider eligibility.
 
 **End of Section 09.**
+
+---
+
+## Owner amendment — 2026-12-29 (decision register §21)
+
+**Collection limit.** A Basic user may create at most 2 Collections within any 3 consecutive calendar days, in addition to the CR-001 maximum of 5. The 72-hour quotas for Topics, Connections and What If are unchanged. The time zone of a calendar day is not yet decided.

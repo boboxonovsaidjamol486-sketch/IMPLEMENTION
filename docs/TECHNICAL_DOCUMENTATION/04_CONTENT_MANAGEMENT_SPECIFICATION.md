@@ -444,3 +444,66 @@ Under OD-07, this later-phase specification must be approved before its dependen
 **Authorization (register §19, §20; normative text in TDOC-03 A.8).** If a permission or resource scope cannot be determined or validated, the request is denied; no scope is inferred, widened or substituted. An ordinary DENY override does not lock out an Owner who is authenticated on a valid session with an independently approved MFA factor; that exception grants nothing else.
 
 Still without a canonical home: see the gap register, GAP-04.
+
+---
+
+## 19. Profiles and Collections
+
+Canonical home for PRD-07 (register §21). Identity, credentials and account status stay in TDOC-03. All of this section is MVP scope (register §21) and outside M1 (OD-08). Data shapes are logical; table names, columns and endpoints are designed before the owning phase. An operation without a permission code in TDOC-03 is denied.
+
+### 19.1 Profiles (PROF-001 to PROF-006)
+
+- Fields: unique username, display name, platform avatar, bio, Areas of Curiosity, join date, unique public URL.
+- Tabs: Overview, Creations, Collections, Contributions, Achievements. One featured creation and several featured Collections may be chosen.
+- Public by default with per-field visibility controls; guests may view. Email, credentials, sessions, private Collections, moderation and billing data are never public or in SEO metadata. Visibility is enforced on the server and by RLS.
+- Username: availability check, database uniqueness, format and reserved-name rules, previous-URL redirect where appropriate. PRD-07 *recommends* one change per 30 days.
+- Avatars: admin library in seven categories, 40–60 at launch, no uploads; extra Pro avatars give no ranking or privilege.
+- Areas of Curiosity: eight main categories of PRD-07 PROF-006; levels Primary, Secondary, Exploring; visibility is user-controlled; no sensitive attributes are inferred.
+
+### 19.2 Collections (COLL-001, 004, 005, 006, 008)
+
+- Hold Topics, Connections and What If scenarios by common content identity (CR-027). Name, description, cover illustration, public or private, categories, timestamps, item count.
+- Create, edit, reorder, change visibility, delete; search, filter and sort within one; the same item may be in several Collections but not twice in one; unavailable items degrade safely.
+- Folders and bulk move, copy, remove and categorise are MVP. Folders change neither ownership nor visibility. Health checks find deleted references, duplicates, empty Collections and broken links.
+- Templates: about 8–12 official templates at launch, available to Basic users; users may save personal templates; the Owner creates, edits, features and archives official ones.
+- Activity history is owner-only. Full version restore is deferred.
+- Export JSON and PDF (CSV later). JSON import validates, previews, identifies duplicates, asks for confirmation, never overwrites silently and keeps attribution. This is separate from account data export.
+
+### 19.3 Sharing and discovery of Collections (COLL-002, 003)
+
+Public Collections have a unique URL and are readable by guests. Private ones are never reachable by URL, search, embed or index. Share links use unpredictable tokens and stop working immediately when revoked. Explore offers Featured, Popular, Recently Created, Editor's Picks and Unexpected Collections; saving or copying never changes the original; ranking never depends on popularity alone or on Pro. Collaborative editing is deferred. Sharing metadata and indexing rules are in TDOC-08 §21.
+
+### 19.4 Basic creation limit (register §21)
+
+- A Basic user may create at most **2 Collections within any 3 consecutive calendar days**: a new one is allowed only if fewer than 2 were created on the current calendar day and the two days before it.
+- This is calendar-day based, **not** a rolling 72-hour window. The 72-hour quotas for Topics, Connections and What If are separate and unchanged.
+- CR-001 also limits Basic to at most 5 Collections; Pro is unlimited. Both limits apply to Basic (open question Q2).
+- Enforce on the server in the same transaction as the insert, safe under concurrent and repeated requests; clients cannot insert directly; a failed creation counts for nothing. The entitlement comes from the server-side entitlement engine.
+- **Open (Q1): the time zone that defines a calendar day is not specified by any approved source.** CR-033 (UTC storage) does not decide it. The limit must not be implemented until the Owner decides.
+- **Open (Q3):** whether deleted, imported, copied and template-created Collections count.
+
+### 19.5 Acceptance criteria
+
+- [ ] Private data never appears publicly, through URLs, search or metadata.
+- [ ] A third creation inside three consecutive calendar days is refused, including under concurrent requests; boundary tests use the approved time zone.
+- [ ] A sixth Basic Collection is refused; Pro is unaffected; existing Collections survive Pro expiry.
+- [ ] Export and import round-trip without overwriting; revoked share links stop at once.
+
+---
+
+## 20. Initial category system (PRD 01 §4.1)
+
+Categories and subcategories are Owner-managed. Initial list:
+
+| Category | Subcategories |
+|---|---|
+| Science & Nature | Physics, Biology, Astronomy, Chemistry, Ecology |
+| Technology & Engineering | Artificial Intelligence, Programming, Robotics, Engineering, Emerging Technologies |
+| Design & Creativity | Architecture, Industrial Design, Game Design, Visual Design, Creative Thinking |
+| History & Society | History, Philosophy, Culture, Economics, Society |
+| Human & Mind | Psychology, Neuroscience, Learning, Human Behavior |
+| Mathematics | — |
+| Arts & Culture | — |
+| Everyday World | Daily Life, Environment, Social Phenomena, Everyday Science |
+
+These eight categories are also the Areas of Curiosity of §19.1. The Collection discovery categories of PRD-07 COLL-003 (Science, Technology, Design, History, Mathematics, Arts, Psychology, Multidisciplinary) are a different, approved list and are not merged with this one.

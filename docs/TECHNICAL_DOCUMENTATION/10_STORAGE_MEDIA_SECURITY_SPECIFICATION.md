@@ -577,3 +577,9 @@ The two source drafts remain unchanged and are retained as controlled source mat
 **Authorization (register §19, §20; normative text in TDOC-03 A.8).** If a permission or resource scope cannot be determined or validated, the request is denied; no scope is inferred, widened or substituted. An ordinary DENY override does not lock out an Owner who is authenticated on a valid session with an independently approved MFA factor; that exception grants nothing else.
 
 The avatar library (40–60 original platform avatars, no user uploads; PRD-07 PROF-005) is stored as platform assets; its selection, entitlement and catalogue rules have no canonical owner (GAP-04).
+
+---
+
+## Ownership note (register §21)
+
+Avatar selection, entitlement and catalogue rules are owned by TDOC-04 §19.1; this specification keeps asset storage. Collection covers are platform illustrations. Social preview images are public assets generated only for public content.

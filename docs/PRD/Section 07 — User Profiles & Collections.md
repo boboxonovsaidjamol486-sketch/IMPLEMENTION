@@ -1161,3 +1161,9 @@ No implementation should begin solely from this section. It must be integrated w
 ---
 
 **END OF SECTION 07**
+
+---
+
+## Owner amendment — 2026-12-29 (decision register §21)
+
+**Collection limit.** A Basic user may create at most 2 Collections within any 3 consecutive calendar days (calendar days, not a rolling 72-hour window). CR-001 (maximum 5, Pro unlimited) is unchanged. The time zone of a calendar day is not yet decided.

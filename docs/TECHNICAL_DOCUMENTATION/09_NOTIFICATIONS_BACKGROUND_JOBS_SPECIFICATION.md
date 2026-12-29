@@ -850,3 +850,9 @@ This section is part of M1 and governs over later-phase text in this document fo
 | Duplicates with Supabase Auth | Auth verification and reset mail stays provider-sent. Provider-native MFA notices are switched off once this path delivers them |
 
 Implementation status: not built. No code writes `outbox_events` and no worker exists. External dependency: an email provider and sender domain (Owner).
+
+---
+
+## Events from the MVP features of register §21
+
+Award winners get an Inbox notice; event announcements and moderation decisions about Collections use the categories and consent rules of this specification. No new delivery channel is added.

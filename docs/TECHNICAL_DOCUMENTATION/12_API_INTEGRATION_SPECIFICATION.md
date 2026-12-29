@@ -577,3 +577,14 @@ Password reset and change, Google OAuth, session list, profile editing screen, a
 **Authorization (register §19, §20; normative text in TDOC-03 A.8).** If a permission or resource scope cannot be determined or validated, the request is denied; no scope is inferred, widened or substituted. An ordinary DENY override does not lock out an Owner who is authenticated on a valid session with an independently approved MFA factor; that exception grants nothing else.
 
 M1 security actions never wait for notification delivery: they commit with an outbox record and return (TDOC-09). No notification endpoint is part of M1; the scheduled worker route is internal and protected. Endpoints for profiles, Collections, sharing, challenges and awards are not specified (GAP-04).
+
+---
+
+## 22. Contract requirements for the MVP features of register §21
+
+No endpoint is defined yet; contracts are written before each phase (API12-01).
+
+- Collection creation checks authentication, account status, entitlement, both Basic limits and idempotency in one transaction and returns a distinct documented error when a limit is reached.
+- Public read operations return allowlisted fields only; share-token reads fail at once after revocation.
+- Report operations expose only the five statuses and refuse unlisted transitions.
+- Analytics operations return the caller's own data; event and award writes are server-authorized and audited.

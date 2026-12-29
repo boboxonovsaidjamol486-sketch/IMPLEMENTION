@@ -739,7 +739,7 @@ Private notes are visible only to their owner unless explicitly shared. Workspac
 | ADM-06 | Bulk-operation size, partial failure and rollback behavior. | Default adopted | At most 50 items, per-item result, no hidden partial success. | — | Closed |
 | ADM-07 | Owner Inbox attachment policy and supported file types. | Open | PRD-10 OWN-008 and OWN-014 require attached images and files. Types and limits for them are not specified; TDOC-10 upload controls apply. | Product Owner; TDOC-10 | Attachment rules approved |
 | ADM-08 | Offer/gift UI scope and entitlement scheduling behavior. | Default adopted | No offer or gift screens while billing is disabled. | — | Closed |
-| ADM-09 | Community Events/challenges lifecycle and reward workflow. | Open | Event management is required (PRD-10 OWN-005). See M07-20. | Product Owner | Specification approved, or PRD scope changed by the Owner |
+| ADM-09 | Community Events/challenges lifecycle and reward workflow. | Owner-approved | In MVP; specified in TDOC-07 §23. Lifecycle design precedes the phase. | Product Owner | Lifecycle design approved |
 | ADM-10 | Support ticket priority/SLA and escalation policy. | Default adopted | Manual priority: safety, legal, account, other; no promised time. | — | Closed |
 | ADM-11 | Feature-flag rollout, rollback and audit policy. | Default adopted | Flags default off; Owner-only changes; audited. | — | Closed |
 | ADM-12 | Dashboard export scopes, row limits and approval requirements. | Default adopted | Exports are Owner-only, at most 10,000 rows, audited. | — | Closed |
@@ -816,3 +816,27 @@ This document defines dashboard/UI integration and does not replace domain-speci
 **Authorization (register §19, §20; normative text in TDOC-03 A.8).** If a permission or resource scope cannot be determined or validated, the request is denied; no scope is inferred, widened or substituted. An ordinary DENY override does not lock out an Owner who is authenticated on a valid session with an independently approved MFA factor; that exception grants nothing else.
 
 Also required by PRD-10 and only partly specified: feature-request voting and statuses (OWN-010), expense entry and profit reporting (OWN-007), report builder (OWN-012), maintenance management and incident workflow (OWN-015).
+
+---
+
+## 24. Creator Analytics
+
+Canonical home for PRD-05 CONNECTION-017 and PRD-07 COLL-007 (register §21). This is a creator-facing dashboard, not an administrative one; it is placed here as the closest existing analytics specification. All of this section is MVP scope (register §21) and outside M1 (OD-08). Data shapes are logical; table names, columns and endpoints are designed before the owning phase. An operation without a permission code in TDOC-03 is denied.
+
+- Creator totals: published content, views, saves, reactions, comments, featured content, awards. Per item: views, privacy-compliant unique viewers, saves, reactions, comments, shares, date, trend (daily, weekly, monthly). Comparison of own items, aggregated audience and traffic categories, quality feedback without private moderator notes, milestones.
+- Collection insights: totals by type and visibility, most active, categories, growth, weekly and monthly activity.
+- Basic: core statistics and overview. Pro: longer ranges, comparison, advanced and category analysis. Subscription never affects ranking.
+- Creators see only their own detailed data; public profiles show safe aggregates; no visitor identity; data minimisation; definitions documented; real data only.
+
+### 24.1 Acceptance criteria
+
+- [ ] A user cannot read another creator's detailed analytics through UI, API or database.
+- [ ] Figures match source records; Pro-only views are refused server-side to Basic.
+
+## 25. Owner Security Incidents module (PRD 11.011)
+
+Fields: incident ID, severity, detection time, affected systems, status, responsible member, investigation notes, resolution, follow-up actions. Statuses: `Detected → Investigating → Contained → Recovering → Resolved → Reviewed`. Critical incidents notify the Owner and escalate; legal notification duties are assessed. The platform lifecycle is in TDOC-01 and TDOC-14; the operational statuses of §16.3 (OWN-015) are for system-health incidents and do not replace these (open question Q6).
+
+## 26. Cross-module workflows (OWN-018)
+
+Acceptance covers: Pro purchase → finance → analytics → Owner notice; report → moderation → team task → audit; content review → publication → Discover; feedback → ticket → task → resolution; gift → Inbox → activation → entitlement → analytics.

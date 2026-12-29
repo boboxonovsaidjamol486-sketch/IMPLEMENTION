@@ -536,3 +536,9 @@ Under OD-07, later-phase specifications must be approved before their dependent 
 **Authorization (register §19, §20; normative text in TDOC-03 A.8).** If a permission or resource scope cannot be determined or validated, the request is denied; no scope is inferred, widened or substituted. An ordinary DENY override does not lock out an Owner who is authenticated on a valid session with an independently approved MFA factor; that exception grants nothing else.
 
 PRD-05 requirements not yet designed here (MVP unless PRD says otherwise): Connection Studio with its three creation methods, preview, autosave and duplicate detection (CONNECTION-004); exploration modes, filters, complexity levels, history and learning journeys (007); quality scoring and dispute of quality decisions (009); creator analytics (017); sharing, embeds and SEO (018). Multi-step Connection paths (005) are reached by following relationships; a path query is not specified.
+
+---
+
+## Related features (register §21)
+
+Challenges and awards for Connections and What If: TDOC-07 §23. Creator analytics: TDOC-11 §24. Sharing, embeds and SEO: TDOC-08 §21. Collections: TDOC-04 §19.

@@ -375,3 +375,15 @@ The Owner answered yes to the three recommendations put to them in chat. This is
 Note for the Owner: F-07 puts a worker and an email provider inside M1. Recording it is not an approval of any provider or a change to other scope.
 
 Also in RECON-03: several earlier delegated defaults under §18 deferred or removed requirements that approved PRDs place in the MVP. Those rows were corrected or reopened. §18 did not authorize scope changes; any statement there that content comes before community or that features are deferred is build order only.
+
+---
+
+## 21. Owner decisions on MVP scope, report statuses and the Collection limit — 2026-12-29
+
+**Recorded by:** Claude, from the Owner's task instruction. Not a G2 authorization.
+
+1. Profiles and Collections, challenges and events, reputation and awards, creator analytics, and sharing and SEO all stay in MVP scope, mapped to existing TDOCs; no new canonical TDOC. Mapping chosen by Claude: TDOC-04 §19, TDOC-07 §23, TDOC-11 §24, TDOC-08 §21. Closes GAP-04. M1 scope is unchanged.
+2. Report statuses are Submitted, Under Review, Action Taken, No Violation Found, Closed. Closes CON-03.
+3. Basic users may create at most 2 Collections within any 3 consecutive calendar days, not a rolling 72-hour window. Closes GAP-05 as to the rate. GAP-05 also overlooked CR-001 (maximum 5), which is kept.
+
+**Open questions for the Owner:** Q1–Q6 in `M1_SEMANTIC_GAP_REGISTER.md`.

@@ -1690,3 +1690,9 @@ All administrative capabilities must follow least-privilege access principles, w
 
 **Document Status:** Pending Final Approval  
 **Next Step:** Final Owner Review and Approval
+
+---
+
+## Owner amendment — 2026-12-29 (decision register §21)
+
+**Report statuses.** Reports use only Submitted, Under Review, Action Taken, No Violation Found and Closed (Section 06). The `New → Under Review → Action Required → Resolved` wording does not define report statuses.

@@ -1252,3 +1252,9 @@ This crosswalk closes the documentation-level mapping baseline for existing cata
 - turn each row into positive and negative authorization test cases, including multi-role, DENY, expiry, scope, account-state and direct database/API access cases.
 
 **END — TDOC-03 WORKING DRAFT 0.4 (BASE SPECIFICATION + M1 READINESS APPENDICES)**
+
+---
+
+## Authorization for the MVP features of register §21
+
+Existing `collections.*` and profile permissions apply. Events, awards, badges, templates, featured Collections, embeds settings and analytics have no dedicated codes yet: they are denied until codes are defined with the owning phase (§25). RLS must keep private Collections, share tokens and creator analytics owner-only, and prevent direct Collection inserts that would bypass the Basic limit.

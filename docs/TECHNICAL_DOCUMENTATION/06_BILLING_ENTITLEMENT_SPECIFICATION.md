@@ -640,8 +640,14 @@ Additional sources:
 Requirements restored from the approved sources. Their data model and flows are not yet designed.
 
 - Basic creation limit: 2 Topics, 2 Connections and 2 What If scenarios per rolling 72 hours each; Pro unlimited subject to fair use. Enforced server-side, safe under concurrency; failed creations use no quota (PRD-09 BILL-001, PRD-05 CONNECTION-004).
-- Basic users have a limited number of Collections; Pro unlimited. The number is stated nowhere in the PRDs (open, gap register GAP-05).
+- Basic Collections: at most 2 created within any 3 consecutive calendar days (register §21; not a 72-hour window) and at most 5 in total (CR-001). Pro unlimited. Rules and open questions: TDOC-04 §19.4.
 - Gift lifecycle: Created, Sent, Pending, then Accepted, Rejected or Expired; an accepted gift becomes Active, then Completed. Each gift has an activation deadline and the recipient may reject it (PRD-09 BILL-008).
 - Reminders at 10 days, 3 days and on the expiry date, deduplicated (BILL-005).
 - User-facing transaction statuses: Pending, Processing, Paid, Failed, Cancelled, Partially Refunded, Refunded, Disputed (BILL-009). Subscription statuses: Active, Expiring Soon, Expired, Gift Active, Refunded, Suspended (BILL-011). These are views over the §4.3 states; the mapping is not yet defined.
 - Owner financial reports export to CSV, Excel and PDF, Owner-only and audited (BILL-013, 014).
+
+---
+
+## Failed-payment and fraud additions (BILL-010, BILL-012)
+
+Every user-initiated retry gets a new transaction ID and the failure reason is explained where known. Monitoring also covers repeated failed and suspicious duplicate transactions, and the Owner receives billing security alerts.

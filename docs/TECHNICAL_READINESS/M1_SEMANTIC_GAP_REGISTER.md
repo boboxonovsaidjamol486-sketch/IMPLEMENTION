@@ -113,3 +113,22 @@ These supersede earlier entries where they differ.
 | F-19 | Several PRD headers read “Pending Final Approval” (05, 06, 07, 08, 09, 10); treated as approved under CR-037 and OD-01 | Source files not edited |
 | F-20 | TDOC-12 API12-14 sets 30-day log retention while retention periods are otherwise undecided | Legal review |
 | F-21 | Database function applies DENY to the Owner; application policy does not | Code change in rebuild (M1-AC-12) |
+
+---
+
+## RECON-04 — 2026-12-29 (base `43d2cab`)
+
+Closed: GAP-04, CON-03 (register §21). GAP-05 corrected: CR-001 already set a maximum of 5.
+
+New findings, corrected: F-22 M07-26 excluded events from the build and several TDOC-07 lines routed them to a specification that did not exist. F-23 Owner Security Incidents module (PRD 11.011) missing from TDOC-11. F-24 Discover sections and item actions incomplete (CONTENT-004). F-25 BILL-010/012 details missing from TDOC-06.
+
+| ID | Open question for the Owner |
+|---|---|
+| Q1 | Which time zone defines a calendar day for the Collection limit? (no approved source) |
+| Q2 | Do both Basic limits apply: 2 per 3 days and CR-001's total of 5? (documented as both) |
+| Q3 | Do deleted, imported, copied and template-created Collections count towards the limits? |
+| Q4 | Is the mapping of creator analytics to TDOC-11 acceptable? |
+| Q5 | May a report ever go from Submitted to Closed without review (duplicate or withdrawn)? (documented as no) |
+| Q6 | PRD 11.011 and OWN-015 give different incident status lists; keep them as two separate records? (documented as two) |
+
+Also open from earlier rows: **Q7** the Most Relevant comment ranking formula (M07-15); **Q8** attachment types and limits for the Owner Inbox (ADM-07; required by PRD-10). Waiting on legal review: S08-08, S08-15. Waiting on specification work: ADM-03.

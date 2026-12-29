@@ -82,8 +82,8 @@ Source: `docs/PRD/SECTION 11 — SECURITY, PRIVACY & LEGAL REQUIREMENTS.md`
 | 11.009 | Input, API, XSS, CSRF, SSRF, redirects | TDOC-01, TDOC-12, TDOC-13 | FULL | Partial | Partial | Independent review |
 | 11.009 | CSP, security headers, clickjacking protection | TDOC-01; TDOC-13 §9.5 | FULL | Yes: CSP with frame-ancestors (src/proxy.ts:9-20) | e2e/public.spec.ts:3-10 | IMP-06 |
 | 11.010 | Infrastructure, backups, DR, RPO and RTO | TDOC-14 | FULL | No | None | Providers |
-| 11.011 | Monitoring, incident lifecycle | TDOC-14; supplementary reference | FULL | Log alert only | None | Operational |
-| 11.011 | Owner Security Incidents module fields and statuses | TDOC-01 §13.4; TDOC-14 §13.4; TDOC-11 not read | PARTIAL | No | None | Dashboard statuses not traced |
+| 11.011 | Monitoring, incident lifecycle | TDOC-11 §25; TDOC-01, 14 | FULL | Log alert only | None | RECON-04 |
+| 11.011 | Owner Security Incidents module fields and statuses | TDOC-11 §25; TDOC-01, 14 | FULL | No | None | RECON-04 |
 | 11.012 | Provider review, transfers, registry, exit plan | Supplementary reference; privacy draft | PARTIAL | No | None | Legal; GAP-01 |
 | 11.013 | Seven policies; policy manager | LEGAL_POLICY_READINESS_REGISTER | PARTIAL | No | None | Legal; canonical owner not traced |
 | 11.014 | Cookie categories, consent manager and records | TDOC-03 §19.4; TDOC-02 | FULL | No | None | Legal |
@@ -153,7 +153,7 @@ Source: `docs/PRD/01_PRODUCT_VISION_AND_SCOPE.md` (read in full; canonical side 
 |---|---|---|---|---|---|---|
 | §1 | Vision, mission, principles, audience | TDOC-01 (not traced clause by clause) | PARTIAL | - | - | Product context |
 | §3.2 | Five primary navigation sections | Not traced | PARTIAL | No | None | Later phase |
-| §4.1 | Initial category and subcategory list, Owner-managed | List not found in the 16 documents (text search) | MISSING | No | None | GAP-03; Phase 2 |
+| §4.1 | Initial category and subcategory list, Owner-managed | TDOC-04 §20 | FULL | No | None | RECON-04; Phase 2 |
 | §4.2, §6.1 | Four content types | TDOC-02, 04: three types plus origin | NOT APPLICABLE | No | None | Superseded by CR-037 §4.2 and OD-02 |
 | §6.3-6.4 | Non-AI ranking; content actions | TDOC-08 (not read) | NOT APPLICABLE | No | None | Later phase |
 | §7 | English-only MVP | TDOC-01, 13 | FULL | Yes for existing pages | None | - |
@@ -175,7 +175,7 @@ Source: `docs/PRD/04_DISCOVER_AND_CONTENT_SYSTEM.md`
 | CONTENT-001 | Content kinds and attribution | TDOC-05 §2.3, §3.2 | FULL | No | None | Four kinds superseded by OD-02: three types plus origin |
 | CONTENT-002 | Topic fields | TDOC-05 §6 | FULL | No | None | - |
 | CONTENT-003 | Quality criteria, checklist, knowledge classes | TDOC-04 §5.2; TDOC-05 §8.2 | FULL | No | None | - |
-| CONTENT-004 | Discover sections and user actions | TDOC-08 §8, §9 (not read in full) | PARTIAL | No | None | Sections and actions not traced one by one |
+| CONTENT-004 | Discover sections and user actions | TDOC-08 §8, §21 | FULL | No | None | RECON-04 |
 | CONTENT-005 | Non-AI ranking, inputs, fairness | TDOC-08 §7, §8, S08-05 | PARTIAL | No | None | Signal definitions and weights open |
 | CONTENT-006 | Topic library, 200-300 at launch, Owner actions | TDOC-05 §6; TDOC-04 §5 | FULL | No | None | - |
 | CONTENT-007 | Editorial workflow and permissions | TDOC-04 §4, §8 | FULL | No | None | D2 |
@@ -199,9 +199,9 @@ Source: `docs/PRD/SECTION 05 — CONNECTIONS & WHAT IF.md`
 | CONNECTION-005 | Relationship types, map, paths | TDOC-05 §9, C-10 | PARTIAL | No | None | Path query not specified |
 | CONNECTION-006 | Community improvements, attribution, rollback | TDOC-04 §6.2; TDOC-05 §5.5, §8.4 | FULL | No | None | - |
 | CONNECTION-007 | Exploration modes, filters, history, journeys | TDOC-08 §10; TDOC-05 note | PARTIAL | No | None | Modes, complexity and journeys not specified |
-| CONNECTION-008 | Challenges and events (MVP) | None (text search) | MISSING | No | None | GAP-04 |
+| CONNECTION-008 | Challenges and events (MVP) | TDOC-07 §23 | FULL | No | None | RECON-04; design detail precedes the phase |
 | CONNECTION-009 | Quality scoring, reactions, badges, disputes | TDOC-07 §6 (reactions only) | PARTIAL | No | None | M07-19 reopened |
-| CONNECTION-009A, 015 | Awards, trophies, archive | No specification; TDOC-06 §10.4 entitlement only | MISSING | No | None | GAP-04 |
+| CONNECTION-009A, 015 | Awards, trophies, archive | TDOC-07 §23; TDOC-06 §10.4 | FULL | No | None | RECON-04; design detail precedes the phase |
 | CONNECTION-010 | What If structure and categories | TDOC-05 §8 | FULL | No | None | - |
 | CONNECTION-011 | Branching outcomes and comparison | TDOC-05 §8.3 | FULL | No | None | - |
 | OWNER-REWARD-001 | Offers, Inbox, activation, revocation | TDOC-06 §9, §10; TDOC-11 §9 | PARTIAL | No | None | Inbox and offer lifecycle not specified |
@@ -209,8 +209,8 @@ Source: `docs/PRD/SECTION 05 — CONNECTIONS & WHAT IF.md`
 | CONNECTION-013 | Discussions, alternatives, showcase | TDOC-07 §5; TDOC-05 §8.4 | PARTIAL | No | None | Showcase and recognition not specified |
 | CONNECTION-014 | Discovery feed, filters, weekly, controls | TDOC-08 §8-10; TDOC-09 §9.3 | PARTIAL | No | None | Not traced one by one |
 | CONNECTION-016 | Unified ecosystem | TDOC-05 §3, §9 | FULL | No | None | - |
-| CONNECTION-017 | Creator analytics for every creator | No specification (text search) | MISSING | No | None | GAP-04 |
-| CONNECTION-018 | Sharing, embeds, SEO, citation | No specification (text search) | MISSING | No | None | GAP-04 |
+| CONNECTION-017 | Creator analytics for every creator | TDOC-11 §24 | FULL | No | None | RECON-04; design detail precedes the phase |
+| CONNECTION-018 | Sharing, embeds, SEO, citation | TDOC-08 §21 | FULL | No | None | RECON-04; design detail precedes the phase |
 | CONNECTION-019 | Reading modes, typography, WCAG 2.2 AA | DESIGN_SYSTEM §5.4, §6 | PARTIAL | No | None | Dark and Sepia values open (DS-06) |
 | CONNECTION-020 | Integration and acceptance | TDOC-13 | PARTIAL | No | None | Cross-feature journey not traced |
 
@@ -223,18 +223,18 @@ Source: `docs/PRD/SECTION 06 — COMMUNITY & MODERATION.md`
 | COMM-001 | Content-centred community; no private messaging | TDOC-07 §5.1 | FULL | No | None | - |
 | COMM-002 | Threads, depth 3, sorting, preview, formulas | TDOC-07 §5, M07-15 | PARTIAL | No | None | Most Relevant formula open |
 | COMM-003 | Three reactions, one per user, anti-manipulation | TDOC-07 §6 | FULL | No | None | - |
-| COMM-004 | Guidelines and prohibited behaviour | TDOC-07 §4 (not read) | PARTIAL | No | None | Owner editing not specified |
+| COMM-004 | Guidelines and prohibited behaviour | TDOC-07 §4, §24 | FULL | No | None | RECON-04; design detail precedes the phase |
 | COMM-005 | Targets, categories, statuses, confidentiality | TDOC-07 §9, §10 | FULL | No | None | - |
 | COMM-006 | Moderation Center | TDOC-07 §11.2, §14 | FULL | No | None | - |
 | COMM-007 | Progression, restrictions, record, notice | TDOC-07 §12 | FULL | No | None | - |
 | COMM-008 | Appeals and independent review | TDOC-07 §13 | FULL | No | None | - |
-| COMM-009 | Reputation and recognition (MVP) | TDOC-07 M07-19 | MISSING | No | None | Reopened; GAP-04 |
+| COMM-009 | Reputation and recognition (MVP) | TDOC-07 §23 | FULL | No | None | RECON-04; design detail precedes the phase |
 | COMM-010 | Spam and abuse protection, block | TDOC-07 §7, §15 | FULL | No | None | Thresholds verified at build |
-| COMM-011 | Events and challenges (MVP) | TDOC-07 §17 defers to a specification that does not exist | MISSING | No | None | GAP-04 |
+| COMM-011 | Events and challenges (MVP) | TDOC-07 §23 | FULL | No | None | RECON-04; design detail precedes the phase |
 | COMM-012 | Community notifications and controls | TDOC-07 §17; TDOC-09 §4-8 | PARTIAL | No | None | Event-by-event trace not done |
 | COMM-013 | Owner and moderator controls | TDOC-07 §14.2; TDOC-03 §12 | FULL | No | None | - |
 | COMM-014 | Privacy, visibility, RLS | TDOC-07 §16; TDOC-03 §15 | FULL | No | None | Retention external |
-| COMM-015 | Acceptance and release conditions | TDOC-07 §20 (not read) | PARTIAL | No | None | - |
+| COMM-015 | Acceptance and release conditions | TDOC-07 §20; TDOC-13 §21 | FULL | No | None | RECON-04; design detail precedes the phase |
 
 ## PRD Section 07
 
@@ -242,16 +242,16 @@ Source: `docs/PRD/Section 07 — User Profiles & Collections.md`
 
 | Clause | Requirement | Canonical coverage | Status | Implementation | Tests | Dependency / note |
 |---|---|---|---|---|---|---|
-| PROF-001, 002, 003 | Profile fields, tabs, visibility, public URL | TDOC-02 §4.4; TDOC-03 public projection | PARTIAL | No | None | No profile specification (GAP-04) |
-| PROF-004 | Editing, username rules, 30-day change, redirects | None (text search) | MISSING | No | None | M1 has format and uniqueness only |
+| PROF-001, 002, 003 | Profile fields, tabs, visibility, public URL | TDOC-04 §19.1; TDOC-02 | FULL | No | None | RECON-04; design detail precedes the phase |
+| PROF-004 | Editing, username rules, 30-day change, redirects | TDOC-04 §19.1 | FULL | No | None | RECON-04; design detail precedes the phase |
 | PROF-005 | Avatar library, Basic and Pro | DESIGN_SYSTEM §8.1; TDOC-10 | PARTIAL | No | None | Catalogue and entitlement not specified |
 | PROF-006 | Interests, categories, priorities | TDOC-08 §11 | PARTIAL | No | None | Eight-category list not found |
 | COLL-001 | Collections and management | TDOC-02 §4.4; TDOC-05 §3.1 | PARTIAL | No | None | No behaviour specification |
-| COLL-002 | Sharing, revocable links | None (text search) | MISSING | No | None | GAP-04 |
+| COLL-002 | Sharing, revocable links | TDOC-04 §19.3 | FULL | No | None | RECON-04; design detail precedes the phase |
 | COLL-003 | Explore Collections | TDOC-08 §3 (resource model only) | PARTIAL | No | None | - |
-| COLL-004 | Folders, bulk actions, health | None (text search) | MISSING | No | None | MVP |
-| COLL-005 | Templates | None (text search) | MISSING | No | None | MVP |
-| COLL-006, 007 | Activity history, personal analytics | None (text search) | MISSING | No | None | MVP |
+| COLL-004 | Folders, bulk actions, health | TDOC-04 §19.2 | FULL | No | None | RECON-04; design detail precedes the phase |
+| COLL-005 | Templates | TDOC-04 §19.2 | FULL | No | None | RECON-04; design detail precedes the phase |
+| COLL-006, 007 | Activity history, personal analytics | TDOC-04 §19.2; TDOC-11 §24 | FULL | No | None | RECON-04; design detail precedes the phase |
 | COLL-008 | JSON and PDF export, JSON import | TDOC-10 §9 (artifacts only) | PARTIAL | No | None | GAP-01 |
 | COLL-009 | Integration | TDOC-05; TDOC-08 | PARTIAL | No | None | - |
 
@@ -275,7 +275,7 @@ Source: `docs/PRD/SECTION 08 — SEARCH, RECOMMENDATIONS & NOTIFICATIONS.md`
 | 08.012 | Templates and Owner controls | TDOC-09 §10 | FULL | No | None | - |
 | 08.013 | Statuses, backoff, idempotency | TDOC-09 §11, §12 | FULL | No | None | Numbers verified at build |
 | 08.014 | Interest Nodes and visual graph | TDOC-08 §11 | FULL | No | None | - |
-| 08.015 | Integration acceptance | TDOC-08 §17; TDOC-09 §20 (not read) | PARTIAL | No | None | - |
+| 08.015 | Integration acceptance | TDOC-08 §17; TDOC-09 §20 | FULL | No | None | RECON-04 |
 
 ## PRD Section 09
 
@@ -283,18 +283,18 @@ Source: `docs/PRD/SECTION 09 — SUBSCRIPTION, BILLING & REFUNDS.md`
 
 | Clause | Requirement | Canonical coverage | Status | Implementation | Tests | Dependency / note |
 |---|---|---|---|---|---|---|
-| BILL-001 | Plans, price, quotas, Collection allowance | TDOC-06 §3 and RECON-03 list | PARTIAL | No | None | Basic Collection number undefined (GAP-05) |
+| BILL-001 | Plans, price, quotas, Collection allowance | TDOC-06 §3; TDOC-04 §19.4 | PARTIAL | No | None | RECON-04; time zone and counting rules open |
 | BILL-002 | Central entitlements, three sources | TDOC-06 §4 | FULL | No | None | - |
 | BILL-003 | No automatic renewal | TDOC-06 §5.1 | FULL | No | None | - |
-| BILL-004 | Provider adapter and candidates | TDOC-06 §6 (not read; names present) | PARTIAL | No | None | Provider external |
+| BILL-004 | Provider adapter and candidates | TDOC-06 §6 (read) | FULL | No | None | RECON-04 |
 | BILL-005 | Activation, calendar month, reminders | TDOC-06 §5.3, §5.4 and list | FULL | No | None | - |
 | BILL-006 | Proportional refund, nearest cent | TDOC-06 §8, BILL06-06 | FULL | No | None | Legal external |
 | BILL-007 | Discounts, no stacking | TDOC-06 §9 | FULL | No | None | - |
 | BILL-008 | Gifts and lifecycle | TDOC-06 §10 and list | PARTIAL | No | None | States restored; transitions not specified |
 | BILL-009 | History, statuses, receipts | TDOC-06 §7 and list | PARTIAL | No | None | State mapping undefined |
-| BILL-010 | Failed payments, no automatic retry | TDOC-06 §12 (not read) | PARTIAL | No | None | - |
+| BILL-010 | Failed payments, no automatic retry | TDOC-06 §12 and additions | FULL | No | None | RECON-04 |
 | BILL-011 | Expiry, downgrade, statuses | TDOC-06 §11 and list | PARTIAL | No | None | Status mapping undefined |
-| BILL-012 | Security and fraud | TDOC-06 §13 (not read) | PARTIAL | No | None | - |
+| BILL-012 | Security and fraud | TDOC-06 §13 and additions | FULL | No | None | RECON-04 |
 | BILL-013, 014 | Dashboard, analytics, exports | TDOC-06 §14, §15; TDOC-11 §8 | PARTIAL | No | None | Metric definitions external |
 | BILL-015 | Entities and release gates | TDOC-02 §4.6; TDOC-06 §18 | PARTIAL | No | None | No physical schema |
 
@@ -308,7 +308,7 @@ Source: `docs/PRD/SECTION 10 — OWNER CONTROL CENTER & ANALYTICS.md`
 | OWN-002 | Overview and date filters | TDOC-11 §3 | PARTIAL | No | None | Metric definitions open |
 | OWN-003 | User administration and bulk | TDOC-11 §4 | FULL | No | None | - |
 | OWN-004 | Content Studio | TDOC-11 §5 | FULL | No | None | - |
-| OWN-005 | Moderation center, report workflow, events | TDOC-11 §6; TDOC-07 §10 | CONFLICTING | No | None | CON-03: PRD-10 and PRD-06 lifecycles differ |
+| OWN-005 | Moderation center, report workflow, events | TDOC-07 §10; TDOC-11 §6 | FULL | No | None | RECON-04 |
 | OWN-006 | Three role dashboards | TDOC-11 §7 | FULL | No | None | - |
 | OWN-007 | Finance and expenses | TDOC-11 §8 | PARTIAL | No | None | Accounting external |
 | OWN-008 | Inbox, offers, attachments | TDOC-11 §9, ADM-07 | PARTIAL | No | None | Attachment rules open |
@@ -321,7 +321,7 @@ Source: `docs/PRD/SECTION 10 — OWNER CONTROL CENTER & ANALYTICS.md`
 | OWN-015 | Health and incidents | TDOC-11 §16 | FULL | No | None | - |
 | OWN-016 | Audit center and export | TDOC-11 §17, ADM-15 | FULL | No | None | Corrected |
 | OWN-017 | Personalization | TDOC-11 §18 | FULL | No | None | - |
-| OWN-018 | Integration acceptance | TDOC-11 §20 | PARTIAL | No | None | Not read in full |
+| OWN-018 | Integration acceptance | TDOC-11 §20, §26 | FULL | No | None | RECON-04 |
 
 ## Cross-document rules (RECON-03)
 
@@ -335,26 +335,22 @@ Source: `register §19, §20`
 
 ## Counts
 
-Counted by script from the rows above. They cover only the sources listed.
+Counted by script from the rows above (RECON-04). FULL means the text is preserved in a canonical document, not that it is designed in detail, implemented or tested.
 
 | Source | Rows | FULL | PARTIAL | MISSING | CONFLICTING | NOT APPLICABLE |
 |---|---|---|---|---|---|---|
 | PRD Section 02 | 18 | 15 | 3 | 0 | 0 | 0 |
 | PRD Section 03 | 14 | 13 | 1 | 0 | 0 | 0 |
-| PRD Section 11 | 27 | 19 | 8 | 0 | 0 | 0 |
+| PRD Section 11 | 27 | 20 | 7 | 0 | 0 | 0 |
 | PRD Section 12 | 24 | 13 | 4 | 0 | 0 | 7 |
 | CR-037 | 14 | 12 | 2 | 0 | 0 | 0 |
-| PRD Section 01 | 10 | 2 | 4 | 1 | 0 | 3 |
-| PRD Section 04 | 12 | 9 | 3 | 0 | 0 | 0 |
-| PRD Section 05 | 22 | 7 | 11 | 4 | 0 | 0 |
-| PRD Section 06 | 15 | 9 | 4 | 2 | 0 | 0 |
-| PRD Section 07 | 12 | 0 | 7 | 5 | 0 | 0 |
-| PRD Section 08 | 15 | 10 | 5 | 0 | 0 | 0 |
-| PRD Section 09 | 14 | 5 | 9 | 0 | 0 | 0 |
-| PRD Section 10 | 18 | 9 | 8 | 0 | 1 | 0 |
+| PRD Section 01 | 10 | 3 | 4 | 0 | 0 | 3 |
+| PRD Section 04 | 12 | 10 | 2 | 0 | 0 | 0 |
+| PRD Section 05 | 22 | 11 | 11 | 0 | 0 | 0 |
+| PRD Section 06 | 15 | 13 | 2 | 0 | 0 | 0 |
+| PRD Section 07 | 12 | 6 | 6 | 0 | 0 | 0 |
+| PRD Section 08 | 15 | 11 | 4 | 0 | 0 | 0 |
+| PRD Section 09 | 14 | 8 | 6 | 0 | 0 | 0 |
+| PRD Section 10 | 18 | 11 | 7 | 0 | 0 | 0 |
 | Cross-document rules (RECON-03) | 3 | 3 | 0 | 0 | 0 | 0 |
-| Total | 218 | 126 | 69 | 12 | 1 | 10 |
-
-## Evidence outside documentation
-
-CI run 52106471815 on the base commit, as reported by the Owner: unit 32, integration 16, database 78, E2E 6, audit chain 23 records, 0 audit vulnerabilities, build, format, lint and typecheck passed. Hosted environment, independent security review and legal or privacy review: none.
+| **Total** | 218 | 149 | 59 | 0 | 0 | 10 |
