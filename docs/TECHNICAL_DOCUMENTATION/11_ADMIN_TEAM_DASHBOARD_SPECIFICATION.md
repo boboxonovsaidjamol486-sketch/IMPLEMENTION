@@ -304,7 +304,7 @@ Reporter identity and private evidence remain confidential under TDOC-07. Dashbo
 ### 6.3 Moderation workflow
 
 The PRD's operational report workflow is:
-`NEW → UNDER_REVIEW → ACTION_REQUIRED → RESOLVED`.
+Report states are those of TDOC-07 §10: `SUBMITTED → UNDER_REVIEW → ACTION_TAKEN` or `NO_VIOLATION_FOUND → CLOSED`. PRD-10 OWN-005 words them `New → Under Review → Action Required → Resolved`; see CON-03 in the gap register.
 
 This is an Owner Control Center workflow projection. TDOC-07 owns canonical report statuses and case/action/appeal state machines. Do not persist a conflicting second report status merely to match a dashboard label.
 
@@ -731,21 +731,21 @@ Private notes are visible only to their owner unless explicitly shared. Workspac
 
 | ID | Item | Status | Rule | Closure owner | Closes when |
 |---|---|---|---|---|---|
-| ADM-01 | Exact dashboard module navigation and default layouts. | Default adopted | One navigation list grouped by domain; no custom layouts. | — | Closed |
+| ADM-01 | Exact dashboard module navigation and default layouts. | Corrected (RECON-03) | One navigation list grouped by domain. Customizable widgets and saved layouts are required (PRD-10 OWN-001, OWN-017; §18) and never change permissions. | — | Closed |
 | ADM-02 | Exact Owner/Moderator/Content Editor permission matrix for each widget and action. | Default adopted | Widgets and actions follow TDOC-03 permissions; default deny. | — | Closed |
-| ADM-03 | Administrative global search scope and sensitive-field display policy. | Default adopted | No global admin search in the first release. | — | Closed |
+| ADM-03 | Administrative global search scope and sensitive-field display policy. | Open | Global administrative search is required (PRD-10 OWN-001). Its sensitive-field policy is not yet specified; results follow the caller’s permissions. | Development agent; TDOC-03, 08, 12 | Field policy specified and tested |
 | ADM-04 | Definitions and aggregation windows for Owner overview metrics. | Default adopted | Each metric ships with a written definition; UTC day windows. | — | Closed |
 | ADM-05 | Financial metric definitions, payout and expense categorization. | External | No financial metrics while billing is disabled. | Qualified tax/accounting adviser (engaged by Owner) | Definitions reviewed |
 | ADM-06 | Bulk-operation size, partial failure and rollback behavior. | Default adopted | At most 50 items, per-item result, no hidden partial success. | — | Closed |
-| ADM-07 | Owner Inbox attachment policy and supported file types. | Default adopted | No attachments. | — | Closed |
+| ADM-07 | Owner Inbox attachment policy and supported file types. | Open | PRD-10 OWN-008 and OWN-014 require attached images and files. Types and limits for them are not specified; TDOC-10 upload controls apply. | Product Owner; TDOC-10 | Attachment rules approved |
 | ADM-08 | Offer/gift UI scope and entitlement scheduling behavior. | Default adopted | No offer or gift screens while billing is disabled. | — | Closed |
-| ADM-09 | Community Events/challenges lifecycle and reward workflow. | Default adopted | Not built (M07-20). | — | Closed |
+| ADM-09 | Community Events/challenges lifecycle and reward workflow. | Open | Event management is required (PRD-10 OWN-005). See M07-20. | Product Owner | Specification approved, or PRD scope changed by the Owner |
 | ADM-10 | Support ticket priority/SLA and escalation policy. | Default adopted | Manual priority: safety, legal, account, other; no promised time. | — | Closed |
 | ADM-11 | Feature-flag rollout, rollback and audit policy. | Default adopted | Flags default off; Owner-only changes; audited. | — | Closed |
 | ADM-12 | Dashboard export scopes, row limits and approval requirements. | Default adopted | Exports are Owner-only, at most 10,000 rows, audited. | — | Closed |
-| ADM-13 | Task time-spent measurement and performance evaluation safeguards. | Default adopted | No time tracking or performance scoring. | — | Closed |
+| ADM-13 | Task time-spent measurement and performance evaluation safeguards. | Corrected (RECON-03) | Time spent is recorded only where reliably measurable, and performance views weigh quality and complexity (PRD-10 OWN-006, OWN-014). No covert tracking. | — | Closed |
 | ADM-14 | Incident severity mapping and dashboard alert thresholds. | Default adopted | Severity as TDOC-13 §14; Critical and High alert the Owner. | — | Closed |
-| ADM-15 | Audit search/export permission and retention display. | Default adopted | Audit view needs audit_logs.view; no audit export. | — | Closed |
+| ADM-15 | Audit search/export permission and retention display. | Corrected (RECON-03) | Audit view needs audit_logs.view. Permissioned CSV and PDF audit export is required (PRD-10 OWN-016; §17); exports are audited. | — | Closed |
 | ADM-16 | Workspace private-note sharing and retention. | Default adopted | Notes are private to their author; no sharing. | — | Closed |
 | ADM-17 | Exact dashboard mobile navigation and responsive widget behavior. | Default adopted | Single column on small screens, following DESIGN_SYSTEM.md. | — | Closed |
 | ADM-18 | Which Owner configuration changes require dual review or delayed activation. | Default adopted | Role, MFA approval and security setting changes require a fresh MFA code and a reason; no delayed activation. | — | Closed |
@@ -810,3 +810,9 @@ This document defines dashboard/UI integration and does not replace domain-speci
 **Implementation authorization:** None. No dashboards, APIs, schema migrations, permissions, provider integrations, production analytics or deployments are included.
 
 **END — TDOC-11 WORKING DRAFT 0.1**
+
+## Semantic reconciliation — RECON-03 (2026-12-29)
+
+**Authorization (register §19, §20; normative text in TDOC-03 A.8).** If a permission or resource scope cannot be determined or validated, the request is denied; no scope is inferred, widened or substituted. An ordinary DENY override does not lock out an Owner who is authenticated on a valid session with an independently approved MFA factor; that exception grants nothing else.
+
+Also required by PRD-10 and only partly specified: feature-request voting and statuses (OWN-010), expense entry and profit reporting (OWN-007), report builder (OWN-012), maintenance management and incident workflow (OWN-015).

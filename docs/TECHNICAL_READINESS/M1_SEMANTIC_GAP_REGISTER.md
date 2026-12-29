@@ -91,3 +91,25 @@ These supersede earlier entries where they differ.
 - **F-07 resolved (documentation):** M1 records outbox events; delivery later. No code writes them yet (rebuild).
 - **F-13:** the rebuild must ensure an earlier DENY has no effect on the Owner; `my_authorization_context()` currently applies it.
 - **GAP-02 note:** decision register §18 names the `11_SECURITY` draft a supplementary M1 security reference.
+
+## RECON-03 — 2026-12-29 (base `9f152cb`)
+
+### Resolved by correction
+| ID | Finding | Resolution |
+|---|---|---|
+| F-14 | Delegated defaults contradicted PRDs: flat categories (C-06), no labels (C-07), two version kinds (C-02), no typo tolerance (S08-03), no quality signals (S08-05), no custom layouts (ADM-01), no audit export (ADM-15), no time recording (ADM-13) | Rows corrected |
+| F-15 | M07-03 case states differed from TDOC-07 §11.1 | §11.1 states kept |
+| F-16 | BILL06-08 used a “suspended” entitlement state that §4.3 lacks; BILL06-06 rounding differed from PRD-09 | Corrected |
+| F-17 | TDOC-12 asked for upper-case error codes; M1 uses lower snake case | Corrected |
+| F-18 | Recorded notification delivery as later scope | Superseded by register §20 |
+
+### Open
+| ID | Finding | Why open |
+|---|---|---|
+| CON-03 | Report lifecycle: PRD-06 `Submitted … Closed`; PRD-10 `New → Under Review → Action Required → Resolved`. Docs follow PRD-06 because TDOC-07 owns report states (TDOC-07 merge map) | Two approved sources disagree; Owner to confirm |
+| GAP-04 | No canonical TDOC owns: profiles and Collections (PRD-07), challenges and events, reputation and awards, creator analytics, sharing/embeds/SEO | Which TDOC owns them, or whether MVP scope changes, is a high-impact Owner decision |
+| GAP-05 | Basic Collection limit: PRD-07 says PRD-09 defines it; PRD-09 gives no number | Product decision |
+| GAP-06 | 72-hour creation quota, Connection Studio, gift transitions, billing status mapping are listed but not designed | Later-phase design |
+| F-19 | Several PRD headers read “Pending Final Approval” (05, 06, 07, 08, 09, 10); treated as approved under CR-037 and OD-01 | Source files not edited |
+| F-20 | TDOC-12 API12-14 sets 30-day log retention while retention periods are otherwise undecided | Legal review |
+| F-21 | Database function applies DENY to the Owner; application policy does not | Code change in rebuild (M1-AC-12) |

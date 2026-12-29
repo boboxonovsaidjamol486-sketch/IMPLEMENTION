@@ -588,9 +588,9 @@ Clients cannot set payment success, entitlement state, refund success, price, cu
 | BILL06-03 | Supported currencies, FX display and settlement accounting. | Default adopted | USD only; integer minor units. | — | Closed |
 | BILL06-04 | Tax/VAT collection, display, invoicing and reporting. | External | No sale without tax treatment. | Qualified tax/accounting adviser (engaged by Owner) | Written tax advice recorded |
 | BILL06-05 | Exact calendar-month end-of-month arithmetic. | Default adopted | Same day next month; if missing, the last day of that month, at the same UTC time. | — | Closed |
-| BILL06-06 | Refund rounding rule and minor-unit handling for each currency. | External | Proposed: round the refund to the cent in the buyer's favour. | Qualified legal reviewer (engaged by Owner) | Confirmed against provider and law |
+| BILL06-06 | Refund rounding rule and minor-unit handling for each currency. | Corrected (RECON-03) | Round to the nearest cent (PRD-09 BILL-006). Mandatory legal rights override the result. | Qualified legal reviewer (engaged by Owner) | Refund calculation confirmed for launch jurisdictions |
 | BILL06-07 | Refund eligibility windows and mandatory legal exceptions. | External | No refund window is published yet; mandatory legal rights always apply. | Qualified legal reviewer (engaged by Owner) | Written refund policy approved by Owner |
-| BILL06-08 | Partial refund/dispute/chargeback interaction with entitlements. | Default adopted | A dispute or chargeback suspends the paid entitlement until resolved. | — | Closed |
+| BILL06-08 | Partial refund/dispute/chargeback interaction with entitlements. | Corrected (RECON-03) | A dispute or chargeback revokes the affected entitlement (§4.3 has no suspended state); if the dispute is won, a new audited entitlement restores the remaining time. | — | Closed |
 | BILL06-09 | Payment reconciliation timeout and manual-review workflow. | Default adopted | An unconfirmed payment never grants access; after 24 hours it goes to manual review. | — | Closed |
 | BILL06-10 | Discount stacking exceptions, maximum percentage and redemption limits. | Default adopted | No discount stacking; one redemption per account per code. | — | Closed |
 | BILL06-11 | Award Pro duration and revocation policy. | Default adopted | Award Pro only by Owner action with a fixed end date; revocable with reason and audit. | — | Closed |
@@ -632,3 +632,16 @@ Additional sources:
 **Implementation authorization:** None. No payment provider has been selected or activated; no checkout, webhook, entitlement migration, refund operation, financial account or production credential has been configured by this document.
 
 **END — TDOC-06 WORKING DRAFT 0.1**
+
+## Semantic reconciliation — RECON-03 (2026-12-29)
+
+**Authorization (register §19, §20; normative text in TDOC-03 A.8).** If a permission or resource scope cannot be determined or validated, the request is denied; no scope is inferred, widened or substituted. An ordinary DENY override does not lock out an Owner who is authenticated on a valid session with an independently approved MFA factor; that exception grants nothing else.
+
+Requirements restored from the approved sources. Their data model and flows are not yet designed.
+
+- Basic creation limit: 2 Topics, 2 Connections and 2 What If scenarios per rolling 72 hours each; Pro unlimited subject to fair use. Enforced server-side, safe under concurrency; failed creations use no quota (PRD-09 BILL-001, PRD-05 CONNECTION-004).
+- Basic users have a limited number of Collections; Pro unlimited. The number is stated nowhere in the PRDs (open, gap register GAP-05).
+- Gift lifecycle: Created, Sent, Pending, then Accepted, Rejected or Expired; an accepted gift becomes Active, then Completed. Each gift has an activation deadline and the recipient may reject it (PRD-09 BILL-008).
+- Reminders at 10 days, 3 days and on the expiry date, deduplicated (BILL-005).
+- User-facing transaction statuses: Pending, Processing, Paid, Failed, Cancelled, Partially Refunded, Refunded, Disputed (BILL-009). Subscription statuses: Active, Expiring Soon, Expired, Gift Active, Refunded, Suspended (BILL-011). These are views over the §4.3 states; the mapping is not yet defined.
+- Owner financial reports export to CSV, Excel and PDF, Owner-only and audited (BILL-013, 014).

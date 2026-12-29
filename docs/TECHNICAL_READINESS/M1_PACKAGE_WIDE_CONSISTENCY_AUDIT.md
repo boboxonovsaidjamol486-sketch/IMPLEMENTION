@@ -46,3 +46,21 @@ Read end to end: TDOC-01, 02, 03, 13, 14, `DESIGN_SYSTEM.md`, `CLAUDE_PROJECT_RU
 ## Owner decisions — 2026-12-27
 
 CON-01 and CON-02 are resolved (decision register §19), as is the documentation side of F-07. F-09 and the unread documents remain. Conclusion unchanged: **NOT COMPLETE**.
+
+## RECON-03 — 2026-12-29
+
+| Topic | Result |
+|---|---|
+| Authorization precedence, Owner permissions, scope | Consistent in documents after A.8.1; code differs (F-21) |
+| MFA and factor approval | No new conflict found in the sections read |
+| Account lifecycle | OD-03 states used by TDOC-07 §12.3 |
+| Audit and outbox | TDOC-09 M1 section added; not implemented |
+| Rate limiting | Values remain verify-at-build or external; not fully cross-checked |
+| Storage and media | No new conflict found |
+| Privacy and legal | External; GAP-01, F-20 |
+| Backup, recovery, deployment | TDOC-14 unchanged apart from the notification prerequisite |
+| Testing | M1-AC-12, 13 added |
+| Entity count | 13 |
+| Report lifecycle | CON-03 open |
+
+**Verdict: NOT COMPLETE.** See the matrix scope note.

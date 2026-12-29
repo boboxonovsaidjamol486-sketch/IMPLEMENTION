@@ -770,3 +770,9 @@ Per-request nonce CSP (`default-src 'self'`, `script-src` with nonce and `strict
 | M1-DEP-06 | Privacy and legal review of retention and age safeguards | Qualified counsel | Real users |
 
 No hosted project, provider setting or deployment is verified or authorized by this section.
+
+## M1 security notification prerequisites (register §20)
+
+- M1-DEP-02 (email provider and sender domain) is needed to deliver, not only to test sign-up. Until it exists events remain pending.
+- A protected scheduled invocation for the worker, with its secret in the platform store and never in client bundles.
+- Alert on dead-lettered security notifications. Retention of outbox and attempt records is not decided.

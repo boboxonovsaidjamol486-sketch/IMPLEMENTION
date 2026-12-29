@@ -486,12 +486,12 @@ Untrusted user text, links, formulas, diagrams and metadata must be validated an
 | ID | Item | Status | Rule | Closure owner | Closes when |
 |---|---|---|---|---|---|
 | C-01 | JSONB snapshot vs fully normalized version-owned fields. | Default adopted | Normalized version-owned fields; no parallel JSONB source of truth. | — | Closed |
-| C-02 | Final version-kind catalog and canonical serialization/hash algorithm. | Default adopted | Version kinds draft and published; published versions immutable; SHA-256 over canonical serialization. | — | Closed |
+| C-02 | Final version-kind catalog and canonical serialization/hash algorithm. | Corrected (RECON-03) | Version kinds: draft, revision, correction, rollback-derived (§5.1, TDOC-04 §9). Submitted and published versions are immutable; SHA-256 over canonical serialization. | — | Closed |
 | C-03 | Connection endpoints reference Topic IDs, Knowledge Node IDs or both. | Default adopted | Connection endpoints reference knowledge nodes; each Topic has one node (matches `connection_nodes` in TDOC-02 §4). | — | Closed |
 | C-04 | Whether relationships are current-state or version-scoped. | Default adopted | Relationships are version-scoped. | — | Closed |
 | C-05 | Unexpected Connections flag vs normalized grouping membership. | Default adopted | A flag on the Connection, set by editors. | — | Closed |
-| C-06 | Category/tag taxonomy, hierarchy, normalization and localization. | Default adopted | Flat English categories and normalized lowercase tags managed by editors; no hierarchy in MVP. | — | Closed |
-| C-07 | Exact quality-label catalog and assignment authority. | Default adopted | No public quality label until the Owner names the catalog. | — | Closed |
+| C-06 | Category/tag taxonomy, hierarchy, normalization and localization. | Corrected (RECON-03) | Categories have subcategories (PRD-01 §4.1, PRD-04 CONTENT-006, PRD-05 CONNECTION-016); tags are normalized lowercase. English only in MVP. | — | Closed |
+| C-07 | Exact quality-label catalog and assignment authority. | Corrected (RECON-03) | The labels are those of TDOC-04 §10 (CR-037): VERIFIED_ORIGINAL, COMMUNITY_CREATION, COMMUNITY_FEATURED. Only the Owner assigns them (E-09). | — | Closed |
 | C-08 | Source credibility rubric and claim-level provenance requirements. | Default adopted | Every factual claim set lists at least one source with title, locator and access date. | — | Closed |
 | C-09 | Autosave checkpoint retention and concurrent editing strategy. | Default adopted | Autosave overwrites the current draft; a stale version number is rejected, never merged silently. | — | Closed |
 | C-10 | Exact MVP Knowledge Map node coverage and path traversal limits. | Verify at build | Map shows direct neighbours only, at most 30 nodes. | Development agent | Performance test on seeded data |
@@ -530,3 +530,9 @@ Under OD-07, later-phase specifications must be approved before their dependent 
 ---
 
 **END — TDOC-05 WORKING DRAFT 0.1**
+
+## Semantic reconciliation — RECON-03 (2026-12-29)
+
+**Authorization (register §19, §20; normative text in TDOC-03 A.8).** If a permission or resource scope cannot be determined or validated, the request is denied; no scope is inferred, widened or substituted. An ordinary DENY override does not lock out an Owner who is authenticated on a valid session with an independently approved MFA factor; that exception grants nothing else.
+
+PRD-05 requirements not yet designed here (MVP unless PRD says otherwise): Connection Studio with its three creation methods, preview, autosave and duplicate detection (CONNECTION-004); exploration modes, filters, complexity levels, history and learning journeys (007); quality scoring and dispute of quality decisions (009); creator analytics (017); sharing, embeds and SEO (018). Multi-step Connection paths (005) are reached by following relationships; a path query is not specified.

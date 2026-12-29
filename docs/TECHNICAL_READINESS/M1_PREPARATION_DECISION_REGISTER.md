@@ -361,3 +361,17 @@ The Owner answered yes to the three recommendations put to them in chat. This is
 | CON-01 | If a permission override's scope cannot be evaluated, the request is denied. |
 | CON-02 | Owner protection stays: an ordinary DENY override does not block the Owner. |
 | F-07 | M1 records essential security notification events in the outbox. Delivery comes later. |
+
+## 20. Owner decisions restated for RECON-03 — 2026-12-29
+
+**Recorded by:** Claude, from the Owner's task instruction WIF-M1-SEMANTIC-RECONCILIATION-03. Not a G2 authorization.
+
+| ID | Decision | Relation to §19 |
+|---|---|---|
+| CON-01 | If permission or resource scope cannot be determined or validated, DENY. Never infer, broaden or substitute a scope. | Same, wider wording |
+| CON-02 | An ordinary DENY cannot lock out a properly authenticated and independently approved Owner. No universal bypass; authentication, approved factor, session validation, audit and other safeguards stay. | Same, with conditions (TDOC-03 A.8.1) |
+| F-07 | M1 security notifications are persisted through the outbox and delivered asynchronously, with retry and idempotency. Delivery failure does not reverse or block the security action. Auditability is kept. | **Supersedes** "delivery comes later" |
+
+Note for the Owner: F-07 puts a worker and an email provider inside M1. Recording it is not an approval of any provider or a change to other scope.
+
+Also in RECON-03: several earlier delegated defaults under §18 deferred or removed requirements that approved PRDs place in the MVP. Those rows were corrected or reopened. §18 did not authorize scope changes; any statement there that content comes before community or that features are deferred is build order only.

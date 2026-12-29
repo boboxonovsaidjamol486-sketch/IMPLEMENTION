@@ -478,7 +478,7 @@ The API specification must be generated or maintained in a reviewable format and
 |---|---|---|---|---|---|
 | API12-01 | Full endpoint inventory by domain and release phase. | Default adopted | M1 inventory is §21; each later feature adds its endpoints before it is built. | — | Closed |
 | API12-02 | Exact success/error envelope details and field-level validation format. | Default adopted | Envelope in §7 with field errors keyed by field name. | — | Closed |
-| API12-03 | Final error-code catalog and domain-to-HTTP mapping. | Default adopted | Stable upper-case codes mapped by §8. | — | Closed |
+| API12-03 | Final error-code catalog and domain-to-HTTP mapping. | Default adopted | Stable lower_snake_case codes, as in §21.1, mapped by §8. | — | Closed |
 | API12-04 | Idempotency header/key format, scope, retention and replay semantics. | Default adopted | Idempotency-Key header, scoped to actor and operation, kept 24 hours; key reuse with a different body is rejected. | — | Closed |
 | API12-05 | Pagination defaults/maxima and cursor encoding. | Default adopted | Cursor pagination; default 20, maximum 50. | — | Closed |
 | API12-06 | Rate-limit thresholds/windows by operation. | Verify at build | Start with provider limits plus 60 writes per minute per account. | Development agent | Abuse tests pass on Staging |
@@ -571,3 +571,9 @@ M1 creates `outbox_events`, `background_jobs`, `job_attempts` and `dead_letter_j
 ### 21.6 Not in M1
 
 Password reset and change, Google OAuth, session list, profile editing screen, account restriction, suspension, ban, export and deletion, and all content, community, search, notification and billing interfaces.
+
+## Semantic reconciliation — RECON-03 (2026-12-29)
+
+**Authorization (register §19, §20; normative text in TDOC-03 A.8).** If a permission or resource scope cannot be determined or validated, the request is denied; no scope is inferred, widened or substituted. An ordinary DENY override does not lock out an Owner who is authenticated on a valid session with an independently approved MFA factor; that exception grants nothing else.
+
+M1 security actions never wait for notification delivery: they commit with an outbox record and return (TDOC-09). No notification endpoint is part of M1; the scheduled worker route is internal and protected. Endpoints for profiles, Collections, sharing, challenges and awards are not specified (GAP-04).

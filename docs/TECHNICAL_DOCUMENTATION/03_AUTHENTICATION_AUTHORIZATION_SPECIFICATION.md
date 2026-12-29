@@ -1098,7 +1098,7 @@ These are planned cases, not test evidence. TDOC-13 owns execution records and e
 | Sign-in and authorization | Verified Auth context → account-state check → MFA requirement → active roles/overrides → resource/visibility check → RLS | M1 contract; no implementation until G2 |
 | Privileged/account-state change | Validate actor and target → verify authority/MFA/reason → transactional state change + append-only audit event | Audit and authorization foundation |
 | Authentication security event | Sanitized event → audit/security record; no passwords, OTPs, recovery codes or tokens | Logical event contract; exact storage projection remains subject to TDOC-02 |
-| Essential security notification | (M1 records the outbox event; delivery is later, register §19) Security event → transactional outbox → dispatcher/job retry/DLQ → TDOC-09 delivery | M1 establishes reliable-processing primitives only; notification delivery workflow is later scope |
+| Essential security notification | (M1, register §20) Security change + audit + outbox row in one transaction → worker with retry and dead letter → email, as TDOC-09 “M1 security notifications” | M1 delivers security notifications asynchronously; other notifications are later scope |
 | Consent and policy acknowledgement | Purpose-specific optional choice event is separate from policy acknowledgement and notification preferences; withdrawal emits an idempotent downstream task | Logical consent and acknowledgement contract in TDOC-02 §13; physical names, purpose catalogue, lawful basis and retention remain blocked |
 | Deletion | Secure request/confirmation → exact 30-day UTC deadline → cancellation or TDOC-10 deletion/anonymization workflow → audit/outbox | M1 defines auth/state contract only; detailed deletion execution is later scope |
 
@@ -1125,11 +1125,19 @@ Under the Owner's standing instruction to auto-approve routine and conservative 
 | Priority | Condition | Resolution |
 |---|---|---|
 | 1 | Identity, account state, permission, scope or dependency is missing, stale, ambiguous or cannot be evaluated | DENY |
-| 2 | Any applicable explicit DENY matches the actor, action, resource and time window | DENY, regardless of a broader or narrower ALLOW. Exception: an ordinary DENY does not block the Owner (§13.3; register §19) |
+| 2 | Any applicable explicit DENY matches the actor, action, resource and time window | DENY, regardless of a broader or narrower ALLOW. Exception: an ordinary DENY does not block the Owner, under the conditions in A.8.1 (§13.3; register §19, §20) |
 | 3 | No applicable DENY exists and at least one valid ALLOW fully covers the requested action and resource | Continue to resource, account-state, MFA and separation-of-duty checks |
 | 4 | No applicable ALLOW exists | DENY |
 | 5 | Multiple ALLOW grants apply | Their permissions may combine, but the effective resource scope is never broader than the union of the explicitly authorized scopes; no implicit wildcard or scope expansion is permitted |
 | 6 | Override is expired or revoked | Ignore as a grant; if no other valid ALLOW applies, DENY. A malformed or unresolvable scope is denied under priority 1 (register §19) |
+
+#### A.8.1 Owner DENY exception (register §19, §20)
+
+The exception applies only when all of these are true at the time of the request: the actor holds an active `OWNER` role; the account is `ACTIVE`; the session is live and `aal2`; it was opened with the exact verified factor that has an unrevoked, independently recorded approval. It then ignores ordinary rows of `user_permission_overrides` with effect DENY, including ones created before the account became Owner.
+
+It grants nothing. Account status, the permission catalogue, resource ownership and visibility, fresh-code re-authentication, legal and moderation holds and audit logging still apply. If any condition fails, DENY applies normally. A scope that cannot be determined or validated is denied for every actor, the Owner included. M1 overrides carry no scope and are global.
+
+Implementation status: `my_authorization_context()` still returns DENY rows for the Owner; `src/domain/authorization` ignores them for a trusted-MFA Owner. The rebuild must make the two agree.
 
 This precedence is intentionally deny-first. No role grant or scoped ALLOW bypasses account restrictions, resource ownership/visibility, mandatory MFA, protected Owner invariants or separation-of-duty controls. This resolves the M1 design ambiguity; it does not create or grant any real permission.
 

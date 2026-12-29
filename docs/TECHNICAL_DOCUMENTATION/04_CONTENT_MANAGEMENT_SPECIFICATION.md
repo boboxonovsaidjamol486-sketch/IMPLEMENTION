@@ -116,7 +116,7 @@ No direct `DRAFT → PUBLISHED`, `SUBMITTED → PUBLISHED`, or `REVISION_REQUIRE
 - A reviewer decision cannot be applied to a different or subsequently modified version.
 - Resubmission after revision creates a new version.
 - Changes after approval invalidate approval for the changed version; the new version requires review.
-- The creator cannot approve their own submitted version.
+- The creator cannot approve their own submitted version, except under the recorded Owner exception in §7.
 - Assignment to a review queue does not grant approval or publication permission.
 - Invalid or stale transitions fail closed.
 - Duplicate requests are idempotent or return an already-completed result without duplicate side effects.
@@ -154,7 +154,7 @@ A source's presence or count does not itself establish credibility. Fabricated r
 
 ### 5.3 AI boundary
 
-AI may assist drafting, duplicate detection, source-check preparation or editorial suggestions in future phases. AI output is untrusted input. Human review remains mandatory in the initial implementation. AI must not approve or publish automatically, invent sources, bypass provenance checks or override an editorial decision.
+AI may assist drafting, duplicate detection, source-check preparation or editorial suggestions in future phases. AI output is untrusted input. Human review remains mandatory in the initial implementation. AI must not approve or publish automatically, invent sources, bypass provenance checks or override an editorial decision. AI-generated content is identifiable internally; the later flow is generation, duplicate check, source verification, Owner review, publication, with uncertainty stated (PRD-04 CONTENT-010).
 
 ## 6. Community submission and improvement workflows
 
@@ -285,7 +285,7 @@ Moderation answers whether content or behavior violates community rules or requi
 
 The same item may be editorially `PUBLISHED`, linked to a moderation case `UNDER_REVIEW`, and visibility `HIDDEN_PENDING_REVIEW`. These are not contradictory.
 
-Reports use the PRD-10 report lifecycle `NEW → UNDER_REVIEW → ACTION_REQUIRED → RESOLVED` where applicable. A report does not automatically change editorial state, prove a claim false or trigger a sanction. It may trigger a temporary visibility action only under TDOC-07 authorization. Sanctions, appeals and account restrictions belong to TDOC-07/03. Appeal acceptance may reverse a moderation action but does not automatically approve or publish content.
+Report states are owned by TDOC-07 §10 (`SUBMITTED`, `UNDER_REVIEW`, `ACTION_TAKEN`, `NO_VIOLATION_FOUND`, `CLOSED`, from PRD-06). PRD-10 OWN-005 uses different words; that source conflict is CON-03 in the gap register. A report does not automatically change editorial state, prove a claim false or trigger a sanction. It may trigger a temporary visibility action only under TDOC-07 authorization. Sanctions, appeals and account restrictions belong to TDOC-07/03. Appeal acceptance may reverse a moderation action but does not automatically approve or publish content.
 
 ## 12. Audit, notifications and downstream projections
 
@@ -333,7 +333,7 @@ Do not store all independent concepts in one overloaded status column. Review re
 - All transitions are server-side.
 - Every protected action checks identity, account status, role, explicit permission, scope, resource ownership and RLS.
 - UI visibility is not a security boundary.
-- Authors cannot approve their own version.
+- Authors cannot approve their own version, except under the recorded Owner exception in §7.
 - Content Editor cannot publish unless explicit publish permission exists.
 - Moderators cannot alter editorial approval or publish solely by moderation role.
 - Content Editors cannot read private moderation notes without explicit purpose-bound authorization.
@@ -360,7 +360,7 @@ Do not store all independent concepts in one overloaded status column. Review re
 - [ ] Resubmission creates a new version.
 - [ ] Approval references exact reviewed version/hash.
 - [ ] Post-approval changes require new review.
-- [ ] Authors cannot approve their own versions.
+- [ ] Authors cannot approve their own versions; the only exception is the recorded Owner exception in §7.
 - [ ] No direct publish bypass exists.
 
 ### LAB Originals and community
@@ -396,7 +396,7 @@ Do not store all independent concepts in one overloaded status column. Review re
 |---|---|---|---|---|---|
 | E-01 | Final role-to-permission mapping for review, approval, publish, archive and schedule. | Default adopted | Only the Owner publishes, unpublishes, schedules and archives. Review needs an explicit content.review grant. | — | Closed |
 | E-02 | Whether Community submissions may be published by delegated editors or require Owner publication. | Default adopted | Only the Owner publishes Community submissions. | — | Closed |
-| E-03 | Detailed review checklist templates by type. | Default adopted | One checklist for all types: accuracy, sources, clarity, origin label, safety, copyright. | — | Closed |
+| E-03 | Detailed review checklist templates by type. | Corrected (RECON-03) | The §5.2 checklist applies to every content type; type-specific additions are written with the type. | — | Closed |
 | E-04 | Review SLA, priority and escalation. | Default adopted | No promised review time; queue is oldest first, with safety and legal reports ahead. | — | Closed |
 | E-05 | Terminal rejection vs return-for-revision. | Default adopted | REVISION_REQUIRED is the only rejection outcome; withdrawn work is archived. | — | Closed |
 | E-06 | Scheduled publication cancellation/retry escalation. | Default adopted | The Owner may cancel before publication time; a failed scheduled publication is not retried into public view without checking state, and alerts the Owner. | — | Closed |
@@ -438,3 +438,9 @@ Under OD-07, this later-phase specification must be approved before its dependen
 ---
 
 **END — TDOC-04 WORKING DRAFT 0.1**
+
+## Semantic reconciliation — RECON-03 (2026-12-29)
+
+**Authorization (register §19, §20; normative text in TDOC-03 A.8).** If a permission or resource scope cannot be determined or validated, the request is denied; no scope is inferred, widened or substituted. An ordinary DENY override does not lock out an Owner who is authenticated on a valid session with an independently approved MFA factor; that exception grants nothing else.
+
+Still without a canonical home: see the gap register, GAP-04.

@@ -571,3 +571,9 @@ The two source drafts remain unchanged and are retained as controlled source mat
 **Implementation authorization:** None. No storage buckets, policies, migrations, scanning providers, retention schedules, production secrets or infrastructure have been configured.
 
 **END — TDOC-10 WORKING DRAFT 0.1**
+
+## Semantic reconciliation — RECON-03 (2026-12-29)
+
+**Authorization (register §19, §20; normative text in TDOC-03 A.8).** If a permission or resource scope cannot be determined or validated, the request is denied; no scope is inferred, widened or substituted. An ordinary DENY override does not lock out an Owner who is authenticated on a valid session with an independently approved MFA factor; that exception grants nothing else.
+
+The avatar library (40–60 original platform avatars, no user uploads; PRD-07 PROF-005) is stored as platform assets; its selection, entitlement and catalogue rules have no canonical owner (GAP-04).

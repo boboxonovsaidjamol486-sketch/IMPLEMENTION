@@ -37,3 +37,14 @@ Batch C is done. Fixed: F-01 to F-06 (amendments to an approved baseline, not ye
 ## Owner decisions — 2026-12-27
 
 CON-01, CON-02 and the F-07 scope question are closed (register §19). Rebuild items added: emit security outbox events; apply the Owner exception in the database context function. Next: Batch D (TDOC-04 to 12).
+
+## RECON-03 status — 2026-12-29
+
+Done: PRD 04–10 compared; contradictions in TDOC-04–12 corrected (gap register F-14 to F-18); register §20 applied; matrix recounted.
+
+Next, in order:
+1. Owner: GAP-04 ownership or scope, CON-03, GAP-05.
+2. Read the remaining sections of TDOC-05 to 12 end to end and re-grade rows marked “not read” or “text search”.
+3. Review the source drafts and IP documents.
+4. Rebuild items: outbox writer and worker; Owner exception in the database function (F-21).
+5. External: email provider, legal, privacy, accounting, independent security review.

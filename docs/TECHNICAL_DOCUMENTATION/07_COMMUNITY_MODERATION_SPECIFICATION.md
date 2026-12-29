@@ -764,7 +764,7 @@ No numeric latency SLO, throughput, rate limit, retention period or cache invali
 |---|---|---|---|---|---|
 | M07-01 | Guest reporting allowed or authenticated users only? | Default adopted | Only signed-in users report in the product. Copyright and legal notices from anyone use a published contact address. | — | Closed |
 | M07-02 | Reopen policy after CLOSED report. | Default adopted | A closed report is never reopened; a new linked report is created. | — | Closed |
-| M07-03 | Exact case workflow states and escalation thresholds. | Default adopted | OPEN, IN_REVIEW, ESCALATED, CLOSED; transitions audited. | — | Closed |
+| M07-03 | Exact case workflow states and escalation thresholds. | Corrected (RECON-03) | Case states are those of §11.1: OPEN, TRIAGED, INVESTIGATING, RESOLVED, with ESCALATED and ON_HOLD. Report states stay those of §10. | — | Closed |
 | M07-04 | Triage priority, response SLAs and escalation times. | Default adopted | No promised response time; safety and legal reports first. | — | Closed |
 | M07-05 | Restriction overlap/precedence and persistence. | Default adopted | The most restrictive active restriction applies until it expires or is lifted. | — | Closed |
 | M07-06 | Who may apply each restriction and when Owner approval is mandatory. | Default adopted | Moderator may warn or pause up to one month; longer suspension and ban need the Owner. | — | Closed |
@@ -776,13 +776,13 @@ No numeric latency SLO, throughput, rate limit, retention period or cache invali
 | M07-12 | Comment edit window, edit-count cap and post-report restrictions. | Default adopted | Edit within 15 minutes, at most 5 edits; no edit after a report. | — | Closed |
 | M07-13 | Comment tombstone display and descendant behavior. | Default adopted | Deleted comments leave a tombstone; replies stay. | — | Closed |
 | M07-14 | Three-level depth interpretation and hidden-parent reply rules. | Default adopted | Three levels in total; replies to level three attach at level three; no new reply under a hidden parent. | — | Closed |
-| M07-15 | MOST_RELEVANT scoring and anti-manipulation inputs. | Default adopted | Sort by newest and oldest only until TDOC-08 ranking is evaluated. | — | Closed |
+| M07-15 | MOST_RELEVANT scoring and anti-manipulation inputs. | Open | PRD-06 COMM-002 requires Most Relevant, Newest and Oldest in MVP. Newest and Oldest are specified; the Most Relevant formula is not. | Product Owner; TDOC-08 | Ranking formula specified and tested |
 | M07-16 | Copyright notice, takedown and counter-notice details, including jurisdiction-specific fields, deadlines and restoration rules. | External | Takedown requests are received and handled manually with audit. | Qualified legal reviewer (engaged by Owner) | Notice and counter-notice procedure approved |
 | M07-16B | Numeric spam/duplicate/link thresholds and false-positive path. | Verify at build | At most 5 comments per minute and 2 links per comment; rejected items get a clear message. | Development agent | Abuse and false-positive tests pass |
 | M07-17 | Permission mapping for own-comment edit/delete, mentions, blocks and moderation actions. | Default adopted | Users edit and delete only their own comments and blocks; moderation needs its TDOC-03 permission. | — | Closed |
 | M07-18 | Notification triggers/preferences/deduplication identifiers. | Default adopted | Triggers and keys as in TDOC-09. | — | Closed |
-| M07-19 | Reputation/badges/awards scoring and display. | Default adopted | No reputation, badges or awards scoring in the first release. | — | Closed |
-| M07-20 | Challenges/events lifecycle, timezone and rewards. | Default adopted | Events and challenges are not built until a specification is approved. | — | Closed |
+| M07-19 | Reputation/badges/awards scoring and display. | Open | PRD-06 COMM-009 and PRD-05 CONNECTION-009, 009A, 015 put reputation, recognition and awards in MVP. No canonical specification exists. | Product Owner | Specification approved, or PRD scope changed by the Owner |
+| M07-20 | Challenges/events lifecycle, timezone and rewards. | Open | PRD-06 COMM-011 and PRD-05 CONNECTION-008 put challenges and events in MVP. No canonical specification exists. | Product Owner | Specification approved, or PRD scope changed by the Owner |
 | M07-21 | Moderation Center exact UI and metrics. | Default adopted | A queue with status, age and reason; counts only from real records. | — | Closed |
 | M07-22 | Minor-safety escalation and jurisdiction requirements. | External | Suspected risk to a minor is escalated to the Owner at once and content hidden. | Qualified legal reviewer (engaged by Owner) | Jurisdiction duties advised |
 | M07-23 | API contracts and typed target payloads. | Default adopted | Contracts follow TDOC-12 and are written with the feature. | — | Closed |
@@ -835,3 +835,9 @@ This document is a new Draft. It does not authorize implementation, migrations, 
 ---
 
 **END — TDOC-07 WORKING DRAFT 0.2**
+
+## Semantic reconciliation — RECON-03 (2026-12-29)
+
+**Authorization (register §19, §20; normative text in TDOC-03 A.8).** If a permission or resource scope cannot be determined or validated, the request is denied; no scope is inferred, widened or substituted. An ordinary DENY override does not lock out an Owner who is authenticated on a valid session with an independently approved MFA factor; that exception grants nothing else.
+
+Also required by PRD-06 and not yet specified: Owner-editable Community Guidelines (COMM-013); comment preview, links and formulas (COMM-002); notification deletion and category preferences (COMM-012, TDOC-09).

@@ -768,9 +768,9 @@ This phase starts only after the Owner gives a new G2 authorization (decision re
 | M1-SEQ-03 | Hosted Supabase compatibility probe (M1-DEP-01) | Results recorded; blockers decided by Owner |
 | M1-SEQ-04 | Schema, seed, RLS, triggers (TDOC-02 §18) | M1-AC-01, 02, 03 |
 | M1-SEQ-05 | Audit writer and verifier (TDOC-02 §15.3) | M1-AC-04 |
-| M1-SEQ-06 | Authorization policy (TDOC-03 §§11–13, 25) | M1-AC-05, 11 |
+| M1-SEQ-06 | Authorization policy (TDOC-03 §§11–13, 25) | M1-AC-05, 11, 12 |
 | M1-SEQ-07 | Sign-up, verification, sign-in (TDOC-12 §21) | M1-AC-06 |
-| M1-SEQ-08 | MFA, factor approval, Owner bootstrap, governance | M1-AC-07, 08 |
+| M1-SEQ-08 | MFA, factor approval, Owner bootstrap, governance | M1-AC-07, 08, 13 |
 | M1-SEQ-09 | Design system screens and accessibility (DESIGN_SYSTEM §17) | M1-AC-09 |
 | M1-SEQ-10 | Evidence, independent review, G3 request | M1-AC-10 |
 
@@ -789,7 +789,9 @@ This phase starts only after the Owner gives a new G2 authorization (decision re
 | M1-AC-09 | All M1 pages work by keyboard with visible focus, have no serious automated accessibility violation, and pass a recorded manual WCAG 2.2 AA review |
 | M1-AC-10 | All TDOC-13 §19.2 checks pass on the reviewed commit; no unresolved security defect |
 | M1-AC-11 | `CONTENT_EDITOR` holds neither `content.review` nor `content.publish` without an explicit scoped grant (D2) |
+| M1-AC-12 | An override scope that cannot be validated is denied. An ordinary DENY does not block an Owner meeting TDOC-03 A.8.1, and does block when any one A.8.1 condition fails |
+| M1-AC-13 | Each TDOC-09 M1 security event commits change, audit and outbox row together; a failed delivery leaves the change in place, retries, dead-letters and audits; replay sends no second notification |
 
 ### 20.3 Definition of Done
 
-A step is done when its exit check passes in CI, its requirement IDs are traced to tests, any departure from the specification is recorded in the decision register and the affected document, and no secret is committed. M1 is done when M1-AC-01 to 11 pass and the Owner accepts G3. Merge and deployment need separate authorization.
+A step is done when its exit check passes in CI, its requirement IDs are traced to tests, any departure from the specification is recorded in the decision register and the affected document, and no secret is committed. M1 is done when M1-AC-01 to 13 pass and the Owner accepts G3. Merge and deployment need separate authorization.

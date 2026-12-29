@@ -502,19 +502,19 @@ These are logical concepts, not approved table names or migrations. Prefer reuse
 |---|---|---|---|---|---|
 | S08-01 | Exact PostgreSQL FTS configuration, language dictionary, stemming and prefix behavior. | Default adopted | English configuration with standard stemming; prefix match for the last term. | — | Closed |
 | S08-02 | Native FTS vs denormalized search projection and update strategy. | Default adopted | Native PostgreSQL full-text search with a generated search column. | — | Closed |
-| S08-03 | Typo tolerance and related-term algorithm. | Default adopted | No typo tolerance in the first release. | — | Closed |
+| S08-03 | Typo tolerance and related-term algorithm. | Corrected (RECON-03) | Typo tolerance and controlled correction are required (PRD-08 08.001, 08.003; §§4, 6). Method default: PostgreSQL trigram similarity. | Development agent | Query evaluation passes |
 | S08-04 | Exact ranking weights, normalization and tie-break rules. | Verify at build | Text relevance first, then newer publication, then ID. | Development agent | Query evaluation set reviewed by Owner |
-| S08-05 | Definition of content quality/credibility signals consumed by ranking. | Default adopted | Ranking uses no quality score; only publication state and origin. | — | Closed |
+| S08-05 | Definition of content quality/credibility signals consumed by ranking. | Corrected (RECON-03) | Ranking considers relevance, content quality, freshness, credibility, user interests and meaningful engagement (PRD-08 08.004). No score is invented; weights stay with S08-04. | Product Owner; TDOC-04 and 05 | Quality and credibility signals defined |
 | S08-06 | Final 60/25/15 diversity allocation tuning and minimum exposure policy. | Default adopted | 60/25/15 as a configurable starting mix. | — | Closed |
 | S08-07 | Recommendation feedback retention and undo semantics. | Default adopted | Feedback is kept until the user resets it; reset deletes it. | — | Closed |
-| S08-08 | Search history retention, aggregation threshold and query privacy. | External | Personal search history is off. | Qualified legal reviewer (engaged by Owner) | Retention advice recorded |
+| S08-08 | Search history retention, aggregation threshold and query privacy. | Open | Search history with clear-history is required (PRD-08 08.001). It stays switched off until retention is reviewed. | Qualified legal reviewer (engaged by Owner) | Retention period approved |
 | S08-09 | Exact Pro advanced-filter/saved-search entitlement matrix. | Default adopted | Basic search is free; no Pro-only filters until billing exists. | — | Closed |
 | S08-10 | Interest-level scale vs PRIMARY/SECONDARY/EXPLORING priority. | Default adopted | PRIMARY, SECONDARY, EXPLORING. | — | Closed |
 | S08-11 | Public profile interest visibility controls and default. | Default adopted | Interests are private by default. | — | Closed |
 | S08-12 | Continue Exploring treatment of deleted/hidden/archived content. | Default adopted | Deleted, hidden and archived items never appear. | — | Closed |
 | S08-13 | Weekly Discovery edition data model and editorial schedule semantics. | Default adopted | An edition is a manually ordered list published by the Owner each week. | — | Closed |
 | S08-14 | Search-index/cache invalidation objective after hide/remove/delete. | Verify at build | Hidden or removed content leaves results within 60 seconds. | Development agent | Timed test passes |
-| S08-15 | Popular/recent search aggregation privacy thresholds. | External | No popular-search display. | Qualified legal reviewer (engaged by Owner) | Aggregation threshold advised |
+| S08-15 | Popular/recent search aggregation privacy thresholds. | Open | Popular and recent searches are required (PRD-08 08.001). Popular searches stay off until an aggregation threshold is reviewed. | Qualified legal reviewer (engaged by Owner) | Privacy threshold approved |
 | S08-16 | Search/Discover performance budgets. | Verify at build | No numeric budget yet (OD-06). | Development agent then Owner | Baseline measured and budget approved |
 
 ## 19. Dependencies and phase boundary
@@ -567,3 +567,9 @@ Notification requirements are explicitly routed to canonical TDOC-09, not omitte
 ---
 
 **END — TDOC-08 WORKING DRAFT 0.1**
+
+## Semantic reconciliation — RECON-03 (2026-12-29)
+
+**Authorization (register §19, §20; normative text in TDOC-03 A.8).** If a permission or resource scope cannot be determined or validated, the request is denied; no scope is inferred, widened or substituted. An ordinary DENY override does not lock out an Owner who is authenticated on a valid session with an independently approved MFA factor; that exception grants nothing else.
+
+Also required by PRD-08: “Why am I seeing this?” and reset of recommendations (08.006); 30 days of history for Basic and full history for Pro (08.007, §10); the basic visual Interest Graph (08.014, §11.4); an archive of previous Weekly Discovery editions (08.011, TDOC-09 §9.3).

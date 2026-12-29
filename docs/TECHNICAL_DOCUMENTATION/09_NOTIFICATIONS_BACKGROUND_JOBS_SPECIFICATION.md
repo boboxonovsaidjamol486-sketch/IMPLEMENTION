@@ -832,3 +832,21 @@ The canonical document consolidates Notification Center, email, preferences, dig
 **Implementation authorization:** None. No migrations, provider setup, RLS deployment, production templates, workers, application code or deployment are included.
 
 **END — TDOC-09 WORKING DRAFT 0.1**
+
+## M1 security notifications (register §20, 2026-12-29)
+
+This section is part of M1 and governs over later-phase text in this document for these events only.
+
+| Rule | Requirement |
+|---|---|
+| Events | MFA factor enrolled, replaced or removed; recovery code used; Admin or Owner factor approved; Owner bootstrap; role assigned or revoked; permission override set or revoked. Flows that M1 does not have, such as password change, add their events when built |
+| Persistence | The security change, its audit record and one `outbox_events` row commit in one transaction. The payload holds event type and identifiers, no secrets, codes or message text |
+| Delivery | A protected scheduled worker claims events through the Foundation job tables with a lease and sends by email. In-app delivery comes with the Notification Center |
+| Idempotency | One logical notification per outbox event, recipient and channel; a replay sends no second one. Use the provider’s idempotency key where offered; otherwise a duplicate after an unknown outcome is a documented residual risk |
+| Retry | 5 attempts with backoff from 1 minute to 1 hour, maximum age 24 hours (N09-07, verify at build), then dead letter and alert |
+| No provider | Events stay pending and are not marked delivered |
+| Failure | Never reverses, blocks or delays the security action |
+| Audit | Final failure and manual replay are audited; attempts are kept in `job_attempts` |
+| Duplicates with Supabase Auth | Auth verification and reset mail stays provider-sent. Provider-native MFA notices are switched off once this path delivers them |
+
+Implementation status: not built. No code writes `outbox_events` and no worker exists. External dependency: an email provider and sender domain (Owner).
