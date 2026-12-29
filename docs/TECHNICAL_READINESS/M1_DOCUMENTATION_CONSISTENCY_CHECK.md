@@ -73,3 +73,28 @@ Run by Claude, which also wrote the changes; textual checks, not an independent 
 | PASS | no stale 12-entity, not-run-CI or unresolved-transition wording | - |
 
 Repository checks on the same tree: format, lint, typecheck, unit and integration tests passed. Database tests, E2E and GitHub Actions were not run for this change (documentation only).
+
+---
+
+## G2 blocker closure run — 2026-12-29 (base `c453d55`)
+
+Run by Claude, which also wrote earlier changes; not an independent review. **G2 remains NOT AUTHORIZED** until the Owner sends the §6 statement in `M1_G2_AUTHORIZATION_PACKAGE.md` with a commit SHA.
+
+Corrected in this run (documentation only):
+
+| Item | Change |
+|---|---|
+| README "Current gate" and "Application" paragraphs said G2 was authorized, contradicting register §17 and the README's own later "Current gate" section | Now state NOT AUTHORIZED; the 2026-12-27 G2 is history |
+| Three PRD paths in TDOC-07 (source), TDOC-09 (source) and TDOC-10 differed in case or name from the files on disk, so they fail on case-sensitive systems | Paths corrected |
+
+Checks run on this tree (Node 22.23.5; PostgreSQL 16 started locally; no Docker, so no local Supabase):
+
+| Result | Check |
+|---|---|
+| PASS | `npm ci`; `npm audit --audit-level=high`: 0 vulnerabilities |
+| PASS | `format:check`, `lint`, `typecheck` |
+| PASS | unit 32, integration 16, database 78 |
+| PASS | `npm run build`; browser tests that need no Supabase: 4 passed |
+| NOT RUN | 2 Supabase-backed browser tests (sign-up/sign-in, governance/MFA) and `audit:verify`: need Docker and `supabase start`; the Owner reports `end-to-end` SUCCESS for `7632ff7` |
+| PASS | relative Markdown links: 28 checked, 0 broken |
+| INFO | Backtick-named files that do not exist remain only in historical planning documents (TR-003, TR-005) and in PRD-12's list of planned documents; none is a canonical TDOC reference. Not changed |
