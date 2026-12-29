@@ -235,7 +235,7 @@ PRD source sections and CR-037 are the approved baseline. Do not rewrite, renumb
 ## 6. Design and UI rules
 
 - Preserve the warm ochre/mustard-gold and white/cream visual direction.
-- Typography decision: Playfair Display for headings, Roboto for UI/body and Roboto Slab as accent.
+- Typography decision: Playfair Display for headings, Roboto for UI/body and Roboto Slab as accent; IBM Plex Mono for metadata and formulas only.
 - Do not use a generic blue/purple tech palette.
 - Use centralized semantic design tokens.
 - Keep UI accessible and responsive.

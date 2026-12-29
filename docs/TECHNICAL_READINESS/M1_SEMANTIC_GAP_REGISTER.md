@@ -52,3 +52,34 @@ HSTS is deliberately deferred (`next.config.ts:13`).
 ## Cannot yet be verified
 
 Hosted Supabase behaviour, email delivery, backups and restore, independent security review, legal and privacy items.
+
+## Task 03 — findings from reading seven documents end to end
+
+These supersede earlier entries where they differ.
+
+### Corrections to earlier findings
+- **GAP-01 narrowed.** TDOC-02 §14 carries the retention and processing register contract, TDOC-13 §9.5 and TDOC-14 §11.7 cover deletion propagation. Still unassigned: account import with preview, validation and duplicate handling (PRD 11.007).
+- **GAP-02 narrowed.** Disclosure channel: TDOC-13 §9.3. Incident records and lifecycle: TDOC-01 §13.4, TDOC-14 §13.4. SAST and DAST: TDOC-13 §9.1. Still open: definition of the four data classes and provider review detail.
+- **Implementation items** are measured against pre-G2 code, which TDOC-13 §20 treats as reference only. They are requirements for the rebuild.
+
+### New findings
+| ID | Finding | Location | State |
+|---|---|---|---|
+| F-01 | The RLS matrices listed 12 tables; `privileged_factor_approvals` was missing | TDOC-03 A.3; TDOC-02 §16.5 | Fixed |
+| F-02 | TDOC-03, the behaviour authority, did not mention factor approval | TDOC-03 §8; TDOC-02 §17, §18.6 | Fixed with a summary (§8.3) |
+| F-03 | Definition of Done stopped at M1-AC-10, leaving out AC-11 (D2) | TDOC-13 §20.3 | Fixed |
+| F-04 | Draft footers contradicted the approved-baseline headers | TDOC-01, 13, 14; DESIGN_SYSTEM | Dated note added |
+| F-05 | IBM Plex Mono (D5) missing from two typography statements | DESIGN_SYSTEM §14; CLAUDE_PROJECT_RULES §6 | Fixed |
+| F-06 | Audit chain described as unapproved and also approved | TDOC-02 §15.3, §9 O-03 | Dated note added |
+| F-07 | Security notifications: TDOC-02 §15.4 says they are emitted through the outbox; TDOC-03 A.6 puts delivery in later scope; TDOC-03 §17 lists required triggers. No code writes to `outbox_events` | Same | Open: M1 scope of emission is ambiguous |
+| F-08 | M1 jobs are to run through a protected scheduled route; the only routes are `me` and `health` | TDOC-01 ARC01-04; `src/app/api/v1/` | Open, rebuild |
+| F-09 | Required security checks differ: §19.2 does not name the secret scan TEST13-03 requires, or the SAST and DAST of §9.1 | TDOC-13 §9.1, §17, §19.2 | Open |
+| F-10 | `style-src 'unsafe-inline'` has no recorded exception, and TDOC-14 §19.3 does not mention it | TDOC-13 §9.5; `src/proxy.ts:12` | Open |
+| F-11 | A Staging environment may need a paid Vercel plan, while ARC01-07 records three environments as closed | TDOC-14 §18.1; TDOC-01 ARC01-07 | Open, plan not verified |
+| F-12 | Registered-only paths must reject anonymous sign-ins if enabled; the recorded `profiles` policies have no such check, and `config.toml` does not set the option | TDOC-03 A.3; TDOC-02 §18.4 | Verify on hosted project |
+| F-13 | `bootstrap_owner` does not check for an existing DENY override on the target | `20261224000003_mfa_approval.sql` | Open, see CON-02 |
+
+### Conflicts
+**CON-01, open for the Owner.** Additional observation: A.8 is a priority table, and priority 1 already denies when a scope "cannot be evaluated", so priority 6 ("unresolvable scope: ignore as a grant") appears never to be reached for that case. A.1 also denies. My earlier description left this out. The evidence points to deny; please confirm, after which priority 6 should cover expired and revoked overrides only.
+
+**CON-02, awaiting Owner confirmation.** Supporting evidence: TDOC-03 §13.3; A.1 (Owner-protection row); the trigger `protect_owner_override` (`20261223000003_security.sql:68-78`) rejects a DENY on a current Owner. Against treating it as settled: A.8 priority 2 has no exception. Edge case: F-13. TDOC-02 §18.6 also says DENY overrides always apply in the context function, while `policy.ts:60` ignores them for the Owner.

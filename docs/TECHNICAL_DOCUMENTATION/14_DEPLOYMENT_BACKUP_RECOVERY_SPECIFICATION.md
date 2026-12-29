@@ -646,6 +646,8 @@ Additional sources:
 **Document status:** Working Draft 0.1 — NOT APPROVED FOR IMPLEMENTATION.  
 **Implementation authorization:** None. No deployment pipeline, production environment, backup job, restore procedure, secret rotation, infrastructure setting or production release has been configured or executed by this document.
 
+> Note (2026-12-27): the status and authorization lines above record the original draft. The header status and decision register §§16-17 govern. Development still waits for a new G2.
+
 ## 18. WIF-M1-READINESS-02 — environment, CI and provider evidence register
 
 **Status:** Requirements clarified; account-specific configuration remains unverified. No provider settings or deployments were changed.

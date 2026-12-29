@@ -401,7 +401,7 @@ Performance budgets are measured and approved under OD-06; this document does no
 ## 14. Acceptance checklist
 
 - [ ] Warm ochre/mustard-gold and white/cream visual direction is preserved.
-- [ ] Playfair Display, Roboto and Roboto Slab are assigned to the approved roles.
+- [ ] Playfair Display, Roboto, Roboto Slab and IBM Plex Mono (metadata and formulas) are assigned to the approved roles.
 - [ ] Color, typography, spacing and component tokens are centrally defined before implementation.
 - [ ] Brand colors meet WCAG 2.2 AA contrast requirements.
 - [ ] UI states are consistent across buttons, forms, cards, tables and dialogs.
@@ -431,6 +431,8 @@ Performance budgets are measured and approved under OD-06; this document does no
 
 **Document status:** Working Draft 0.2 — NOT APPROVED FOR IMPLEMENTATION.  
 **Implementation authorization:** None. No final HEX palette, CSS token set, font hosting, component library customization or production UI implementation has been approved by this document.
+
+> Note (2026-12-27): the status and authorization lines above record the original draft. The header status and decision register §§16-17 govern. Development still waits for a new G2.
 
 ## 16. WIF-M1-READINESS-02 — proposed token baseline and semantic contrast
 

@@ -26,3 +26,19 @@
 **Conclusion unchanged: NOT COMPLETE.** Added: CR-037 and PRD 01 read in full; IMP and CON items checked against code. CR-037 §2 approves all PRD sections, so stale draft headers are superseded, and CR-037 §4.2 supersedes PRD 01's four content types. "Explicit DENY over ALLOW" is consistent only subject to CON-01 and CON-02.
 
 Not yet read in full: PRD 04-10, IP documents, preserved source drafts, the 14 TDOCs end to end, `DESIGN_SYSTEM.md`, `CLAUDE_PROJECT_RULES.md`.
+
+## Task 03 update — Batch C
+
+Read end to end: TDOC-01, 02, 03, 13, 14, `DESIGN_SYSTEM.md`, `CLAUDE_PROJECT_RULES.md`.
+
+| Topic | Result for these seven |
+|---|---|
+| 13 Foundation entities | Consistent after F-01. The 12-entity text in TDOC-02 §3 is explicitly superseded by §17 |
+| Eight account statuses and deletion cancel-return | Consistent |
+| Authorization precedence and Owner invariants | Consistent except CON-01, CON-02 |
+| Factor approval | Consistent after F-02 |
+| Audit rules | Consistent after F-06; custody and anchoring open |
+| MFA for every Admin, D2, typography | Consistent after F-05 |
+| Scope of security notifications and required CI checks | Not consistent: F-07, F-09 |
+
+**Package-wide conclusion: NOT COMPLETE.** TDOC-04 to 12, PRD 04-10, IP documents and source drafts have not been read end to end.

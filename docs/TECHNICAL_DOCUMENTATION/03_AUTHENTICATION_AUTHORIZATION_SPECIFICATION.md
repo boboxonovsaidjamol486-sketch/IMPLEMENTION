@@ -318,6 +318,10 @@ The exact MFA/re-authentication freshness window must be action-risk-based and r
 
 ---
 
+### 8.3 Privileged factor approval
+
+Summary of the Owner-approved contract in TDOC-02 §17 and §18.6, which governs. A privileged (Owner or Admin) session is trusted only when it is a live `aal2` session opened with the exact verified TOTP factor that has an unrevoked approval. The Owner approves an Admin factor; the initial or replacement Owner factor is approved by a trusted operator procedure. A newly assigned Admin stays pending until approval, and revoking the Admin role revokes the approval.
+
 ## 9. Session management and revocation
 
 ### 9.1 User-facing Security & Sessions capability
@@ -1044,6 +1048,7 @@ This matrix is a policy contract, not SQL. Table grants and RLS policies must bo
 | background_jobs | No access | No access | No access | Worker/service only; lease, retry and status transitions |
 | job_attempts | No access | No access | No access | Worker insert; restricted operational read |
 | dead_letter_jobs | No access | No access | No access | Restricted worker/operator inspection and audited replay |
+| privileged_factor_approvals | No access | No direct access | No access | Approval and revocation through governance functions (Owner; operator for the Owner factor); audited (TDOC-02 §17, §18) |
 
 **Cross-cutting controls**
 

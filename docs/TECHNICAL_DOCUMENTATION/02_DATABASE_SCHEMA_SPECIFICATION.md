@@ -661,6 +661,8 @@ Neither is the same as notification preferences or essential service processing.
 
 ### 15.3 Audit tamper-evidence — recommended design for review
 
+> Note (2026-12-27): the HMAC-SHA-256 chain was later approved (§9, O-03). "Recommendation", "not yet approved" and "blocked" wording below about the chain itself is historical. Key custody, independent anchoring and security review remain open (TDOC-14 §19.4).
+
 The current audit field inventory in §3.4 is necessary but not sufficient. The following is a concrete, provider-neutral proposal; it is not yet approved or configured.
 
 1. **Canonical event representation:** serialize an allowlisted audit envelope using RFC 8785 JSON Canonicalization Scheme (JCS), UTF-8, stable field names, normalized numeric representation and UTC timestamps. Exclude credentials, tokens, OTPs, recovery codes and unnecessary personal data.
@@ -767,6 +769,7 @@ RLS must be enabled on every exposed application table. The following is the min
 | `background_jobs` | No access | No access | Operational read/action only with `system.jobs.manage` | Worker claims and updates only its authorized job types |
 | `job_attempts` | No access | No access | Read with job-management scope; no mutation | Worker inserts attempt records; append-only history |
 | `dead_letter_jobs` | No access | No access | Read/replay only with `system.jobs.manage`, reason and audit | Worker may dead-letter; replay is a separate trusted operation |
+| `privileged_factor_approvals` | No access | No direct access | No direct table access; Owner approves through governance functions | Trusted governance and operator functions only; audited (§17, §18) |
 
 Additional enforcement rules:
 - Browser clients must never receive service-role credentials or direct broad write access to authorization, audit, settings or worker tables.

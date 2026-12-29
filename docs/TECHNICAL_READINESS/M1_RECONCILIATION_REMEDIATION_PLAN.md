@@ -29,3 +29,7 @@
 ## Task 02 status
 
 Done: IMP verification; CON-01 and CON-02 analysis; CR-037 and PRD 01. Remaining, one batch per task so each is actually read: (A) PRD 04-07; (B) PRD 08-10; (C) TDOC-01, 02, 03, 13, 14 and both supplementary documents end to end; (D) TDOC-04 to 12; (E) source drafts and IP documents. Recommended order: C first, because it covers M1.
+
+## Task 03 status
+
+Batch C is done. Fixed: F-01 to F-06 (amendments to an approved baseline, not yet approved by the Owner). Owner decisions needed: CON-01, CON-02, and whether M1 emits security notifications (F-07; recommended: emit outbox events in M1, deliver later). Task work: F-09, F-10; account import and data classes. Rebuild or environment work: F-08, F-11, F-12, F-13. Remaining batches: A (PRD 04-07), B (PRD 08-10), D (TDOC-04 to 12), E (source drafts and IP documents). Next: D.

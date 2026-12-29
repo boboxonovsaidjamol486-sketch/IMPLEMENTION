@@ -693,4 +693,6 @@ Additional sources:
 **Document status:** Working Draft 0.1 — NOT APPROVED FOR IMPLEMENTATION.  
 **Implementation authorization:** None. No code, schema migration, infrastructure configuration, provider activation, production secret or deployment has been created or changed by this document.
 
+> Note (2026-12-27): the status and authorization lines above record the original draft. The header status and decision register §§16-17 govern. Development still waits for a new G2.
+
 **END — TDOC-01 WORKING DRAFT 0.1**

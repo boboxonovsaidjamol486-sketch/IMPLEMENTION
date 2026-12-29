@@ -703,6 +703,8 @@ Additional sources:
 **Document status:** Working Draft 0.1 — NOT APPROVED FOR IMPLEMENTATION.  
 **Implementation authorization:** None. No test suite, CI workflow, security scan, load test, acceptance run or production release has been executed or approved by this document.
 
+> Note (2026-12-27): the status and authorization lines above record the original draft. The header status and decision register §§16-17 govern. Development still waits for a new G2.
+
 ## 19. WIF-M1-READINESS-02 — M1 Foundation planned security test register
 
 **Execution status:** All cases below are PLANNED / NOT RUN. This section is a test plan, not evidence of a passing implementation.
@@ -790,4 +792,4 @@ This phase starts only after the Owner gives a new G2 authorization (decision re
 
 ### 20.3 Definition of Done
 
-A step is done when its exit check passes in CI, its requirement IDs are traced to tests, any departure from the specification is recorded in the decision register and the affected document, and no secret is committed. M1 is done when M1-AC-01 to 10 pass and the Owner accepts G3. Merge and deployment need separate authorization.
+A step is done when its exit check passes in CI, its requirement IDs are traced to tests, any departure from the specification is recorded in the decision register and the affected document, and no secret is committed. M1 is done when M1-AC-01 to 11 pass and the Owner accepts G3. Merge and deployment need separate authorization.
