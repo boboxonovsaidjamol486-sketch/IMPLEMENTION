@@ -98,31 +98,7 @@ The current feature-to-permission crosswalk is in [TDOC-03 §25](docs/TECHNICAL_
 
 ## Application (M1 Foundation)
 
-Implementation started on this branch on the Owner's instruction of 2026-12-23 (see the M1 Owner Decision Register §10). That code predates the current G2 (2026-12-29) and is reference only; M1 Foundation is rebuilt from zero (TDOC-13 §20).
-
-    nvm use && npm ci
-    npx supabase start          # needs Docker
-    cp .env.example .env.local  # paste the anon key from `npx supabase status`
-    npm run dev
-
-Set `site_url` in `supabase/config.toml` to your app's URL so email links open the right port.
-
-| Check | Command | Needs |
-|---|---|---|
-| Format, lint, types | `npm run format:check && npm run lint && npm run typecheck` | nothing |
-| Unit tests | `npm test` | nothing |
-| Schema and RLS tests | `npm run test:db` | PostgreSQL 16+ superuser in `TEST_DATABASE_URL`; creates and drops `wil_m1_test` |
-| Browser tests | `npm run build && npm run test:e2e` | Chromium; set `E2E_SUPABASE=1` with `SUPABASE_URL` and `SUPABASE_ANON_KEY` for the auth flow |
-
-### Audit chain
-
-Set the three `AUDIT_*` variables from `.env.example`, then enable the writer login once per local database
-(`alter role wil_audit_writer login password '...';`). Guarantees, limitations and key rotation:
-[M1 audit writer record](docs/TECHNICAL_READINESS/M1_AUDIT_WRITER_IMPLEMENTATION.md).
-
-### Owner, roles and two-step verification
-
-See [the governance and MFA record](docs/TECHNICAL_READINESS/M1_GOVERNANCE_MFA_IMPLEMENTATION.md) for the bootstrap procedure, the rules and the limitations. Local Supabase needs CLI 3.8.0 or later.
+This branch (`m1-foundation/g2-fresh-build`) holds documentation only (M1-SEQ-01, 2026-12-29). The earlier prototype was removed from this branch; it stays in Git history (for example commit `ad6352c`) as reference and is not copied forward. The application is rebuilt step by step per TDOC-13 §20.1, starting with the toolchain and CI skeleton (M1-SEQ-02). Setup and check commands will be added here when that step lands.
 
 ## Current gate (2026-12-29)
 
