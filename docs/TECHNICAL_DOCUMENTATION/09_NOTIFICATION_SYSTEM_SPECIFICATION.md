@@ -1110,7 +1110,7 @@ Before implementation:
 ## 24. Source documents
 
 - `docs/PRD/SECTION 08 — SEARCH, RECOMMENDATIONS & NOTIFICATIONS.md` — 08.008 through 08.013 and notification acceptance criteria.
-- `docs/PRD/SECTION 02 — AUTHENTICATION & USER ACCOUNTS.md` — authentication and account security requirements.
+- `docs/PRD/Section 02 — Authentication & User Accounts.md` — authentication and account security requirements.
 - `docs/PRD/SECTION 06 — COMMUNITY & MODERATION.md` — Community and moderation notification events.
 - `docs/PRD/SECTION 09 — SUBSCRIPTION, BILLING & REFUNDS.md` — billing notification source events.
 - `docs/PRD/SECTION 11 — SECURITY, PRIVACY & LEGAL REQUIREMENTS.md` — privacy, consent, retention and security.

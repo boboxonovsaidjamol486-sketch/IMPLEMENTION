@@ -796,7 +796,7 @@ No migrations, application code, production data changes or deployment are autho
 ## 24. Source references
 
 - `docs/PRD/SECTION 06 — COMMUNITY & MODERATION.md` — COMM-004 through COMM-015.
-- `docs/PRD/SECTION 02 — AUTHENTICATION & USER ACCOUNTS.md` — account security and lifecycle.
+- `docs/PRD/Section 02 — Authentication & User Accounts.md` — account security and lifecycle.
 - `docs/PRD/SECTION 03 — USER ROLES & PERMISSIONS.md` — roles and permissions.
 - `docs/PRD/SECTION 10 — OWNER CONTROL CENTER & ANALYTICS.md` — moderation oversight and dashboards.
 - `docs/PRD/SECTION 11 — SECURITY, PRIVACY & LEGAL REQUIREMENTS.md` — minors, security, retention and privacy.

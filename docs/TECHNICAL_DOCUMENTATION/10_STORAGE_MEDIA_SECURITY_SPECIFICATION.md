@@ -554,7 +554,7 @@ The former privacy/security drafts contain requirements broader than storage/med
 ### Source documents
 
 - `docs/PRD/SECTION 11 — SECURITY, PRIVACY & LEGAL REQUIREMENTS.md` — 11.004, 11.005, 11.007, 11.008, 11.009, 11.010 and 11.012, storage-relevant requirements.
-- `docs/PRD/SECTION 04 — DISCOVER & CONTENT SYSTEM.md` — supported content formats and media presentation.
+- `docs/PRD/04_DISCOVER_AND_CONTENT_SYSTEM.md` — supported content formats and media presentation.
 - `docs/PRD/SECTION 05 — CONNECTIONS & WHAT IF.md` — diagrams, formulas and content media context.
 - `docs/CONSISTENCY_REVIEW/CR-037_FINAL_CROSS_CHECK_REPORT.md` — approved baseline and architecture decisions.
 - CR-032 — Supabase Storage with database metadata and controlled access.
