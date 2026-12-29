@@ -33,3 +33,7 @@ Done: IMP verification; CON-01 and CON-02 analysis; CR-037 and PRD 01. Remaining
 ## Task 03 status
 
 Batch C is done. Fixed: F-01 to F-06 (amendments to an approved baseline, not yet approved by the Owner). Owner decisions needed: CON-01, CON-02, and whether M1 emits security notifications (F-07; recommended: emit outbox events in M1, deliver later). Task work: F-09, F-10; account import and data classes. Rebuild or environment work: F-08, F-11, F-12, F-13. Remaining batches: A (PRD 04-07), B (PRD 08-10), D (TDOC-04 to 12), E (source drafts and IP documents). Next: D.
+
+## Owner decisions — 2026-12-27
+
+CON-01, CON-02 and the F-07 scope question are closed (register §19). Rebuild items added: emit security outbox events; apply the Owner exception in the database context function. Next: Batch D (TDOC-04 to 12).

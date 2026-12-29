@@ -83,3 +83,11 @@ These supersede earlier entries where they differ.
 **CON-01, open for the Owner.** Additional observation: A.8 is a priority table, and priority 1 already denies when a scope "cannot be evaluated", so priority 6 ("unresolvable scope: ignore as a grant") appears never to be reached for that case. A.1 also denies. My earlier description left this out. The evidence points to deny; please confirm, after which priority 6 should cover expired and revoked overrides only.
 
 **CON-02, awaiting Owner confirmation.** Supporting evidence: TDOC-03 §13.3; A.1 (Owner-protection row); the trigger `protect_owner_override` (`20261223000003_security.sql:68-78`) rejects a DENY on a current Owner. Against treating it as settled: A.8 priority 2 has no exception. Edge case: F-13. TDOC-02 §18.6 also says DENY overrides always apply in the context function, while `policy.ts:60` ignores them for the Owner.
+
+## Owner decisions — 2026-12-27 (register §19)
+
+- **CON-01 resolved:** deny. TDOC-03 A.8 priority 6 amended.
+- **CON-02 resolved:** Owner protection kept. A.8 priority 2 amended.
+- **F-07 resolved (documentation):** M1 records outbox events; delivery later. No code writes them yet (rebuild).
+- **F-13:** the rebuild must ensure an earlier DENY has no effect on the Owner; `my_authorization_context()` currently applies it.
+- **GAP-02 note:** decision register §18 names the `11_SECURITY` draft a supplementary M1 security reference.

@@ -42,3 +42,7 @@ Read end to end: TDOC-01, 02, 03, 13, 14, `DESIGN_SYSTEM.md`, `CLAUDE_PROJECT_RU
 | Scope of security notifications and required CI checks | Not consistent: F-07, F-09 |
 
 **Package-wide conclusion: NOT COMPLETE.** TDOC-04 to 12, PRD 04-10, IP documents and source drafts have not been read end to end.
+
+## Owner decisions — 2026-12-27
+
+CON-01 and CON-02 are resolved (decision register §19), as is the documentation side of F-07. F-09 and the unread documents remain. Conclusion unchanged: **NOT COMPLETE**.

@@ -351,3 +351,13 @@ Effect: §16 stays as history, but it does not authorize further Development. Ne
 - Product choices among them keep the approved scope. Billing stays in MVP scope but disabled until a provider is approved. These are the ones most worth checking: E-01, E-02 (only the Owner publishes), M07-01 (signed-in reporting), M07-12 (comment edits), BILL06-03 (USD only).
 - The `11_SECURITY_…` draft is a supplementary M1 security reference, not canonical TDOC-11. This corrects the list in the G2 package §1.
 - Legal, tax, provider and independent-review items remain unresolved. Nothing here is legal advice or test evidence.
+
+## 19. Owner decisions on CON-01, CON-02 and security notifications — 2026-12-27
+
+The Owner answered yes to the three recommendations put to them in chat. This is not a G2 authorization.
+
+| ID | Decision |
+|---|---|
+| CON-01 | If a permission override's scope cannot be evaluated, the request is denied. |
+| CON-02 | Owner protection stays: an ordinary DENY override does not block the Owner. |
+| F-07 | M1 records essential security notification events in the outbox. Delivery comes later. |

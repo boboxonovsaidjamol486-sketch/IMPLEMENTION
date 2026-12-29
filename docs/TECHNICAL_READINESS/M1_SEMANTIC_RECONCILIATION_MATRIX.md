@@ -54,7 +54,7 @@ Source: `docs/PRD/SECTION 03 — USER ROLES & PERMISSIONS.md`
 | ROLE-008 | Audit actor, target, previous and new, time, reason | TDOC-03 §16.1 | FULL | Yes | db/audit | - |
 | ROLE-009 | Granular permissions; server and database enforcement | TDOC-03 §11, §15 | FULL | Yes | db/schema | A.9 item 08: feature TDOCs not reconciled |
 | ROLE-010 | Extra verification, reason, audit, reversal | TDOC-03 §14, A.9 item 04 | PARTIAL | Database governance only | db/governance | Reversal mechanisms not found in §14 |
-| ROLE-011 | Multiple roles; deny overrides; Owner protected | TDOC-03 §13 | CONFLICTING | Yes | unit/policy | CON-01, CON-02 |
+| ROLE-011 | Multiple roles; deny overrides; Owner protected | TDOC-03 §13 | FULL | Yes | unit/policy | CON-01, CON-02 resolved (register §19) |
 | ROLE-012 | Temporary roles, expiry, early revoke, logged | TDOC-03 §13.4; TDOC-02 | FULL | Schema and policy | Partial | - |
 | S.7 | Initial team; no shared Owner credentials | TDOC-03 §10.1 | FULL | Operational | None | Operational |
 | S.8-9 | Tamper-resistant audit, automatic expiry, conflict tests | TDOC-02, TDOC-03 §15-16, §21 | FULL | Yes | db/audit | Independent review |
@@ -169,12 +169,12 @@ Counts cover only the sources listed above, not the whole requirement set.
 | Source | Rows | FULL | PARTIAL | MISSING | CONFLICTING | NOT APPLICABLE |
 |---|---|---|---|---|---|---|
 | PRD Section 02 | 18 | 15 | 3 | 0 | 0 | 0 |
-| PRD Section 03 | 14 | 12 | 1 | 0 | 1 | 0 |
+| PRD Section 03 | 14 | 13 | 1 | 0 | 0 | 0 |
 | PRD Section 11 | 27 | 18 | 9 | 0 | 0 | 0 |
 | PRD Section 12 | 24 | 13 | 4 | 0 | 0 | 7 |
 | CR-037 | 14 | 11 | 2 | 0 | 0 | 1 |
 | PRD Section 01 | 10 | 2 | 4 | 1 | 0 | 3 |
-| Total | 107 | 71 | 23 | 1 | 1 | 11 |
+| Total | 107 | 72 | 23 | 1 | 0 | 11 |
 
 ## Evidence outside documentation
 
