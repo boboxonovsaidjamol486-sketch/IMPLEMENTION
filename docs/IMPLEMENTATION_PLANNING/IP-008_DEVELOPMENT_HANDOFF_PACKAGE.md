@@ -2,14 +2,14 @@
 
 **Project:** WHAT IF LAB  
 **Version:** Working Draft 1.0 — 2026-12-27  
-**Status:** DOCUMENTATION BASELINE — NOT HANDED OFF; new G2 NOT GRANTED  
+**Status:** G2 AUTHORIZED 2026-12-29 at `ad6352c` for M1 Foundation only; HANDED OFF (register §22)  
 **Branch:** `docs/ar-01-schema-union` (`main` is read-only)
 
 Earlier working notes are in Git history.
 
 ## 1. Where things stand
 
-The Owner authorized G2 on 2026-12-27 (register §16) and the same day put new Development on hold until a new G2 (§17). M1 code on this branch was written before that and is reference only.
+The Owner authorized G2 on 2026-12-27 (register §16), put Development on hold the same day (§17), and authorized a new G2 on 2026-12-29 at commit `ad6352c` (register §22). M1 Foundation is built from zero on a dedicated branch; earlier code is reference only. This is not G3, merge or production approval.
 
 ## 2. Read order and precedence
 
@@ -52,7 +52,7 @@ Follow TDOC-13 §20.1 (M1-SEQ-01 to 10) in order; each step is done when its exi
 
 | Condition | State |
 |---|---|
-| Owner authorization naming a commit (G2 package §6) | Not given |
+| Owner authorization naming a commit (G2 package §6) | Given 2026-12-29 at `ad6352c` (package §7) |
 | M1 documents approved as amended | Part of that authorization |
 | Acceptance criteria testable | Written: TDOC-13 §20.2 |
 | Test environment and synthetic-data rules | Written: TDOC-13 §5, TDOC-14 |
@@ -63,6 +63,6 @@ Follow TDOC-13 §20.1 (M1-SEQ-01 to 10) in order; each step is done when its exi
 
 ## 8. Handoff decision record
 
-Owner decision, starting commit and date: not recorded.
+Owner decision: G2 authorized for M1 Foundation, 2026-12-29. Starting commit: `ad6352ca8c6b956e4471b5fc559f154b5b30703b`. Record: register §22; G2 package §7.
 
 **END — IP-008**

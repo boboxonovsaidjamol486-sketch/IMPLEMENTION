@@ -94,11 +94,11 @@ The M1 Owner Decision Register records OD-01–OD-08, D1–D5, O-01 and the stan
 
 The current feature-to-permission crosswalk is in [TDOC-03 §25](docs/TECHNICAL_DOCUMENTATION/03_AUTHENTICATION_AUTHORIZATION_SPECIFICATION.md). Missing permission identifiers are explicitly marked; unknown or unmapped operations fail closed.
 
-**Current gate:** G2 **NOT AUTHORIZED**. The Owner's 2026-12-27 G2 (register §16) was put on hold the same day (register §17); a new explicit Owner G2 is required ([authorization package §6](docs/TECHNICAL_READINESS/M1_G2_AUTHORIZATION_PACKAGE.md)). G3 NOT PASSED. The presence of canonical documents and approved specification-level decisions does not mean runtime controls, CI, provider configuration, tests or legal/privacy reviews have been completed.
+**Current gate:** G2 AUTHORIZED by the Owner on 2026-12-29 for M1 Foundation only, at commit `ad6352c` ([authorization package §7](docs/TECHNICAL_READINESS/M1_G2_AUTHORIZATION_PACKAGE.md), register §22). G3 NOT PASSED. No merge into `main`, deployment or production migration is authorized. The presence of canonical documents and approved specification-level decisions does not mean runtime controls, CI, provider configuration, tests or legal/privacy reviews have been completed.
 
 ## Application (M1 Foundation)
 
-Implementation started on this branch on the Owner's instruction of 2026-12-23 (see the M1 Owner Decision Register §10). That code predates G2. The Owner's G2 of 2026-12-27 was put on hold (register §17); the code is reference only until a new G2 is given (TDOC-13 §20).
+Implementation started on this branch on the Owner's instruction of 2026-12-23 (see the M1 Owner Decision Register §10). That code predates the current G2 (2026-12-29) and is reference only; M1 Foundation is rebuilt from zero (TDOC-13 §20).
 
     nvm use && npm ci
     npx supabase start          # needs Docker
@@ -124,12 +124,12 @@ Set the three `AUDIT_*` variables from `.env.example`, then enable the writer lo
 
 See [the governance and MFA record](docs/TECHNICAL_READINESS/M1_GOVERNANCE_MFA_IMPLEMENTATION.md) for the bootstrap procedure, the rules and the limitations. Local Supabase needs CLI 3.8.0 or later.
 
-## Current gate (2026-12-27)
+## Current gate (2026-12-29)
 
-M1 documentation is being finalized. New Development is **not authorized** until the Owner gives a new G2 (decision register §17). This supersedes earlier gate statements above, which are kept as history.
+G2 is authorized for M1 Foundation only (decision register §22), superseding the hold in §17. The earlier statements are history.
 
 M1 build references: TDOC-02 §18 (schema), TDOC-12 §21 (interfaces), TDOC-13 §20 (sequence and acceptance), TDOC-14 §19 (configuration), DESIGN_SYSTEM §17 (tokens).
 
-## Current status (2026-12-27)
+## Current status (2026-12-29)
 
-The documentation baseline is complete with external and build-time items listed in each document. New Development is not authorized; see `docs/IMPLEMENTATION_PLANNING/IP-008_DEVELOPMENT_HANDOFF_PACKAGE.md`.
+The documentation baseline is complete with external and build-time items listed in each document. M1 Foundation development is authorized (G2, 2026-12-29); see `docs/IMPLEMENTATION_PLANNING/IP-008_DEVELOPMENT_HANDOFF_PACKAGE.md`.

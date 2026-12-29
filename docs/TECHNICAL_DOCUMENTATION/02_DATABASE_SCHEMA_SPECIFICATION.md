@@ -3,7 +3,7 @@
 **Project:** WHAT IF LAB  
 **Document ID:** TDOC-02  
 **Version:** 0.4 — Working Draft  
-**Status:** M1 FOUNDATION BASELINE — approved 2026-12-27 (register §16) and amended afterwards. The amendments are not yet approved, and Development waits for a new G2 (§17). Later-phase content is draft.  
+**Status:** M1 FOUNDATION BASELINE — approved 2026-12-27 (register §16) and amended afterwards. The Owner approved the document at commit `ad6352c` and authorized G2 for M1 Foundation on 2026-12-29 (register §22); later edits are record updates. Later-phase content is draft.  
 **Work item:** AR-01 — Schema Union  
 **Target branch:** `docs/ar-01-schema-union`  
 **Baseline:** `main` @ `1d077ad67cc2c45bfa30992b4e45218e8767e665`  

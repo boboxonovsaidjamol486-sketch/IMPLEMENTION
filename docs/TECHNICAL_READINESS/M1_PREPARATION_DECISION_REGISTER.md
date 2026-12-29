@@ -387,3 +387,15 @@ Also in RECON-03: several earlier delegated defaults under §18 deferred or remo
 3. Basic users may create at most 2 Collections within any 3 consecutive calendar days, not a rolling 72-hour window. Closes GAP-05 as to the rate. GAP-05 also overlooked CR-001 (maximum 5), which is kept.
 
 **Open questions for the Owner:** Q1–Q6 in `M1_SEMANTIC_GAP_REGISTER.md`.
+
+## 22. G2 authorization for M1 Foundation — 2026-12-29
+
+**Recorded by:** Claude, from the Owner's official development handoff of 2026-12-29. Sections 16 and 17 above stay as history.
+
+The Owner's statement: "I approve section 6 of M1_G2_AUTHORIZATION_PACKAGE.md at commit ad6352ca8c6b956e4471b5fc559f154b5b30703b and authorize G2 for M1 Foundation."
+
+- Approved commit `ad6352c`; CI run 52521117583 on that commit: `checks` and `end-to-end` success (read from the GitHub API on 2026-12-29).
+- Effect: ends the hold recorded in §17. M1 Foundation is built from zero per TDOC-13 §20 on a dedicated branch. Existing code is reference only.
+- Scope: the §6 list in `M1_G2_AUTHORIZATION_PACKAGE.md`. Not authorized: G3, merge into `main`, merging pull requests, deployment, production migrations, work outside M1, TDOC-04–11 and the rest of TDOC-12.
+- The open items accepted in package §6 stay open. Hosted Supabase compatibility is the third sequence step (M1-SEQ-03); a blocker there that needs a product, security or infrastructure decision stops the work for Owner disposition.
+- Later commits that record this authorization are record updates; the Owner approved only the SHA above.

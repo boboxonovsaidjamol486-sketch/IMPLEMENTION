@@ -1,5 +1,7 @@
 # M1 Foundation: G2 technical evidence review
 
+**Update 2026-12-29:** the Owner authorized G2 for M1 Foundation at commit `ad6352c` (package §7, register §22). CI run 52521117583 on that commit: `checks` and `end-to-end` success. Every "NOT PASSED" and "Not given" below is the state on its stated date. Open items remain open as listed in package §6.
+
 ## Current evidence update — 2026-12-27 (WIF-M1-READINESS-14)
 
 This update replaces the commit and CI references in §0 below, which stays as written. G2 remains **NOT PASSED**.

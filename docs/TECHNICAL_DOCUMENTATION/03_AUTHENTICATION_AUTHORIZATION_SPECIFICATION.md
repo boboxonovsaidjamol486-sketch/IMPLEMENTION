@@ -3,7 +3,7 @@
 **Project:** WHAT IF LAB  
 **Document ID:** TDOC-03  
 **Version:** Working Draft 0.4  
-**Status:** M1 FOUNDATION BASELINE — approved 2026-12-27 (register §16) and amended afterwards. The amendments are not yet approved, and Development waits for a new G2 (§17). Later-phase content is draft.  
+**Status:** M1 FOUNDATION BASELINE — approved 2026-12-27 (register §16) and amended afterwards. The Owner approved the document at commit `ad6352c` and authorized G2 for M1 Foundation on 2026-12-29 (register §22); later edits are record updates. Later-phase content is draft.  
 **Workstream:** Authentication, Authorization & Account Lifecycle  
 **Branch:** `docs/ar-01-schema-union`  
 **Authority:** CR-037; approved PRD Sections 02, 03 and 11; OD-01–OD-08  

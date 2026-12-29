@@ -34,9 +34,10 @@ Use the following precedence:
 
 A lower-precedence draft must not silently override an approved higher-precedence requirement. If two authoritative sources conflict, document the conflict and seek resolution rather than choosing arbitrarily.
 
-## 1A. Current phase (2026-12-27)
+## 1A. Current phase (2026-12-29)
 
-- Documentation completion only. Development needs a new G2 (register §17; G2 package §6).
+- G2 is AUTHORIZED for M1 Foundation only, at commit `ad6352c`, by the Owner on 2026-12-29 (register §22; G2 package §7). G3, merge into `main`, merging pull requests, deployment and production migrations are not authorized. CI success is evidence, not authorization.
+- Work follows TDOC-13 §20.1 in order on a dedicated Foundation branch.
 - After G2, application code is written from zero against the specification (TDOC-13 §20). Existing code is reference, not specification.
 - M1 has 13 Foundation entities, including `privileged_factor_approvals`.
 - Open items follow the disposition tables in each TDOC (register §18).
@@ -98,6 +99,8 @@ M1 is Foundation only:
 The assistant must not treat a document's existence, a passing build, or a chat approval of an option as proof that G1/G2/G3 has passed.
 
 ### 3.3 No implementation before G2
+
+Status 2026-12-29: the Owner authorized G2 for M1 Foundation (register §22). The rule below still applies to every other phase.
 
 Do not issue or execute implementation instructions for M1 until:
 - M1-relevant TDOCs have been reviewed and explicitly approved;

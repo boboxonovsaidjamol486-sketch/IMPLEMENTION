@@ -3,7 +3,7 @@
 **Project:** WHAT IF LAB  
 **Document ID:** TDOC-01  
 **Version:** Working Draft 0.1  
-**Status:** M1 FOUNDATION BASELINE — approved 2026-12-27 (register §16) and amended afterwards. The amendments are not yet approved, and Development waits for a new G2 (§17). Later-phase content is draft.  
+**Status:** M1 FOUNDATION BASELINE — approved 2026-12-27 (register §16) and amended afterwards. The Owner approved the document at commit `ad6352c` and authorized G2 for M1 Foundation on 2026-12-29 (register §22); later edits are record updates. Later-phase content is draft.  
 **Canonical subject:** System architecture, application structure, domain boundaries, technology stack, integration patterns and infrastructure topology  
 **Authority:** CR-037; PRD Section 12 TECH-001–TECH-020; PRD Section 11; CR-021–CR-036; OD-07/OD-08.
 

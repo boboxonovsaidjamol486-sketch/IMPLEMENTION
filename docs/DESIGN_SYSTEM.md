@@ -2,7 +2,7 @@
 
 **Document type:** Supplementary design specification  
 **Version:** Working Draft 0.2  
-**Status:** M1 FOUNDATION BASELINE — approved 2026-12-27 (register §16) and amended afterwards. The amendments are not yet approved, and Development waits for a new G2 (§17). Later-phase content is draft.  
+**Status:** M1 FOUNDATION BASELINE — approved 2026-12-27 (register §16) and amended afterwards. The Owner approved the document at commit `ad6352c` and authorized G2 for M1 Foundation on 2026-12-29 (register §22); later edits are record updates. Later-phase content is draft.  
 **Scope:** Brand direction, visual tokens, typography, layout, component behavior, accessibility and responsive design  
 **Authority:** OD-04/OD-05; PRD Sections 10 and 12; CR-037; canonical TDOC-01/11/13.
 

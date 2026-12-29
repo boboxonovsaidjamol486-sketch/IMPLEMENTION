@@ -3,7 +3,7 @@
 **Project:** WHAT IF LAB  
 **Document ID:** TDOC-13  
 **Version:** Working Draft 0.3  
-**Status:** M1 FOUNDATION BASELINE — approved 2026-12-27 (register §16) and amended afterwards. The amendments are not yet approved, and Development waits for a new G2 (§17). Later-phase content is draft.  
+**Status:** M1 FOUNDATION BASELINE — approved 2026-12-27 (register §16) and amended afterwards. The Owner approved the document at commit `ad6352c` and authorized G2 for M1 Foundation on 2026-12-29 (register §22); later edits are record updates. Later-phase content is draft.  
 **Canonical subject:** Quality strategy, verification levels, test architecture, security/performance/accessibility testing, acceptance evidence and release quality gates  
 **Authority:** CR-037; PRD Section 12 TECH-016/017/020; PRD Section 11 SECURITY-001–018; TDOC-01 through TDOC-12/14; OD-06/OD-07/OD-08.
 
@@ -757,7 +757,7 @@ The agreed required check set is: dependency install from lockfile; type check; 
 
 ## 20. M1 fresh Development phase (2026-12-27)
 
-This phase starts only after the Owner gives a new G2 authorization (decision register §17). Application code is written from zero against the specification; existing code is kept in history as reference and is not copied forward.
+This phase started on 2026-12-29 after the Owner gave a new G2 authorization at commit `ad6352c` (decision register §22; it replaces the hold in §17). Application code is written from zero against the specification; existing code is kept in history as reference and is not copied forward.
 
 ### 20.1 Sequence
 
