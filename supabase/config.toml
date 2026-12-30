@@ -1,5 +1,6 @@
 # Local, throwaway Supabase stack for development and CI (synthetic data only).
-# Schema, auth settings and templates are added in later sequence steps (TDOC-13 §20.1).
+# Schema, templates and the authoritative auth settings arrive in later sequence steps
+# (TDOC-13 §20.1); the settings below exist so the local compatibility probe can run.
 project_id = "what-if-lab"
 
 [api]
@@ -12,3 +13,12 @@ major_version = 17
 [auth]
 enabled = true
 site_url = "http://localhost:3100"
+minimum_password_length = 15 # TDOC-03; the hosted project must be checked separately (M1-DEP-01)
+
+[auth.email]
+enable_signup = true
+enable_confirmations = true
+
+[auth.mfa.totp]
+enroll_enabled = true
+verify_enabled = true

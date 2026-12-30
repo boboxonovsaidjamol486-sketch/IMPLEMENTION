@@ -19,7 +19,8 @@
     "test:db": "vitest run tests/db",
     "test:e2e": "playwright test",
     "scan:secrets": "node scripts/scan-secrets.mjs",
-    "scan:bundles": "node scripts/scan-bundles.mjs"
+    "scan:bundles": "node scripts/scan-bundles.mjs",
+    "probe:local": "node scripts/probe-local-supabase.mjs"
   },
   "dependencies": {
     "next": "^16.5.3",

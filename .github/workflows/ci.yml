@@ -44,6 +44,11 @@ jobs:
         with: { version: 3.8.0 }
       - run: npm ci
       - run: supabase start
+      - name: Local Supabase compatibility probe (local stack only, not hosted)
+        run: |
+          eval "$(supabase status -o env)"
+          SUPABASE_URL="$API_URL" SUPABASE_ANON_KEY="$ANON_KEY" LOCAL_DB_URL="$DB_URL" \
+            LOCAL_MAIL_URL="${INBUCKET_URL:-http://127.0.0.1:54324}" npm run probe:local
       - name: Export local Supabase settings and a throwaway audit configuration
         run: |
           eval "$(supabase status -o env)"
