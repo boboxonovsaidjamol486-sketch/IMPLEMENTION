@@ -18,6 +18,7 @@
     "test:integration": "vitest run tests/integration",
     "test:db": "vitest run tests/db --no-file-parallelism",
     "test:e2e": "playwright test",
+    "test:stack": "vitest run tests/stack",
     "scan:secrets": "node scripts/scan-secrets.mjs",
     "scan:bundles": "node scripts/scan-bundles.mjs",
     "probe:local": "node scripts/probe-local-supabase.mjs",

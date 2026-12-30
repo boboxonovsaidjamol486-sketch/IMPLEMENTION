@@ -83,3 +83,5 @@ jobs:
             -c "alter role wil_audit_verifier login password '$pw'"
           AUDIT_DATABASE_URL="postgres://wil_audit_writer:$pw@$host" node scripts/audit-smoke.ts
           AUDIT_VERIFY_DATABASE_URL="postgres://wil_audit_verifier:$pw@$host" npm run audit:verify
+          STACK_DB_URL="$DB_URL" STACK_WRITER_URL="postgres://wil_audit_writer:$pw@$host" \
+            npm run test:stack

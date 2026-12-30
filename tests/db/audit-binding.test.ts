@@ -10,7 +10,7 @@ const url = process.env.TEST_DATABASE_URL;
 if (!url && process.env.CI === "true") throw new Error("TEST_DATABASE_URL is required in CI");
 
 const ring = { keys: { "1": randomBytes(32) }, activeVersion: 1 };
-const refused = /matching audit record|cannot be deleted|cannot change|cannot be undone/;
+const refused = /matching audit record|cannot be deleted|cannot change|can change|cannot be undone/;
 type Tx = postgres.TransactionSql;
 
 describe.skipIf(!url)("audit records are bound to the change", () => {
@@ -182,4 +182,57 @@ describe.skipIf(!url)("audit records are bound to the change", () => {
       ).rejects.toThrow(refused);
     },
   );
+
+  it("does not let an activated account be reset by deleting its profile", async () => {
+    const id = await newUser();
+    await run(async (tx) => {
+      await setStatus(tx, id, "ACTIVE");
+      return [activation(id)];
+    });
+    await expect(sql`delete from public.profiles where id = ${id}`).rejects.toThrow(refused);
+    await expect(sql`truncate public.profiles cascade`).rejects.toThrow(refused);
+    const pending = await newUser();
+    await expect(sql`delete from public.profiles where id = ${pending}`).resolves.toBeDefined();
+  });
+
+  it("fixes who granted access, when and why", async () => {
+    const id = await newUser();
+    await run(async (tx) => {
+      await addRole(tx, id, "MODERATOR");
+      return [assigned(id, "MODERATOR")];
+    });
+    for (const change of [
+      sql`granted_by = ${id}`,
+      sql`granted_at = now() - interval '1 year'`,
+      sql`reason = 'rewritten'`,
+      sql`expires_at = now() + interval '1 day'`,
+      sql`revoked_by = ${id}`,
+    ]) {
+      await expect(
+        run(async (tx) => {
+          await tx`update public.user_roles set ${change} where user_id = ${id}`;
+          return [assigned(id, "MODERATOR")];
+        }),
+      ).rejects.toThrow(refused);
+    }
+    await run(async (tx) => {
+      await tx`update public.user_roles set revoked_at = now(), revoked_by = ${id}
+               where user_id = ${id}`;
+      return [revoked(id, "MODERATOR")];
+    });
+    await expect(
+      sql`update public.user_roles set revoked_by = null where user_id = ${id}`,
+    ).rejects.toThrow(refused);
+  });
+
+  it("allows one live override of each kind, so a record covers one row", async () => {
+    const id = await newUser();
+    await expect(
+      run(async (tx) => {
+        await addOverride(tx, id, "DENY");
+        await addOverride(tx, id, "DENY");
+        return [overrideSet(id, "DENY")];
+      }),
+    ).rejects.toThrow(/already a live override/);
+  });
 });

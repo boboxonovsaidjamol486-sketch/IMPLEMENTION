@@ -1230,7 +1230,7 @@ The three `wil_*` roles are created `NOLOGIN`. Each environment enables login se
 - `CREATE TRIGGER user_roles_protect_owner BEFORE DELETE OR UPDATE ON public.user_roles FOR EACH ROW EXECUTE FUNCTION protect_owner_role()`
 - `CREATE TRIGGER user_roles_single_owner BEFORE INSERT ON public.user_roles FOR EACH ROW EXECUTE FUNCTION single_owner()`
 
-**Added at SEQ-05 exit (migration `20261230000006`, register §26).** On `user_roles`, `user_permission_overrides` and `privileged_factor_approvals`: triggers `*_no_delete` and `*_no_truncate` (`reject_history_removal`) and `*_identity` (`keep_history_identity`; the subject columns cannot change and a revocation cannot be undone).
+**Added at SEQ-05 exit (migration `20261230000006`, register §26).** On `user_roles`, `user_permission_overrides` and `privileged_factor_approvals`: triggers `*_no_delete` and `*_no_truncate` (`reject_history_removal`) and `*_identity` (`keep_history_identity`; only `revoked_at` and `revoked_by` can change, once). Migration `20261230000007` (register §27) adds `profiles_keep` (an activated profile cannot be deleted and no profile ID can change) and `overrides_single_live` (one live override per account, permission and effect).
 
 ### 18.6 Functions
 
@@ -1270,7 +1270,7 @@ Behavior contract:
 - Overrides: `ALLOW` of role or permission governance codes returns `owner_only`; `ALLOW` of an elevated code to a non-Admin returns `admin_role_required`; an unknown code returns `unknown_permission`. A new override replaces only an earlier one with the same effect. An ordinary DENY does not apply to the Owner, including one created before the account became Owner (register §19); the current context function does not yet make this exception.
 - `approve_factor`: the Owner approves an `ACTIVE` Admin using the factor confirmation code (first 10 hex characters of SHA-256 of the factor ID, upper case); a wrong code returns `code_mismatch`.
 - `bootstrap_owner`: once only (`owner_exists`), for an `ACTIVE`, email-confirmed account (`target_not_eligible`) with a verified TOTP factor (`mfa_required`) whose code matches. `approve_owner_factor` re-approves the Owner after a lost authenticator.
-- A status change, role row or override row, and a factor approval, cannot commit without an audit record in the same transaction that states that change: same account, matching action and matching values (status; role and expiry; permission, effect and expiry; factor ID). Activation is the only status change with a defined event; any other is refused until TDOC-12 §21.4 defines one. Expiry times must have millisecond precision. `audit_logs` rejects update, delete and truncate, and enforces sequence, previous-hash and non-decreasing key version per stream. The hashing contract is in §15.3 and `M1_AUDIT_WRITER_IMPLEMENTATION.md`.
+- A status change, role row or override row, and a factor approval, cannot commit without an audit record in the same transaction that states that change: same account, matching action and matching values (status; role and expiry; permission, effect and expiry; factor ID). Activation is the only status change with a defined event; any other is refused until TDOC-12 §21.4 defines one. A recorded expiry must equal the stored one exactly. `audit_logs` rejects update, delete and truncate, and enforces sequence, previous-hash and non-decreasing key version per stream. The hashing contract is in §15.3 and `M1_AUDIT_WRITER_IMPLEMENTATION.md`.
 - A cancelled deletion returns only to `status_before_deletion`.
 
 ### 18.7 Seed data
