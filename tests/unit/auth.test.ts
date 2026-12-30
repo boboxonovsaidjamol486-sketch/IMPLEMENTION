@@ -2,6 +2,7 @@
 import { describe, expect, it } from "vitest";
 import { accountAccess } from "@/lib/auth/access";
 import { authCookieOptions } from "@/lib/auth/cookies";
+import { endSession } from "@/lib/auth/end-session";
 import { MESSAGES, confirmFailure, signInFailure, signUpFailure } from "@/lib/auth/outcomes";
 import { signInSchema, signUpSchema, tokenHashSchema } from "@/lib/auth/validation";
 
@@ -120,5 +121,24 @@ describe("auth cookies (TDOC-14 §19.3)", () => {
       path: "/",
       maxAge: 0,
     });
+  });
+});
+
+describe("sign-out (M1-ACT-04)", () => {
+  const run = async (signOut: () => Promise<{ error: unknown }>) => {
+    const names = ["sb-x-auth-token.0", "sb-x-auth-token.1", "theme"];
+    const deleted: string[] = [];
+    const error = await endSession(
+      { signOut },
+      { getAll: () => names.map((name) => ({ name })), delete: (n) => deleted.push(n) },
+    );
+    return { error, deleted };
+  };
+  const authCookies = ["sb-x-auth-token.0", "sb-x-auth-token.1"];
+
+  it("removes only the auth cookies, also when the Auth server fails", async () => {
+    expect(await run(async () => ({ error: null }))).toEqual({ error: null, deleted: authCookies });
+    expect((await run(async () => ({ error: "down" }))).deleted).toEqual(authCookies);
+    expect((await run(() => Promise.reject(new Error("network")))).deleted).toEqual(authCookies);
   });
 });

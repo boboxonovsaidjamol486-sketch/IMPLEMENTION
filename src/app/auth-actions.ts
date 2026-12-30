@@ -1,6 +1,8 @@
 "use server";
 /** M1-ACT-01 to 04 (TDOC-12 §21.3). All validation and decisions happen here, on the server. */
+import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
+import { endSession } from "@/lib/auth/end-session";
 import { MESSAGES, confirmFailure, signInFailure, signUpFailure } from "@/lib/auth/outcomes";
 import { activateAccount, logAuthFailure } from "@/lib/auth/server";
 import { sessionClient, statelessClient } from "@/lib/auth/supabase";
@@ -95,7 +97,7 @@ export async function signIn(_previous: FormState, form: FormData): Promise<Form
       return { values, error: MESSAGES[outcome] };
     }
     const refuse = async (message: string) => {
-      await supabase.auth.signOut({ scope: "local" });
+      await endSession(supabase.auth, await cookies());
       return { values, error: message };
     };
     try {
@@ -127,7 +129,7 @@ export async function signIn(_previous: FormState, form: FormData): Promise<Form
 
 export async function signOut(): Promise<void> {
   const supabase = await sessionClient();
-  const { error } = await supabase.auth.signOut({ scope: "local" });
+  const error = await endSession(supabase.auth, await cookies());
   if (error) logAuthFailure("sign-out", error);
   redirect("/sign-in");
 }
