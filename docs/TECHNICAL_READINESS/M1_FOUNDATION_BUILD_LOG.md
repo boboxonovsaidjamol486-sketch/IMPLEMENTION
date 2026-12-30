@@ -189,3 +189,39 @@ Local results for that commit (Node 22, PostgreSQL 16, Supabase stub): unit 39, 
 - Nothing calls the policy yet. The context loader (`my_authorization_context()`) arrives with M1-SEQ-07 and 08 (TDOC-02 §18), and so do protected operations, their audit records and tests that call them.
 - The policy trusts the context it is given. The loader must take identity, MFA state and code time from the database and the verified session, on every request.
 - Open: S6-07 (register §28). Not independently security-reviewed.
+
+## M1-SEQ-07 — sign-up, email verification and sign-in
+
+| Item | Record |
+|---|---|
+| Built from | TDOC-12 §21.2–21.3, TDOC-03 §§5, A.2, A.9, TDOC-02 §18.6, TDOC-14 §19.3; register §23, §29. Started from `14ac8d9` (run 52742408926 success) |
+| Commits | `c5cbc47` (feature), `e1f28e2` (sign-out removes cookies even if the provider fails) |
+| Code | `src/lib/auth/`, `src/app/auth-actions.ts`, pages `/sign-up`, `/sign-in`, `/auth/confirm`, `/account`, `src/components/`, `src/app/globals.css`, `src/proxy.ts` (session refresh) |
+| Database | Migration `20261230000008_activation.sql`: `activate_account()`, executable by `wil_audit_writer` only |
+| Settings | Local only: confirmation template, one-hour link, one resend a minute, 150 sign-up/sign-in requests per 5 minutes |
+| Dependencies | `@supabase/supabase-js`, `@supabase/ssr`, four self-hosted `@fontsource` packages |
+| Tests | `tests/unit/auth.test.ts` (14), `tests/db/activation.test.ts` (4), `tests/e2e/auth.spec.ts` (11) |
+| CI | Run [52746289350](https://github.com/boboxonovsaidjamol486-sketch/IMPLEMENTION/actions/runs/52746289350) on `e1f28e2`: `checks` and `end-to-end` success. Earlier run [52745508265](https://github.com/boboxonovsaidjamol486-sketch/IMPLEMENTION/actions/runs/52745508265) on `c5cbc47`: both success |
+
+**Counts from the job logs of run 52746289350:** unit 107, integration 2, database 151 (plain PostgreSQL 17 with the Supabase stub). On the local Supabase stack: probe 17 passed, 0 failed, 1 observed; Playwright 16 passed; stack 13 passed; audit chain 13 records verified. 0 audit vulnerabilities; secret scan 158 files; bundle scan 43 files.
+
+**Local environment.** Container registries were blocked, so no Supabase stack ran locally. Browser tests were debugged against a hand-written stand-in for Auth and REST; those runs are not evidence.
+
+| M1-AC-06 part | Result | Evidence (end-to-end job) |
+|---|---|---|
+| Sign-up, confirmation and sign-in pass end to end | PASS | `auth.spec.ts` “sign-up, confirmation, sign-in and sign-out” |
+| Responses do not reveal registration | PASS for response content | Same message for known and new address, and for wrong password, unknown address and unconfirmed email. Response **timing** is not measured |
+| 14 characters refused, 15 accepted | PASS | `auth.spec.ts`, `auth.test.ts`; provider also checked by the probe |
+
+**Limitations and risks**
+
+- **S7-07 (register §29), open:** someone can register another person's address first; confirming then activates the first password.
+- All Auth calls come from the application server, so the provider's per-address-of-origin limits are shared by all visitors. The application has no rate limit of its own (thresholds are open, TDOC-12 §11).
+- A new address takes longer to answer than a registered one (hashing, mail).
+- No sign-in security events and no new-device detection (no event defined in TDOC-12 §21.4; TDOC-03 §5.4 steps 6–7).
+- No password reset or change (not in M1). MFA screens are SEQ-08: an account with a verified factor cannot see `/account`.
+- The sign-out failure path is unit-tested only.
+- Age and consent rules at registration are not built (TD03-OPEN-14, external).
+- Accessibility (M1-AC-09) is not assessed; that is SEQ-09.
+- Hosted Supabase is untested (register §23). The confirmation template, expiry and rate limits must be set on a hosted project separately.
+- Not independently security-reviewed.
