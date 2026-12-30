@@ -549,6 +549,8 @@ Clarification (2026-12-27): the §13.3 Owner-protection invariants take preceden
 
 A missing permission, unknown permission code, unresolved conflict, stale authorization context or failed policy dependency must fail closed.
 
+**Implementation note (M1-SEQ-06, register §28).** The policy is stricter than this text in two places. Without trusted MFA an Owner or Admin keeps only Registered User and public permissions, even when also holding another team role (S6-02). A database role grant counts only if the frozen M1 baseline also has it (S6-03). Whether a Content Editor can be given `content.review` or `content.publish` before scopes exist is open (S6-07).
+
 ### 13.2 Multiple roles
 
 - A user may hold multiple roles simultaneously.

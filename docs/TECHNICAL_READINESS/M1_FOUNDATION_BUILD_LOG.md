@@ -182,7 +182,7 @@ Local results for that commit (Node 22, PostgreSQL 16, Supabase stub): unit 39, 
 | Tests | `tests/unit/authorization.test.ts` (M1-AC-05, 11, 12), `tests/stack/authorization-stack.test.ts` (seed against baselines) |
 | Local results (Node 22, PostgreSQL 16, Supabase stub) | unit 93, integration 2, database 147, stack 13 (dry run) passed; lint, typecheck, format, build, secret and bundle scans, `npm audit` passed |
 | Test sensitivity | Nine deliberate faults; eight caught at first, the ninth after a test was added |
-| CI | **Not run yet.** SEQ-06 is not complete until it passes |
+| CI | Run [52741813694](https://github.com/boboxonovsaidjamol486-sketch/IMPLEMENTION/actions/runs/52741813694) on `6d2c834`: success, `checks` and `end-to-end` (public run page; logs and test counts not read). M1-AC-05, 11 and 12 pass |
 
 **Limitations**
 
