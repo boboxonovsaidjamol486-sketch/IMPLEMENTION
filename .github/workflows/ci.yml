@@ -1,0 +1,69 @@
+name: CI
+on:
+  pull_request:
+  push:
+    branches: [m1-foundation/g2-fresh-build]
+permissions:
+  contents: read
+env:
+  APP_ENV: ci
+  APP_URL: http://localhost:3100
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env: { POSTGRES_PASSWORD: postgres }
+        ports: ["5432:5432"]
+        options: --health-cmd pg_isready --health-interval 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version-file: .nvmrc, cache: npm }
+      - run: npm ci
+      - run: npm audit --audit-level=high
+      - run: npm run scan:secrets
+      - run: npm run format:check
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run test:integration
+      - run: npm run test:db
+        env:
+          TEST_DATABASE_URL: "postgres://postgres:postgres@localhost:5432/postgres" # secret-scan:allow
+
+  end-to-end:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version-file: .nvmrc, cache: npm }
+      - uses: supabase/setup-cli@v1
+        with: { version: 3.8.0 }
+      - run: npm ci
+      - run: supabase start
+      - name: Export local Supabase settings and a throwaway audit configuration
+        run: |
+          eval "$(supabase status -o env)"
+          key1="$(openssl rand -base64 32)"
+          key2="$(openssl rand -base64 32)"
+          pw="$(openssl rand -hex 16)"
+          echo "::add-mask::$key1"
+          echo "::add-mask::$key2"
+          echo "::add-mask::$pw"
+          host="${DB_URL#*@}"
+          {
+            echo "SUPABASE_URL=$API_URL"
+            echo "SUPABASE_ANON_KEY=$ANON_KEY"
+            echo "AUDIT_DATABASE_URL=postgres://wil_audit_writer:$pw@$host"
+            echo "AUDIT_HMAC_KEYS={\"1\":\"$key1\",\"2\":\"$key2\"}"
+            echo "AUDIT_HMAC_ACTIVE_KEY=2"
+          } >> "$GITHUB_ENV"
+      - run: npm run build
+      - name: No secrets in browser bundles
+        run: npm run scan:bundles
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e
+      # Audit-chain verification joins this job with the audit writer (M1-SEQ-05).

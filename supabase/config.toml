@@ -1,0 +1,14 @@
+# Local, throwaway Supabase stack for development and CI (synthetic data only).
+# Schema, auth settings and templates are added in later sequence steps (TDOC-13 §20.1).
+project_id = "what-if-lab"
+
+[api]
+port = 54321
+
+[db]
+port = 54322
+major_version = 17
+
+[auth]
+enabled = true
+site_url = "http://localhost:3100"
