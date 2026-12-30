@@ -6,12 +6,12 @@ This repository contains the controlled product and technical documentation for 
 
 ## Repository structure
 
-| Directory                       | Contents                                                                                                                                   |
-| ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
-| `docs/PRD/`                     | Product Requirements Documents, Sections 01–12                                                                                             |
-| `docs/CONSISTENCY_REVIEW/`      | Product consistency review and technical cross-review records                                                                              |
-| `docs/TECHNICAL_READINESS/`     | Repository migration, documentation integrity, M1 decisions, TDOC inventory reconciliation, readiness procedures, and Claude audit handoff |
-| `docs/TECHNICAL_DOCUMENTATION/` | Working technical specification drafts; presence does not imply approval                                                                   |
+| Directory | Contents |
+|---|---|
+| `docs/PRD/` | Product Requirements Documents, Sections 01–12 |
+| `docs/CONSISTENCY_REVIEW/` | Product consistency review and technical cross-review records |
+| `docs/TECHNICAL_READINESS/` | Repository migration, documentation integrity, M1 decisions, TDOC inventory reconciliation, readiness procedures, and Claude audit handoff |
+| `docs/TECHNICAL_DOCUMENTATION/` | Working technical specification drafts; presence does not imply approval |
 
 ## Product Requirements
 
@@ -50,6 +50,7 @@ Technical cross-reviews CR-040–052 are planned/drafted separately and must not
 The Claude prompt authorizes repository inspection and reporting only. It does not authorize code changes, implementation, deployment, or production actions.
 
 These documents define procedures and checklists. They do not claim that the full migration or repository-wide audit has been completed.
+
 
 ## Implementation Planning
 

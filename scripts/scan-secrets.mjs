@@ -12,7 +12,7 @@ const PATTERNS = [
   ["Anthropic API key", /\bsk-ant-[A-Za-z0-9_-]{20,}\b/],
   [
     "database URL with a password",
-    /postgres(?:ql)?:\/\/[^\s:@/]+:(?!replace-me|\$\{|\$[A-Z_])[^\s@/]{3,}@/,
+    /postgres(?:ql)?:\/\/[^\s:@/]+:(?!replace-me|\$\{|\$[A-Za-z_])[^\s@/]{3,}@/,
   ],
 ];
 const FORBIDDEN_FILE = /(^|\/)(\.env(\..+)?|.*\.pem|.*\.p12|id_rsa|id_ed25519)$/;

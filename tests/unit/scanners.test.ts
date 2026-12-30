@@ -17,7 +17,7 @@ describe("repository secret scan", () => {
       "eyJhbGciOiJIUzI1NiJ9." +
       Buffer.from(JSON.stringify({ role: "service_role" })).toString("base64url") +
       ".c2lnbmF0dXJlLXNpZw";
-    const text = [pk, `token ${jwt}`, "DB=postgres://app:hunter2hunter@db.example/x"].join("\n");
+    const text = [pk, `token ${jwt}`, "DB=postgres://app:hunter2hunter@db.example/x"].join("\n"); // secret-scan:allow
     const findings = findSecrets("a.txt", text);
     expect(findings).toHaveLength(3);
     for (const f of findings) {
@@ -55,7 +55,7 @@ describe("browser bundle scan", () => {
   }
   const env = {
     AUDIT_HMAC_KEYS: JSON.stringify({ "1": Buffer.alloc(32, 9).toString("base64") }),
-    AUDIT_DATABASE_URL: "postgres://wil_audit_writer:pw-123456@h/db",
+    AUDIT_DATABASE_URL: "postgres://wil_audit_writer:pw-123456@h/db", // secret-scan:allow
   };
 
   it("passes a clean bundle", () => {

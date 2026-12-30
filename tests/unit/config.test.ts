@@ -13,7 +13,7 @@ const good: Env = {
   APP_URL: "http://localhost:3100",
   SUPABASE_URL: "http://127.0.0.1:54321",
   SUPABASE_ANON_KEY: "synthetic-anon-key",
-  AUDIT_DATABASE_URL: "postgres://wil_audit_writer:synthetic@127.0.0.1:54322/postgres",
+  AUDIT_DATABASE_URL: "postgres://wil_audit_writer:synthetic@127.0.0.1:54322/postgres", // secret-scan:allow
   AUDIT_HMAC_KEYS: JSON.stringify({ "1": key(1), "2": key(2) }),
   AUDIT_HMAC_ACTIVE_KEY: "2",
 };
