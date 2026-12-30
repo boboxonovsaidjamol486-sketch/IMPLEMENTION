@@ -72,4 +72,14 @@ jobs:
         run: npm run scan:bundles
       - run: npx playwright install --with-deps chromium
       - run: npm run test:e2e
-      # Audit-chain verification joins this job with the audit writer (M1-SEQ-05).
+      - name: Write and verify an audit chain on the local stack
+        run: |
+          eval "$(supabase status -o env)"
+          pw="$(openssl rand -hex 16)"
+          echo "::add-mask::$pw"
+          host="${DB_URL#*@}"
+          psql "$DB_URL" -v ON_ERROR_STOP=1 -q \
+            -c "alter role wil_audit_writer login password '$pw'" \
+            -c "alter role wil_audit_verifier login password '$pw'"
+          AUDIT_DATABASE_URL="postgres://wil_audit_writer:$pw@$host" node scripts/audit-smoke.ts
+          AUDIT_VERIFY_DATABASE_URL="postgres://wil_audit_verifier:$pw@$host" npm run audit:verify

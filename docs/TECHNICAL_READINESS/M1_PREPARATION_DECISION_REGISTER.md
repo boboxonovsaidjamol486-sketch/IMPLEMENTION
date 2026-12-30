@@ -439,3 +439,14 @@ Open findings, specification followed unchanged:
 | S4-06 | §18.4 gives `service_role` delete and truncate on history tables; the audit-required triggers do not cover delete. The application does not use that role | M1-SEQ-10 security review |
 | S4-07 | The audit-required triggers accept any audit record from the same transaction, not one matching the change | M1-SEQ-05 design |
 | S4-08 | Owner sign-off of foreign-key actions is still open (§18.3) | G3 |
+
+## 25. M1-SEQ-05 implementation choices — 2026-12-30
+
+**Recorded by:** Claude while implementing under G2 (§22). Not an Owner approval.
+
+| ID | Gap | Choice |
+|---|---|---|
+| S5-01 | TDOC-12 §21.4 lists event names without shapes | One strict shape per event in `src/lib/audit/events.ts`; SEQ-07 and 08 may extend them by changing that file and its tests |
+| S5-02 | RFC 8785 number handling after jsonb storage | Audit values allow safe integers only |
+| S5-03 | TypeScript command-line scripts | Run directly by Node, so the minimum is 22.18; `zod` 4.6.7 added; `postgres` is now a runtime dependency |
+| S4-07 | Closed | Migration `20261230000005`: the record must be successful, about the same account and, for roles, overrides and approvals, of a matching kind |

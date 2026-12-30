@@ -1,7 +1,7 @@
 # M1 audit writer — implementation record
 
-**Date:** 2026-12-24. **Implements:** TDOC-02 §15.3 (approved by the Owner, see decision register §11).
-**State:** implemented and tested in local/CI environments. Not deployed. Not independently security-reviewed.
+**Date:** 2026-12-24; rebuilt 2026-12-30 (M1-SEQ-05). **Implements:** TDOC-02 §15.3 (approved by the Owner, see decision register §11).
+**State:** rebuilt on `m1-foundation/g2-fresh-build`; tested locally, CI pending (build log). Where “activate a verified account” or manual-effect statements below refer to database functions, those arrive with SEQ-07 and 08. Not deployed. Not independently security-reviewed.
 
 The log is **tamper-evident, not tamper-proof**.
 

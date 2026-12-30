@@ -1296,7 +1296,7 @@ The catalog holds 57 permissions. Codes and defaults are defined in TDOC-03 §§
 
 Migrations are forward-only. A rebuild may consolidate them only if the resulting catalog matches this section.
 
-**Fresh build (M1-SEQ-04, 2026-12-30).** The list above is the old build. The new branch uses `20261230000001_foundation_schema.sql`, `…0002_rbac_seed.sql`, `…0003_rls_and_grants.sql`, `…0004_triggers.sql`. It has the tables, types, policies and triggers of §§18.2–18.5; the functions of §18.6 arrive with M1-SEQ-05 to 08. Behavior made explicit (register §24): a profile can only be inserted as `PENDING_VERIFICATION`; `status_before_deletion` is set by the database; the Owner account cannot leave `ACTIVE`; a DENY override cannot be written for the current Owner; the Owner role assignment cannot expire, change or be deleted.
+**Fresh build (M1-SEQ-04, 2026-12-30).** The list above is the old build. The new branch uses `20261230000001_foundation_schema.sql`, `…0002_rbac_seed.sql`, `…0003_rls_and_grants.sql`, `…0004_triggers.sql`. It has the tables, types, policies and triggers of §§18.2–18.5; the functions of §18.6 arrive with M1-SEQ-07 and 08. M1-SEQ-05 adds `…0005_audit_match.sql`: the audit record required by a protected change must be successful and about the same account, with a matching action for role, override and approval rows. Behavior made explicit (register §24): a profile can only be inserted as `PENDING_VERIFICATION`; `status_before_deletion` is set by the database; the Owner account cannot leave `ACTIVE`; a DENY override cannot be written for the current Owner; the Owner role assignment cannot expire, change or be deleted.
 
 ### 18.9 Personal data held in M1
 

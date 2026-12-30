@@ -113,10 +113,29 @@ Run 52728656635 (from its logs): unit 27, integration 2, database 2, Playwright 
 | Tests | `tests/db/schema.test.ts` reads the expected catalog from TDOC-02 and permissions from TDOC-03 |
 | Local results (PostgreSQL 16, Supabase stub) | database 118 passed (116 schema, 2 connectivity); unit 27; integration 2; lint, typecheck, format, secret scan, audit passed |
 | Test sensitivity | Four deliberate faults were each caught: missing revoke, extra transition, missing deletion-return trigger, extra Content Editor grant |
-| CI | **Not run yet.** M1-AC-01 to 03 are not met until CI passes (TDOC-13 §20.3) |
+| CI | Run [52734284685](https://github.com/boboxonovsaidjamol486-sketch/IMPLEMENTION/actions/runs/52734284685) on `28ad246`: success, `checks` and `end-to-end` (read from the public run page; logs and counts not read). M1-AC-01 to 03 met |
 
 **Limitations**
 
 - Tests use a stub for `auth` and Supabase default grants. The migrations have not been applied to a real Supabase stack; the CI `end-to-end` job does that through `supabase start`, but runs no catalog tests against it.
 - The `wil_*` roles’ audit grants are not exercised by a test until M1-SEQ-05.
 - Choices and open findings: register §24.
+
+## M1-SEQ-05 — audit writer and verifier
+
+| Item | Record |
+|---|---|
+| Built from | TDOC-02 §15.3 (approved, register §11), TDOC-12 §21.4 |
+| Code | `src/lib/audit/` (canonical JSON, events, signing, writer, verifier), `scripts/audit-verify.ts`, `scripts/audit-smoke.ts`, migration `20261230000005_audit_match.sql` |
+| Local results (PostgreSQL 16, Supabase stub) | unit 38, integration 2, database 136 passed; lint, typecheck, format, build, audit, secret and bundle scans passed; smoke and verify scripts run with the writer and verifier logins, and tampering was reported |
+| Test sensitivity | Caught: verifier skipping signatures, no writer lock, no matching-record migration, writer not writing |
+| CI | **Not run yet.** `end-to-end` now writes and verifies a chain on the local Supabase stack. M1-AC-04 is not met until CI passes |
+
+**Limitations**
+
+- Removal of the newest records is detected only against a checkpoint kept elsewhere; no such store or schedule exists.
+- Keys are environment variables; a managed key service and custody roles are not chosen (M1-DEP-05).
+- The database checks that a matching record exists, not that its values are accurate. A compromised application server could sign false records.
+- Status changes other than activation have no event yet; the database accepts any successful record about that account. Later phases add the events.
+- No route writes audit records yet (`src/lib/audit/server.ts` is used from SEQ-07).
+- Not independently security-reviewed.

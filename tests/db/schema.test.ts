@@ -1,9 +1,10 @@
 // M1-SEQ-04: M1-AC-01, M1-AC-02, M1-AC-03 (TDOC-13 §20.2). Expected values are read from the
 // specifications, so a difference between TDOC-02/TDOC-03 and the migrations fails the build.
-import { readdirSync, readFileSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import { randomUUID } from "node:crypto";
 import postgres from "postgres";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { freshDatabase, type FreshDatabase } from "./fresh-database";
 
 const url = process.env.TEST_DATABASE_URL;
 const required = process.env.CI === "true";
@@ -57,27 +58,16 @@ type Status = (typeof STATUSES)[number];
 if (!url && required) throw new Error("TEST_DATABASE_URL is required in CI");
 
 describe.skipIf(!url)("M1-SEQ-04 database foundation", () => {
-  const name = `wil_schema_${randomUUID().slice(0, 8)}`;
-  let admin: postgres.Sql;
+  let db: FreshDatabase;
   let sql: postgres.Sql;
 
   beforeAll(async () => {
-    admin = postgres(url!, { max: 1, onnotice: () => {} });
-    await admin.unsafe(`create database ${name}`);
-    const target = new URL(url!);
-    target.pathname = `/${name}`;
-    sql = postgres(target.toString(), { max: 1, onnotice: () => {} });
-    await sql.unsafe(read("tests/db/supabase-shim.sql"));
-    const dir = new URL("../../supabase/migrations/", import.meta.url);
-    for (const file of readdirSync(dir).sort()) {
-      await sql.unsafe(read(`supabase/migrations/${file}`));
-    }
+    db = await freshDatabase(url!);
+    sql = db.sql;
   });
 
   afterAll(async () => {
-    await sql?.end();
-    await admin?.unsafe(`drop database if exists ${name}`);
-    await admin?.end();
+    await db?.drop();
   });
 
   // Every behavior test runs in a transaction that is always rolled back.
@@ -137,11 +127,17 @@ describe.skipIf(!url)("M1-SEQ-04 database foundation", () => {
   const override = (tx: postgres.TransactionSql, user: string, effect: "ALLOW" | "DENY") => tx`
     insert into public.user_permission_overrides (user_id, permission_id, effect, granted_by, reason)
     select ${user}, id, ${effect}, ${user}, 'test' from public.permissions where code = 'users.view'`;
-  const auditRow = (tx: postgres.TransactionSql, sequence: number, previous: string | null) => tx`
+  const auditRow = (
+    tx: postgres.TransactionSql,
+    sequence: number,
+    previous: string | null,
+    target: { id?: string; action?: string } = {},
+  ) => tx`
     insert into public.audit_logs (actor_type, action, target_type, outcome, record_hash,
-      previous_hash, stream_id, sequence_no, algorithm, key_version, db_txid, occurred_at)
-    values ('SYSTEM', 'test', 'test', 'SUCCESS', ${String(sequence).repeat(64).slice(0, 64)},
-      ${previous}, 'platform', ${sequence}, 'HMAC-SHA-256', 1, '1', date_trunc('milliseconds', now()))`;
+      previous_hash, stream_id, sequence_no, algorithm, key_version, db_txid, occurred_at,
+      target_id)
+    values ('SYSTEM', ${target.action ?? "test"}, 'profile', 'SUCCESS', ${String(sequence).repeat(64).slice(0, 64)},
+      ${previous}, 'platform', ${sequence}, 'HMAC-SHA-256', 1, '1', date_trunc('milliseconds', now()), ${target.id ?? null})`;
 
   describe("M1-AC-01 catalog", () => {
     it("has exactly the 13 specified tables", async () => {
@@ -410,30 +406,39 @@ describe.skipIf(!url)("M1-SEQ-04 database foundation", () => {
     it.each([
       [
         "a status change",
+        "account.activated",
         async (tx: postgres.TransactionSql, id: string) => void (await setStatus(tx, id, "ACTIVE")),
       ],
       [
         "a role grant",
+        "role.assigned",
         async (tx: postgres.TransactionSql, id: string) =>
           void (await grantRole(tx, id, "MODERATOR")),
       ],
       [
         "an override",
+        "permission.override_set",
         async (tx: postgres.TransactionSql, id: string) => void (await override(tx, id, "ALLOW")),
       ],
       [
         "a factor approval",
+        "mfa.factor_approved",
         async (tx: postgres.TransactionSql, id: string) =>
           void (await tx`
             insert into public.privileged_factor_approvals (user_id, factor_id, reason)
             values (${id}, ${randomUUID()}, 'test')`),
       ],
-    ])("%s cannot commit without an audit record", async (_label, change) => {
+    ])("%s cannot commit without its audit record", async (_label, matching, change) => {
       await rolledBack(async (tx) => {
         const id = await newUser(tx);
         await change(tx, id);
         await fails(tx, (sp) => sp`set constraints all immediate`);
-        await auditRow(tx, 1, null);
+        // A record about someone else, or of the wrong kind, does not count.
+        await fails(tx, async (sp) => {
+          await auditRow(sp, 1, null, { id: randomUUID(), action: matching });
+          await sp`set constraints all immediate`;
+        });
+        await auditRow(tx, 1, null, { id, action: matching });
         await tx`set constraints all immediate`;
       });
     });
