@@ -170,3 +170,22 @@ Local results for that commit (Node 22, PostgreSQL 16, Supabase stub): unit 39, 
 **CI for `4169068f76e456946b58ab259a1ef5324f161906`:** run [52739414322](https://github.com/boboxonovsaidjamol486-sketch/IMPLEMENTION/actions/runs/52739414322): success, `checks` and `end-to-end` (read from the public run page; logs and test counts not read). `test:stack` is part of a step in `end-to-end`, so its success is inferred from the job result. This supersedes "Not yet run" above.
 
 **Added after that run:** real-stack tests for access history, concurrent duplicate overrides and rollback when the database refuses a record. Local dry run on the Supabase stub only; **not yet run on the real stack**.
+
+**CI for `c1e13f99c1da52cb63b8c6dcf79b9c566822cfee`:** run [52739989967](https://github.com/boboxonovsaidjamol486-sketch/IMPLEMENTION/actions/runs/52739989967): success, `checks` and `end-to-end` (public run page; logs not read). This supersedes “not yet run on the real stack” above.
+
+## M1-SEQ-06 — authorization policy
+
+| Item | Record |
+|---|---|
+| Built from | TDOC-03 §§11–13, 25, A.1, A.2, A.8; register §28. The earlier implementation was not copied; one rule in its SQL was consulted for “elevated” (S6-01) |
+| Code | `src/lib/authorization/catalog.ts`, `policy.ts` |
+| Tests | `tests/unit/authorization.test.ts` (M1-AC-05, 11, 12), `tests/stack/authorization-stack.test.ts` (seed against baselines) |
+| Local results (Node 22, PostgreSQL 16, Supabase stub) | unit 93, integration 2, database 147, stack 13 (dry run) passed; lint, typecheck, format, build, secret and bundle scans, `npm audit` passed |
+| Test sensitivity | Nine deliberate faults; eight caught at first, the ninth after a test was added |
+| CI | **Not run yet.** SEQ-06 is not complete until it passes |
+
+**Limitations**
+
+- Nothing calls the policy yet. The context loader (`my_authorization_context()`) arrives with M1-SEQ-07 and 08 (TDOC-02 §18), and so do protected operations, their audit records and tests that call them.
+- The policy trusts the context it is given. The loader must take identity, MFA state and code time from the database and the verified session, on every request.
+- Open: S6-07 (register §28). Not independently security-reviewed.

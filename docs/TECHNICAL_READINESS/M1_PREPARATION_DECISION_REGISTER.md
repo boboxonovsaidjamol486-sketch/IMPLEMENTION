@@ -467,3 +467,20 @@ Open findings, specification followed unchanged:
 - At `b2ab412`: an activated profile could be deleted and recreated as pending with no record (which would reset a ban); who granted access, when and why could be rewritten; one record could cover two identical override rows.
 - Correction: migration `20261230000007`. An activated profile cannot be deleted; only the revocation of a history row can be written, once; one live override of each kind.
 - Correction to §26: millisecond expiry precision is not enforced and is not required. The record must equal the stored value exactly.
+
+## 28. M1-SEQ-06 implementation choices — 2026-12-30
+
+**Recorded by:** Claude while implementing under G2 (§22). None is an Owner approval. The Owner may change them.
+
+| ID | Gap | Choice |
+|---|---|---|
+| S6-01 | TDOC-02 §18.6 uses “elevated” without defining it | A code is elevated when it is in none of the Moderator, Content Editor or Registered User baselines |
+| S6-02 | TDOC-02 §18.6 omits Owner and Admin grants without trusted MFA; M1-AC-07 says they hold no staff permission | Without trusted MFA an Owner or Admin keeps only Registered User and public permissions, including when also holding another team role |
+| S6-03 | `role_permissions` changes are not audited | A database grant counts only if the frozen M1 baseline (A.9 item 08) also has it: the database can narrow a role, not widen it |
+| S6-04 | M1 has no record of what a restriction covers (A.2: unknown scope fails closed) | `RESTRICTED` keeps public reads, own export and own deletion request only |
+| S6-05 | No permission code covers cancelling or confirming a deletion (§25.2) | Denied until the deletion workflow defines it |
+| S6-06 | §14 does not say which codes are sensitive | `roles.assign`, `roles.modify`, `roles.revoke`, `permissions.grant`, `permissions.revoke`, `users.ban`, `settings.manage`, `billing.manage`, `refunds.manage`; bulk `users.export`, `users.delete`, `analytics.export` |
+
+**Open, needs an Owner decision (S6-07).** TDOC-03 §12.2 and M1-AC-11 allow `content.review` and `content.publish` to a Content Editor through an explicit scoped grant. TDOC-02 §18.6 refuses an elevated `ALLOW` to a non-Admin, and A.8.1 says M1 overrides have no scope. Until decided, a Content Editor cannot be given either code (fail closed). Close before M1-SEQ-08, which builds `set_override`.
+
+**Not covered by the policy.** Assigned editorial or moderation scope, visibility and content lifecycle (§13.5) must be enforced by the feature that owns the record.
