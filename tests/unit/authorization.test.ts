@@ -193,10 +193,37 @@ describe("M1-AC-11 Content Editor", () => {
     expect(can(context(["CONTENT_EDITOR"]), code)).toBe(false);
   });
 
-  // Fail-closed while the specification conflict is open (register §28).
+  // S6-07 (register §31): no grant without the Admin role.
   it.each(["content.review", "content.publish"])("is not given %s by a global ALLOW", (code) => {
     const actor = context(["CONTENT_EDITOR"], { overrides: [override(code, "ALLOW")] });
     expect(can(actor, code)).toBe(false);
+  });
+});
+
+describe("S6-07 designated Admin account", () => {
+  const codes = ["content.review", "content.publish"];
+  const grants = codes.map((code) => override(code, "ALLOW"));
+  const admin = (extra: Partial<AuthorizationContext> = {}) =>
+    context(["ADMIN"], { overrides: grants, trustedMfa: true, ...extra });
+
+  it.each(codes)("holds %s with its own ALLOW and trusted MFA", (code) => {
+    expect(can(admin(), code)).toBe(true);
+  });
+
+  it.each(codes)("does not hold %s without trusted MFA or without the ALLOW", (code) => {
+    expect(can(admin({ trustedMfa: false }), code)).toBe(false);
+    expect(can(admin({ overrides: [] }), code)).toBe(false);
+  });
+
+  it.each(codes)("loses %s to an explicit DENY", (code) => {
+    const overrides = [...grants, override(code, "DENY")];
+    expect(can(admin({ overrides }), code)).toBe(false);
+  });
+
+  it("gains nothing but the two codes", () => {
+    const held = (actor: unknown) => PERMISSIONS.filter((p) => can(actor, p));
+    const gained = held(admin()).filter((p) => !held(admin({ overrides: [] })).includes(p));
+    expect(gained).toEqual(codes);
   });
 });
 

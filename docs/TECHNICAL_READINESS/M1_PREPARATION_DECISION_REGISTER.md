@@ -524,3 +524,15 @@ Open findings, specification followed unchanged:
 5. This is not approval to merge into `main`, to deploy, or to access production resources.
 
 No implementation change is authorized by this decision.
+
+## 31. S6-07 decided — 2026-12-30
+
+**OWNER-APPROVED.** Closes the S6-07 question in §28.
+
+> S6-07: In M1, `content.review` and `content.publish` are elevated permissions. Content Editor gets neither by default, and an account without the Admin role cannot receive them. The Owner may grant both, as individual global ALLOW overrides, to a designated Admin account with an approved MFA factor. Explicit DENY wins. The account may not review or publish its own work. This decision grants nothing to any account.
+
+- Not included: `content.read_restricted`, `content.unpublish` or any other permission.
+- To build: role assignment, factor approval, trusted-MFA and override functions (M1-SEQ-08).
+- To enforce in the content workflow: no review or publication of the account's own work. `authorize()` does not check this.
+- When removing the Admin role from such an account, revoke both overrides too.
+- Any new Admin permission or Admin-only feature must be checked against this account.
