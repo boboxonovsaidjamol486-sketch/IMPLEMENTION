@@ -103,3 +103,20 @@ Run 52728656635 (from its logs): unit 27, integration 2, database 2, Playwright 
 **Risk of deferring.** SEQ-04 to SEQ-08 will be built on the local stack. If the hosted run disagrees with an assumption above, work built on it may need rework. A1–A4 and A10 are the likeliest to affect the schema and policies; they are tested locally in CI on every run.
 
 **Limitations.** Deferral changes the SEQ-03 exit check (register §23). Branch protection is not verified.
+
+## M1-SEQ-04 — database foundation
+
+| Item | Record |
+|---|---|
+| Built from | TDOC-02 §18.2–18.5, TDOC-03 §§4.3, 11, 12. Tables generated from §18.3 and the seed from §§11–12; no old migration copied. The author had read the old code earlier, so this is not a clean-room build |
+| Migrations | 4 files `supabase/migrations/20261230000001`–`0004` |
+| Tests | `tests/db/schema.test.ts` reads the expected catalog from TDOC-02 and permissions from TDOC-03 |
+| Local results (PostgreSQL 16, Supabase stub) | database 118 passed (116 schema, 2 connectivity); unit 27; integration 2; lint, typecheck, format, secret scan, audit passed |
+| Test sensitivity | Four deliberate faults were each caught: missing revoke, extra transition, missing deletion-return trigger, extra Content Editor grant |
+| CI | **Not run yet.** M1-AC-01 to 03 are not met until CI passes (TDOC-13 §20.3) |
+
+**Limitations**
+
+- Tests use a stub for `auth` and Supabase default grants. The migrations have not been applied to a real Supabase stack; the CI `end-to-end` job does that through `supabase start`, but runs no catalog tests against it.
+- The `wil_*` roles’ audit grants are not exercised by a test until M1-SEQ-05.
+- Choices and open findings: register §24.

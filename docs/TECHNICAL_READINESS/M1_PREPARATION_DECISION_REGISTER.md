@@ -419,3 +419,23 @@ The Owner's statement: "I approve section 6 of M1_G2_AUTHORIZATION_PACKAGE.md at
 **4. HTTP security baseline (TDOC-14 §19.3) placement.** It had no named step in TDOC-13 §20.1. Decision, within the approved §19.3 text: **the response headers and the nonce CSP belong to M1-SEQ-02 (TDOC-14 §19) and were completed as a carry-over on 2026-12-30** (`src/proxy.ts`; unit and browser tests). `HttpOnly` and `SameSite=Lax` auth cookies belong to M1-SEQ-07, where cookies are first set. HSTS waits for domain readiness and is not built. TDOC-14 §19.3 carries the same note. No new feature or scope is added.
 
 **5.** Unverified provider assumptions are listed in `M1_FOUNDATION_BUILD_LOG.md` and stay open until the hosted run.
+
+## 24. M1-SEQ-04 implementation choices — 2026-12-30
+
+**Recorded by:** Claude while implementing under G2 (§22). These read existing specifications; none is an Owner approval. The Owner may change them.
+
+| ID | Gap | Choice and source |
+|---|---|---|
+| S4-01 | §18.5 lists no rule for the status of a new profile; TDOC-03 §4.3 lists only “No account → PENDING_VERIFICATION” | Any other initial status is refused by the existing insert trigger |
+| S4-02 | TDOC-03 §13.3 says the Owner cannot be suspended or locked out; TDOC-02 §18 names no mechanism | The transition trigger keeps the Owner `ACTIVE`, including refusing deletion requests until a succession procedure exists |
+| S4-03 | §18.5 names `overrides_protect_owner` without its rule | It refuses an unrevoked DENY for the current Owner. Older DENY rows stay and are ignored by the policy (§19, M1-SEQ-06) |
+| S4-04 | §18.6 says the profile takes a trimmed user display name but names no metadata key | `display_name` |
+| S4-05 | §18.3 does not say who sets `db_txid` | The `audit_chain` trigger, so a writer cannot forge it |
+
+Open findings, specification followed unchanged:
+
+| ID | Finding | Close before |
+|---|---|---|
+| S4-06 | §18.4 gives `service_role` delete and truncate on history tables; the audit-required triggers do not cover delete. The application does not use that role | M1-SEQ-10 security review |
+| S4-07 | The audit-required triggers accept any audit record from the same transaction, not one matching the change | M1-SEQ-05 design |
+| S4-08 | Owner sign-off of foreign-key actions is still open (§18.3) | G3 |
