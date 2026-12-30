@@ -12,7 +12,7 @@ The log is **tamper-evident, not tamper-proof**.
 - The trusted server signs (`src/lib/audit`). The database never receives a key.
 - A transaction-level advisory lock serializes writers; a trigger enforces sequence, linkage and
   non-decreasing key version; a unique constraint backs it up.
-- Account status, role and override changes cannot commit without an audit record in the same transaction.
+- Account status, role, override and factor-approval changes cannot commit without an audit record in the same transaction that states the change (migration `…0006`).
 - Events are allowlisted with strict schemas (`events.ts`), so unlisted fields cannot be recorded.
 
 ## Roles
@@ -41,7 +41,7 @@ Not detected or not prevented:
 3. **A compromised application server** has the key and the writer login. It can append false records, or
    make changes and describe them falsely.
 4. **A database superuser** can disable triggers and delete data. That is detectable as above, not preventable.
-5. **Omitted events.** The database checks that a matching record exists, not that its content is accurate.
+5. **Omitted events.** The database checks the changed values against the record, not the actor or reason.
    Profile creation, `role_permissions`, `platform_settings`, sign-in events and job replay are not audited yet.
 6. **Timestamps** come from the application server's clock.
 7. Before appending, the writer verifies only the head record, not the whole chain.

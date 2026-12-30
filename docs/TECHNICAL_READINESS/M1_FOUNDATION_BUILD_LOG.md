@@ -139,3 +139,16 @@ Run 52728656635 (from its logs): unit 27, integration 2, database 2, Playwright 
 - Status changes other than activation have no event yet; the database accepts any successful record about that account. Later phases add the events.
 - No route writes audit records yet (`src/lib/audit/server.ts` is used from SEQ-07).
 - Not independently security-reviewed.
+
+### SEQ-05 exit verification (2026-12-30)
+
+| Check | Result |
+|---|---|
+| Literal M1-AC-04 at `c303c3a` | Met locally: update, delete, truncate refused; tampering detected; unwritable record rolls back |
+| Audit binding at `c303c3a` | **Failed**: see register §26 |
+| Correction | Migration `20261230000006`, `tests/db/audit-binding.test.ts`; `audit-verify` now stops if `--checkpoint` has no file |
+| Local results (Node 22, PostgreSQL 16, Supabase stub) | unit 39, integration 2, database 144 passed; lint, typecheck, format, build, secret and bundle scans, `npm audit` passed; the 8 new database tests fail without the migration |
+| Local Supabase stack | Not run locally (no Docker); the CI `end-to-end` job does it |
+| CI for the correction | Not run: not pushed |
+
+**Still open:** `role_permissions`, `platform_settings`, profile creation and sign-in events are not audited; removal of the newest records needs an external checkpoint; no independent review. M1-AC-04 is accepted only after CI passes on the pushed correction.

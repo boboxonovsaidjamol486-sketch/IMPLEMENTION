@@ -131,13 +131,21 @@ describe.skipIf(!url)("M1-SEQ-04 database foundation", () => {
     tx: postgres.TransactionSql,
     sequence: number,
     previous: string | null,
-    target: { id?: string; action?: string } = {},
+    target: {
+      id?: string;
+      action?: string;
+      previous?: postgres.JSONValue;
+      next?: postgres.JSONValue;
+      metadata?: postgres.JSONValue;
+    } = {},
   ) => tx`
     insert into public.audit_logs (actor_type, action, target_type, outcome, record_hash,
       previous_hash, stream_id, sequence_no, algorithm, key_version, db_txid, occurred_at,
-      target_id)
+      target_id, previous_value, new_value, metadata)
     values ('SYSTEM', ${target.action ?? "test"}, 'profile', 'SUCCESS', ${String(sequence).repeat(64).slice(0, 64)},
-      ${previous}, 'platform', ${sequence}, 'HMAC-SHA-256', 1, '1', date_trunc('milliseconds', now()), ${target.id ?? null})`;
+      ${previous}, 'platform', ${sequence}, 'HMAC-SHA-256', 1, '1', date_trunc('milliseconds', now()), ${target.id ?? null},
+      ${tx.json(target.previous ?? null)}, ${tx.json(target.next ?? null)},
+      ${tx.json(target.metadata ?? {})})`;
 
   describe("M1-AC-01 catalog", () => {
     it("has exactly the 13 specified tables", async () => {
@@ -407,38 +415,47 @@ describe.skipIf(!url)("M1-SEQ-04 database foundation", () => {
       [
         "a status change",
         "account.activated",
-        async (tx: postgres.TransactionSql, id: string) => void (await setStatus(tx, id, "ACTIVE")),
+        {
+          previous: { account_status: "PENDING_VERIFICATION" },
+          next: { account_status: "ACTIVE" },
+        },
+        async (tx: postgres.TransactionSql, id: string): Promise<void> =>
+          void (await setStatus(tx, id, "ACTIVE")),
       ],
       [
         "a role grant",
         "role.assigned",
-        async (tx: postgres.TransactionSql, id: string) =>
+        { next: { role: "MODERATOR", expires_at: null } },
+        async (tx: postgres.TransactionSql, id: string): Promise<void> =>
           void (await grantRole(tx, id, "MODERATOR")),
       ],
       [
         "an override",
         "permission.override_set",
-        async (tx: postgres.TransactionSql, id: string) => void (await override(tx, id, "ALLOW")),
+        { next: { permission: "users.view", effect: "ALLOW", expires_at: null } },
+        async (tx: postgres.TransactionSql, id: string): Promise<void> =>
+          void (await override(tx, id, "ALLOW")),
       ],
       [
         "a factor approval",
         "mfa.factor_approved",
-        async (tx: postgres.TransactionSql, id: string) =>
+        { metadata: { factor_id: "00000000-0000-4000-8000-00000000000f" } },
+        async (tx: postgres.TransactionSql, id: string): Promise<void> =>
           void (await tx`
             insert into public.privileged_factor_approvals (user_id, factor_id, reason)
-            values (${id}, ${randomUUID()}, 'test')`),
+            values (${id}, '00000000-0000-4000-8000-00000000000f', 'test')`),
       ],
-    ])("%s cannot commit without its audit record", async (_label, matching, change) => {
+    ])("%s cannot commit without its audit record", async (_label, matching, values, change) => {
       await rolledBack(async (tx) => {
         const id = await newUser(tx);
         await change(tx, id);
         await fails(tx, (sp) => sp`set constraints all immediate`);
         // A record about someone else, or of the wrong kind, does not count.
         await fails(tx, async (sp) => {
-          await auditRow(sp, 1, null, { id: randomUUID(), action: matching });
+          await auditRow(sp, 1, null, { id: randomUUID(), action: matching, ...values });
           await sp`set constraints all immediate`;
         });
-        await auditRow(tx, 1, null, { id, action: matching });
+        await auditRow(tx, 1, null, { id, action: matching, ...values });
         await tx`set constraints all immediate`;
       });
     });

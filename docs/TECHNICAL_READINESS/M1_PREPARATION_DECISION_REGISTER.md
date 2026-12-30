@@ -450,3 +450,12 @@ Open findings, specification followed unchanged:
 | S5-02 | RFC 8785 number handling after jsonb storage | Audit values allow safe integers only |
 | S5-03 | TypeScript command-line scripts | Run directly by Node, so the minimum is 22.18; `zod` 4.6.7 added; `postgres` is now a runtime dependency |
 | S4-07 | Closed | Migration `20261230000005`: the record must be successful, about the same account and, for roles, overrides and approvals, of a matching kind |
+
+## 26. SEQ-05 exit verification — audit binding tightened (2026-12-30)
+
+**Recorded by:** Claude. An engineering correction inside SEQ-05, not an Owner decision; the Owner can reverse it.
+
+- Finding: at `c303c3a` a ban committed with an "account activated" record, an `ADMIN` grant with a record naming `MODERATOR`, and `service_role` could delete a `DENY` override with no record.
+- Correction: migration `20261230000006` binds records to the changed values and forbids deleting or rewriting access history.
+- Consequence: restrict, suspend, ban, reactivate and deletion changes are refused until audit events for them are defined. M1 has no interface operation that makes them (TDOC-12 §21). The phase that adds one must add its event.
+- Consequence for SEQ-08: the role and override functions must record the same values they write, with millisecond expiry times.

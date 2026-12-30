@@ -87,3 +87,20 @@ describe("event allowlist", () => {
     expect(() => parseEvent({ ...base, actorType: "USER" })).toThrow();
   });
 });
+
+describe("audit verifier command", () => {
+  it("stops when --checkpoint has no file, instead of skipping the checkpoint", async () => {
+    const { spawnSync } = await import("node:child_process");
+    const run = spawnSync(process.execPath, ["scripts/audit-verify.ts", "--checkpoint"], {
+      encoding: "utf8",
+      env: {
+        PATH: process.env.PATH,
+        NODE_ENV: "test",
+        AUDIT_VERIFY_DATABASE_URL: "postgres://wil_audit_verifier:x@127.0.0.1:1/none", // secret-scan:allow
+        AUDIT_HMAC_KEYS: JSON.stringify({ "1": randomBytes(32).toString("base64") }),
+      },
+    });
+    expect(run.status).toBe(2);
+    expect(run.stderr).toContain("--checkpoint needs a file path");
+  });
+});

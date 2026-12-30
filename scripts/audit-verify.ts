@@ -5,9 +5,16 @@ import postgres from "postgres";
 import { verifyChain, type Checkpoint } from "../src/lib/audit/verify.ts";
 import { validateVerifierConfig } from "../src/lib/config/validate.ts";
 
+// An option given without a file must stop the run, not silently skip the checkpoint.
 const option = (name: string) => {
   const at = process.argv.indexOf(name);
-  return at === -1 ? undefined : process.argv[at + 1];
+  if (at === -1) return undefined;
+  const value = process.argv[at + 1];
+  if (!value || value.startsWith("--")) {
+    console.error(`${name} needs a file path`);
+    process.exit(2);
+  }
+  return value;
 };
 
 const config = validateVerifierConfig(process.env);
