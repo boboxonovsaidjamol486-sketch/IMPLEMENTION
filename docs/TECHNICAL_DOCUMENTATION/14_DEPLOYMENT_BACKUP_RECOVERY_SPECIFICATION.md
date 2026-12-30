@@ -758,11 +758,13 @@ Node 22 (`.nvmrc`), lockfile install, Supabase CLI 3.8.0 in CI, PostgreSQL 17 in
 
 Per-request nonce CSP (`default-src 'self'`, `script-src` with nonce and `strict-dynamic`, `object-src 'none'`, `frame-ancestors 'none'`, `form-action 'self'`, `base-uri 'self'`), `nosniff`, `strict-origin-when-cross-origin`, camera, microphone and geolocation disabled. Auth cookies are `HttpOnly`, `SameSite=Lax`. HSTS waits for domain readiness.
 
+**Sequence placement (register §23, 2026-12-30):** headers and nonce CSP are part of M1-SEQ-02 (built as a carry-over on 2026-12-30); cookie attributes are built in M1-SEQ-07; HSTS is not built until domain readiness.
+
 ### 19.4 External prerequisites
 
 | ID | Needed | From | Before |
 |---|---|---|---|
-| M1-DEP-01 | Separate non-production hosted Supabase project; verify migrations, read access to `auth.sessions`, `auth.mfa_factors`, `auth.mfa_amr_claims`, MFA flows, 15–72 character passwords, rate limits | Owner | First development task |
+| M1-DEP-01 | Separate non-production hosted Supabase project; verify migrations, read access to `auth.sessions`, `auth.mfa_factors`, `auth.mfa_amr_claims`, MFA flows, 15–72 character passwords, rate limits | Owner | **DEFERRED by the Owner on 2026-12-30** (register §23); resumes before the G3 request unless the Owner accepts it as open |
 | M1-DEP-02 | Email (SMTP) provider and the confirmation and MFA notice templates | Owner | Hosted test |
 | M1-DEP-03 | Branch protection requiring `checks` and `end-to-end`, or recorded acceptance | Owner | First merge |
 | M1-DEP-04 | Independent security reviewer | Owner | G3 |

@@ -38,6 +38,7 @@ A lower-precedence draft must not silently override an approved higher-precedenc
 
 - G2 is AUTHORIZED for M1 Foundation only, at commit `ad6352c`, by the Owner on 2026-12-29 (register §22; G2 package §7). G3, merge into `main`, merging pull requests, deployment and production migrations are not authorized. CI success is evidence, not authorization.
 - Work follows TDOC-13 §20.1 in order on a dedicated Foundation branch.
+- Hosted Supabase testing (M1-DEP-01) is DEFERRED by the Owner (register §23). Never claim hosted compatibility, and never create or connect to hosted resources without a separate Owner instruction.
 - After G2, application code is written from zero against the specification (TDOC-13 §20). Existing code is reference, not specification.
 - M1 has 13 Foundation entities, including `privileged_factor_approvals`.
 - Open items follow the disposition tables in each TDOC (register §18).

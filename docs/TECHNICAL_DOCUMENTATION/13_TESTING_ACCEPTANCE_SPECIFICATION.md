@@ -765,7 +765,7 @@ This phase started on 2026-12-29 after the Owner gave a new G2 authorization at 
 |---|---|---|
 | M1-SEQ-01 | New branch from the final documentation commit with application code, migrations and tests removed | Only documentation remains; `main` untouched |
 | M1-SEQ-02 | Toolchain, configuration validation, CI skeleton (TDOC-14 §19) | Both CI jobs run |
-| M1-SEQ-03 | Hosted Supabase compatibility probe (M1-DEP-01) | Results recorded; blockers decided by Owner |
+| M1-SEQ-03 | Hosted Supabase compatibility probe (M1-DEP-01) | Results recorded; blockers decided by Owner. **Hosted part DEFERRED by the Owner on 2026-12-30 (register §23); the local probe is done; the hosted probe resumes under the §23 conditions and is not passed** |
 | M1-SEQ-04 | Schema, seed, RLS, triggers (TDOC-02 §18) | M1-AC-01, 02, 03 |
 | M1-SEQ-05 | Audit writer and verifier (TDOC-02 §15.3) | M1-AC-04 |
 | M1-SEQ-06 | Authorization policy (TDOC-03 §§11–13, 25) | M1-AC-05, 11, 12 |

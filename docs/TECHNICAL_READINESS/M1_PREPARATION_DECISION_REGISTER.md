@@ -399,3 +399,23 @@ The Owner's statement: "I approve section 6 of M1_G2_AUTHORIZATION_PACKAGE.md at
 - Scope: the §6 list in `M1_G2_AUTHORIZATION_PACKAGE.md`. Not authorized: G3, merge into `main`, merging pull requests, deployment, production migrations, work outside M1, TDOC-04–11 and the rest of TDOC-12.
 - The open items accepted in package §6 stay open. Hosted Supabase compatibility is the third sequence step (M1-SEQ-03); a blocker there that needs a product, security or infrastructure decision stops the work for Owner disposition.
 - Later commits that record this authorization are record updates; the Owner approved only the SHA above.
+
+## 23. Hosted Supabase probe deferred; HTTP security baseline placed — 2026-12-30
+
+**Recorded by:** Claude, from the Owner's instruction of 2026-12-30. Owner's decision: hosted Supabase compatibility testing is deferred until the application is sufficiently implemented for meaningful end-to-end validation. No hosted project is to be requested now, and no hosted or production resource is created, connected to or changed.
+
+**1. M1-DEP-01 is DEFERRED** (not passed, not waived). This departs from TDOC-14 §19.4 ("Before: first development task") and from the package §6 acceptance ("first task, M1-SEQ-03"); the Owner's decision supersedes both. Reason: a hosted probe run now could test only account creation and settings, not the real sign-up, MFA and governance flows that do not exist yet.
+
+**Conditions to resume (proposed by Claude; the Owner may change them):**
+- M1-SEQ-08 is finished and its flows pass in CI against the local stack.
+- The Owner provides a separate non-production hosted Supabase project (M1-DEP-01) and, for delivery tests, the email provider (M1-DEP-02).
+- The local probe (`npm run probe:local`) is extended to the real flows and run against the hosted project with synthetic accounts, and the results are recorded in `M1_FOUNDATION_BUILD_LOG.md`.
+- Proposed deadline: complete, or explicitly accept as open, before the G3 request (M1-SEQ-10). Claude will not claim hosted compatibility without that run.
+
+**2. SEQ-03 exit check, evaluated.** TDOC-13 §20.1 requires "results recorded; blockers decided by Owner". Local results are recorded (build log). Hosted results do not exist. The Owner's deferral is the disposition of the hosted part. The original exit check is therefore **not met**; it is met only as amended by this section. No local blocker was found.
+
+**3. Local checks completed.** The probe runs on the local stack in CI (`end-to-end` job): password length, confirmation, sign-in, TOTP and `aal2`/`amr`, and reads of the three auth tables as the local admin login. Result in CI run 52728656635: 17 passed, 0 failed, 1 observed. This proves nothing about hosted Supabase.
+
+**4. HTTP security baseline (TDOC-14 §19.3) placement.** It had no named step in TDOC-13 §20.1. Decision, within the approved §19.3 text: **the response headers and the nonce CSP belong to M1-SEQ-02 (TDOC-14 §19) and were completed as a carry-over on 2026-12-30** (`src/proxy.ts`; unit and browser tests). `HttpOnly` and `SameSite=Lax` auth cookies belong to M1-SEQ-07, where cookies are first set. HSTS waits for domain readiness and is not built. TDOC-14 §19.3 carries the same note. No new feature or scope is added.
+
+**5.** Unverified provider assumptions are listed in `M1_FOUNDATION_BUILD_LOG.md` and stay open until the hosted run.

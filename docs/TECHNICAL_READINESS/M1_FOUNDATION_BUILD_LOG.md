@@ -39,3 +39,67 @@ Counts in run 52705203551, from its logs: 0 audit vulnerabilities; unit 24; inte
 - Branch protection (M1-DEP-03) is not verified.
 - The secret scan is a repository-owned pattern scan, not a third-party scanner; it is not exhaustive.
 - Locally Playwright could not run because the sandbox browser build differs; the CI run is the evidence for browser tests.
+
+## M1-SEQ-03 — preparation; hosted probe DEFERRED
+
+Owner decision of 2026-12-30 (register §23): hosted Supabase compatibility testing is deferred. No hosted or production resource was created, connected to or changed. **Hosted compatibility has not passed.**
+
+| Item | Record |
+|---|---|
+| Commits | `ceeef37` (probe and HTTP baseline), `4c4620c` (probe mail fix) |
+| Local probe | `scripts/probe-local-supabase.mjs`, run as a step of the `end-to-end` job. It refuses any host except `127.0.0.1` and `localhost` |
+| Local config | `supabase/config.toml`: 15-character minimum, email confirmation, TOTP |
+| HTTP baseline | `src/proxy.ts`, `src/lib/security-headers.ts`: nonce CSP, nosniff, referrer policy, permissions policy; unit tests and 2 browser tests |
+
+**CI evidence (read from the GitHub API by Claude on 2026-12-30)**
+
+| Run | Commit | Result |
+|---|---|---|
+| [52727597721](https://github.com/boboxonovsaidjamol486-sketch/IMPLEMENTION/actions/runs/52727597721) | `ceeef37` | `end-to-end` failure: the probe looked for mail in the wrong catcher (Inbucket instead of Mailpit); `checks` success |
+| [52728656635](https://github.com/boboxonovsaidjamol486-sketch/IMPLEMENTION/actions/runs/52728656635) | `4c4620c` | `checks` success, `end-to-end` success |
+
+Run 52728656635 (from its logs): unit 27, integration 2, database 2, Playwright 5 passed; 0 audit vulnerabilities; bundle scan 9 files; local probe 17 passed, 0 failed, 1 observed.
+
+**Local probe results (local stack, Supabase CLI 3.8.0, PostgreSQL 17.x)**
+
+| Check | Result |
+|---|---|
+| Auth service health | pass |
+| 14-character password refused (`weak_password`); 15 and 72 accepted | pass |
+| 73-character password | observed: refused with `validation_failed` |
+| Sign-up returns no session; sign-in before confirmation refused (`email_not_confirmed`) | pass |
+| Confirmation email delivered to the local mail catcher; link confirms (303) | pass |
+| Sign-in gives `aal1`; TOTP enrol and verify give `aal2` with `password` and `totp` in `amr` | pass |
+| Admin login reads `auth.sessions`, `auth.mfa_factors`, `auth.mfa_amr_claims` | pass |
+
+**What the local probe does not show**
+
+- It ran as the local administrator login. The roles the application will use do not exist yet (M1-SEQ-04, 05), so their read access to the auth tables is untested even locally.
+- It runs the CLI's bundled Auth server, whose version may differ from the hosted one.
+
+**Unverified provider assumptions and external dependencies (all OPEN until the hosted run)**
+
+| ID | Assumption or dependency | Local evidence | Hosted |
+|---|---|---|---|
+| A1 | Hosted Auth enforces a 15–72 character password and accepts it from the dashboard or API settings | Local only | Unverified |
+| A2 | The hosted project allows reads of `auth.sessions`, `auth.mfa_factors`, `auth.mfa_amr_claims` for the roles the design uses | Admin login only | Unverified |
+| A3 | Hosted tokens carry `aal` and `amr` as the local stack does | Local only | Unverified |
+| A4 | TOTP enrolment and verification are enabled and behave the same | Local only | Unverified |
+| A5 | MFA recovery codes are available to customer projects (`MFA_RECOVERY_CODES` stays `disabled`) | Not probed | Unverified; an earlier source read suggested they may not be |
+| A6 | Hosted rate limits for sign-up, sign-in, email and token checks match the design | Not probed | Unverified |
+| A7 | Custom email delivery works: the default hosted mail service only reaches project team members at a very low rate | Local catcher only | Unverified; needs M1-DEP-02 |
+| A8 | Anonymous sign-ins stay disabled on the hosted project (TDOC-03) | Not probed | Unverified |
+| A9 | Access tokens stay valid until expiry after sign-out; no session list in M1 (TD03-OPEN-05) | Not probed | Unverified |
+| A10 | The custom database roles (`wil_audit_writer` and others) can log in through the hosted connection and pooler | Roles not built | Unverified |
+| A11 | The hosted PostgreSQL major version and extensions match local 17 | Local only | Unverified |
+| A12 | Confirmation and MFA notice templates and sender domain | Not built | Unverified; needs M1-DEP-02 |
+| D1 | Separate non-production hosted project (M1-DEP-01) | — | Owner; deferred |
+| D2 | Email provider and sender domain (M1-DEP-02) | — | Owner |
+| D3 | Branch protection requiring `checks` and `end-to-end` (M1-DEP-03) | — | Owner; unverified |
+| D4 | Independent security reviewer (M1-DEP-04) | — | Owner; before G3 |
+| D5 | HMAC key custody, external checkpoint, alerting (M1-DEP-05) | — | Owner; before production |
+| D6 | Privacy and legal review (M1-DEP-06) | — | Counsel; before real users |
+
+**Risk of deferring.** SEQ-04 to SEQ-08 will be built on the local stack. If the hosted run disagrees with an assumption above, work built on it may need rework. A1–A4 and A10 are the likeliest to affect the schema and policies; they are tested locally in CI on every run.
+
+**Limitations.** Deferral changes the SEQ-03 exit check (register §23). Branch protection is not verified.

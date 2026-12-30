@@ -88,3 +88,5 @@ The Owner authorizes by sending this sentence, with any changes:
 **Distinctions that stay in force.** This is a G2 authorization. It is not CI evidence, G3 acceptance, approval to merge into `main`, or production approval. CI success on the approved commit is evidence only. The Owner approved the exact SHA above; later commits, including the commits that record this authorization, are authorization-record updates and are not themselves approved by the Owner.
 
 **Starts:** M1-SEQ-01 to M1-SEQ-10 in TDOC-13 §20.1, in order, on a dedicated Foundation branch.
+
+**Update 2026-12-30:** the Owner deferred the hosted Supabase test (M1-DEP-01), which §6 had set as the first task. See decision register §23. Everything else in §7 is unchanged.
