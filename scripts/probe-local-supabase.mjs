@@ -121,20 +121,28 @@ record(
 
 // 4. Confirmation email through the local mail catcher, then confirm
 let link = null;
+const extractLink = (text) =>
+  /https?:\/\/[^\s"'<>]+\/auth\/v1\/verify\?[^\s"'<>]+/.exec(text)?.[0]?.replaceAll("&amp;", "&") ??
+  null;
+async function mailpitLink() {
+  // Mailpit (current Supabase CLI local mail catcher)
+  const found = await fetch(`${MAIL}/api/v1/search?query=${encodeURIComponent(`to:${email}`)}`);
+  if (!found.ok) return null;
+  const first = (await found.json()).messages?.[0];
+  if (!first) return null;
+  const message = await fetch(`${MAIL}/api/v1/message/${first.ID}`).then((r) => r.json());
+  return extractLink(`${message.Text ?? ""} ${message.HTML ?? ""}`);
+}
+async function inbucketLink() {
+  // Inbucket (older CLI versions)
+  const box = encodeURIComponent(`probe-${tag}`);
+  const list = await fetch(`${MAIL}/api/v1/mailbox/${box}`).then((r) => (r.ok ? r.json() : []));
+  if (!Array.isArray(list) || list.length === 0) return null;
+  const message = await fetch(`${MAIL}/api/v1/mailbox/${box}/${list[0].id}`).then((r) => r.json());
+  return extractLink(`${message.body?.text ?? ""} ${message.body?.html ?? ""}`);
+}
 for (let i = 0; i < 20 && !link; i++) {
-  const list = await fetch(`${MAIL}/api/v1/mailbox/${encodeURIComponent(`probe-${tag}`)}`).then(
-    (r) => (r.ok ? r.json() : []),
-  );
-  if (list.length > 0) {
-    const message = await fetch(
-      `${MAIL}/api/v1/mailbox/${encodeURIComponent(`probe-${tag}`)}/${list[0].id}`,
-    ).then((r) => r.json());
-    const text = `${message.body?.text ?? ""} ${message.body?.html ?? ""}`;
-    link =
-      /https?:\/\/[^\s"'<>]+\/auth\/v1\/verify\?[^\s"'<>]+/
-        .exec(text)?.[0]
-        ?.replaceAll("&amp;", "&") ?? null;
-  }
+  link = (await mailpitLink().catch(() => null)) ?? (await inbucketLink().catch(() => null));
   if (!link) await new Promise((r) => setTimeout(r, 500));
 }
 record(
