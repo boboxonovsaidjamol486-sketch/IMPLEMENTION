@@ -499,6 +499,28 @@ Open findings, specification followed unchanged:
 | S7-06 | No password maximum unit for multibyte text | Minimum 15 characters; maximum 72 bytes (the provider's hashing limit) |
 | S7-08 | No list of supported test settings | The **local** stack allows 150 sign-up and sign-in requests per 5 minutes. Hosted limits are not changed and not tested |
 
-**Open, needs an Owner decision (S7-07): registration before the address owner.** A second sign-up for an unconfirmed address re-sends the confirmation but keeps the first password (provider behaviour; `tests/e2e/auth.spec.ts`). Someone can register another person's address with a password they know; if that person then confirms, the first registrant can sign in. The confirmation page and email say to confirm only an account you just created, which does not remove the risk. Options: (a) ask for the password on `/auth/confirm` before confirming (changes §21.2); (b) build password reset, which TDOC-12 §21.6 excludes from M1, so the address owner can take the account back; (c) expire unconfirmed accounts (TD03-OPEN-03, and needs privileged deletion); (d) accept for M1. Recommended: (a). Close before real users.
+**S7-07: registration before the address owner. Risk accepted and deferred by the Owner; unresolved (§30).** The text below is the record as raised. A second sign-up for an unconfirmed address re-sends the confirmation but keeps the first password (provider behaviour; `tests/e2e/auth.spec.ts`). Someone can register another person's address with a password they know; if that person then confirms, the first registrant can sign in. The confirmation page and email say to confirm only an account you just created, which does not remove the risk. Options: (a) ask for the password on `/auth/confirm` before confirming (changes §21.2); (b) build password reset, which TDOC-12 §21.6 excludes from M1, so the address owner can take the account back; (c) expire unconfirmed accounts (TD03-OPEN-03, and needs privileged deletion); (d) accept for M1. Recommended: (a). Close before real users.
 
 **Not covered.** No sign-in security events are recorded: TDOC-12 §21.4 defines none (TDOC-03 §16.3 lists them). The application adds no rate limit of its own.
+
+## 30. Owner decision on S7-07: pre-registration account takeover — 2026-12-30
+
+**Recorded by:** Claude, from the Owner's instruction of 2026-12-30. The Owner chose “Option 3: Accept and defer the risk for now” (of the three choices put to the Owner in chat; it is option (d) in §29).
+
+**Status: ACCEPTED FOR NOW, UNRESOLVED security risk. It is not fixed or closed.** This replaces “Close before real users” in §29 with the reassessment gates below.
+
+**Risk.** Someone registers another person's email address first, with a password they know. A later sign-up by the address owner re-sends the confirmation but keeps the first password (provider behaviour).
+
+**Impact.** If the address owner confirms, the account becomes `ACTIVE` with the first registrant's password. The first registrant can then sign in to an account bound to the victim's address and see or change whatever that account allows. The address owner cannot sign in with the password they chose, and M1 has no password reset to take the account back.
+
+**Current mitigation and its limits.** The confirmation page and email say to confirm only an account you just created. This depends on the person reading and following it, and someone who has just tried to sign up will reasonably believe the account is theirs. It is a warning, not a control. Unconfirmed accounts do not expire (TD03-OPEN-03). The behaviour is shown by `tests/e2e/auth.spec.ts`, “a repeated unconfirmed sign-up keeps the first password”.
+
+**Conditions set by the Owner**
+
+1. The confirmation flow stays unchanged.
+2. Password reset is not added to M1 by this decision.
+3. **Mandatory reassessment before any real-user access.**
+4. **Mandatory reassessment before G3 and before production approval.**
+5. This is not approval to merge into `main`, to deploy, or to access production resources.
+
+No implementation change is authorized by this decision.

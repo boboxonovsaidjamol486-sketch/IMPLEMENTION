@@ -215,7 +215,7 @@ Local results for that commit (Node 22, PostgreSQL 16, Supabase stub): unit 39, 
 
 **Limitations and risks**
 
-- **S7-07 (register §29), open:** someone can register another person's address first; confirming then activates the first password.
+- **S7-07, accepted for now by the Owner on 2026-12-30, unresolved (register §30):** pre-registration account takeover. Someone can register another person's address first; if the owner confirms, the first password works, and M1 has no reset to take the account back. The only mitigation is a warning on the page and in the email. **Reassess before real-user access and before G3 or production approval.** The confirmation flow is unchanged. Not an approval to merge, deploy or access production.
 - All Auth calls come from the application server, so the provider's per-address-of-origin limits are shared by all visitors. The application has no rate limit of its own (thresholds are open, TDOC-12 §11).
 - A new address takes longer to answer than a registered one (hashing, mail).
 - No sign-in security events and no new-device detection (no event defined in TDOC-12 §21.4; TDOC-03 §5.4 steps 6–7).
