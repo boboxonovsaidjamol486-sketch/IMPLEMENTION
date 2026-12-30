@@ -459,3 +459,11 @@ Open findings, specification followed unchanged:
 - Correction: migration `20261230000006` binds records to the changed values and forbids deleting or rewriting access history.
 - Consequence: restrict, suspend, ban, reactivate and deletion changes are refused until audit events for them are defined. M1 has no interface operation that makes them (TDOC-12 §21). The phase that adds one must add its event.
 - Consequence for SEQ-08: the role and override functions must record the same values they write, with millisecond expiry times.
+
+## 27. SEQ-05 exit verification, second pass (2026-12-30)
+
+**Recorded by:** Claude. Engineering corrections inside SEQ-05; the Owner can reverse them.
+
+- At `b2ab412`: an activated profile could be deleted and recreated as pending with no record (which would reset a ban); who granted access, when and why could be rewritten; one record could cover two identical override rows.
+- Correction: migration `20261230000007`. An activated profile cannot be deleted; only the revocation of a history row can be written, once; one live override of each kind.
+- Correction to §26: millisecond expiry precision is not enforced and is not required. The record must equal the stored value exactly.

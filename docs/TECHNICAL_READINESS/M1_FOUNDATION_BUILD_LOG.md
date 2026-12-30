@@ -152,3 +152,17 @@ Run 52728656635 (from its logs): unit 27, integration 2, database 2, Playwright 
 | CI for the correction | Not run: not pushed |
 
 **Still open:** `role_permissions`, `platform_settings`, profile creation and sign-in events are not audited; removal of the newest records needs an external checkpoint; no independent review. M1-AC-04 is accepted only after CI passes on the pushed correction.
+
+### SEQ-05 exit verification, second pass (2026-12-30)
+
+**CI for `b2ab41245f21803b3b6166d67965a336a4a057a8`:** run [52737149030](https://github.com/boboxonovsaidjamol486-sketch/IMPLEMENTION/actions/runs/52737149030). Job `checks` (163220990816): success, all steps. Job `end-to-end` (163220991416): success, all steps. Read from the GitHub jobs API; step logs need a sign-in, so CI test counts are **not verified**.
+
+| M1-AC-04 part | At `b2ab412` | Evidence |
+|---|---|---|
+| Update, delete, truncate of audit records fail | PASS | `tests/db/audit.test.ts`, `schema.test.ts`, in `checks` |
+| A tampered record is detected | PASS | `tests/db/audit.test.ts` |
+| An audited change rolls back if its record cannot be written | PASS | `tests/db/audit.test.ts` |
+
+The wider binding rule (register §26) **failed** at `b2ab412`; see register §27. Correction: commit `592af6b8856a5a119c1b656f5f9b024c179ead12`.
+
+Local results for that commit (Node 22, PostgreSQL 16, Supabase stub): unit 39, integration 2, database 147, stack 4 (dry run against the stub) passed; lint, typecheck, format, build, scans, `npm audit` passed. The 3 new database tests fail without migration `…0007`. **Not yet run:** CI, including the new `test:stack` step on the real local Supabase stack. No container runtime was available locally.
