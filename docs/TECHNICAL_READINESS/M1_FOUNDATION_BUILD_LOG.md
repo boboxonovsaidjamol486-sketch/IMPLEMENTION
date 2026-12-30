@@ -166,3 +166,7 @@ Run 52728656635 (from its logs): unit 27, integration 2, database 2, Playwright 
 The wider binding rule (register §26) **failed** at `b2ab412`; see register §27. Correction: commit `592af6b8856a5a119c1b656f5f9b024c179ead12`.
 
 Local results for that commit (Node 22, PostgreSQL 16, Supabase stub): unit 39, integration 2, database 147, stack 4 (dry run against the stub) passed; lint, typecheck, format, build, scans, `npm audit` passed. The 3 new database tests fail without migration `…0007`. **Not yet run:** CI, including the new `test:stack` step on the real local Supabase stack. No container runtime was available locally.
+
+**CI for `4169068f76e456946b58ab259a1ef5324f161906`:** run [52739414322](https://github.com/boboxonovsaidjamol486-sketch/IMPLEMENTION/actions/runs/52739414322): success, `checks` and `end-to-end` (read from the public run page; logs and test counts not read). `test:stack` is part of a step in `end-to-end`, so its success is inferred from the job result. This supersedes "Not yet run" above.
+
+**Added after that run:** real-stack tests for access history, concurrent duplicate overrides and rollback when the database refuses a record. Local dry run on the Supabase stub only; **not yet run on the real stack**.

@@ -43,6 +43,11 @@ const activation = (id: string): AuditEvent => ({
   previous: { account_status: "PENDING_VERIFICATION" },
   next: { account_status: "ACTIVE", role: "REGISTERED_USER" },
 });
+const record = (
+  targetId: string,
+  action: AuditEvent["action"],
+  extra: Partial<AuditEvent>,
+): AuditEvent => ({ action, actorId: null, actorType: "SYSTEM", targetId, ...extra });
 const activate = (id: string, record: AuditEvent) =>
   auditedTransaction(sql, ring, async (tx) => {
     await tx`update public.profiles set account_status = 'ACTIVE' where id = ${id}`;
@@ -66,6 +71,71 @@ describe("audit binding on the local Supabase database", () => {
     const ids = await Promise.all(Array.from({ length: 6 }, newUser));
     await Promise.all(ids.map((id) => activate(id, activation(id))));
     expect(await verifyChain(sql, ring.keys)).toMatchObject({ ok: true });
+  });
+
+  it("keeps access history fixed and allows one revocation", async () => {
+    const id = await newUser();
+    await activate(id, activation(id));
+    await auditedTransaction(sql, ring, async (tx) => {
+      await tx`insert into public.user_roles (user_id, role_id)
+               select ${id}, r.id from public.roles r where r.code = 'MODERATOR'`;
+      const event = record(id, "role.assigned", { next: { role: "MODERATOR", expires_at: null } });
+      return { result: null, events: [event] };
+    });
+    await expect(sql`delete from public.user_roles where user_id = ${id}`).rejects.toThrow(
+      /cannot be deleted/,
+    );
+    await expect(
+      sql`update public.user_roles set reason = 'rewritten' where user_id = ${id}`,
+    ).rejects.toThrow(/only the revocation/);
+    await auditedTransaction(sql, ring, async (tx) => {
+      await tx`update public.user_roles set revoked_at = now(), revoked_by = ${id}
+               where user_id = ${id}`;
+      const event = record(id, "role.revoked", { previous: { role: "MODERATOR" } });
+      return { result: null, events: [event] };
+    });
+    await expect(
+      sql`update public.user_roles set revoked_at = null, revoked_by = null where user_id = ${id}`,
+    ).rejects.toThrow(/cannot be undone/);
+  });
+
+  it("refuses a second live override from a concurrent transaction", async () => {
+    const id = await newUser();
+    let waiting = 2;
+    let release!: () => void;
+    const bothInserted = new Promise<void>((resolve) => (release = resolve));
+    const add = () =>
+      auditedTransaction(sql, ring, async (tx) => {
+        await tx`insert into public.user_permission_overrides
+                   (user_id, permission_id, effect, reason, granted_by)
+                 select ${id}, p.id, 'DENY', 'stack test', ${id}
+                 from public.permissions p where p.code = 'content.publish'`;
+        if (--waiting === 0) release();
+        await bothInserted;
+        const event = record(id, "permission.override_set", {
+          next: { permission: "content.publish", effect: "DENY", expires_at: null },
+        });
+        return { result: null, events: [event] };
+      });
+    const results = await Promise.allSettled([add(), add()]);
+    expect(results.map((r) => r.status).sort()).toEqual(["fulfilled", "rejected"]);
+    const [row] = await sql`select count(*)::int as live from public.user_permission_overrides
+                            where user_id = ${id} and revoked_at is null`;
+    expect(row!.live).toBe(1);
+  });
+
+  it("rolls the change back when the record cannot be written", async () => {
+    const id = await newUser();
+    await sql.unsafe(
+      "alter table public.audit_logs add constraint no_writes check (false) not valid",
+    );
+    try {
+      await expect(activate(id, activation(id))).rejects.toThrow(/no_writes/);
+    } finally {
+      await sql.unsafe("alter table public.audit_logs drop constraint no_writes");
+    }
+    const [row] = await sql`select account_status from public.profiles where id = ${id}`;
+    expect(row!.account_status).toBe("PENDING_VERIFICATION");
   });
 
   it("is append-only for the writer login and for the table owner", async () => {
