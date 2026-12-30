@@ -121,9 +121,9 @@ record(
 
 // 4. Confirmation email through the local mail catcher, then confirm
 let link = null;
+// The template in supabase/templates links to the application with a token hash (M1-SEQ-07).
 const extractLink = (text) =>
-  /https?:\/\/[^\s"'<>]+\/auth\/v1\/verify\?[^\s"'<>]+/.exec(text)?.[0]?.replaceAll("&amp;", "&") ??
-  null;
+  /\/auth\/confirm\?token_hash=([A-Za-z0-9_-]+)/.exec(text)?.[1] ?? null;
 async function mailpitLink() {
   // Mailpit (current Supabase CLI local mail catcher)
   const found = await fetch(`${MAIL}/api/v1/search?query=${encodeURIComponent(`to:${email}`)}`);
@@ -151,12 +151,8 @@ record(
   link ? "link found" : "no email within 10 seconds",
 );
 if (!link) finish();
-const verify = await fetch(link, { redirect: "manual" });
-record(
-  "confirmation-link-works",
-  verify.status === 303 || verify.status === 302,
-  `status ${verify.status}`,
-);
+const verify = await call("POST", "/auth/v1/verify", { type: "email", token_hash: link });
+record("confirmation-token-works", verify.status === 200, `status ${verify.status}`);
 
 // 5. Sign-in, aal1
 const login = await call("POST", "/auth/v1/token?grant_type=password", {

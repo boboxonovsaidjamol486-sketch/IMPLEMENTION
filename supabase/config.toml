@@ -1,6 +1,6 @@
 # Local, throwaway Supabase stack for development and CI (synthetic data only).
-# Schema, templates and the authoritative auth settings arrive in later sequence steps
-# (TDOC-13 §20.1); the settings below exist so the local compatibility probe can run.
+# These are local settings only. A hosted project must be configured and checked separately
+# (M1-DEP-01).
 project_id = "what-if-lab"
 
 [api]
@@ -15,9 +15,20 @@ enabled = true
 site_url = "http://localhost:3100"
 minimum_password_length = 15 # TDOC-03; the hosted project must be checked separately (M1-DEP-01)
 
+# Local tests send many requests from one address; the default is 30 per 5 minutes. A hosted
+# project keeps its provider limits (TD03-OPEN-07).
+[auth.rate_limit]
+sign_in_sign_ups = 150
+
 [auth.email]
 enable_signup = true
 enable_confirmations = true
+otp_expiry = 3600 # TD03-OPEN-07: links expire within one hour
+max_frequency = "60s" # TD03-OPEN-07: resend at most once a minute
+
+[auth.email.template.confirmation]
+subject = "Confirm your WHAT IF LAB email"
+content_path = "./supabase/templates/confirmation.html"
 
 [auth.mfa.totp]
 enroll_enabled = true

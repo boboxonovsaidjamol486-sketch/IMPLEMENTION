@@ -60,28 +60,29 @@ jobs:
           echo "::add-mask::$key2"
           echo "::add-mask::$pw"
           host="${DB_URL#*@}"
+          psql "$DB_URL" -v ON_ERROR_STOP=1 -q \
+            -c "alter role wil_audit_writer login password '$pw'" \
+            -c "alter role wil_audit_verifier login password '$pw'"
           {
             echo "SUPABASE_URL=$API_URL"
             echo "SUPABASE_ANON_KEY=$ANON_KEY"
             echo "AUDIT_DATABASE_URL=postgres://wil_audit_writer:$pw@$host"
+            echo "STACK_AUDIT_VERIFY_URL=postgres://wil_audit_verifier:$pw@$host"
             echo "AUDIT_HMAC_KEYS={\"1\":\"$key1\",\"2\":\"$key2\"}"
             echo "AUDIT_HMAC_ACTIVE_KEY=2"
+            echo "E2E_DB_URL=$DB_URL"
+            echo "E2E_MAIL_URL=${MAILPIT_URL:-${INBUCKET_URL:-http://127.0.0.1:54324}}"
           } >> "$GITHUB_ENV"
+      # Writes records with key 1, then 2, before the application appends with key 2: the chain
+      # refuses a key older than its newest record.
+      - name: Start an audit chain on the local stack
+        run: node scripts/audit-smoke.ts
       - run: npm run build
       - name: No secrets in browser bundles
         run: npm run scan:bundles
       - run: npx playwright install --with-deps chromium
       - run: npm run test:e2e
-      - name: Write and verify an audit chain on the local stack
+      - name: Verify the audit chain and run the stack tests
         run: |
-          eval "$(supabase status -o env)"
-          pw="$(openssl rand -hex 16)"
-          echo "::add-mask::$pw"
-          host="${DB_URL#*@}"
-          psql "$DB_URL" -v ON_ERROR_STOP=1 -q \
-            -c "alter role wil_audit_writer login password '$pw'" \
-            -c "alter role wil_audit_verifier login password '$pw'"
-          AUDIT_DATABASE_URL="postgres://wil_audit_writer:$pw@$host" node scripts/audit-smoke.ts
-          AUDIT_VERIFY_DATABASE_URL="postgres://wil_audit_verifier:$pw@$host" npm run audit:verify
-          STACK_DB_URL="$DB_URL" STACK_WRITER_URL="postgres://wil_audit_writer:$pw@$host" \
-            npm run test:stack
+          AUDIT_VERIFY_DATABASE_URL="$STACK_AUDIT_VERIFY_URL" npm run audit:verify
+          STACK_DB_URL="$E2E_DB_URL" STACK_WRITER_URL="$AUDIT_DATABASE_URL" npm run test:stack

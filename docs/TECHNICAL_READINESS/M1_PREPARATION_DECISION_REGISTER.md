@@ -484,3 +484,21 @@ Open findings, specification followed unchanged:
 **Open, needs an Owner decision (S6-07).** TDOC-03 §12.2 and M1-AC-11 allow `content.review` and `content.publish` to a Content Editor through an explicit scoped grant. TDOC-02 §18.6 refuses an elevated `ALLOW` to a non-Admin, and A.8.1 says M1 overrides have no scope. Until decided, a Content Editor cannot be given either code (fail closed). Close before M1-SEQ-08, which builds `set_override`.
 
 **Not covered by the policy.** Assigned editorial or moderation scope, visibility and content lifecycle (§13.5) must be enforced by the feature that owns the record.
+
+## 29. M1-SEQ-07 implementation choices — 2026-12-30
+
+**Recorded by:** Claude while implementing under G2 (§22). None is an Owner approval. The Owner may change them.
+
+| ID | Gap | Choice |
+|---|---|---|
+| S7-01 | TDOC-12 §21 does not split its surface between SEQ-07 and 08 | SEQ-07 builds `signUp`, `confirmEmail`, `signIn`, `signOut`, `/sign-up`, `/sign-in`, `/auth/confirm`, a read-only `/account` and `activate_account()`. `GET /api/v1/me`, `my_authorization_context()`, `/mfa` and `/account/security` are SEQ-08 |
+| S7-02 | TDOC-03 §5.1 does not say whether confirming signs the visitor in | It does not. The session made by the token check is ended and the visitor signs in |
+| S7-03 | Activation can fail after the provider has used the token | The next successful sign-in runs `activate_account()` again. It activates only a pending account with a confirmed email |
+| S7-04 | TDOC-03 A.2 allows a controlled resend; §21.3 has no action for it | Signing up again for an unconfirmed address makes the provider resend, at most once a minute. No new action |
+| S7-05 | The provider's per-address resend limit would reveal an unconfirmed registration | `over_email_send_rate_limit` gives the normal “check your email” answer. A project-wide email limit therefore also gives it |
+| S7-06 | No password maximum unit for multibyte text | Minimum 15 characters; maximum 72 bytes (the provider's hashing limit) |
+| S7-08 | No list of supported test settings | The **local** stack allows 150 sign-up and sign-in requests per 5 minutes. Hosted limits are not changed and not tested |
+
+**Open, needs an Owner decision (S7-07): registration before the address owner.** A second sign-up for an unconfirmed address re-sends the confirmation but keeps the first password (provider behaviour; `tests/e2e/auth.spec.ts`). Someone can register another person's address with a password they know; if that person then confirms, the first registrant can sign in. The confirmation page and email say to confirm only an account you just created, which does not remove the risk. Options: (a) ask for the password on `/auth/confirm` before confirming (changes §21.2); (b) build password reset, which TDOC-12 §21.6 excludes from M1, so the address owner can take the account back; (c) expire unconfirmed accounts (TD03-OPEN-03, and needs privileged deletion); (d) accept for M1. Recommended: (a). Close before real users.
+
+**Not covered.** No sign-in security events are recorded: TDOC-12 §21.4 defines none (TDOC-03 §16.3 lists them). The application adds no rate limit of its own.

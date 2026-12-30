@@ -1,0 +1,100 @@
+/* Light theme tokens: DESIGN_SYSTEM §17. */
+:root {
+  --white: #ffffff;
+  --surface: #fff9ee;
+  --elevated: #ffffff;
+  --ink: #252018;
+  --secondary: #5e554a;
+  --strong: #756a5a;
+  --brand: #8a5a00;
+  --brand-hover: #6b4600;
+  --danger: #a12a24;
+  --display: "Playfair Display", Georgia, serif;
+  --sans: "Roboto", system-ui, sans-serif;
+  --accent: "Roboto Slab", Georgia, serif;
+  --mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+body {
+  margin: 0;
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--sans);
+  line-height: 1.5;
+}
+
+main {
+  max-width: 28rem;
+  margin: 0 auto;
+  padding: 3rem 1rem;
+}
+
+h1,
+h2 {
+  font-family: var(--display);
+  line-height: 1.15;
+}
+
+a {
+  color: var(--brand);
+  text-decoration: underline;
+}
+
+:focus-visible {
+  outline: 3px solid var(--brand-hover);
+  outline-offset: 2px;
+}
+
+.field {
+  display: grid;
+  gap: 4px;
+  margin-bottom: 16px;
+}
+
+.field label {
+  font-weight: 500;
+}
+
+.field input {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid var(--strong);
+  border-radius: 6px;
+  background: var(--elevated);
+  color: var(--ink);
+  font: inherit;
+}
+
+.hint,
+.error,
+.field p {
+  margin: 0;
+}
+
+.hint {
+  color: var(--secondary);
+}
+
+.error {
+  color: var(--danger);
+}
+
+.button {
+  padding: 8px 24px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--brand);
+  color: var(--white);
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.button:hover {
+  background: var(--brand-hover);
+}
+
+.button:disabled {
+  cursor: progress;
+}
